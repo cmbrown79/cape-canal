@@ -1,0 +1,543 @@
+[
+  {
+    "street": "SE 21ST AVE",
+    "roadOID": 76502552,
+    "centreWGS84": [
+      -81.92909616,
+      26.60938969
+    ],
+    "coarseSpanM": 12,
+    "vectorDryM": 17.14,
+    "waterIDs": [
+      "city:2175",
+      "city:3593",
+      "lee:13058",
+      "lee:14383"
+    ],
+    "parcelHits": {
+      "12931": "VACANT GOVERNMENTAL",
+      "51373": "GOVERNMENT OWNED, PARK"
+    },
+    "nearestFDOTStructure": "124126",
+    "bridgeFacility": "CR-884 (VETERANS)",
+    "bridgeWater": "HEDDON CANAL",
+    "bridgeDistanceM": 189.7
+  },
+  {
+    "street": "SE 26TH TER",
+    "roadOID": 76464577,
+    "centreWGS84": [
+      -81.95062128,
+      26.60350396
+    ],
+    "coarseSpanM": 15,
+    "vectorDryM": 18.84,
+    "waterIDs": [
+      "city:2477",
+      "city:2478",
+      "lee:14881",
+      "lee:14882"
+    ],
+    "parcelHits": {},
+    "nearestFDOTStructure": "125522",
+    "bridgeFacility": "SE 26TH TERRACE",
+    "bridgeWater": "RUBICAN CANAL",
+    "bridgeDistanceM": 7.6
+  },
+  {
+    "street": "SE 21ST AVE",
+    "roadOID": 76502552,
+    "centreWGS84": [
+      -81.92911272,
+      26.61018376
+    ],
+    "coarseSpanM": 18,
+    "vectorDryM": 22.04,
+    "waterIDs": [
+      "city:3593",
+      "lee:13058",
+      "lee:14383"
+    ],
+    "parcelHits": {
+      "12931": "VACANT GOVERNMENTAL",
+      "349140": "VACANT GOVERNMENTAL"
+    },
+    "nearestFDOTStructure": "124126",
+    "bridgeFacility": "CR-884 (VETERANS)",
+    "bridgeWater": "HEDDON CANAL",
+    "bridgeDistanceM": 277.7
+  },
+  {
+    "street": "MIDPOINT BRIDGE",
+    "roadOID": 76530677,
+    "centreWGS84": [
+      -81.91226311,
+      26.60792846
+    ],
+    "coarseSpanM": 24,
+    "vectorDryM": 34.62,
+    "waterIDs": [
+      "city:2114",
+      "lee:16887"
+    ],
+    "parcelHits": {},
+    "nearestFDOTStructure": "124126",
+    "bridgeFacility": "CR-884 (VETERANS)",
+    "bridgeWater": "HEDDON CANAL",
+    "bridgeDistanceM": 1682.7
+  },
+  {
+    "street": "SE 21ST AVE",
+    "roadOID": 76502552,
+    "centreWGS84": [
+      -81.92906213,
+      26.60845185
+    ],
+    "coarseSpanM": 27,
+    "vectorDryM": 23.33,
+    "waterIDs": [
+      "city:2175",
+      "city:3593",
+      "lee:13058",
+      "lee:14383"
+    ],
+    "parcelHits": {
+      "12931": "VACANT GOVERNMENTAL"
+    },
+    "nearestFDOTStructure": "124126",
+    "bridgeFacility": "CR-884 (VETERANS)",
+    "bridgeWater": "HEDDON CANAL",
+    "bridgeDistanceM": 86.2
+  },
+  {
+    "street": "DEL PRADO BLVD S",
+    "roadOID": 76497271,
+    "centreWGS84": [
+      -81.94153603,
+      26.59986107
+    ],
+    "coarseSpanM": 30,
+    "vectorDryM": 30.43,
+    "waterIDs": [
+      "city:2244",
+      "lee:14883",
+      "lee:14884"
+    ],
+    "parcelHits": {},
+    "nearestFDOTStructure": "124061 L",
+    "bridgeFacility": "DEL PRADO BLVD SB",
+    "bridgeWater": "LIDO CANAL",
+    "bridgeDistanceM": 12.0
+  },
+  {
+    "street": "SE 21ST AVE",
+    "roadOID": 76502552,
+    "centreWGS84": [
+      -81.9291347,
+      26.61097773
+    ],
+    "coarseSpanM": 30,
+    "vectorDryM": 33.89,
+    "waterIDs": [
+      "city:2080",
+      "city:3593",
+      "lee:13058",
+      "lee:14383"
+    ],
+    "parcelHits": {
+      "12931": "VACANT GOVERNMENTAL",
+      "349140": "VACANT GOVERNMENTAL"
+    },
+    "nearestFDOTStructure": "124126",
+    "bridgeFacility": "CR-884 (VETERANS)",
+    "bridgeWater": "HEDDON CANAL",
+    "bridgeDistanceM": 365.6
+  },
+  {
+    "street": "VETERANS PKWY",
+    "roadOID": 76496058,
+    "centreWGS84": [
+      -81.929027,
+      26.60763973
+    ],
+    "coarseSpanM": 45,
+    "vectorDryM": 52.87,
+    "waterIDs": [
+      "city:2114",
+      "city:2175",
+      "lee:14383"
+    ],
+    "parcelHits": {},
+    "nearestFDOTStructure": "124126",
+    "bridgeFacility": "CR-884 (VETERANS)",
+    "bridgeWater": "HEDDON CANAL",
+    "bridgeDistanceM": 13.0
+  },
+  {
+    "street": "DEL PRADO BLVD S",
+    "roadOID": 76522822,
+    "centreWGS84": [
+      -81.94322037,
+      26.57740727
+    ],
+    "coarseSpanM": 45,
+    "vectorDryM": 64.09,
+    "waterIDs": [
+      "city:2415",
+      "lee:14885",
+      "lee:14886"
+    ],
+    "parcelHits": {},
+    "nearestFDOTStructure": "124060",
+    "bridgeFacility": "DEL PRADO BLVD",
+    "bridgeWater": "PLATO CANAL",
+    "bridgeDistanceM": 15.2
+  },
+  {
+    "street": "VETERANS PKWY",
+    "roadOID": 76504065,
+    "centreWGS84": [
+      -81.95266485,
+      26.60684395
+    ],
+    "coarseSpanM": 51,
+    "vectorDryM": 53.94,
+    "waterIDs": [
+      "city:2478",
+      "lee:14882",
+      "lee:15004"
+    ],
+    "parcelHits": {},
+    "nearestFDOTStructure": "124099",
+    "bridgeFacility": "CR884(VETERANS PK)",
+    "bridgeWater": "EVEREST CANAL",
+    "bridgeDistanceM": 23.6
+  },
+  {
+    "street": "SE 21ST LN",
+    "roadOID": 76461295,
+    "centreWGS84": [
+      -81.92867279,
+      26.61273888
+    ],
+    "coarseSpanM": 57,
+    "vectorDryM": 57.03,
+    "waterIDs": [
+      "city:2079",
+      "city:3593",
+      "lee:13058",
+      "lee:14384"
+    ],
+    "parcelHits": {
+      "417169": "SINGLE FAMILY RESIDENTIAL, CANAL"
+    },
+    "nearestFDOTStructure": "124126",
+    "bridgeFacility": "CR-884 (VETERANS)",
+    "bridgeWater": "HEDDON CANAL",
+    "bridgeDistanceM": 562.7
+  },
+  {
+    "street": "SE 21ST CT",
+    "roadOID": 76488822,
+    "centreWGS84": [
+      -81.92771013,
+      26.6130166
+    ],
+    "coarseSpanM": 60,
+    "vectorDryM": 66.71,
+    "waterIDs": [
+      "city:2079",
+      "city:3593",
+      "lee:13058",
+      "lee:14384"
+    ],
+    "parcelHits": {
+      "23340": "SINGLE FAMILY RESIDENTIAL, CANAL",
+      "51373": "GOVERNMENT OWNED, PARK",
+      "244764": "SINGLE FAMILY RESIDENTIAL, CANAL"
+    },
+    "nearestFDOTStructure": "124126",
+    "bridgeFacility": "CR-884 (VETERANS)",
+    "bridgeWater": "HEDDON CANAL",
+    "bridgeDistanceM": 608.6
+  },
+  {
+    "street": "SE 32ND ST",
+    "roadOID": 76460326,
+    "centreWGS84": [
+      -81.93014203,
+      26.59301304
+    ],
+    "coarseSpanM": 66,
+    "vectorDryM": 69.12,
+    "waterIDs": [
+      "city:2330",
+      "city:2554",
+      "lee:14330",
+      "lee:14336"
+    ],
+    "parcelHits": {},
+    "nearestFDOTStructure": "124062 R",
+    "bridgeFacility": "DEL PRADO BLVD NB",
+    "bridgeWater": "LIDO CANAL",
+    "bridgeDistanceM": 1356.6
+  },
+  {
+    "street": "SE 40TH ST",
+    "roadOID": 76524500,
+    "centreWGS84": [
+      -81.95215496,
+      26.57761187
+    ],
+    "coarseSpanM": 66,
+    "vectorDryM": 65.51,
+    "waterIDs": [
+      "city:2211",
+      "city:2446",
+      "lee:14256",
+      "lee:14258"
+    ],
+    "parcelHits": {},
+    "nearestFDOTStructure": "124060",
+    "bridgeFacility": "DEL PRADO BLVD",
+    "bridgeWater": "PLATO CANAL",
+    "bridgeDistanceM": 897.9
+  },
+  {
+    "street": "SE 13TH AVE",
+    "roadOID": 76516117,
+    "centreWGS84": [
+      -81.94769896,
+      26.581272
+    ],
+    "coarseSpanM": 69,
+    "vectorDryM": 70.31,
+    "waterIDs": [
+      "city:2277",
+      "city:7619",
+      "lee:14272",
+      "lee:14276"
+    ],
+    "parcelHits": {},
+    "nearestFDOTStructure": "124060",
+    "bridgeFacility": "DEL PRADO BLVD",
+    "bridgeWater": "PLATO CANAL",
+    "bridgeDistanceM": 632.8
+  },
+  {
+    "street": "SE 21ST CT",
+    "roadOID": 76472846,
+    "centreWGS84": [
+      -81.92771053,
+      26.61510421
+    ],
+    "coarseSpanM": 72,
+    "vectorDryM": 74.63,
+    "waterIDs": [
+      "city:2074",
+      "city:3593",
+      "lee:13058",
+      "lee:14385"
+    ],
+    "parcelHits": {
+      "51373": "GOVERNMENT OWNED, PARK",
+      "430281": "SINGLE FAMILY RESIDENTIAL, CANAL"
+    },
+    "nearestFDOTStructure": "124126",
+    "bridgeFacility": "CR-884 (VETERANS)",
+    "bridgeWater": "HEDDON CANAL",
+    "bridgeDistanceM": 835.2
+  },
+  {
+    "street": "SE 26TH ST",
+    "roadOID": 76491116,
+    "centreWGS84": [
+      -81.93405101,
+      26.60400298
+    ],
+    "coarseSpanM": 75,
+    "vectorDryM": 81.78,
+    "waterIDs": [
+      "city:2024",
+      "city:2567",
+      "lee:14364",
+      "lee:14365"
+    ],
+    "parcelHits": {},
+    "nearestFDOTStructure": "124126",
+    "bridgeFacility": "CR-884 (VETERANS)",
+    "bridgeWater": "HEDDON CANAL",
+    "bridgeDistanceM": 635.8
+  },
+  {
+    "street": "SE 28TH ST",
+    "roadOID": 76497364,
+    "centreWGS84": [
+      -81.92714513,
+      26.60063583
+    ],
+    "coarseSpanM": 75,
+    "vectorDryM": 76.19,
+    "waterIDs": [
+      "city:2212",
+      "city:2244",
+      "lee:14377",
+      "lee:14883"
+    ],
+    "parcelHits": {},
+    "nearestFDOTStructure": "124126",
+    "bridgeFacility": "CR-884 (VETERANS)",
+    "bridgeWater": "HEDDON CANAL",
+    "bridgeDistanceM": 805.4
+  },
+  {
+    "street": "SE 28TH ST",
+    "roadOID": 76501323,
+    "centreWGS84": [
+      -81.93185498,
+      26.60063303
+    ],
+    "coarseSpanM": 75,
+    "vectorDryM": 83.47,
+    "waterIDs": [
+      "city:2244",
+      "city:2556",
+      "lee:14344",
+      "lee:14883"
+    ],
+    "parcelHits": {},
+    "nearestFDOTStructure": "124126",
+    "bridgeFacility": "CR-884 (VETERANS)",
+    "bridgeWater": "HEDDON CANAL",
+    "bridgeDistanceM": 825.8
+  },
+  {
+    "street": "SE 27TH ST",
+    "roadOID": 76506203,
+    "centreWGS84": [
+      -81.9265144,
+      26.6023042
+    ],
+    "coarseSpanM": 75,
+    "vectorDryM": 76.81,
+    "waterIDs": [
+      "city:2212",
+      "city:2532",
+      "lee:14351",
+      "lee:14377"
+    ],
+    "parcelHits": {},
+    "nearestFDOTStructure": "124126",
+    "bridgeFacility": "CR-884 (VETERANS)",
+    "bridgeWater": "HEDDON CANAL",
+    "bridgeDistanceM": 650.7
+  },
+  {
+    "street": "SE 25TH LN",
+    "roadOID": 76520264,
+    "centreWGS84": [
+      -81.92759199,
+      26.60460796
+    ],
+    "coarseSpanM": 75,
+    "vectorDryM": 80.1,
+    "waterIDs": [
+      "city:2212",
+      "city:2601",
+      "lee:14352",
+      "lee:14377"
+    ],
+    "parcelHits": {},
+    "nearestFDOTStructure": "124126",
+    "bridgeFacility": "CR-884 (VETERANS)",
+    "bridgeWater": "HEDDON CANAL",
+    "bridgeDistanceM": 373.9
+  },
+  {
+    "street": "SE 40TH TER",
+    "roadOID": 76520717,
+    "centreWGS84": [
+      -81.93714397,
+      26.57631897
+    ],
+    "coarseSpanM": 75,
+    "vectorDryM": 77.49,
+    "waterIDs": [
+      "city:2393",
+      "city:2405",
+      "lee:14293",
+      "lee:14294"
+    ],
+    "parcelHits": {},
+    "nearestFDOTStructure": "124060",
+    "bridgeFacility": "DEL PRADO BLVD",
+    "bridgeWater": "PLATO CANAL",
+    "bridgeDistanceM": 607.9
+  },
+  {
+    "street": "SE 36TH TER",
+    "roadOID": 76522825,
+    "centreWGS84": [
+      -81.93088398,
+      26.58486804
+    ],
+    "coarseSpanM": 75,
+    "vectorDryM": 79.69,
+    "waterIDs": [
+      "city:2382",
+      "city:2779",
+      "lee:14303",
+      "lee:15841"
+    ],
+    "parcelHits": {},
+    "nearestFDOTStructure": "124060",
+    "bridgeFacility": "DEL PRADO BLVD",
+    "bridgeWater": "PLATO CANAL",
+    "bridgeDistanceM": 1482.9
+  },
+  {
+    "street": "SE 19TH LN",
+    "roadOID": 76526824,
+    "centreWGS84": [
+      -81.92771605,
+      26.616375
+    ],
+    "coarseSpanM": 75,
+    "vectorDryM": 78.49,
+    "waterIDs": [
+      "city:2308",
+      "city:3593",
+      "lee:13058",
+      "lee:14391"
+    ],
+    "parcelHits": {
+      "165271": "SINGLE FAMILY RESIDENTIAL, CANAL",
+      "294329": "SINGLE FAMILY RESIDENTIAL, CANAL"
+    },
+    "nearestFDOTStructure": "124126",
+    "bridgeFacility": "CR-884 (VETERANS)",
+    "bridgeWater": "HEDDON CANAL",
+    "bridgeDistanceM": 974.1
+  },
+  {
+    "street": "SE 27TH TER",
+    "roadOID": 76495131,
+    "centreWGS84": [
+      -81.93062301,
+      26.60167403
+    ],
+    "coarseSpanM": 78,
+    "vectorDryM": 83.15,
+    "waterIDs": [
+      "city:2146",
+      "city:2292",
+      "lee:14360",
+      "lee:14361"
+    ],
+    "parcelHits": {},
+    "nearestFDOTStructure": "124126",
+    "bridgeFacility": "CR-884 (VETERANS)",
+    "bridgeWater": "HEDDON CANAL",
+    "bridgeDistanceM": 681.2
+  }
+]

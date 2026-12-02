@@ -1,0 +1,22 @@
+{
+  "name": "Eureka Buoy Circuit",
+  "sourceId": 2113,
+  "description": "Temporary race marks on the north wet reach of the city Eureka polygon. World x and station s in metres. Cross between the two floats in the indicated direction. Port around the north mark, starboard around the south mark.",
+  "laps": 3,
+  "limits": [1046, 1238],
+  "start": {"x": -1.1, "s": 1143, "heading": 0.14},
+  "gates": [
+    {"name":"North entry","entry":true,"x":8.0,"s":1198,"nx":0,"ns":1,"width":10,"turn":"port"},
+    {"name":"North mark","x":0.4,"s":1208,"nx":-1,"ns":0,"width":12,"turn":"port"},
+    {"name":"North exit","x":-7.3,"s":1198,"nx":0,"ns":-1,"width":10,"turn":"port"},
+    {"name":"South entry","entry":true,"x":8.0,"s":1086,"nx":0,"ns":-1,"width":10,"turn":"starboard"},
+    {"name":"South mark","x":0.4,"s":1076,"nx":-1,"ns":0,"width":12,"turn":"starboard"},
+    {"name":"South exit","x":-7.3,"s":1086,"nx":0,"ns":1,"width":10,"turn":"starboard"},
+    {"name":"Timing gate","x":0.3,"s":1143,"nx":0,"ns":1,"width":13,"turn":"line"}
+  ],
+  "objects": [
+    {"id":"loop-coffee","kind":"cafecito","x":-5.8,"s":1104,"width":2.3,"length":2.5,"formation":"corner-exit","direction":1},
+    {"id":"loop-citrus","kind":"citrus","x":-5.8,"s":1179,"width":2.3,"length":2.5,"formation":"corner-exit","direction":-1},
+    {"id":"north-mark-gator","kind":"gator","x":-14.5,"s":1186,"width":5.2,"length":1.35}
+  ]
+}

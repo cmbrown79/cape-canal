@@ -1,0 +1,62 @@
+{
+  "browser": "Chrome/157.0.8103.80",
+  "transport": "private pipe",
+  "path": "ride.html?course=weir-run&rider=cafecito&state=day&mix=quiet&shader-check=1&atlas-review=main&at=135.55",
+  "state": {
+    "race": {
+      "kind": "point",
+      "distanceM": 6202.9,
+      "player": {
+        "branch": "main",
+        "segmentIndex": 24,
+        "routeM": 4371.0474587054305,
+        "raceM": 4371.0474587054305,
+        "lateralM": -0.10701252212689338,
+        "lap": 1,
+        "waterType": "SALT",
+        "splitTimes": [],
+        "clearedConnectors": [
+          "gator-crossing-5",
+          "gator-crossing-7"
+        ],
+        "pendingGates": [],
+        "flightId": null,
+        "lastWet": {
+          "x": 2909.131641485319,
+          "s": 6738.2687387843325,
+          "heading": -1.5698161897898468
+        }
+      },
+      "rival": {
+        "branch": "main",
+        "segmentIndex": 26,
+        "routeM": 4671.894070549288,
+        "raceM": 4671.894070549288,
+        "lateralM": 0.017381166061401387,
+        "lap": 1,
+        "waterType": "SALT",
+        "splitTimes": [],
+        "clearedConnectors": [
+          "gator-crossing-5",
+          "gator-crossing-7"
+        ],
+        "pendingGates": [],
+        "flightId": null,
+        "lastWet": {
+          "x": 2614.521424643536,
+          "s": 6678.490459311877,
+          "heading": -1.8152287966302585
+        }
+      },
+      "gate": "Tidal Gator to the North Spreader junction",
+      "time": 135.55
+    },
+    "review": "{\"file\":\"weir-run-main.trace.json.gz\",\"tick\":16266,\"time\":135.55,\"checkedSample\":true,\"sampleTick\":16266,\"sampleError\":{\"playerM\":0.00044358359026851175,\"rivalM\":0.0006255314008207892,\"rivalRangeM\":300.6146539375617,\"rivalInView\":true,\"rivalPoseMatched\":true,\"playerGates\":23,\"rivalGates\":25}}",
+    "draws": {
+      "calls": 143,
+      "triangles": 98639
+    },
+    "results": null
+  },
+  "errors": []
+}

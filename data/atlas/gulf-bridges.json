@@ -1,0 +1,1136 @@
+{
+  "schemaVersion": 1,
+  "crs": "WGS84 longitude, latitude (EPSG:4326)",
+  "stationOrigin": "West deck end; metres along county road",
+  "sources": {
+    "countyRoads": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/RoadCenterlines/MapServer/2/query?where=OBJECTID+in+%2876486368%2C76474820%2C76508497%2C76530675%2C76530672%2C76530678%29&outFields=OBJECTID%2CSTREET%2CROADID%2CFROMSTREET%2CTOSTREET%2CCLASS%2CSURFACE&f=geojson&outSR=4326&geometryPrecision=8",
+    "federalInventory": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0/query?where=STATE_CODE_001+%3D+%2712%27+AND+STRUCTURE_NUMBER_008+IN+%28%27124134%27%2C%27124116%27%29&outFields=OBJECTID%2CSTRUCTURE_NUMBER_008%2CNAV_VERT_CLR_MT_039%2CNAV_HORR_CLR_MT_040%2CMIN_NAV_CLR_MT_116%2CMAIN_UNIT_SPANS_045%2CAPPR_SPANS_046%2CDEGREES_SKEW_034%2CMAX_SPAN_LEN_MT_048%2CSTRUCTURE_LEN_MT_049%2CDECK_WIDTH_MT_052%2CYEAR_BUILT_027&f=geojson&outSR=4326&geometryPrecision=8",
+    "floridaInventory": "https://services1.arcgis.com/O1JpcwDW8sjYuddV/arcgis/rest/services/BMS_Bridges/FeatureServer/0/query?f=geojson&geometry=-82.10%2C26.43%2C-81.99%2C26.646&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&where=1%3D1&outFields=OBJECTID%2CStructureNumber%2CFacility%2CFeatureIntersected&outSR=4326",
+    "countyInspection": "https://www.leegov.com/tolls/Documents/Reports/2025%20Lee%20County%20General%20Inspection%20of%20Transportation%20Facilities%20Final.pdf#page=78",
+    "coastPilot": "https://nauticalcharts.noaa.gov/publications/coast-pilot/files/cp5/CPB5_C04_WEB.pdf",
+    "plates": {
+      "matlacha": "https://gisimageserver.leegov.com/imageserver/rest/services/Aerials/Aerials2025/ImageServer/exportImage?bbox=-9135914.5963%2C3077490.0307%2C-9135590.1751%2C3077786.4846&bboxSR=3857&imageSR=3857&size=1160%2C1060&adjustAspectRatio=false&format=jpg&f=image",
+      "sanibel": "https://gisimageserver.leegov.com/imageserver/rest/services/Aerials/Aerials2025/ImageServer/exportImage?bbox=-9130415.6032%2C3058765.8759%2C-9129253.6799%2C3059257.4588&bboxSR=3857&imageSR=3857&size=2080%2C880&adjustAspectRatio=false&format=jpg&f=image"
+    },
+    "localEvidence": "cook/captures/r29/gulf-bridges/",
+    "extensionSha256": "2278622fddc9c0e2e5bb2a3c4e1c107f63513c782f6d9b8fadbeec03cd921439"
+  },
+  "renderNotes": [
+    "Each segment is a deck chord. Transform both endpoints using the course projection. Build supports only at explicit centerWGS84 rows; omitted bearings and individual piles are unlocated.",
+    "The clear line runs along the deck, between limits of the navigation opening. Keep supports and their footprints outside it. Render the closed bascule above the Matlacha opening.",
+    "Fender lines follow the visible plate edges, joined across the deck occlusion. Splice both navigation.recommendedRouteSplice lines into the identified original Gulf extension from higher to lower station before generating gates. The hull margin subtracts the circumscribed radius of the 3.2 by 1.44 m hull.",
+    "renderEndClearanceM is a visual low-chord interpolation. The channel uses the lower of the NBI clearance and charted high-water clearance. At the land ends the visual datum approximates NAVD88 zero and the mesh slab is 0.65 m thick. Landward DEM points predate storm repairs. These are not as-built deck grades.",
+    "The fill under the east and west ends of Sanibel A is visible in the 2025 plate. It is distinct from the abutments. Approach lines are short road continuations on land."
+  ],
+  "bridges": [
+    {
+      "id": "matlacha",
+      "structureNumber": "124134",
+      "name": "Matlacha Pass / Pine Island Road",
+      "roadObjectId": 76486368,
+      "inventoryObjectId": 82102,
+      "inventoryAnchorWGS84": [
+        -82.067861,
+        26.632556
+      ],
+      "deckWidthM": 14.3,
+      "lengthM": 206.34,
+      "inventoryLengthM": 205.7,
+      "inventorySpans": {
+        "main": 1,
+        "approach": 12
+      },
+      "maxInventorySpanM": 26.2,
+      "segments": [
+        {
+          "lineWGS84": [
+            [
+              -82.06852115,
+              26.63192155
+            ],
+            [
+              -82.06804733,
+              26.63233304
+            ]
+          ],
+          "fromM": 0.0,
+          "toM": 65.611,
+          "role": "approach-deck",
+          "below": "water",
+          "renderEndClearanceM": [
+            1.253,
+            2.393
+          ]
+        },
+        {
+          "lineWGS84": [
+            [
+              -82.06804733,
+              26.63233304
+            ],
+            [
+              -82.06791609,
+              26.63247202
+            ]
+          ],
+          "fromM": 65.611,
+          "toM": 85.807,
+          "role": "approach-deck",
+          "below": "water",
+          "renderEndClearanceM": [
+            2.393,
+            2.743
+          ]
+        },
+        {
+          "lineWGS84": [
+            [
+              -82.06791609,
+              26.63247202
+            ],
+            [
+              -82.06774575,
+              26.6326524
+            ]
+          ],
+          "fromM": 85.807,
+          "toM": 112.02,
+          "role": "single-leaf bascule",
+          "below": "water",
+          "renderEndClearanceM": [
+            2.743,
+            2.743
+          ]
+        },
+        {
+          "lineWGS84": [
+            [
+              -82.06774575,
+              26.6326524
+            ],
+            [
+              -82.06771566,
+              26.63268426
+            ]
+          ],
+          "fromM": 112.02,
+          "toM": 116.651,
+          "role": "approach-deck",
+          "below": "water",
+          "renderEndClearanceM": [
+            2.743,
+            2.667
+          ]
+        },
+        {
+          "lineWGS84": [
+            [
+              -82.06771566,
+              26.63268426
+            ],
+            [
+              -82.06756597,
+              26.6328559
+            ]
+          ],
+          "fromM": 116.651,
+          "toM": 140.814,
+          "role": "approach-deck",
+          "below": "water",
+          "renderEndClearanceM": [
+            2.667,
+            2.268
+          ]
+        },
+        {
+          "lineWGS84": [
+            [
+              -82.06756597,
+              26.6328559
+            ],
+            [
+              -82.06740749,
+              26.63305658
+            ]
+          ],
+          "fromM": 140.814,
+          "toM": 168.08,
+          "role": "approach-deck",
+          "below": "water",
+          "renderEndClearanceM": [
+            2.268,
+            1.817
+          ]
+        },
+        {
+          "lineWGS84": [
+            [
+              -82.06740749,
+              26.63305658
+            ],
+            [
+              -82.06726664,
+              26.6332678
+            ]
+          ],
+          "fromM": 168.08,
+          "toM": 195.363,
+          "role": "approach-deck",
+          "below": "water",
+          "renderEndClearanceM": [
+            1.817,
+            1.367
+          ]
+        },
+        {
+          "lineWGS84": [
+            [
+              -82.06726664,
+              26.6332678
+            ],
+            [
+              -82.06720521,
+              26.63335006
+            ]
+          ],
+          "fromM": 195.363,
+          "toM": 206.34,
+          "role": "approach-deck",
+          "below": "water",
+          "renderEndClearanceM": [
+            1.367,
+            1.186
+          ]
+        }
+      ],
+      "supports": [
+        {
+          "kind": "rest pier",
+          "stationM": 85.81,
+          "centerWGS84": [
+            -82.06791609,
+            26.63247202
+          ],
+          "platePixel": [
+            558,
+            565
+          ]
+        },
+        {
+          "kind": "bascule pier",
+          "stationM": 112.02,
+          "centerWGS84": [
+            -82.06774575,
+            26.6326524
+          ],
+          "platePixel": [
+            625,
+            484
+          ]
+        }
+      ],
+      "approaches": [
+        {
+          "name": "West Island",
+          "roadObjectId": 76486368,
+          "lineWGS84": [
+            [
+              -82.06871302,
+              26.63173691
+            ],
+            [
+              -82.06855517,
+              26.631892
+            ],
+            [
+              -82.06852115,
+              26.63192155
+            ]
+          ],
+          "below": "land-fill",
+          "sampledRoadElevationNAVD88M": 1.903
+        },
+        {
+          "name": "mainland approach",
+          "roadObjectId": 76486368,
+          "lineWGS84": [
+            [
+              -82.06720521,
+              26.63335006
+            ],
+            [
+              -82.06714045,
+              26.63343679
+            ],
+            [
+              -82.06703015,
+              26.63354704
+            ]
+          ],
+          "below": "land-fill",
+          "sampledRoadElevationNAVD88M": 1.836
+        }
+      ],
+      "navigation": {
+        "spanType": "single-leaf bascule",
+        "spanEndWGS84": [
+          [
+            -82.06791609,
+            26.63247202
+          ],
+          [
+            -82.06774575,
+            26.6326524
+          ]
+        ],
+        "fenderAxisCrossingsWGS84": [
+          [
+            -82.06788849,
+            26.63250124
+          ],
+          [
+            -82.0677781,
+            26.63261814
+          ]
+        ],
+        "clearLineWGS84": [
+          [
+            -82.06788268,
+            26.63250739
+          ],
+          [
+            -82.06778391,
+            26.63261199
+          ]
+        ],
+        "centerWGS84": [
+          -82.06783329,
+          26.63255969
+        ],
+        "clearWidthM": 15.2,
+        "verticalClearanceM": 2.743,
+        "inventoryVerticalM": 3,
+        "coastPilotClearanceFt": 9,
+        "coastPilotParagraph": 309,
+        "fenders": [
+          {
+            "lineWGS84": [
+              [
+                -82.06809365,
+                26.63260165
+              ],
+              [
+                -82.0680233,
+                26.63258369
+              ],
+              [
+                -82.06795296,
+                26.63254775
+              ],
+              [
+                -82.06782231,
+                26.63244669
+              ],
+              [
+                -82.06775448,
+                26.63239279
+              ],
+              [
+                -82.0676967,
+                26.63233216
+              ],
+              [
+                -82.06765901,
+                26.63227152
+              ]
+            ]
+          },
+          {
+            "lineWGS84": [
+              [
+                -82.0679203,
+                26.63279479
+              ],
+              [
+                -82.06790773,
+                26.63275212
+              ],
+              [
+                -82.06786754,
+                26.63269373
+              ],
+              [
+                -82.06782483,
+                26.6326578
+              ],
+              [
+                -82.06768916,
+                26.63253877
+              ],
+              [
+                -82.06761881,
+                26.63249161
+              ],
+              [
+                -82.06755349,
+                26.63246466
+              ],
+              [
+                -82.06748566,
+                26.63245119
+              ]
+            ]
+          }
+        ],
+        "archivedRoute": {
+          "minDistanceToFenderTraceM": 0.0,
+          "hullDiskMarginM": -1.75,
+          "fenderIntersections": 1
+        },
+        "hullBoundingRadiusM": 1.755,
+        "recommendedRouteSplice": {
+          "source": "data/atlas/gulf-extension.geojson",
+          "fromExtensionM": 1243.107,
+          "toExtensionM": 1423.107,
+          "lineWGS84": [
+            [
+              -82.0679275,
+              26.63329079
+            ],
+            [
+              -82.06811213,
+              26.63278209
+            ],
+            [
+              -82.06800697,
+              26.63269822
+            ],
+            [
+              -82.06783329,
+              26.63255969
+            ],
+            [
+              -82.06757234,
+              26.63236135
+            ],
+            [
+              -82.06746498,
+              26.63227976
+            ],
+            [
+              -82.06769487,
+              26.63175659
+            ]
+          ],
+          "countyWaterChecked": true,
+          "minDistanceToFenderTraceM": 7.5,
+          "hullDiskMarginM": 5.74,
+          "fenderIntersections": 0
+        }
+      },
+      "routeCrossing": {
+        "wgs84": [
+          -82.06785678,
+          26.63253482
+        ],
+        "stationM": 94.93,
+        "offsetFromOpeningCenterM": -3.61,
+        "nearestOpeningEdgeAlongDeckM": 3.99
+      },
+      "registration": {
+        "plate": "matlacha-2025.jpg",
+        "deckEndPixels": [
+          [
+            317,
+            810
+          ],
+          [
+            841,
+            174
+          ]
+        ],
+        "endControl": "shore abutments on plate",
+        "shorelinePixels": [
+          [
+            317,
+            810
+          ],
+          [
+            841,
+            174
+          ]
+        ],
+        "spanEndPixels": [
+          [
+            558,
+            565
+          ],
+          [
+            625,
+            484
+          ]
+        ],
+        "fenderPixels": [
+          [
+            569,
+            552
+          ],
+          [
+            613,
+            500
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sanibel",
+      "structureNumber": "124116",
+      "name": "Sanibel Causeway / Structure A",
+      "roadObjectId": 76530675,
+      "inventoryObjectId": 82086,
+      "inventoryAnchorWGS84": [
+        -82.0147,
+        26.482872
+      ],
+      "deckWidthM": 13.1,
+      "lengthM": 914.71,
+      "inventoryLengthM": 915.2,
+      "inventorySpans": {
+        "main": 21,
+        "approach": 0
+      },
+      "maxInventorySpanM": 44,
+      "segments": [
+        {
+          "lineWGS84": [
+            [
+              -82.0190721,
+              26.4816306
+            ],
+            [
+              -82.01786602,
+              26.48197597
+            ]
+          ],
+          "fromM": 0.0,
+          "toM": 126.048,
+          "role": "approach-deck",
+          "below": "land-fill",
+          "renderEndClearanceM": [
+            4.77,
+            9.565
+          ]
+        },
+        {
+          "lineWGS84": [
+            [
+              -82.01786602,
+              26.48197597
+            ],
+            [
+              -82.01727651,
+              26.48214478
+            ]
+          ],
+          "fromM": 126.048,
+          "toM": 187.657,
+          "role": "approach-deck",
+          "below": "water",
+          "renderEndClearanceM": [
+            9.565,
+            11.908
+          ]
+        },
+        {
+          "lineWGS84": [
+            [
+              -82.01727651,
+              26.48214478
+            ],
+            [
+              -82.01696843,
+              26.48223384
+            ]
+          ],
+          "fromM": 187.657,
+          "toM": 219.884,
+          "role": "approach-deck",
+          "below": "water",
+          "renderEndClearanceM": [
+            11.908,
+            13.134
+          ]
+        },
+        {
+          "lineWGS84": [
+            [
+              -82.01696843,
+              26.48223384
+            ],
+            [
+              -82.01654709,
+              26.48235564
+            ]
+          ],
+          "fromM": 219.884,
+          "toM": 263.956,
+          "role": "approach-deck",
+          "below": "water",
+          "renderEndClearanceM": [
+            13.134,
+            14.811
+          ]
+        },
+        {
+          "lineWGS84": [
+            [
+              -82.01654709,
+              26.48235564
+            ],
+            [
+              -82.0161303,
+              26.48247612
+            ]
+          ],
+          "fromM": 263.956,
+          "toM": 307.553,
+          "role": "approach-deck",
+          "below": "water",
+          "renderEndClearanceM": [
+            14.811,
+            16.469
+          ]
+        },
+        {
+          "lineWGS84": [
+            [
+              -82.0161303,
+              26.48247612
+            ],
+            [
+              -82.01570897,
+              26.48259792
+            ]
+          ],
+          "fromM": 307.553,
+          "toM": 351.626,
+          "role": "approach-deck",
+          "below": "water",
+          "renderEndClearanceM": [
+            16.469,
+            18.145
+          ]
+        },
+        {
+          "lineWGS84": [
+            [
+              -82.01570897,
+              26.48259792
+            ],
+            [
+              -82.01491614,
+              26.48282711
+            ]
+          ],
+          "fromM": 351.626,
+          "toM": 434.557,
+          "role": "approach-deck",
+          "below": "water",
+          "renderEndClearanceM": [
+            18.145,
+            21.3
+          ]
+        },
+        {
+          "lineWGS84": [
+            [
+              -82.01491614,
+              26.48282711
+            ],
+            [
+              -82.01449481,
+              26.48294891
+            ]
+          ],
+          "fromM": 434.557,
+          "toM": 478.629,
+          "role": "fixed high span",
+          "below": "water",
+          "renderEndClearanceM": [
+            21.3,
+            21.3
+          ]
+        },
+        {
+          "lineWGS84": [
+            [
+              -82.01449481,
+              26.48294891
+            ],
+            [
+              -82.01380544,
+              26.48314819
+            ]
+          ],
+          "fromM": 478.629,
+          "toM": 550.738,
+          "role": "approach-deck",
+          "below": "water",
+          "renderEndClearanceM": [
+            21.3,
+            18.015
+          ]
+        },
+        {
+          "lineWGS84": [
+            [
+              -82.01380544,
+              26.48314819
+            ],
+            [
+              -82.01327028,
+              26.48329901
+            ]
+          ],
+          "fromM": 550.738,
+          "toM": 606.587,
+          "role": "approach-deck",
+          "below": "water",
+          "renderEndClearanceM": [
+            18.015,
+            15.471
+          ]
+        },
+        {
+          "lineWGS84": [
+            [
+              -82.01327028,
+              26.48329901
+            ],
+            [
+              -82.01285853,
+              26.48341504
+            ]
+          ],
+          "fromM": 606.587,
+          "toM": 649.556,
+          "role": "approach-deck",
+          "below": "water",
+          "renderEndClearanceM": [
+            15.471,
+            13.513
+          ]
+        },
+        {
+          "lineWGS84": [
+            [
+              -82.01285853,
+              26.48341504
+            ],
+            [
+              -82.01243765,
+              26.48353366
+            ]
+          ],
+          "fromM": 649.556,
+          "toM": 693.479,
+          "role": "approach-deck",
+          "below": "water",
+          "renderEndClearanceM": [
+            13.513,
+            11.512
+          ]
+        },
+        {
+          "lineWGS84": [
+            [
+              -82.01243765,
+              26.48353366
+            ],
+            [
+              -82.01215154,
+              26.48361429
+            ]
+          ],
+          "fromM": 693.479,
+          "toM": 723.337,
+          "role": "approach-deck",
+          "below": "water",
+          "renderEndClearanceM": [
+            11.512,
+            10.152
+          ]
+        },
+        {
+          "lineWGS84": [
+            [
+              -82.01215154,
+              26.48361429
+            ],
+            [
+              -82.01031772,
+              26.48413109
+            ]
+          ],
+          "fromM": 723.337,
+          "toM": 914.711,
+          "role": "approach-deck",
+          "below": "land-fill",
+          "renderEndClearanceM": [
+            10.152,
+            1.433
+          ]
+        }
+      ],
+      "supports": [
+        {
+          "kind": "pier cap",
+          "stationM": 219.88,
+          "centerWGS84": [
+            -82.01696843,
+            26.48223384
+          ],
+          "platePixel": [
+            588,
+            584
+          ]
+        },
+        {
+          "kind": "pier cap",
+          "stationM": 263.96,
+          "centerWGS84": [
+            -82.01654709,
+            26.48235564
+          ],
+          "platePixel": [
+            672,
+            557
+          ]
+        },
+        {
+          "kind": "pier cap",
+          "stationM": 307.55,
+          "centerWGS84": [
+            -82.0161303,
+            26.48247612
+          ],
+          "platePixel": [
+            755,
+            530
+          ]
+        },
+        {
+          "kind": "pier cap",
+          "stationM": 351.63,
+          "centerWGS84": [
+            -82.01570897,
+            26.48259792
+          ],
+          "platePixel": [
+            839,
+            503
+          ]
+        },
+        {
+          "kind": "pier cap",
+          "stationM": 434.56,
+          "centerWGS84": [
+            -82.01491614,
+            26.48282711
+          ],
+          "platePixel": [
+            997,
+            452
+          ]
+        },
+        {
+          "kind": "pier cap",
+          "stationM": 478.63,
+          "centerWGS84": [
+            -82.01449481,
+            26.48294891
+          ],
+          "platePixel": [
+            1081,
+            425
+          ]
+        },
+        {
+          "kind": "pier cap",
+          "stationM": 606.59,
+          "centerWGS84": [
+            -82.01327028,
+            26.48329901
+          ],
+          "platePixel": [
+            1325,
+            347
+          ]
+        },
+        {
+          "kind": "pier cap",
+          "stationM": 649.56,
+          "centerWGS84": [
+            -82.01285853,
+            26.48341504
+          ],
+          "platePixel": [
+            1407,
+            321
+          ]
+        },
+        {
+          "kind": "pier cap",
+          "stationM": 693.48,
+          "centerWGS84": [
+            -82.01243765,
+            26.48353366
+          ],
+          "platePixel": [
+            1491,
+            295
+          ]
+        }
+      ],
+      "approaches": [
+        {
+          "name": "Causeway Island A approach fill",
+          "roadObjectId": 76530672,
+          "lineWGS84": [
+            [
+              -82.01950268,
+              26.48150729
+            ],
+            [
+              -82.0190721,
+              26.4816306
+            ]
+          ],
+          "below": "land-fill",
+          "sampledRoadElevationNAVD88M": 5.42
+        },
+        {
+          "name": "Punta Rassa mainland approach fill",
+          "roadObjectId": 76530678,
+          "lineWGS84": [
+            [
+              -82.01031772,
+              26.48413109
+            ],
+            [
+              -82.01027062,
+              26.48414436
+            ],
+            [
+              -82.00988585,
+              26.4842507
+            ]
+          ],
+          "below": "land-fill",
+          "sampledRoadElevationNAVD88M": 2.083
+        }
+      ],
+      "navigation": {
+        "spanType": "fixed high span",
+        "spanEndWGS84": [
+          [
+            -82.01491614,
+            26.48282711
+          ],
+          [
+            -82.01449481,
+            26.48294891
+          ]
+        ],
+        "fenderAxisCrossingsWGS84": [
+          [
+            -82.01486484,
+            26.48284194
+          ],
+          [
+            -82.0145341,
+            26.48293755
+          ]
+        ],
+        "clearLineWGS84": [
+          [
+            -82.01486151,
+            26.4828429
+          ],
+          [
+            -82.01453743,
+            26.48293659
+          ]
+        ],
+        "centerWGS84": [
+          -82.01469947,
+          26.48288975
+        ],
+        "clearWidthM": 33.9,
+        "verticalClearanceM": 21.3,
+        "inventoryVerticalM": 21.3,
+        "coastPilotClearanceFt": 70,
+        "coastPilotParagraph": 268,
+        "fenders": [
+          {
+            "lineWGS84": [
+              [
+                -82.01501614,
+                26.48317195
+              ],
+              [
+                -82.01497098,
+                26.48313153
+              ],
+              [
+                -82.0149208,
+                26.48303721
+              ],
+              [
+                -82.0148656,
+                26.48288449
+              ],
+              [
+                -82.01483047,
+                26.48274525
+              ],
+              [
+                -82.01481542,
+                26.48265542
+              ],
+              [
+                -82.01482545,
+                26.48258356
+              ],
+              [
+                -82.01486058,
+                26.4825072
+              ]
+            ]
+          },
+          {
+            "lineWGS84": [
+              [
+                -82.01461469,
+                26.48327526
+              ],
+              [
+                -82.01461971,
+                26.48320788
+              ],
+              [
+                -82.01459462,
+                26.48310458
+              ],
+              [
+                -82.01454946,
+                26.48299229
+              ],
+              [
+                -82.01449426,
+                26.48283958
+              ],
+              [
+                -82.01445913,
+                26.48278119
+              ],
+              [
+                -82.01438386,
+                26.48270932
+              ]
+            ]
+          }
+        ],
+        "archivedRoute": {
+          "minDistanceToFenderTraceM": 0.68,
+          "hullDiskMarginM": -1.08,
+          "fenderIntersections": 0
+        },
+        "hullBoundingRadiusM": 1.755,
+        "recommendedRouteSplice": {
+          "source": "data/atlas/gulf-extension.geojson",
+          "fromExtensionM": 23146.423,
+          "toExtensionM": 23326.423,
+          "lineWGS84": [
+            [
+              -82.01527314,
+              26.48350378
+            ],
+            [
+              -82.01485731,
+              26.48334422
+            ],
+            [
+              -82.01481542,
+              26.48322361
+            ],
+            [
+              -82.01469947,
+              26.48288975
+            ],
+            [
+              -82.01462222,
+              26.48260826
+            ],
+            [
+              -82.01458855,
+              26.48248558
+            ],
+            [
+              -82.01441451,
+              26.48211046
+            ]
+          ],
+          "countyWaterChecked": true,
+          "minDistanceToFenderTraceM": 15.96,
+          "hullDiskMarginM": 14.21,
+          "fenderIntersections": 0
+        }
+      },
+      "routeCrossing": {
+        "wgs84": [
+          -82.0147213,
+          26.48288343
+        ],
+        "stationM": 454.94,
+        "offsetFromOpeningCenterM": -2.28,
+        "nearestOpeningEdgeAlongDeckM": 14.67
+      },
+      "registration": {
+        "plate": "sanibel-2025.jpg",
+        "deckEndPixels": null,
+        "endControl": "county bridge road-feature endpoints",
+        "shorelinePixels": [
+          [
+            409,
+            641
+          ],
+          [
+            1548,
+            277
+          ]
+        ],
+        "spanEndPixels": [
+          [
+            997,
+            452
+          ],
+          [
+            1081,
+            425
+          ]
+        ],
+        "fenderPixels": [
+          [
+            1007,
+            448
+          ],
+          [
+            1073,
+            427
+          ]
+        ]
+      }
+    }
+  ]
+}

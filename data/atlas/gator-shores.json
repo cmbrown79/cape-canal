@@ -1,0 +1,812 @@
+{
+  "routeId": "gator-endurance",
+  "routeName": "Gator Slough to Matlacha Pass",
+  "featureFile": "gator-route.geojson",
+  "routeSha256": "53f1027a1aa0be67800b6052b31ff4284f406226b8d70b2da0db8a74de49f45e",
+  "lengthM": 22751.4,
+  "startLonLat": [
+    -81.9249497,
+    26.7403427
+  ],
+  "endLonLat": [
+    -82.0635898,
+    26.6390026
+  ],
+  "stationing": "Metres along the accepted WGS84 line. Intervals include their start and meet at shared endpoints.",
+  "bankOrientation": "Face increasing station from the inland start to Matlacha. After the south turn, left is generally east and right is generally west.",
+  "surveyDate": "2026-11-18",
+  "receiptDirectory": "cook/captures/r28/gator/shores",
+  "sourceManifest": {
+    "ortho": "Lee County Aerials2025. Each kmNN.json gives the source URL, extent and checksum for its JPEG.",
+    "parcels": "Lee ParcelAddress layer 0. parcel-*.json retains query, OIDs, attributes and point joins.",
+    "managed": "Lee Environment layer 3, managed.json. Cape Coral parksareas layer 0, parks.json.",
+    "structures": "gator-crossings.geojson and gator-dry-spans.geojson. R28 validation.json checks all water anchors."
+  },
+  "sampling": "Two bank normals every 100 m from station 25. Land-use probes lie 18 m or 6 m behind the first sustained dry margin. Per-side probeCounts are [transects, matched parcels by transect].",
+  "reachIntervals": [
+    {
+      "fromM": 0,
+      "toM": 300,
+      "name": "Inland start to Garden Boulevard",
+      "leftClass": "residential-lots",
+      "rightClass": "wooded-park-parcel",
+      "leftBank": "Low grassy waterfront lots, scattered homes and a thin wooded fringe.",
+      "rightBank": "Wooded government park parcel up to the road. A path and clearing are visible behind the trees.",
+      "aerialReceipts": [
+        "km00.jpg"
+      ],
+      "probeCounts": {
+        "left": [
+          3,
+          3
+        ],
+        "right": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "fromM": 300,
+      "toM": 1200,
+      "name": "Garden to East Gator Circle",
+      "leftClass": "residential-lots",
+      "rightClass": "residential-lots",
+      "leftBank": "Mostly open building lots, scattered roofs and a side-canal mouth.",
+      "rightBank": "Open platted lots and scattered houses around branching canals.",
+      "aerialReceipts": [
+        "km00.jpg",
+        "km01.jpg"
+      ],
+      "probeCounts": {
+        "left": [
+          9,
+          9
+        ],
+        "right": [
+          9,
+          9
+        ]
+      }
+    },
+    {
+      "fromM": 1200,
+      "toM": 3609,
+      "name": "Gator Circle neighborhoods to Andalusia",
+      "leftClass": "residential-lots",
+      "rightClass": "residential-lots",
+      "leftBank": "Detached houses interspersed with grassy gaps and canal mouths. Low uneven vegetation at the water.",
+      "rightBank": "Detached houses and open lots backing onto branching canals. The roads mostly sit behind the lots.",
+      "aerialReceipts": [
+        "km01.jpg",
+        "km02.jpg",
+        "km03.jpg"
+      ],
+      "probeCounts": {
+        "left": [
+          24,
+          24
+        ],
+        "right": [
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "fromM": 3609,
+      "toM": 5400,
+      "name": "Wooded reach downstream of Andalusia",
+      "leftClass": "wooded-residential",
+      "rightClass": "wooded-residential",
+      "leftBank": "Larger wooded residential parcels with isolated houses, clearings and a thicker mid-reach tree line.",
+      "rightBank": "Scattered roofs in open grass and scrub. Small wooded patches interrupt the open bank.",
+      "aerialReceipts": [
+        "km03.jpg",
+        "km04.jpg",
+        "km05.jpg"
+      ],
+      "probeCounts": {
+        "left": [
+          18,
+          17
+        ],
+        "right": [
+          18,
+          18
+        ]
+      }
+    },
+    {
+      "fromM": 5400,
+      "toM": 6975,
+      "name": "Yucca Pens frontage",
+      "leftClass": "residential-lots",
+      "rightClass": "managed-scrub",
+      "leftBank": "Sparse houses and open platted grass along a parallel street. The waterfront narrows to a vegetated ribbon.",
+      "rightBank": "Scrub and woodland on vacant public land. Yucca Pens covers the sampled portions recorded under landmarks.",
+      "aerialReceipts": [
+        "km05.jpg",
+        "km06.jpg"
+      ],
+      "probeCounts": {
+        "left": [
+          16,
+          16
+        ],
+        "right": [
+          16,
+          16
+        ]
+      }
+    },
+    {
+      "fromM": 6975,
+      "toM": 7775,
+      "name": "Weir 9 reach",
+      "leftClass": "residential-lots",
+      "rightClass": "wooded-acreage",
+      "leftBank": "Grassy lots along Wilmington Parkway. Shrubs and localized overhang at the downstream end of the weir.",
+      "rightBank": "Wooded bank and open patches behind it. Larger undeveloped acreage begins near the crest.",
+      "aerialReceipts": [
+        "km06.jpg",
+        "km07.jpg"
+      ],
+      "probeCounts": {
+        "left": [
+          8,
+          8
+        ],
+        "right": [
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "fromM": 7775,
+      "toM": 9157,
+      "name": "Festival Park to Chiquita Boulevard",
+      "leftClass": "municipal-park",
+      "rightClass": "wooded-acreage",
+      "leftBank": "Open grass and a parallel road on the city park side. A narrow strip of trees tracks the canal.",
+      "rightBank": "Continuous scrub with irregular crowns and sandy tracks inland. The wooded acreage reaches the bridge.",
+      "aerialReceipts": [
+        "km07.jpg",
+        "km08.jpg",
+        "km09.jpg"
+      ],
+      "probeCounts": {
+        "left": [
+          14,
+          14
+        ],
+        "right": [
+          14,
+          13
+        ]
+      }
+    },
+    {
+      "fromM": 9157,
+      "toM": 11132.5,
+      "name": "Telstar, Vizcaya and Pomeroy",
+      "leftClass": "residential-lots",
+      "rightClass": "residential-lots",
+      "leftBank": "Detached houses, vacant lots, vegetated edges and side-canal mouths along the named freshwater links.",
+      "rightBank": "Platted blocks of scattered houses and broad grass lots. The bank recedes at the Telstar Lake and Pomeroy openings.",
+      "aerialReceipts": [
+        "km09.jpg",
+        "km10.jpg",
+        "km11.jpg"
+      ],
+      "probeCounts": {
+        "left": [
+          20,
+          19
+        ],
+        "right": [
+          20,
+          19
+        ]
+      }
+    },
+    {
+      "fromM": 11132.5,
+      "toM": 12075,
+      "name": "El Dorado neighborhoods",
+      "leftClass": "residential-waterfront",
+      "rightClass": "residential-lots",
+      "leftBank": "Canal-facing rows of detached homes with intermittent vacant lots and a low water-edge fringe.",
+      "rightBank": "More breaks between houses, patches of waterside growth and a narrow tributary opening.",
+      "aerialReceipts": [
+        "km11.jpg",
+        "km12.jpg"
+      ],
+      "probeCounts": {
+        "left": [
+          9,
+          9
+        ],
+        "right": [
+          9,
+          9
+        ]
+      }
+    },
+    {
+      "fromM": 12075,
+      "toM": 13009,
+      "name": "Acreage to Burnt Store Road",
+      "leftClass": "wooded-acreage",
+      "rightClass": "wooded-acreage",
+      "leftBank": "Agricultural-class parcels with wooded margins, scrub and pale tracks visible from above.",
+      "rightBank": "Open scrub and rough grass on acreage. Wet pockets and fringing vegetation lead up to the highway.",
+      "aerialReceipts": [
+        "km12.jpg",
+        "km13.jpg"
+      ],
+      "probeCounts": {
+        "left": [
+          9,
+          9
+        ],
+        "right": [
+          9,
+          9
+        ]
+      }
+    },
+    {
+      "fromM": 13009,
+      "toM": 14910.44,
+      "name": "Tidal Gator to the North Spreader junction",
+      "leftClass": "residential-waterfront",
+      "rightClass": "residential-waterfront",
+      "leftBank": "Detached homes, seawalls, private docks and side cuts on the wider tidal canal.",
+      "rightBank": "Homes, open lots and docks on projecting points between canal mouths. Twin decks at Old Burnt Store.",
+      "aerialReceipts": [
+        "km13.jpg",
+        "km14.jpg"
+      ],
+      "probeCounts": {
+        "left": [
+          19,
+          17
+        ],
+        "right": [
+          19,
+          18
+        ]
+      }
+    },
+    {
+      "fromM": 14910.44,
+      "toM": 18675,
+      "name": "North Spreader residential shore",
+      "leftClass": "residential-waterfront",
+      "rightClass": "tidal-preserve",
+      "leftBank": "Seawalled homes and vacant lots alternate around finger canals and a broad basin opening. Docks cluster beside houses.",
+      "rightBank": "Low continuous mangrove and marsh edge, interrupted by tidal cuts. Charlotte Harbor Preserve State Park lies on this side.",
+      "aerialReceipts": [
+        "km14.jpg",
+        "km15.jpg",
+        "km16.jpg",
+        "km17.jpg",
+        "km18.jpg"
+      ],
+      "probeCounts": {
+        "left": [
+          38,
+          33
+        ],
+        "right": [
+          38,
+          37
+        ]
+      }
+    },
+    {
+      "fromM": 18675,
+      "toM": 18975,
+      "name": "Tropicana Park frontage",
+      "leftClass": "municipal-park",
+      "rightClass": "tidal-preserve",
+      "leftBank": "Broad graded and open ground at the municipal park in the 2025 aerial.",
+      "rightBank": "Low mangrove and marsh edge continues opposite the park.",
+      "aerialReceipts": [
+        "km18.jpg"
+      ],
+      "probeCounts": {
+        "left": [
+          3,
+          3
+        ],
+        "right": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "fromM": 18975,
+      "toM": 20975,
+      "name": "Open frontage south of Tropicana",
+      "leftClass": "open-platted-land",
+      "rightClass": "tidal-preserve",
+      "leftBank": "Largely open ground with tracks, scattered trees and short cut-in canals. County parcels carry a multifamily use class.",
+      "rightBank": "Low dense mangroves with pockets of marsh and small tidal openings.",
+      "aerialReceipts": [
+        "km18.jpg",
+        "km19.jpg",
+        "km20.jpg"
+      ],
+      "probeCounts": {
+        "left": [
+          20,
+          20
+        ],
+        "right": [
+          20,
+          20
+        ]
+      }
+    },
+    {
+      "fromM": 20975,
+      "toM": 21275,
+      "name": "Residential frontage north of Sirenia",
+      "leftClass": "residential-waterfront",
+      "rightClass": "tidal-preserve",
+      "leftBank": "Short run of canal houses with waterfront docks, seawalls and a canal entrance.",
+      "rightBank": "Preserve vegetation follows a broken tidal margin.",
+      "aerialReceipts": [
+        "km20.jpg",
+        "km21.jpg"
+      ],
+      "probeCounts": {
+        "left": [
+          3,
+          3
+        ],
+        "right": [
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "fromM": 21275,
+      "toM": 21875,
+      "name": "Sirenia Vista and the former Ceitus lift",
+      "leftClass": "municipal-park",
+      "rightClass": "tidal-preserve",
+      "leftBank": "Open park, paths, park-side basin and a projecting landing. The old lift reach is open water.",
+      "rightBank": "Wooded tidal shore, indentations and a small vegetated remnant beside the former lift reach.",
+      "aerialReceipts": [
+        "km21.jpg"
+      ],
+      "probeCounts": {
+        "left": [
+          6,
+          6
+        ],
+        "right": [
+          6,
+          6
+        ]
+      }
+    },
+    {
+      "fromM": 21875,
+      "toM": 22375,
+      "name": "North Spreader south opening",
+      "leftClass": "mixed-working-waterfront",
+      "rightClass": "tidal-preserve",
+      "leftBank": "Park gives way to a canal house, open work yards, low waterfront buildings and docks beside the road corridor.",
+      "rightBank": "Recessed mangrove margins and small tidal channels opposite the developed strip.",
+      "aerialReceipts": [
+        "km21.jpg",
+        "km22.jpg"
+      ],
+      "probeCounts": {
+        "left": [
+          5,
+          5
+        ],
+        "right": [
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "fromM": 22375,
+      "toM": 22751.4,
+      "name": "Matlacha Pass entrance",
+      "leftClass": "residential-waterfront",
+      "rightClass": "open-pass",
+      "leftBank": "Low waterfront buildings, rectangular house lots, docks and seawalls line the near bank.",
+      "rightBank": "The shore falls away across shoals and open water. Preserve vegetation occupies the more distant bank and islets.",
+      "aerialReceipts": [
+        "km22.jpg"
+      ],
+      "probeCounts": {
+        "left": [
+          4,
+          4
+        ],
+        "right": [
+          4,
+          2
+        ]
+      }
+    }
+  ],
+  "landmarks": [
+    {
+      "name": "Yucca Pens Unit",
+      "side": "right",
+      "source": "managed.json",
+      "oid": 8920,
+      "probeRunsM": [
+        [
+          5425,
+          5425
+        ],
+        [
+          5925,
+          6925
+        ]
+      ]
+    },
+    {
+      "name": "Festival Park",
+      "side": "left",
+      "source": "parks.json",
+      "oid": 114,
+      "probeRunsM": [
+        [
+          7825,
+          9125
+        ]
+      ]
+    },
+    {
+      "name": "Charlotte Harbor Preserve State Park",
+      "side": "right",
+      "source": "managed.json",
+      "oid": 8353,
+      "probeRunsM": [
+        [
+          14925,
+          14925
+        ],
+        [
+          15125,
+          22525
+        ],
+        [
+          22725,
+          22725
+        ]
+      ]
+    },
+    {
+      "name": "Tropicana Park",
+      "side": "left",
+      "source": "parks.json",
+      "oid": 118,
+      "probeRunsM": [
+        [
+          18725,
+          18925
+        ]
+      ]
+    },
+    {
+      "name": "Sirenia Vista Park",
+      "side": "left",
+      "source": "parks.json",
+      "oid": 64,
+      "probeRunsM": [
+        [
+          21325,
+          21825
+        ]
+      ]
+    },
+    {
+      "name": "Telstar Canal",
+      "cityOID": 2685,
+      "stationsM": [
+        9160.76,
+        10332.73
+      ]
+    },
+    {
+      "name": "Telstar Lake",
+      "cityOID": 2587,
+      "stationsM": [
+        10332.73,
+        10389.73
+      ]
+    },
+    {
+      "name": "Vizcaya Canal",
+      "cityOID": 2637,
+      "stationsM": [
+        10389.73,
+        10723.72
+      ]
+    },
+    {
+      "name": "Pomeroy Canal",
+      "cityOID": 2419,
+      "stationsM": [
+        10723.72,
+        11115.71
+      ]
+    },
+    {
+      "name": "North Spreader Waterway junction",
+      "stationM": 14910.44,
+      "lonLat": [
+        -82.0564399,
+        26.6880161
+      ],
+      "cityOID": 2747,
+      "view": "Turn south at the trunk and Marine Channels intersection. The preserve lies on travel-right."
+    },
+    {
+      "name": "Former Ceitus boat lift",
+      "approxStationM": 21720,
+      "view": "Open tidal cut beside Sirenia Vista Park. Lee County records barrier and lift removal in July 2008.",
+      "basis": "Nearest route station to the aerial center is 21719 m, about 32 m from the center. Former structure footprint is approximate.",
+      "receipt": "../sources/aerial-former-ceitus.jpg",
+      "source": "https://www.leegov.com/naturalresources/Documents/Ceitus/Technical%20Reports.pdf"
+    },
+    {
+      "name": "Matlacha Pass",
+      "stationsM": [
+        22463.41,
+        22751.4
+      ],
+      "leeWaterOID": 16998,
+      "endLonLat": [
+        -82.0635898,
+        26.6390026
+      ],
+      "incomingMarineOID": 31118016,
+      "outgoingMarineOID": 31118004
+    }
+  ],
+  "bridgeOnlyStudies": [
+    {
+      "name": "El Dorado Boulevard",
+      "stationM": 11132.5,
+      "lonLat": [
+        -82.0229712,
+        26.6994004
+      ],
+      "deckSpansM": [
+        [
+          11122,
+          11143
+        ]
+      ],
+      "roadOIDs": [
+        76472879,
+        76482900
+      ],
+      "nbi": [
+        "125716"
+      ],
+      "ramp": null,
+      "disposition": "Retain the overhead deck and wet channel. Hold the underpass for vertical and pier clearance.",
+      "receipt": "cook/captures/r28/gator/sources/aerial-el-dorado.jpg"
+    },
+    {
+      "name": "Old Burnt Store Road",
+      "stationM": 14832.5,
+      "lonLat": [
+        -82.0556568,
+        26.6880219
+      ],
+      "deckSpansM": [
+        [
+          14820,
+          14831
+        ],
+        [
+          14834,
+          14845
+        ]
+      ],
+      "roadOIDs": [
+        76487440,
+        76495217
+      ],
+      "nbi": [
+        "125737",
+        "125738"
+      ],
+      "ramp": null,
+      "disposition": "Retain the overhead deck and wet channel. Hold the underpass for vertical and pier clearance.",
+      "receipt": "cook/captures/r28/gator/sources/aerial-old-burnt.jpg"
+    }
+  ],
+  "crossingExclusions": [
+    {
+      "name": "Garden Boulevard",
+      "stationM": 287.5,
+      "disposition": "conditional covered-road connector",
+      "takeoffM": 268,
+      "landingM": 307,
+      "roadSurfaceSpansM": [
+        [
+          276,
+          299
+        ]
+      ],
+      "roadOIDs": [
+        76517576,
+        76511239
+      ]
+    },
+    {
+      "name": "East Gator Circle",
+      "stationM": 1198.5,
+      "disposition": "conditional covered-road connector",
+      "takeoffM": 1179,
+      "landingM": 1218,
+      "roadSurfaceSpansM": [
+        [
+          1187,
+          1210
+        ]
+      ],
+      "roadOIDs": [
+        76526260,
+        76462885
+      ]
+    },
+    {
+      "name": "West Gator Circle",
+      "stationM": 2855.5,
+      "disposition": "conditional covered-road connector",
+      "takeoffM": 2836,
+      "landingM": 2875,
+      "roadSurfaceSpansM": [
+        [
+          2844,
+          2867
+        ]
+      ],
+      "roadOIDs": [
+        76476422,
+        76470101
+      ]
+    },
+    {
+      "name": "Andalusia Boulevard / Weir 19",
+      "stationM": 3585.0,
+      "disposition": "required control bypass",
+      "takeoffM": 3576,
+      "landingM": 3617,
+      "roadSurfaceSpansM": [
+        [
+          3599,
+          3609
+        ]
+      ],
+      "roadOIDs": [
+        76526691
+      ]
+    },
+    {
+      "name": "Gator Slough Weir 9",
+      "stationM": 7283.3,
+      "disposition": "required control bypass",
+      "takeoffM": 7254.4,
+      "landingM": 7328.4,
+      "roadSurfaceSpansM": [],
+      "roadOIDs": []
+    },
+    {
+      "name": "Chiquita Boulevard / Weir 4",
+      "stationM": 9162.0,
+      "disposition": "required control bypass",
+      "takeoffM": 9138,
+      "landingM": 9173,
+      "roadSurfaceSpansM": [
+        [
+          9146,
+          9157
+        ]
+      ],
+      "roadOIDs": [
+        76468246
+      ]
+    },
+    {
+      "name": "Burnt Store Road / Weir 11",
+      "stationM": 12959.0,
+      "disposition": "required control bypass",
+      "takeoffM": 12950,
+      "landingM": 13017,
+      "roadSurfaceSpansM": [
+        [
+          12965,
+          12985
+        ],
+        [
+          12997,
+          13009
+        ]
+      ],
+      "roadOIDs": [
+        76474071,
+        76466070
+      ]
+    }
+  ],
+  "exclusionRule": "For each ramp, exclude tree trunks, overhanging crowns and unrelated props across the takeoff, swept flight path and landing. Keep roads on the surveyed deck spans and out of the water approach. Preserve adjacent wooded banks. At the two bridge-only sites reserve overhead decks, piers and a wet underpass for clearance review.",
+  "weir9": {
+    "stationM": 7283.3,
+    "lonLat": [
+      -81.9898475,
+      26.7102593
+    ],
+    "surveyLineOID": 29172246,
+    "takeoffM": 7254.4,
+    "takeoffLonLat": [
+      -81.9895894,
+      26.7103786
+    ],
+    "landingM": 7328.4,
+    "landingLonLat": [
+      -81.9902498,
+      26.7100733
+    ],
+    "anchorSeparationM": 73.9,
+    "crestProjectionM": [
+      7262.4,
+      7320.4
+    ],
+    "traceUncertaintyM": 3,
+    "mappedWaterOIDs": {
+      "city": 2756,
+      "lee": 15002
+    },
+    "basis": "Stepped oblique crest visible in 2015, 2020 and 2026. Eleven crest vertices digitized in 2020. Anchor centers lie in both water polygons, 8 m before and after the along-course crest envelope.",
+    "planView": {
+      "left": {
+        "takeoffM": 8.2,
+        "landingM": 8.2,
+        "minimumM": 8.2,
+        "minimumAtM": 7254.4
+      },
+      "right": {
+        "takeoffM": 14.2,
+        "landingM": 14.2,
+        "minimumM": 14.2,
+        "minimumAtM": 7254.4
+      }
+    },
+    "nearestRoad": {
+      "centerlineSeparationM": 55.6,
+      "street": "WILMINGTON PKWY",
+      "leeOID": 76509312,
+      "nearestCourseStationM": 7254.4
+    },
+    "landingCover": "Travel-left crown reaches the landing axis in 2020. The 2026 crown still covers part of the left half. Right-bank foliage borders both anchors. Aerials resolve crown projection and shadows only.",
+    "construction": "Keep the water approach, flight corridor and landing clear of spawned trees and crown collision. Preserve lateral bank cover. Wilmington Parkway stays on land. A centered 16 m corridor leaves about 0.2 m on mapped travel-left. Flight, lateral margin and headroom require a construction check.",
+    "receipts": [
+      "../weir9-three-epochs.jpg",
+      "weir9-funnel.jpg",
+      "weir9-sections.json"
+    ]
+  },
+  "evidenceLimits": "Ranges describe prevailing cover and read approximately between 100 m samples. Park probe runs are positive intersections only. Parcel use can differ from visible development. Over water, the first dry probe may be on a distant shore. Individual trees, navigability, depths and vertical clearances require separate evidence."
+}

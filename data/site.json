@@ -1,0 +1,74 @@
+{
+  "play": "ride.html?course=bikini",
+  "billboard": {
+    "legacyFace": "empty",
+    "slots": {
+      "boxing": {
+        "category": "boxing gym",
+        "name": null,
+        "copy": "Sick of getting your ass kicked? Call David",
+        "phone": null,
+        "qrTargetUrl": null,
+        "affiliateRelay": "boxing-board",
+        "reserved": false
+      },
+      "builder": {
+        "category": "home builder",
+        "name": "White Sands Builders",
+        "copy": "Jet ski crash your last pool party? Build a new house — White Sands Builders.",
+        "phone": null,
+        "qrTargetUrl": null,
+        "affiliateRelay": null,
+        "reserved": false
+      },
+      "interiors": {
+        "category": "finishing interiors",
+        "name": null,
+        "copy": null,
+        "phone": null,
+        "qrTargetUrl": null,
+        "affiliateRelay": null,
+        "reserved": true
+      }
+    },
+    "placements": [
+      {"slot": "boxing", "course": "mast", "x": 19.4, "s": 46, "yaw": -0.56, "width": 14.5},
+      {"slot": "builder", "course": "mast", "x": -20.5, "s": 107, "yaw": 0.52, "width": 12},
+      {"slot": "boxing", "course": "bikini", "x": 1373.8, "s": 1189.7, "yaw": 0.75, "width": 13},
+      {"slot": "interiors", "course": "mast", "x": 21, "s": 160, "yaw": -0.55, "width": 12}
+    ]
+  },
+  "timezone": "America/New_York",
+  "strata": [
+    [
+      "Calusa",
+      "Water that kept fish alive",
+      "Before the sales boats, the Calusa engineered canals and shell watercourts. At Mound Key, those enclosures held live fish.",
+      "source/03_perplexity.md · Calusa"
+    ],
+    [
+      "Invented pirate",
+      "A pirate with a print run",
+      "An early telling of José Gaspar’s legend appeared in a promotional brochure for the Gasparilla Inn. Our captain still carries the sales pitch.",
+      "source/01_main.md · Gasparilla"
+    ],
+    [
+      "Manufactured paradise",
+      "Pick a lot from the air",
+      "Salesmen flew buyers over the dredged grid. A dropped flour sack marked the lot from the plane.",
+      "source/01_main.md · Rosen era"
+    ],
+    [
+      "Civic farce",
+      "The sheriff takes receipts",
+      "In our canal fiction, Moretti has a clipboard, a posted price and a camera crew on call. The press conference starts before your ski dries.",
+      "direction/LAYER_MAP_v1.md · fictional civic composite"
+    ],
+    [
+      "The game",
+      "Your turn on the water",
+      "Real canal outlines set the banks. You choose what happens between them.",
+      "gis/godseye_cape_coral_canals.geojson"
+    ]
+  ]
+}

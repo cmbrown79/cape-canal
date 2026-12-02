@@ -1,0 +1,9 @@
+body.ride-photograph #track > :not(#water):not(#lens-spray):not(#pit),
+body.ride-photograph #pit > :not(.dialog-menu),
+body.ride-photograph #pit .dialog-menu > :not(#photo-mode) { display: none; }
+body.ride-photograph #pit {
+  position: fixed; inset: auto 1rem 1rem auto; margin: 0; padding: 0; width: auto;
+  color: white; border: 0; background: transparent;
+}
+body.ride-photograph #pit .dialog-menu { display: block; }
+body.ride-photograph #pit::backdrop { background: transparent; }

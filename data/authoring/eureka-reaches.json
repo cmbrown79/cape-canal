@@ -1,0 +1,102 @@
+{
+  "description": "Eureka scenery along the northbound race axis. West is rider left. Region boundaries and planting stations are art direction in metres. Each region runs from its start to the next start, or to the finish.",
+  "sources": {
+    "gis": "gis/godseye_cape_coral_canals.geojson — City_Canals OBJECTIDs 2113, 2534 and 2735, WGS84 water exteriors",
+    "north": "references/ground-truth/eureka-canal-north.jpg — owner's north-facing crossing photograph, interpreted in cook/SHOTS.md and direction/BAR_AND_FEEL_SPEC_v1.md E1",
+    "south": "references/ground-truth/eureka-canal-south.jpg — owner's south-facing crossing photograph, interpreted in cook/SHOTS.md and direction/BAR_AND_FEEL_SPEC_v1.md E2",
+    "county": "data/authoring/eureka-survey.json — Lee County parcel transects and surveyed residential building exteriors",
+    "owner": "cook/ROUNDS.md — first-ride owner package, part 1, points 3–4",
+    "race": "data/authoring/eureka-race-dressing.json — authored race placements",
+    "night": "direction/BAR_AND_FEEL_SPEC_v1.md E4 — Night-Lanai game shot"
+  },
+  "regions": [
+    {
+      "id": "south-start", "name": "Southern approach", "startS": 0, "west": "open-scrub", "east": "palm-rise",
+      "evidence": [
+        {"kind":"owner direction","confidence":"high","source":"owner","claim":"Carry Eureka’s neighborhood character throughout the run."},
+        {"kind":"GIS","confidence":"high","source":"gis","claim":"The grid starts on the southern wet approach of 2113 part 2."},
+        {"kind":"neighborhood inference","confidence":"low","source":"south","claim":"A low western lip opposite spaced tall crowns extends the crossing's wild-bank vocabulary back to the grid."}
+      ]
+    },
+    {
+      "id": "shangrila", "name": "Shangrila mouth", "startS": 139, "west": "open-scrub", "east": "canopy",
+      "evidence": [
+        {"kind":"GIS","confidence":"high","source":"gis","claim":"The shared edge of 2113 and 2534 opens west. The return banks follow the connected part of Shangrila."},
+        {"kind":"neighborhood inference","confidence":"low","source":"south","claim":"The opposite bank has broadleaf crowns. Their exact sites and heights are artistic placements."}
+      ]
+    },
+    {
+      "id": "south-reeds", "name": "Southern reed fringe", "startS": 248, "west": "root-bank", "east": "reed-shelf",
+      "evidence": [
+        {"kind":"neighborhood inference","confidence":"medium","source":"south","claim":"The east bank carries the stronger reed fringe seen at the left of the south-facing view. Its extent toward Shangrila is inferred."},
+        {"kind":"game fiction","confidence":"authored","source":"race","claim":"The weed field and slalom stations belong to the course."}
+      ]
+    },
+    {
+      "id": "crossing-south", "name": "South face of the crossing", "startS": 482, "west": "canopy", "east": "reed-shelf",
+      "evidence": [
+        {"kind":"observed","confidence":"high","source":"south","claim":"Railing, rough banks and vigorous reeds on photo left frame the southward view. The right bank allows a screened-roof glimpse."},
+        {"kind":"neighborhood inference","confidence":"low","source":"south","claim":"Individual trees and their dimensions interpret the photograph. Visible buildings use county footprints where the bank sample is residential."},
+        {"kind":"game fiction","confidence":"authored","source":"race","claim":"The race ramp occupies the approach to the crossing."}
+      ]
+    },
+    {
+      "id": "crossing-north", "name": "North face of the crossing", "startS": 629.53651, "west": "reed-shelf", "east": "canopy",
+      "evidence": [
+        {"kind":"observed","confidence":"high","source":"north","claim":"The rail at frame right overlooks untrimmed banks and a long open surface. A reed fringe runs along the two margins."},
+        {"kind":"GIS","confidence":"high","source":"gis","claim":"Opposing end caps bound the dry gap between parts 2 and 0 of 2113."},
+        {"kind":"neighborhood inference","confidence":"low","source":"north","claim":"The east canopy height and individual palm groupings interpret the silhouette."}
+      ]
+    },
+    {
+      "id": "mid", "name": "Middle reach", "startS": 752, "west": "canopy", "east": "open-scrub",
+      "evidence": [
+        {"kind":"neighborhood inference","confidence":"low","source":"north","claim":"Broad shade on the west and breaks in the opposite brush interpret the neighborhood away from the crossing."},
+        {"kind":"game fiction","confidence":"authored","source":"night","claim":"Open timing decks, course lamps and the billboard are fictional race fixtures on the Night-Lanai stretch."},
+        {"kind":"game fiction","confidence":"authored","source":"race","claim":"The gator enters from the left at its authored station."}
+      ]
+    },
+    {
+      "id": "north-reeds", "name": "Northern reed shelf", "startS": 880, "west": "root-bank", "east": "reed-shelf",
+      "evidence": [
+        {"kind":"neighborhood inference","confidence":"low","source":"north","claim":"A continuous low shelf of tall reeds faces a higher, intermittently exposed root bank. The photos establish the materials; the local arrangement is inferred."},
+        {"kind":"game fiction","confidence":"authored","source":"race","claim":"The long weed field lies on the east half of the racing water."}
+      ]
+    },
+    {
+      "id": "upper", "name": "Upper straight", "startS": 1074, "west": "palm-rise", "east": "open-scrub",
+      "evidence": [
+        {"kind":"GIS","confidence":"high","source":"gis","claim":"The northern polygon continues at nearly constant width toward Montezuma."},
+        {"kind":"neighborhood inference","confidence":"low","source":"north","claim":"Spaced palms and breaks in the east-bank scrub vary the straight's skyline."},
+        {"kind":"game fiction","confidence":"authored","source":"race","claim":"The second ramp and its landing are game placements."}
+      ]
+    },
+    {
+      "id": "montezuma", "name": "Montezuma approach and mouth", "startS": 1362, "west": "reed-shelf", "east": "palm-rise",
+      "evidence": [
+        {"kind":"GIS","confidence":"high","source":"gis","claim":"The west bank opens into Montezuma part 1 (2735). Eureka's north end cap continues the far bank across the finish view."},
+        {"kind":"neighborhood inference","confidence":"low","source":"north","claim":"Broken reeds give way to the junction on the left. Higher, spaced crowns on the right frame that opening."},
+        {"kind":"game fiction","confidence":"authored","source":"race","claim":"The finish plane sits just inside the surveyed end cap."}
+      ]
+    }
+  ],
+  "accents": [
+    {"s":76,"side":1,"form":"sabal-pair"}, {"s":154,"side":-1,"form":"reed-fan"},
+    {"s":199,"side":1,"form":"oak-fork"}, {"s":286,"side":1,"form":"reed-fan"},
+    {"s":408,"side":-1,"form":"oak-fork"},
+    {"s":580,"side":1,"form":"reed-fan"}, {"s":600,"side":-1,"form":"oak-fork"},
+    {"s":666,"side":1,"form":"oak-fork"}, {"s":679,"side":-1,"form":"reed-fan"},
+    {"s":710,"side":1,"form":"sabal-pair"}, {"s":841,"side":-1,"form":"oak-fork"},
+    {"s":916,"side":1,"form":"reed-fan"},
+    {"s":993,"side":1,"form":"reed-fan"}, {"s":1122,"side":-1,"form":"sabal-pair"},
+    {"s":1233,"side":-1,"form":"oak-fork"}, {"s":1382,"side":1,"form":"sabal-pair"},
+    {"s":1427,"side":-1,"form":"reed-fan"}, {"s":1463,"side":1,"form":"sabal-pair"}
+  ],
+  "views": {
+    "crossingNorth":{"region":"crossing-north","preset":"E1","source":"north"},
+    "crossingSouth":{"region":"crossing-south","preset":"E2","source":"south"},
+    "mid":{"region":"mid","eye":[2.0,2.7,-820],"lookAt":[-6,2.8,-856]},
+    "reed":{"region":"north-reeds","eye":[1.6,2.1,-889],"lookAt":[10,2.0,-927]},
+    "montezuma":{"region":"montezuma","eye":[6.0,2.8,-1433],"lookAt":[-17,2.2,-1473]}
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "primrose": {
+    "source": "https://gisimageserver.leegov.com/imageserver/rest/services/Aerials/Aerials2025/ImageServer/exportImage?bbox=-9120977.21492%2C3071080.49193%2C-9120785.21492%2C3071272.49193&bboxSR=3857&imageSR=3857&size=768%2C768&format=jpg&f=image",
+    "bbox3857": [
+      -9120977.21491859,
+      3071080.4919254472,
+      -9120785.21491859,
+      3071272.4919254472
+    ],
+    "pixels": [
+      768,
+      768
+    ],
+    "sha256": "82ca0903dd4b2e34edca1f8d94ac988054e19484e67c5af900b6307dc2fc3265"
+  },
+  "ryan": {
+    "source": "https://gisimageserver.leegov.com/imageserver/rest/services/Aerials/Aerials2025/ImageServer/exportImage?bbox=-9120457.35290%2C3071842.30493%2C-9120265.35290%2C3072034.30493&bboxSR=3857&imageSR=3857&size=768%2C768&format=jpg&f=image",
+    "bbox3857": [
+      -9120457.352896584,
+      3071842.304934416,
+      -9120265.352896584,
+      3072034.304934416
+    ],
+    "pixels": [
+      768,
+      768
+    ],
+    "sha256": "033c86197aae4255141d1afdc0a0df821296d9dc15d54943ddad5972015464b1"
+  }
+}

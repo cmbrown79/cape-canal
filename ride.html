@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#11282b">
+  <link rel="icon" href="data:,">
+<title>Eureka run · Cape Canal</title>
+  <link rel="stylesheet" href="app/site.css">
+  <link rel="stylesheet" href="app/ride.css">
+  <link rel="stylesheet" href="app/race-instruments.css">
+  <link rel="stylesheet" href="app/ride-controls.css">
+  <link rel="modulepreload" href="vendor/three.module.js">
+  <link rel="modulepreload" href="app/ride.js">
+  <link rel="modulepreload" href="app/race.js">
+  <link rel="modulepreload" href="app/race-visuals.js">
+  <link rel="modulepreload" href="app/cast.js">
+  <link rel="modulepreload" href="app/world.js">
+  <link rel="modulepreload" href="app/common.js">
+<link rel="stylesheet" href="app/tattoo-counter.css">
+</head>
+<body class="ride">
+<main id="track">
+  <canvas id="water" tabindex="-1" aria-label="Ride Eureka Canal"></canvas>
+  <div id="lens-spray" aria-hidden="true"></div>
+  <div class="canal-navigation">
+    <canvas id="canal-map" aria-label="Canal outline. Ivory marks your ski, coral the rival, yellow the next gate, and a red alligator marks the live animal." role="img" hidden></canvas>
+    <span id="map-wildlife" hidden>Gator</span>
+  </div>
+  <header class="tracktop">
+    <a class="back" data-dock-link href="./" aria-label="Return to dock">‹ Dock</a>
+    <div class="trackname"><strong id="track-name">Eureka Canal</strong><small><span id="track-water">FW-3 · Freshwater</span> · <span id="control-scheme" aria-label="Active controls"></span></small></div>
+    <div class="raceclock"><time id="elapsed">0:00.00</time><div id="progress" aria-label="Course progress"></div></div>
+    <button id="audio" aria-label="Toggle engine sound" aria-pressed="false">Sound off</button>
+    <button hidden id="shop-berth" type="button">Haji Tattoos · Dock</button>
+    <button id="pause" aria-label="Pause ride"><span aria-hidden="true">Ⅱ</span><span class="pause-label"> Pit</span></button>
+  </header>
+
+  <section id="guide" aria-labelledby="grid-title" hidden>
+    <div class="plate-head"><h1 id="grid-title">Starting grid</h1><button id="change-rider">Change rider</button></div>
+    <strong id="grid-rider"></strong>
+    <p id="grid-ski"></p>
+    <div class="control-plate">
+      <p><kbd data-bind="throttle"></kbd> <span class="grid-action">Gas</span></p><p><kbd data-bind="brake"></kbd> <span class="grid-action">Brake / reverse</span></p>
+      <p><kbd data-bind="left"></kbd><kbd data-bind="right"></kbd> <span class="grid-action">Steer</span></p><p><kbd data-bind="carve"></kbd> <span class="grid-action">Carve</span></p>
+      <p><kbd data-bind="bash"></kbd> <span class="grid-action">Punch</span></p><p><kbd data-bind="kick"></kbd> <span class="grid-action">Kick</span></p>
+      <p><kbd data-bind="item"></kbd> <span class="grid-action">Item</span></p><p><kbd data-bind="super"></kbd> <span class="grid-action">SUPER</span></p>
+    </div>
+    <p id="dual-help" hidden></p>
+    <div id="rev-panel" hidden>
+      <div class="rev-legend"><label for="launch-revs">Launch revs</label><span id="rev-target"></span></div>
+      <div class="rev-scale"><meter id="launch-revs" min="0" max="1" value="0" aria-describedby="rev-tip"></meter><i aria-hidden="true"></i></div>
+      <p id="rev-tip" role="status"></p>
+    </div>
+    <p class="drive-tip" id="grid-tip"></p>
+    <button id="start-race" class="primary" hidden>RIDE</button>
+  </section>
+
+  <div id="signal" hidden>
+    <div class="start-tree" aria-hidden="true" hidden>
+      <span class="stage-pair"></span>
+      <span class="amber"></span><span class="amber"></span><span class="amber"></span>
+      <span class="green"></span>
+    </div>
+    <span id="starter-flag" aria-hidden="true" hidden></span>
+    <strong id="countdown" role="status" aria-live="assertive" aria-atomic="true"></strong>
+  </div>
+  <div class="race-messages">
+    <div id="reach-prompt" role="status" hidden></div>
+    <div id="notice" role="status"></div>
+  </div>
+  <div class="drive-hud">
+    <div class="race-readouts">
+      <span id="cup-heat"></span>
+      <div id="instrument" aria-label="Ski instruments">
+        <div id="race-standing" hidden><b class="place-number"></b><span class="purse" role="img"></span></div>
+        <div class="speed"><b id="mph">0</b><small id="speed-unit">MPH</small></div>
+        <div class="vitals">
+          <span id="hull" role="img" aria-label="3 hull rings"></span>
+          <div><label for="heat">SUPER <span id="percent">0%</span></label><meter id="heat" min="0" max="1" value="0"></meter></div>
+        </div>
+        <div id="lap-readout" hidden>
+          <strong id="lap-count"></strong>
+          <span id="gate-name" role="status"></span>
+          <span id="gate-bearing"></span>
+        </div>
+        <div id="drag-readout" hidden>
+          <strong id="race-gap"></strong>
+          <span id="wake-cue" role="status"></span>
+          <meter id="draft-charge" min="0" max="1" value="0" aria-label="Slingshot charge" hidden></meter>
+        </div>
+        <output id="carve-status" hidden></output>
+        <output id="trait-status" hidden></output>
+      </div>
+    </div>
+
+    <div id="actions" aria-label="Race actions">
+      <button data-action="strike" data-input="bash"><span class="binding"><kbd data-bind="bash"></kbd> Strike<svg class="action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 16 3-4 2 1 1-6 2 1 1-3 2 1v2l2-.5 2 2-1 6-4 5-5-1-3 2z"/><path d="m2 8 4 1m-3-5 4 3"/></svg></span><strong id="strike-name">Strike</strong><small></small></button>
+      <button data-action="kick" data-input="kick"><span class="binding"><kbd data-bind="kick"></kbd> Kick<svg class="action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 3 7 2-2 7 3 2 5 .7 1.5 2.3-.5 2-6 .5-8-3-3-2 1.5-3.5z"/><path d="m5 14 9 3 5-.1"/></svg></span><strong id="kick-name">Kick</strong><small></small></button>
+      <button data-action="item" data-input="item"><span class="binding"><kbd data-bind="item"></kbd> Item<svg class="action-icon" aria-hidden="true" viewBox="0 0 24 24"><g data-item="empty"><path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4m-9 4v10"/></g><g data-item="cafecito"><path d="M3 10h13v4c0 4-3 5-6 5s-6-2-6-5zm13 1h2c4 0 3 5-2 5M2 21h17M7 7c2-2-2-2 0-5m5 5c2-2-2-2 0-5"/></g><g data-item="citrus"><path d="M6 6h12v15H6zM10 6V3h4v3M6 9h12m-9 6h6m-3-3v6"/></g><g data-item="stink"><circle cx="10" cy="14" r="7"/><path d="M9 7V5h4v2m-1-2c1-4 5-1 6-4m0 3 3-1M6 13q0-2 2-3"/></g></svg></span><strong id="item">Empty hold</strong><small></small></button>
+      <button data-action="super" data-input="super"><span class="binding"><kbd data-bind="super"></kbd> SUPER<svg class="action-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m13 2-8 12h6l-2 8L21 8h-7l3-6z"/></svg></span><strong id="super-label">Charge</strong><small></small></button>
+    </div>
+    <div id="touch" aria-label="Touch driving controls">
+      <div class="steer-pair"><button data-input="left" aria-label="Steer left">◀</button><button data-input="right" aria-label="Steer right">▶</button></div>
+      <button id="recenter-tilt" type="button" hidden>Re-center</button>
+      <div class="pedals"><button data-input="carve">Carve</button><button data-input="brake" aria-label="Hold to brake, then reverse">Brake / Rev</button><button class="gas" data-input="throttle">Gas</button></div>
+    </div>
+  </div>
+  <span id="webview-tilt" hidden>Open in Safari for tilt</span>
+  <div id="render-status" role="status">Opening course…</div>
+
+  <dialog id="pit" aria-labelledby="pit-title">
+    <h1 id="pit-title">Pit stop</h1><p id="pit-summary"></p><dl id="result"></dl>
+    <figure id="shell-receipt" hidden><canvas width="160" height="144" aria-hidden="true"></canvas><figcaption></figcaption></figure>
+    <p id="reminder"></p><button type="button" id="shop-visit" hidden>Dock at Haji Tattoos ↗</button>
+    <details id="control-settings">
+      <summary>Control settings</summary>
+      <div class="binding-form">
+        <label>Device<select id="mapping-device"><option value="KEYS">Keyboard &amp; mouse</option><option value="PAD">Controller</option></select></label>
+        <label>Action<select id="mapping-action"></select></label>
+        <label>Binding<select id="mapping-slot"></select></label>
+        <div class="binding-tools"><button id="mapping-bind" type="button" aria-pressed="false">Rebind</button><button id="mapping-remove" type="button">Remove</button></div>
+        <p id="mapping-status" role="status"></p>
+        <button id="mapping-reset" type="button">Restore default bindings</button>
+        <button id="calibrate-pad" type="button">Calibrate controller neutral</button>
+        <p id="pad-status" role="status">Press a controller button to connect.</p>
+        <button id="pit-tilt" type="button">Enable / re-center tilt</button>
+        <p id="motion-status" role="status"></p>
+      </div>
+    </details>
+    <section id="wipeout-replays" hidden aria-label="Local wipeout replays">
+      <label for="wipeout-clip">Wipeout replays</label>
+      <select id="wipeout-clip"></select>
+      <canvas width="0" height="0" role="img" aria-label="Rival wipeout from your race camera"></canvas>
+      <button type="button">Play replay</button>
+    </section>
+    <label class="motion-setting"><input id="adaptive-resolution" type="checkbox" checked> Adapt 3D resolution to frame rate</label>
+    <label class="motion-setting"><input id="reduced-motion" type="checkbox"> Reduce camera motion</label>
+    <label class="motion-setting"><input id="low-hit-effects" type="checkbox"> Low impact effects</label>
+    <div class="course-setting">
+      <label for="course-picker">Course</label>
+      <select id="course-picker"></select><button id="enter-course">Start course</button>
+    </div>
+    <div class="dialog-menu">
+      <a id="cup-next" class="primary" hidden></a><a id="pit-book" href="cups.html">Cup book</a>
+      <button id="resume" class="primary">Resume</button><button id="restart">Ride again</button>
+      <button id="pit-riders">Change rider</button><a data-dock-link href="./">Return to dock</a>
+      <button type="button" id="visit-motel" hidden>View Motel receipts</button>
+      <button type="button" id="visit-presser" hidden>Moretti’s press conference</button>
+    </div>
+  </dialog>
+
+  <dialog id="finish-presser" aria-labelledby="presser-title">
+    <h1 id="presser-title">Finish-line press</h1>
+    <figure id="presser-stage"><canvas role="img" aria-label="Moretti at the microphone in ceremonial dress"></canvas><figcaption>Sheriff Sal Moretti</figcaption></figure>
+    <ol id="motel-citations" hidden></ol>
+    <dl id="press-lines" class="press-result"><dt>Posted pick</dt><dd id="presser-pick"></dd><dt>Classified winner</dt><dd id="presser-winner"></dd></dl>
+    <blockquote id="presser-quote"></blockquote>
+    <form method="dialog"><button id="presser-return" type="submit" autofocus>Back to results</button></form>
+  </dialog>
+  <dialog id="rider-select" aria-labelledby="picker-title">
+    <header class="picker-head"><h1 id="picker-title">Choose a rider</h1><button id="cancel-rider" aria-label="Close rider selection">Close</button></header>
+    <div class="picker-body">
+      <div id="rider-slots" role="group" aria-label="Racer slots"></div>
+      <section id="rider-details" aria-label="Selected rider">
+        <div class="pick-overview">
+          <img id="pick-portrait" alt="" width="720" height="1016">
+          <div class="pick-choice">
+            <h2 id="pick-name"></h2>
+            <p id="pick-ski"></p>
+            <div id="variants" role="group" aria-label="Rider variant" hidden></div>
+            <button id="confirm-rider" type="button" class="primary"></button>
+          </div>
+        </div>
+        <p id="pick-story"></p>
+        <dl><dt>Max turn rate</dt><dd id="pick-turn-rate"></dd><dt>Signature</dt><dd id="pick-strike"></dd><dt>Kick</dt><dd id="pick-kick"></dd><dt>Trait</dt><dd id="pick-perk"></dd></dl>
+      </section>
+    </div>
+  </dialog>
+</main>
+<script type="module" src="app/ride.js"></script>
+<dialog id="tattoo-dialog" class="counter-dialog" aria-labelledby="tattoo-title"><button type="button" id="shop-close">Back to pit</button><h2 id="tattoo-title">Haji Tattoos</h2><div id="shop-counter"></div></dialog>
+</body>
+</html>

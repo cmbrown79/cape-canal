@@ -1,0 +1,16 @@
+{
+ "href": "https://gisimageserver.leegov.com/imageserver/rest/directories/arcgisoutput/Aerials/Aerials2025_ImageServer/_ags_1b18fc92_1c43_409f_8e62_28b17d86e902.png",
+ "width": 250,
+ "height": 2800,
+ "extent": {
+  "xmin": -9123970,
+  "ymin": 3085650,
+  "xmax": -9123820,
+  "ymax": 3087330,
+  "spatialReference": {
+   "wkid": 102100,
+   "latestWkid": 3857
+  }
+ },
+ "scale": 0
+}

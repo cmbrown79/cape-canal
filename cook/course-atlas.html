@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Cape Coral course atlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1e8;color:#15302e;font:16px/1.45 "DM Sans",system-ui,sans-serif}
+main{display:grid;grid-template-columns:minmax(235px,320px) 1fr;min-height:100svh}aside{padding:28px 23px;background:#192f31;color:#edf2e8;display:flex;flex-direction:column;gap:17px}
+h1{font-size:clamp(29px,4vw,43px);line-height:1.02;letter-spacing:-.055em;margin:0 0 6px}label{font-size:14px;font-weight:650;display:grid;gap:6px}
+select,button{font:inherit;background:#f2f3e9;color:#15302e;border:1px solid #829a90;border-radius:4px;padding:9px;cursor:pointer;max-width:100%}select{width:100%}
+dl{display:grid;font-size:14px;gap:8px;margin:0}dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}dt{color:#b6cbc3;flex:none}dd{margin:0;text-align:right}
+#geography{color:#c3d1c9;font-size:14px;margin:0}aside footer{margin-top:auto;font-size:14px}a{color:#ffe2a1}section{position:relative;min-height:60svh}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab}
+nav{position:absolute;top:15px;right:15px;display:flex;gap:5px}nav button{min-width:42px;box-shadow:0 2px 5px #132e2d20}
+.legend{pointer-events:none;position:absolute;bottom:12px;left:12px;font-size:13px;padding:8px;background:#f4f6ebed;display:flex;gap:11px;align-items:center;border-radius:3px}.legend i{display:inline-block;width:12px;height:8px;margin-right:4px}
+#status{position:absolute;left:16px;top:12px;font-size:14px;background:#f4f6ebed}#status:empty{display:none}
+@media(max-width:720px){main{grid-template-columns:1fr;grid-template-rows:auto minmax(65svh,1fr)}aside{padding:16px;gap:10px}h1{font-size:27px}aside footer{display:none}dl{display:flex;gap:4px 14px;flex-wrap:wrap}dl>div{gap:5px;max-width:100%}dd{text-align:left}#geography{max-height:5em;overflow:auto}}
+#evidence{display:flex;gap:14px;font-size:.87rem}#evidence[hidden]{display:none}
+#timing-lines summary{cursor:pointer}#split-list{padding-left:1.15em;margin:.5em 0;line-height:1.6;font-size:.87rem}
+</style>
+<main><aside><a id="return-dock" href="../index.html#dock">‹ Dock</a><h1>Cape Coral course atlas</h1>
+<label for="route">Route<select id="route"><option>Loading city water…</option></select></label>
+<dl id="stats"></dl><p id="geography"></p>
+<div id="evidence" hidden></div>
+<details id="timing-lines" hidden><summary>Timing lines</summary><ol id="split-list"></ol></details>
+<a id="ride" class="ride-as" hidden>Ride this course ↗</a><footer><a href="COURSE_ATLAS.md">Atlas and designer scorecard</a></footer></aside>
+<section aria-label="Overhead chart"><canvas id="water" aria-label="North-up route chart. Drag to pan and use the zoom buttons to inspect."></canvas>
+<nav aria-label="Map controls"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button></nav>
+<output id="status" role="status">Opening the city water layer…</output>
+<div class="legend"><span><i style="background:#439d85"></i>Fresh</span><span><i style="background:#628eac"></i>Salt</span><span><i style="background:#e09728"></i>Race line</span><span>N ↑</span></div></section></main>
+<script type="module" src="./course-atlas.js"></script></html>

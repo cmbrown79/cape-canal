@@ -1,0 +1,637 @@
+{
+  "routeFile": "data/atlas/harbour-fairway.geojson",
+  "geometrySHA256": "465361106c9733eb56c1ee28d6e7807702f1cf550f51a61dccac5fcface49923",
+  "originalFeature": "data/atlas/alternatives.geojson#features[0]",
+  "originalSurvey": "data/atlas/harbour-shores.json",
+  "originalMarinaReceipt": "cook/captures/r28/harbour-survey/marina-stations.jpg",
+  "length": {
+    "originalM": 7100.724965,
+    "correctedM": 7150.382361,
+    "changeM": 49.657396,
+    "method": "Sum of the exported WGS84 legs in the local east/north metre frame of scripts/atlas_grid.py."
+  },
+  "transfer": {
+    "definition": "Zero is the new launch. For a thematic interval boundary inside either replaced span, interpolate linearly between the bounding old/new stations. These are fractional-progress estimates on different geometry. On unchanged spans add the listed constant. For a physical location in a replacement, project its actual coordinates to the new line.",
+    "launch": {
+      "oldFromM": 0,
+      "oldToM": 250.258022,
+      "newFromM": 0,
+      "newToM": 287.448101,
+      "newStartLonLat": [
+        -82.008636,
+        26.54644018
+      ],
+      "oldStartLonLat": [
+        -82.008422,
+        26.5455137
+      ],
+      "startRelocationM": 104.84
+    },
+    "sharedAnchors": [
+      {
+        "oldM": 250.258022,
+        "newM": 287.448101,
+        "oldVertex": 4,
+        "newVertex": 22,
+        "lonLat": [
+          -82.0105309,
+          26.5445932
+        ]
+      },
+      {
+        "oldM": 3663.126421,
+        "newM": 3700.3165,
+        "oldVertex": 27,
+        "newVertex": 45,
+        "lonLat": [
+          -82.0340904,
+          26.555532
+        ]
+      },
+      {
+        "oldM": 3764.950487,
+        "newM": 3814.607883,
+        "oldVertex": 28,
+        "newVertex": 51,
+        "lonLat": [
+          -82.0348135,
+          26.5561818
+        ]
+      },
+      {
+        "oldM": 7100.724965,
+        "newM": 7150.382361,
+        "oldVertex": 48,
+        "newVertex": 71,
+        "lonLat": [
+          -82.0378262,
+          26.5803881
+        ]
+      }
+    ],
+    "offsetAfterLaunchM": 37.190079,
+    "offsetAfterDoglegM": 49.657396,
+    "originalReachBoundaries": [
+      {
+        "oldM": 0,
+        "newM": 0.0
+      },
+      {
+        "oldM": 120,
+        "newM": 137.83
+      },
+      {
+        "oldM": 320,
+        "newM": 357.19
+      },
+      {
+        "oldM": 445,
+        "newM": 482.19
+      },
+      {
+        "oldM": 1210,
+        "newM": 1247.19
+      },
+      {
+        "oldM": 2060,
+        "newM": 2097.19
+      },
+      {
+        "oldM": 2990,
+        "newM": 3027.19
+      },
+      {
+        "oldM": 3665,
+        "newM": 3702.42
+      },
+      {
+        "oldM": 3925,
+        "newM": 3974.66
+      },
+      {
+        "oldM": 4950,
+        "newM": 4999.66
+      },
+      {
+        "oldM": 5820,
+        "newM": 5869.66
+      },
+      {
+        "oldM": 6230,
+        "newM": 6279.66
+      },
+      {
+        "oldM": 6460,
+        "newM": 6509.66
+      },
+      {
+        "oldM": 6880,
+        "newM": 6929.66
+      },
+      {
+        "oldM": 7101,
+        "newM": 7150.38
+      }
+    ]
+  },
+  "launch": {
+    "description": "Start in the open water between the northern basin edge and the outer ends of the occupied marina rows. Follow the bend southwest past the berths, then join original vertex 4 in the outlet.",
+    "originalTieVertex": 4,
+    "editedLengthM": 287.45,
+    "physicalGate": {
+      "leftM": 19.3,
+      "rightM": 15.4,
+      "spanM": 34.7
+    },
+    "gateMethod": "At new station zero, perpendicular to the first leg, measure to first return with max RGB >=60 in the north-up 2023 aerial, at 0.1 m steps. Gate is a cross-section of image-dark water.",
+    "rowEnvelopes": [
+      {
+        "row": "western occupied row",
+        "pixelHull": [
+          [
+            587,
+            261
+          ],
+          [
+            586,
+            266
+          ],
+          [
+            584,
+            275
+          ],
+          [
+            583,
+            276
+          ],
+          [
+            576,
+            280
+          ],
+          [
+            567,
+            285
+          ],
+          [
+            561,
+            288
+          ],
+          [
+            549,
+            288
+          ],
+          [
+            547,
+            287
+          ],
+          [
+            546,
+            286
+          ],
+          [
+            514,
+            238
+          ],
+          [
+            505,
+            224
+          ],
+          [
+            505,
+            201
+          ],
+          [
+            506,
+            198
+          ],
+          [
+            508,
+            195
+          ],
+          [
+            515,
+            190
+          ],
+          [
+            521,
+            186
+          ],
+          [
+            524,
+            185
+          ],
+          [
+            526,
+            185
+          ],
+          [
+            531,
+            186
+          ],
+          [
+            543,
+            189
+          ],
+          [
+            585,
+            249
+          ]
+        ],
+        "clearanceM": 9.15,
+        "stationM": 149.15,
+        "routeLonLat": [
+          -82.00964245,
+          26.54553731
+        ],
+        "referenceLonLat": [
+          -82.00956306,
+          26.54549578
+        ],
+        "oldTraceMinM": 0.0
+      },
+      {
+        "row": "middle occupied row",
+        "pixelHull": [
+          [
+            650,
+            222
+          ],
+          [
+            628,
+            233
+          ],
+          [
+            619,
+            236
+          ],
+          [
+            618,
+            236
+          ],
+          [
+            602,
+            226
+          ],
+          [
+            589,
+            215
+          ],
+          [
+            588,
+            214
+          ],
+          [
+            554,
+            162
+          ],
+          [
+            548,
+            144
+          ],
+          [
+            548,
+            143
+          ],
+          [
+            550,
+            132
+          ],
+          [
+            552,
+            125
+          ],
+          [
+            555,
+            122
+          ],
+          [
+            558,
+            120
+          ],
+          [
+            563,
+            117
+          ],
+          [
+            567,
+            115
+          ],
+          [
+            570,
+            114
+          ],
+          [
+            572,
+            114
+          ],
+          [
+            574,
+            115
+          ],
+          [
+            597,
+            134
+          ],
+          [
+            608,
+            148
+          ],
+          [
+            642,
+            200
+          ],
+          [
+            650,
+            216
+          ]
+        ],
+        "clearanceM": 10.69,
+        "stationM": 96.5,
+        "routeLonLat": [
+          -82.00935465,
+          26.54592622
+        ],
+        "referenceLonLat": [
+          -82.00924907,
+          26.54590888
+        ],
+        "oldTraceMinM": 0.0
+      },
+      {
+        "row": "eastern occupied row",
+        "pixelHull": [
+          [
+            719,
+            193
+          ],
+          [
+            715,
+            197
+          ],
+          [
+            699,
+            211
+          ],
+          [
+            695,
+            214
+          ],
+          [
+            683,
+            214
+          ],
+          [
+            671,
+            208
+          ],
+          [
+            670,
+            207
+          ],
+          [
+            608,
+            106
+          ],
+          [
+            608,
+            105
+          ],
+          [
+            610,
+            94
+          ],
+          [
+            615,
+            84
+          ],
+          [
+            617,
+            81
+          ],
+          [
+            620,
+            79
+          ],
+          [
+            630,
+            73
+          ],
+          [
+            634,
+            72
+          ],
+          [
+            636,
+            72
+          ],
+          [
+            656,
+            75
+          ],
+          [
+            657,
+            76
+          ],
+          [
+            670,
+            97
+          ],
+          [
+            719,
+            180
+          ]
+        ],
+        "clearanceM": 12.62,
+        "stationM": 9.94,
+        "routeLonLat": [
+          -82.00872619,
+          26.54640178
+        ],
+        "referenceLonLat": [
+          -82.00867193,
+          26.54629884
+        ],
+        "oldTraceMinM": 0.0
+      }
+    ],
+    "rowMethod": "Convex envelopes of occupied berth groups in the unannotated capture. Bright pixels (max RGB >=65, components >=7 pixels) in manually isolated groups were traced as a single occupied block per row. Pixel hull vertices refer to centres, with top-left pixel (0,0). Distances use continuous segment-to-segment minima in the atlas frame.",
+    "cityPolygonBoundary": {
+      "clearanceM": 10.45,
+      "stationM": 89.14,
+      "routeLonLat": [
+        -82.00934848,
+        26.5459924
+      ],
+      "referenceLonLat": [
+        -82.00945303,
+        26.54600028
+      ]
+    },
+    "aerialReturnsByThreshold": {
+      "60": {
+        "clearanceM": 6.1,
+        "stationM": 145.46,
+        "routeLonLat": [
+          -82.00962245,
+          26.54556518
+        ],
+        "referenceLonLat": [
+          -82.00957743,
+          26.5455279
+        ]
+      },
+      "72": {
+        "clearanceM": 9.15,
+        "stationM": 149.15,
+        "routeLonLat": [
+          -82.00964245,
+          26.54553731
+        ],
+        "referenceLonLat": [
+          -82.00956306,
+          26.54549578
+        ]
+      },
+      "85": {
+        "clearanceM": 9.41,
+        "stationM": 148.18,
+        "routeLonLat": [
+          -82.00963752,
+          26.54554491
+        ],
+        "referenceLonLat": [
+          -82.00955587,
+          26.5455022
+        ]
+      }
+    },
+    "interpretationAllowanceM": 2,
+    "conservativeScreenedMarginM": 4.1
+  },
+  "dogleg": {
+    "oldSpanM": [
+      3663.126421,
+      3764.950487
+    ],
+    "newSpanM": [
+      3700.3165,
+      3814.607883
+    ],
+    "maxLateralDeviationM": 23.78,
+    "oldMinCountyBank": {
+      "clearanceM": 0.0,
+      "stationM": 3708.79,
+      "routeLonLat": [
+        -82.03441466,
+        26.55582339
+      ],
+      "referenceLonLat": [
+        -82.03441466,
+        26.55582339
+      ]
+    },
+    "newMinCountyBank": {
+      "clearanceM": 21.63,
+      "stationM": 3746.3,
+      "routeLonLat": [
+        -82.03420638,
+        26.55592424
+      ],
+      "referenceLonLat": [
+        -82.03438545,
+        26.55581369
+      ]
+    },
+    "newAerialReturnsByThreshold": {
+      "60": {
+        "clearanceM": 16.6,
+        "stationM": 3740.14,
+        "routeLonLat": [
+          -82.03417133,
+          26.55587837
+        ],
+        "referenceLonLat": [
+          -82.03430871,
+          26.55579357
+        ]
+      },
+      "72": {
+        "clearanceM": 18.18,
+        "stationM": 3740.36,
+        "routeLonLat": [
+          -82.0341726,
+          26.55588003
+        ],
+        "referenceLonLat": [
+          -82.03432307,
+          26.55578714
+        ]
+      },
+      "85": {
+        "clearanceM": 18.95,
+        "stationM": 3741.76,
+        "routeLonLat": [
+          -82.03418054,
+          26.55589042
+        ],
+        "referenceLonLat": [
+          -82.03433743,
+          26.55579357
+        ]
+      }
+    },
+    "oldDesignerSample": {
+      "source": "cook/captures/r28/designer/decision-spacing.json",
+      "oldStationM": 3710,
+      "nearSideM": 1.1
+    },
+    "description": "Five interior vertices ease the approach around the preserve point at Eternity Canal. The endpoints of the old leg are shared. The county shoreline touches the old line. The city near-side figure was a sampled transect."
+  },
+  "vectorCoverage": {
+    "cityWaterIds": [
+      2431,
+      4025
+    ],
+    "legs": 71,
+    "checkedIntervals": 79,
+    "checkedLegEndpointsAndCuts": 150,
+    "countyOnlyIntervals": [
+      {
+        "leg": 46,
+        "fromFraction": "3835047117396213976857/4762582422534458000000",
+        "toFraction": "59259607744756508589/73590604817492781250",
+        "correctedStationM": 3733.30948,
+        "lengthM": 0.00025012
+      }
+    ],
+    "dryIntervals": [],
+    "method": "Exact integer coordinates and rational intersections of every exported leg with polygon rings, including collinear overlaps. Test all split points and each intervening open interval. No snapping, buffering or positive-length tolerance. City IDs 2431 and 4025 cover the line except for the recorded seam. The county WATER polygon independently covers that interval.",
+    "countySource": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/Hydrography/MapServer/0",
+    "countyQueryBoundsWGS84": [
+      -82.03443796106085,
+      26.555639285693665,
+      -82.03382042425703,
+      26.556076412577795
+    ],
+    "countyObjectId": 14875,
+    "countyRecord": "county-water.geojson.gz",
+    "countyRecordSHA256": "b8a9ff4762806e6878b50b3a9cfd811cc32e488f484b76eaedab4e857c73c128",
+    "citySource": "gis/godseye_cape_coral_canals.geojson",
+    "citySHA256": "edab2792eab0d5f608d6ad8bc62a34a875defaf23f0bfc8d9d2a0b426857c210",
+    "offlineVerifier": "verify-water.py"
+  },
+  "aerial": {
+    "source": "USDA NAIP Florida 2023, DOI GeoPlatform",
+    "flightDate": "2023-01-16",
+    "sourceManifest": "cook/captures/r28/harbour-survey/manifest.json",
+    "launchSource": "aerial-0000-0445.jpg",
+    "launchSHA256": "20b30682de567a5dbd54deb4b03fe70f7d5c0692d002e54f710b1576d4bf1537",
+    "bendSource": "aerial-3663-3924.jpg",
+    "bendSHA256": "a7ab909e2d71a2be06bcf914d1d06fd904e87ccd5cc25fbe6f6b05746750f577",
+    "overlays": [
+      "launch.jpg",
+      "dogleg.jpg"
+    ],
+    "method": "Orthophoto position uses EPSG:3857 image bounds and pixel centres. The aerial return tables give the minimum from continuous centreline segments to all pixel centres at or above each maximum-channel threshold within a bounded swath. These thresholds include banks, boats, spray and image noise. The launch margin subtracts 2 m for pixel footprint and interpretation. Distances are desk estimates for the 2023 surface configuration. Water depth, present moorings and present-day clearance are unverified."
+  }
+}

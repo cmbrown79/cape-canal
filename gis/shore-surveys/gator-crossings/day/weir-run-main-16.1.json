@@ -1,0 +1,56 @@
+{
+  "browser": "Chrome/157.0.8103.80",
+  "transport": "private pipe",
+  "path": "ride.html?course=weir-run&rider=cafecito&state=day&mix=quiet&shader-check=1&atlas-review=main&at=16.1",
+  "state": {
+    "race": {
+      "kind": "point",
+      "distanceM": 6202.9,
+      "player": {
+        "branch": "main",
+        "segmentIndex": 0,
+        "routeM": 408.84428391041115,
+        "raceM": 408.84428391041115,
+        "lateralM": -5.170857963053777,
+        "lap": 1,
+        "waterType": "FRESH",
+        "splitTimes": [],
+        "clearedConnectors": [],
+        "pendingGates": [],
+        "flightId": null,
+        "lastWet": {
+          "x": 6281.112718938617,
+          "s": 7647.994251210429,
+          "heading": -1.774845853491739
+        }
+      },
+      "rival": {
+        "branch": "main",
+        "segmentIndex": 1,
+        "routeM": 478.3622102506887,
+        "raceM": 478.3622102506887,
+        "lateralM": -2.1312059893336563,
+        "lap": 1,
+        "waterType": "FRESH",
+        "splitTimes": [],
+        "clearedConnectors": [],
+        "pendingGates": [],
+        "flightId": "gator-crossing-5",
+        "lastWet": {
+          "x": 6273.7108514956435,
+          "s": 7646.888734498175,
+          "heading": -1.8524499709855247
+        }
+      },
+      "gate": "Telstar, Vizcaya and Pomeroy",
+      "time": 16.1
+    },
+    "review": "{\"file\":\"weir-run-main.trace.json.gz\",\"tick\":1932,\"time\":16.1,\"checkedSample\":true,\"sampleTick\":1932,\"sampleError\":{\"playerM\":0.0003769644292593991,\"rivalM\":0.00048144492266290054,\"rivalRangeM\":69.27525968915592,\"rivalInView\":true,\"rivalPoseMatched\":true,\"playerGates\":1,\"rivalGates\":1}}",
+    "draws": {
+      "calls": 132,
+      "triangles": 87476
+    },
+    "results": null
+  },
+  "errors": []
+}

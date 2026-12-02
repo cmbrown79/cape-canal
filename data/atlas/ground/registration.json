@@ -1,0 +1,1022 @@
+{
+  "version": 2,
+  "datum": "WGS84 longitude, latitude. bboxWGS84 is west, south, east, north. Sources are north-up EPSG:3857 pixel-edge extents. Controls are top-left pixel-edge coordinates.",
+  "metresPerDegree": [
+    99577.66839375417,
+    110797.7270831281
+  ],
+  "registrationCheck": "17 by 17 controls per tile, including corners, measured against EPSG:3857 with float32 shader coordinates from each actual origin. Frame tolerance 0.12 output pixels. Photo land-feature read residuals are a separate error source. Alpha is zero on mapped water with a 1.25 m inset. Do not use annotated comparison boards. Only exported ground sampling distances are measured for the Lee images.",
+  "tiles": {
+    "harbour-marina": {
+      "maxFrameErrorPx": {
+        "harbour": 0.0038
+      },
+      "texture": "harbour-marina.webp",
+      "courses": [
+        "harbour"
+      ],
+      "bboxWGS84": [
+        -82.01320303337,
+        26.54209395475,
+        -82.00702262421,
+        26.54677103558
+      ],
+      "size": [
+        860,
+        728
+      ],
+      "sampleM": [
+        0.716,
+        0.712
+      ],
+      "coveragePct": 10.6,
+      "bytes": 17282,
+      "sha256": "74ba833f259c8090945a7bc88e0922388b00176ae5f8e178ada0bf85fc31a8c5",
+      "sources": [
+        {
+          "file": "cook/captures/r28/harbour-survey/aerial-0000-0445.jpg",
+          "extent3857": [
+            -9129668.0,
+            3066378.0,
+            -9128980.0,
+            3066960.0
+          ],
+          "size": [
+            860,
+            728
+          ],
+          "sha256": "20b30682de567a5dbd54deb4b03fe70f7d5c0692d002e54f710b1576d4bf1537",
+          "source": "USDA NAIP Florida 2023-01-16",
+          "receipt": "cook/captures/r28/harbour-survey/manifest.json",
+          "sampleM": [
+            0.716,
+            0.712
+          ],
+          "overlay": false,
+          "nativeM": 0.3
+        }
+      ],
+      "controls": [
+        {
+          "label": "Harbour Cir OID 76491770, paving",
+          "lonLat": [
+            -82.01202902,
+            26.54411617
+          ],
+          "source": 0,
+          "observedPixel": [
+            163,
+            408
+          ],
+          "projectedSourcePixel": [
+            163.36,
+            413.24
+          ],
+          "readResidualM": 3.74,
+          "outputPixel": [
+            163.36,
+            413.24
+          ],
+          "alpha": 214
+        },
+        {
+          "label": "accepted fairway launch",
+          "lonLat": [
+            -82.008636,
+            26.54644018
+          ],
+          "source": 0,
+          "observedPixel": [
+            635.5,
+            51.5
+          ],
+          "projectedSourcePixel": [
+            635.5,
+            51.5
+          ],
+          "readResidualM": 0.0,
+          "outputPixel": [
+            635.5,
+            51.5
+          ],
+          "alpha": 0
+        },
+        {
+          "label": "marina roof, excluded",
+          "lonLat": [
+            -82.0081293,
+            26.5454219
+          ],
+          "source": 0,
+          "observedPixel": [
+            706,
+            210
+          ],
+          "projectedSourcePixel": [
+            706.01,
+            210.0
+          ],
+          "readResidualM": 0.0,
+          "outputPixel": [
+            706.01,
+            210.0
+          ],
+          "alpha": 0
+        },
+        {
+          "label": "western marina roof, excluded",
+          "lonLat": [
+            -82.0090852,
+            26.5449529
+          ],
+          "source": 0,
+          "observedPixel": [
+            573,
+            283
+          ],
+          "projectedSourcePixel": [
+            572.99,
+            283.0
+          ],
+          "readResidualM": 0.0,
+          "outputPixel": [
+            572.99,
+            283.0
+          ],
+          "alpha": 0
+        }
+      ],
+      "note": "2023 graded lot, streets and quay paving. Roofs, slips, boats and preserve canopy are outside the ground selection."
+    },
+    "bikini-causeway": {
+      "maxFrameErrorPx": {
+        "bikini": 0.002
+      },
+      "texture": "bikini-causeway.webp",
+      "courses": [
+        "bikini"
+      ],
+      "bboxWGS84": [
+        -81.9338259734,
+        26.56147106277,
+        -81.9315160266,
+        26.56353718792
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "sampleM": [
+        0.3,
+        0.298
+      ],
+      "coveragePct": 13.1,
+      "bytes": 6928,
+      "sha256": "c0833a7223d0f0d29c792f5a19937439cb386ee634d2a84cbc73bf3c37156586",
+      "sources": [
+        {
+          "file": "cook/captures/r28/loops/causeway-aerial.jpg",
+          "extent3857": [
+            -9120831.786103873,
+            3068789.375855142,
+            -9120574.64400175,
+            3069046.517957265
+          ],
+          "size": [
+            768,
+            768
+          ],
+          "sha256": "1cda6189061ba9a8e4e5added83e65783536998ffbe4959a26d1efbaabab112c",
+          "source": "Lee County Aerials2025",
+          "receipt": "cook/captures/r28/loops/aerials.json",
+          "sampleM": [
+            0.3,
+            0.298
+          ],
+          "overlay": false
+        }
+      ],
+      "controls": [
+        {
+          "label": "Cape Coral Bridge Rd OID 76530657, on fill",
+          "lonLat": [
+            -81.93303799,
+            26.56254034
+          ],
+          "source": 0,
+          "observedPixel": [
+            262,
+            371
+          ],
+          "projectedSourcePixel": [
+            261.98,
+            370.54
+          ],
+          "readResidualM": 0.14,
+          "outputPixel": [
+            261.98,
+            370.54
+          ],
+          "alpha": 255
+        },
+        {
+          "label": "west abutment north bank",
+          "lonLat": [
+            -81.93268104,
+            26.56268432
+          ],
+          "source": 0,
+          "observedPixel": [
+            380,
+            315
+          ],
+          "projectedSourcePixel": [
+            380.66,
+            317.02
+          ],
+          "readResidualM": 0.63,
+          "outputPixel": [
+            380.66,
+            317.02
+          ],
+          "alpha": 0
+        },
+        {
+          "label": "north carriageway",
+          "lonLat": [
+            -81.93268104,
+            26.56247149
+          ],
+          "source": 0,
+          "observedPixel": [
+            381,
+            396
+          ],
+          "projectedSourcePixel": [
+            380.66,
+            396.13
+          ],
+          "readResidualM": 0.11,
+          "outputPixel": [
+            380.66,
+            396.13
+          ],
+          "alpha": 0
+        },
+        {
+          "label": "south carriageway",
+          "lonLat": [
+            -81.93268104,
+            26.56234138
+          ],
+          "source": 0,
+          "observedPixel": [
+            381,
+            445
+          ],
+          "projectedSourcePixel": [
+            380.66,
+            444.5
+          ],
+          "readResidualM": 0.18,
+          "outputPixel": [
+            380.66,
+            444.5
+          ],
+          "alpha": 0
+        }
+      ],
+      "note": "Western embankment and road on fill only. Raised spans and water are excluded. Four vehicle footprints use adjacent road colour. The launch lies upstream of this texture."
+    },
+    "garden-boulevard": {
+      "maxFrameErrorPx": {
+        "gator-endurance": 0.0052,
+        "gator-gulf": 0.011
+      },
+      "texture": "garden-boulevard.webp",
+      "courses": [
+        "gator-endurance",
+        "gator-gulf"
+      ],
+      "bboxWGS84": [
+        -81.92843536359,
+        26.73827613659,
+        -81.92451646316,
+        26.74098372967
+      ],
+      "size": [
+        1396,
+        1080
+      ],
+      "sampleM": [
+        0.28,
+        0.278
+      ],
+      "coveragePct": 19.4,
+      "bytes": 45774,
+      "sha256": "af02ce0e19f7a7e55a3d925f556c46360d3cb218377c5f1a840ce5bb50ac4b0d",
+      "sources": [
+        {
+          "file": "cook/captures/r28/gator/sources/aerial-garden.jpg",
+          "extent3857": [
+            -9120207.076994019,
+            3090842.4821414147,
+            -9120050.313327635,
+            3090999.2458077976
+          ],
+          "size": [
+            640,
+            640
+          ],
+          "sha256": "9c541364a65eb34882586ba709daa22d5c0f48e75338e311163ecee151dd35fd",
+          "source": "Lee County Aerials2025",
+          "receipt": "cook/captures/r28/gator/sources/aerial-garden.json",
+          "sampleM": [
+            0.219,
+            0.218
+          ],
+          "overlay": false
+        },
+        {
+          "file": "cook/captures/r28/gator/shores/km00.jpg",
+          "extent3857": [
+            -9120982.956164468,
+            3090408.19176599,
+            -9119699.206164468,
+            3091213.19176599
+          ],
+          "size": [
+            1027,
+            644
+          ],
+          "sha256": "b9289cbba5820931c6d0114ffa3fc3bc5517389b35801d0c418274360d4b63e1",
+          "source": "Lee County Aerials2025",
+          "receipt": "cook/captures/r28/gator/shores/km00.json",
+          "sampleM": [
+            1.118,
+            1.111
+          ],
+          "overlay": false
+        }
+      ],
+      "controls": [
+        {
+          "label": "Garden west road OID 76511239, land approach",
+          "lonLat": [
+            -81.92774838,
+            26.73943571
+          ],
+          "source": 0,
+          "observedPixel": [
+            213,
+            179
+          ],
+          "projectedSourcePixel": [
+            211.66,
+            179.69
+          ],
+          "readResidualM": 0.33,
+          "outputPixel": [
+            244.72,
+            617.47
+          ],
+          "alpha": 241
+        },
+        {
+          "label": "Garden east road OID 76517576",
+          "lonLat": [
+            -81.9274636,
+            26.7391859
+          ],
+          "source": 0,
+          "observedPixel": [
+            341,
+            307
+          ],
+          "projectedSourcePixel": [
+            341.09,
+            306.82
+          ],
+          "readResidualM": 0.04,
+          "outputPixel": [
+            346.16,
+            717.12
+          ],
+          "alpha": 0
+        },
+        {
+          "label": "Garden west road OID 76511239",
+          "lonLat": [
+            -81.9275724,
+            26.7391338
+          ],
+          "source": 0,
+          "observedPixel": [
+            292,
+            333
+          ],
+          "projectedSourcePixel": [
+            291.64,
+            333.33
+          ],
+          "readResidualM": 0.11,
+          "outputPixel": [
+            307.41,
+            737.9
+          ],
+          "alpha": 0
+        },
+        {
+          "label": "inland launch in channel",
+          "lonLat": [
+            -81.9249497,
+            26.7403427
+          ],
+          "source": 1,
+          "observedPixel": [
+            912,
+            116
+          ],
+          "projectedSourcePixel": [
+            911.42,
+            115.92
+          ],
+          "readResidualM": 0.66,
+          "outputPixel": [
+            1241.67,
+            255.7
+          ],
+          "alpha": 0
+        }
+      ],
+      "note": "Two registered exports. The outer launch strip resolves about 1.1 m per source pixel before resampling. Garden uses the smaller 640 px export. The water polygon runs beneath the real road deck. The ground shader yields there."
+    },
+    "chiquita-weir": {
+      "courses": [
+        "weir-run",
+        "gator-endurance",
+        "gator-gulf"
+      ],
+      "bboxWGS84": [
+        -82.00743500084,
+        26.70174151338,
+        -82.00562499916,
+        26.70335848089
+      ],
+      "size": [
+        640,
+        640
+      ],
+      "sampleM": 0.2812,
+      "source": "gis/shore-surveys/gator-crossings/aerial-chiquita.jpg",
+      "sourceSHA256": "aa1b85e15fd0367d649c86b6380db41988beac71e65ba344ed5c181eca19a972",
+      "overlay": false,
+      "survey": "Lee County 2025 orthophoto, EPSG:3857 export. Export ground sampling interval only.",
+      "roadOIDs": [
+        76468246
+      ],
+      "waterInsetM": 1.25,
+      "wetPixels": 79613,
+      "wetGroundAlphaPixels": 0,
+      "selectedGroundPct": 53.45,
+      "selectedDeckPct": 0.47,
+      "photoCoverageOfDeckPct": 18.7,
+      "maxFrameErrorPx": {
+        "weir-run": 0.0021,
+        "gator-endurance": 0.0021,
+        "gator-gulf": 0.007
+      },
+      "maxSourceAnchorErrorPx": 0.0206,
+      "controls": [
+        {
+          "label": "dry southeast verge",
+          "pixel": [
+            460,
+            388
+          ],
+          "wgs84": [
+            -82.006132648,
+            26.702376934
+          ],
+          "groundAlpha": 255,
+          "deckAlpha": 0,
+          "sourceRGB": [
+            164,
+            153,
+            123
+          ]
+        },
+        {
+          "label": "south road approach",
+          "pixel": [
+            322,
+            440
+          ],
+          "wgs84": [
+            -82.00652293,
+            26.702245555
+          ],
+          "groundAlpha": 255,
+          "deckAlpha": 0,
+          "sourceRGB": [
+            191,
+            182,
+            151
+          ]
+        },
+        {
+          "label": "deck asphalt",
+          "pixel": [
+            319,
+            311
+          ],
+          "wgs84": [
+            -82.006531414,
+            26.702571475
+          ],
+          "groundAlpha": 0,
+          "deckAlpha": 255,
+          "sourceRGB": [
+            180,
+            174,
+            150
+          ]
+        },
+        {
+          "label": "west spillway",
+          "pixel": [
+            284,
+            316
+          ],
+          "wgs84": [
+            -82.006630399,
+            26.702558843
+          ],
+          "groundAlpha": 0,
+          "deckAlpha": 0,
+          "sourceRGB": [
+            45,
+            43,
+            46
+          ]
+        },
+        {
+          "label": "east open channel",
+          "pixel": [
+            419,
+            289
+          ],
+          "wgs84": [
+            -82.006248601,
+            26.702627059
+          ],
+          "groundAlpha": 0,
+          "deckAlpha": 0,
+          "sourceRGB": [
+            5,
+            12,
+            18
+          ]
+        },
+        {
+          "label": "southwest roof",
+          "pixel": [
+            125,
+            459
+          ],
+          "wgs84": [
+            -82.007080071,
+            26.702197551
+          ],
+          "groundAlpha": 0,
+          "deckAlpha": 0,
+          "sourceRGB": [
+            94,
+            96,
+            91
+          ]
+        }
+      ],
+      "existingReplaySamples": [
+        {
+          "proof": "gis/shore-surveys/gator-crossings/day/weir-run-main-16.1.json",
+          "seconds": 16.1,
+          "stationM": 408.84,
+          "lastWetWGS84": [
+            -82.006215116,
+            26.702636815
+          ],
+          "sourcePixel": [
+            431.34,
+            285.64
+          ],
+          "groundAlpha": 0,
+          "deckAlpha": 0,
+          "westEdgeM": 121.31
+        }
+      ]
+    },
+    "burnt-store-weir": {
+      "courses": [
+        "weir-run",
+        "gator-endurance",
+        "gator-gulf"
+      ],
+      "bboxWGS84": [
+        -82.04037685558,
+        26.69326710036,
+        -82.03786314442,
+        26.69551288857
+      ],
+      "size": [
+        640,
+        640
+      ],
+      "sampleM": 0.3906,
+      "source": "gis/shore-surveys/gator-crossings/aerial-burnt-store.jpg",
+      "sourceSHA256": "ce59666b5f317dcd14335878db4d1ebe5ce4421268c8002c01754d8ca3794f72",
+      "overlay": false,
+      "survey": "Lee County 2025 orthophoto, EPSG:3857 export. Export ground sampling interval only.",
+      "roadOIDs": [
+        76466070,
+        76474071
+      ],
+      "waterInsetM": 1.25,
+      "wetPixels": 132413,
+      "wetGroundAlphaPixels": 0,
+      "selectedGroundPct": 30.22,
+      "selectedDeckPct": 2.84,
+      "photoCoverageOfDeckPct": 72.1,
+      "maxFrameErrorPx": {
+        "weir-run": 0.0024,
+        "gator-endurance": 0.0024,
+        "gator-gulf": 0.0027
+      },
+      "maxSourceAnchorErrorPx": 0.0177,
+      "controls": [
+        {
+          "label": "southwest mown lot",
+          "pixel": [
+            197,
+            583
+          ],
+          "wgs84": [
+            -82.03960114,
+            26.693465363
+          ],
+          "groundAlpha": 255,
+          "deckAlpha": 0,
+          "sourceRGB": [
+            225,
+            216,
+            199
+          ]
+        },
+        {
+          "label": "east bank dirt trail",
+          "pixel": [
+            524,
+            486
+          ],
+          "wgs84": [
+            -82.038316791,
+            26.693805743
+          ],
+          "groundAlpha": 255,
+          "deckAlpha": 0,
+          "sourceRGB": [
+            128,
+            114,
+            88
+          ]
+        },
+        {
+          "label": "west road approach",
+          "pixel": [
+            269,
+            185
+          ],
+          "wgs84": [
+            -82.039318348,
+            26.694861965
+          ],
+          "groundAlpha": 255,
+          "deckAlpha": 0,
+          "sourceRGB": [
+            196,
+            184,
+            168
+          ]
+        },
+        {
+          "label": "west deck asphalt",
+          "pixel": [
+            272,
+            306
+          ],
+          "wgs84": [
+            -82.039306565,
+            26.694437372
+          ],
+          "groundAlpha": 0,
+          "deckAlpha": 255,
+          "sourceRGB": [
+            166,
+            157,
+            140
+          ]
+        },
+        {
+          "label": "east deck asphalt",
+          "pixel": [
+            343,
+            316
+          ],
+          "wgs84": [
+            -82.0390277,
+            26.694402282
+          ],
+          "groundAlpha": 0,
+          "deckAlpha": 255,
+          "sourceRGB": [
+            217,
+            209,
+            190
+          ]
+        },
+        {
+          "label": "water between decks",
+          "pixel": [
+            304,
+            311
+          ],
+          "wgs84": [
+            -82.039180879,
+            26.694419827
+          ],
+          "groundAlpha": 0,
+          "deckAlpha": 0,
+          "sourceRGB": [
+            46,
+            51,
+            47
+          ]
+        },
+        {
+          "label": "tidal receiving channel",
+          "pixel": [
+            81,
+            316
+          ],
+          "wgs84": [
+            -82.04005675,
+            26.694402282
+          ],
+          "groundAlpha": 0,
+          "deckAlpha": 0,
+          "sourceRGB": [
+            52,
+            55,
+            46
+          ]
+        },
+        {
+          "label": "southwest roof",
+          "pixel": [
+            124,
+            458
+          ],
+          "wgs84": [
+            -82.03988786,
+            26.693903996
+          ],
+          "groundAlpha": 0,
+          "deckAlpha": 0,
+          "sourceRGB": [
+            140,
+            140,
+            130
+          ]
+        }
+      ],
+      "existingReplaySamples": [
+        {
+          "proof": "gis/shore-surveys/gator-crossings/night/weir-run-main-129.8.json",
+          "seconds": 129.8,
+          "stationM": 4173.33,
+          "lastWetWGS84": [
+            -82.03809725,
+            26.694349448
+          ],
+          "sourcePixel": [
+            580.4,
+            331.56
+          ],
+          "groundAlpha": 0,
+          "deckAlpha": 0,
+          "westEdgeM": 226.72
+        },
+        {
+          "proof": "gis/shore-surveys/gator-crossings/day/weir-run-main-135.55.json",
+          "seconds": 135.55,
+          "stationM": 4371.05,
+          "lastWetWGS84": [
+            -82.040077941,
+            26.694426127
+          ],
+          "sourcePixel": [
+            76.1,
+            309.7
+          ],
+          "groundAlpha": 0,
+          "deckAlpha": 0,
+          "westEdgeM": 29.73
+        }
+      ]
+    },
+    "weir-nine-verge": {
+      "courses": [
+        "gator-endurance",
+        "gator-gulf"
+      ],
+      "bboxWGS84": [
+        -81.9908567499,
+        26.70922201656,
+        -81.9884432501,
+        26.71137797324
+      ],
+      "size": [
+        320,
+        320
+      ],
+      "source": "gis/shore-surveys/gator-crossings/aerial-weir9-2026.jpg",
+      "sourceSHA256": "d8db6354909f0460a013eb0983da428aab4c7d32f72961bf02d84f53d3097db1",
+      "sourceReceipt": "gis/shore-surveys/gator-crossings/aerial-weir9-2026.json",
+      "overlay": false,
+      "sampleM": 0.751,
+      "wetGroundAlphaPixels": 0,
+      "selectedGroundPct": 43.19,
+      "controls": [
+        {
+          "label": "mown bank",
+          "sourcePixel": [
+            347,
+            380
+          ],
+          "alpha": 255
+        },
+        {
+          "label": "paved lane",
+          "sourcePixel": [
+            372,
+            458
+          ],
+          "alpha": 255
+        },
+        {
+          "label": "water through weir",
+          "sourcePixel": [
+            260,
+            341
+          ],
+          "alpha": 0
+        },
+        {
+          "label": "screen enclosure",
+          "sourcePixel": [
+            618,
+            214
+          ],
+          "alpha": 0
+        },
+        {
+          "label": "north canopy",
+          "sourcePixel": [
+            330,
+            113
+          ],
+          "alpha": 0
+        }
+      ]
+    }
+  },
+  "gatorSheet": {
+    "texture": "gator-crossings.webp",
+    "size": [
+      1744,
+      1744
+    ],
+    "bytes": 592206,
+    "sha256": "b7b78ba586754618249cb56fa32bee88cc81ec86a33748aba5552ed178b11ac9",
+    "layers": [
+      {
+        "tile": "garden-boulevard",
+        "rect": [
+          8,
+          8,
+          1396,
+          1080
+        ],
+        "bboxWGS84": [
+          -81.92843536359,
+          26.73827613659,
+          -81.92451646316,
+          26.74098372967
+        ],
+        "surface": "all"
+      },
+      {
+        "tile": "chiquita-weir",
+        "rect": [
+          8,
+          1096,
+          640,
+          640
+        ],
+        "bboxWGS84": [
+          -82.00743500084,
+          26.70174151338,
+          -82.00562499916,
+          26.70335848089
+        ],
+        "surface": "land"
+      },
+      {
+        "tile": "chiquita-weir",
+        "rect": [
+          1312,
+          1096,
+          49,
+          329
+        ],
+        "bboxWGS84": [
+          -82.00658939068,
+          26.7021331248,
+          -82.00645081243,
+          26.70296434717
+        ],
+        "surface": "deck"
+      },
+      {
+        "tile": "burnt-store-weir",
+        "rect": [
+          660,
+          1096,
+          640,
+          640
+        ],
+        "bboxWGS84": [
+          -82.04037685558,
+          26.69326710036,
+          -82.03786314442,
+          26.69551288857
+        ],
+        "surface": "land"
+      },
+      {
+        "tile": "burnt-store-weir",
+        "rect": [
+          1312,
+          1441,
+          121,
+          258
+        ],
+        "bboxWGS84": [
+          -82.03941064785,
+          26.6939303143,
+          -82.03893539934,
+          26.69483564773
+        ],
+        "surface": "deck"
+      },
+      {
+        "tile": "weir-nine-verge",
+        "rect": [
+          1418,
+          8,
+          320,
+          320
+        ],
+        "bboxWGS84": [
+          -81.9908567499,
+          26.70922201656,
+          -81.9884432501,
+          26.71137797324
+        ],
+        "surface": "land"
+      }
+    ],
+    "sourceRegistration": "gis/shore-surveys/gator-crossings/geometry/registration.json",
+    "maskBasis": "Land includes surveyed low ground, approaches and verges at least 1.25 m from compiled water. Decks use the overlap between photographed pavement and the modeled deck tops. Roofs, spillways, open water and marked vehicle exclusions receive no photo. World height separates the decks at 1.905 m from terrain at or below 0.74 m. The last 5 m of each new chip fade to the terrain.",
+    "registration": "Pixel-edge coordinates from north-west. Controls sample pixel centres. One sRGB texture sampler per ride.",
+    "rendererProof": {
+      "uploadMark": "atlas-ground-photo-upload",
+      "programMark": "atlas-ground-program",
+      "replays": [
+        "cook/captures/r30/registered-day/weir-run-main-16.1.json",
+        "cook/captures/r30/registered-day/weir-run-main-129.8.json",
+        "cook/captures/r30/registered-day/weir-run-main-135.55.json"
+      ]
+    }
+  }
+}

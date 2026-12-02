@@ -1,0 +1,140 @@
+{
+  "centerPinsInChip": {
+    "primrose": [
+      {
+        "buildingOID": 228374,
+        "pixel": [
+          552,
+          752
+        ],
+        "withinFootprintPx": 30.9
+      },
+      {
+        "buildingOID": 228375,
+        "pixel": [
+          551,
+          641
+        ],
+        "withinFootprintPx": 38.9
+      },
+      {
+        "buildingOID": 228389,
+        "pixel": [
+          691,
+          213
+        ],
+        "withinFootprintPx": 22.5
+      },
+      {
+        "buildingOID": 228390,
+        "pixel": [
+          583,
+          213
+        ],
+        "withinFootprintPx": 32.9
+      },
+      {
+        "buildingOID": 228391,
+        "pixel": [
+          470,
+          212
+        ],
+        "withinFootprintPx": 21.6
+      },
+      {
+        "buildingOID": 228392,
+        "pixel": [
+          345,
+          208
+        ],
+        "withinFootprintPx": 18.7
+      },
+      {
+        "buildingOID": 228395,
+        "pixel": [
+          121,
+          388
+        ],
+        "withinFootprintPx": 32.6
+      },
+      {
+        "buildingOID": 228396,
+        "pixel": [
+          124,
+          526
+        ],
+        "withinFootprintPx": 20.2
+      },
+      {
+        "buildingOID": 228397,
+        "pixel": [
+          122,
+          637
+        ],
+        "withinFootprintPx": 34.1
+      },
+      {
+        "buildingOID": 228398,
+        "pixel": [
+          125,
+          747
+        ],
+        "withinFootprintPx": 36.6
+      }
+    ],
+    "ryan": [
+      {
+        "buildingOID": 227832,
+        "pixel": [
+          631,
+          686
+        ],
+        "withinFootprintPx": 35.3
+      },
+      {
+        "buildingOID": 227833,
+        "pixel": [
+          626,
+          561
+        ],
+        "withinFootprintPx": 35.2
+      },
+      {
+        "buildingOID": 227834,
+        "pixel": [
+          605,
+          408
+        ],
+        "withinFootprintPx": 40.3
+      },
+      {
+        "buildingOID": 227868,
+        "pixel": [
+          177,
+          219
+        ],
+        "withinFootprintPx": 21.6
+      },
+      {
+        "buildingOID": 227891,
+        "pixel": [
+          187,
+          578
+        ],
+        "withinFootprintPx": 36.4
+      },
+      {
+        "buildingOID": 227892,
+        "pixel": [
+          225,
+          692
+        ],
+        "withinFootprintPx": 27.7
+      }
+    ]
+  },
+  "allBuildingPinsInSourceFootprint": 89,
+  "maxHomeCenterOffsetM": 0.006044721214855049,
+  "maxDockVertexRoundtripPx": 0.029391169463064873,
+  "pixelGroundM": 0.2235776199419934
+}

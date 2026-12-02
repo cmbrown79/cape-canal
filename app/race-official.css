@@ -1,0 +1,31 @@
+.official-book {
+  container-type: inline-size; margin-top: 8px; overflow: hidden; border-top: 1px solid #a2a47b70;
+  color: #fff0bd; font: 750 11px/1.35 system-ui, sans-serif;
+}
+.official-book small { display:block; padding-top:4px; font-size:10px; letter-spacing:.055em; text-transform:uppercase; color:#ffcf73 }
+.official-book strong { display: block; padding-top: 4px; width: max-content; animation: official-board 7s ease-in-out infinite alternate }
+.official-book span { display: block; color: #e5e9d6; font-size: 10px }
+@keyframes official-board { 0%, 12% { transform: translateX(0) } 88%, 100% { transform: translateX(min(0px, calc(100cqw - 100%))) } }
+.official-call {
+  padding: 5px 10px; max-width: 100%; background: #16383af2; color: #fff4d8;
+  border-left: 3px solid #f1c36b; font: 750 13px/1.25 system-ui, sans-serif;
+}
+@media (prefers-reduced-motion: reduce) {
+  .official-book strong { animation: none; width: auto }
+}
+
+#visit-presser, #visit-motel {grid-column:1/-1}
+.ride #finish-presser {width:min(31rem,94vw);padding:clamp(14px,3vw,23px)}
+#presser-stage {position:relative;margin:12px 0;background:#153934;overflow:hidden}
+#presser-stage canvas {display:block;width:100%;height:clamp(135px,34dvh,245px)}
+#presser-stage figcaption {position:absolute;left:10px;bottom:9px;padding:4px 10px;background:#193631;color:#ffe4a1;border-left:3px solid #c5a365;font-size:14px;font-weight:750}
+#presser-stage:has(canvas[hidden]) figcaption {position:static}
+.press-result {display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:12px 0 0;font-size:15px}
+.press-result dt {color:#cfdbd1}
+.press-result dd {margin:0;text-align:right;font-weight:800;color:#ffe8ad;overflow-wrap:anywhere}
+#presser-quote {margin:12px 0;color:#fff4d7;font:italic 1.2rem/1.3 Georgia,serif}
+
+#motel-citations {margin:.7rem 0 1rem;padding:0;list-style:none}
+#motel-citations li {padding:.6rem .8rem;background:#eaddb9;color:#293e36;border-top:1px dashed #a9946c;font:1rem/1.4 Georgia,serif}
+#motel-citations strong {display:block;margin-bottom:.15rem}
+#press-lines[hidden],#motel-citations[hidden],#presser-quote[hidden]{display:none}

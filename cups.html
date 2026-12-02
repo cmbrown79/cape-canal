@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101f1e"><link rel="icon" href="data:,"><title>Cup book · Cape Canal</title><link rel="stylesheet" href="app/cup-book.css"></head>
+<body><header><a id="book-dock" href="index.html">↖ The dock</a><span>Cape Canal / Race office</span></header>
+<main><div class="book-title"><h1>Cup book</h1><p id="cabinet"></p></div>
+<nav id="cups" aria-label="Cup selection"></nav>
+<section class="spread" aria-label="Cup programme"><article><h2 id="cup-title"></h2><ol id="heats"></ol><button id="visit-podium" type="button" hidden>Visit shell podium ↗</button></article>
+<aside><figure><svg id="chart" viewBox="0 0 340 162" role="img" aria-labelledby="chart-title"><title id="chart-title">Final race route</title><path id="trace"/><path id="outer-passage"/><circle id="start-pin" r="3"/><circle id="end-pin" r="4"/></svg><figcaption id="final-name"></figcaption></figure>
+<p id="tally"></p><p>First place earns 3 points. Second earns 1. Lead on points and beat the King in the fifth race to win the cup.</p>
+<form id="enter"><label for="rider">Rider</label><select id="rider"></select><button id="go" type="submit">Enter cup ↗</button></form><p id="message" role="status" aria-live="polite"></p></aside></section></main>
+<dialog id="podium" aria-labelledby="podium-title">
+<div class="podium-heading"><span>Moretti Motel · Awards dock</span><h2 id="podium-title"></h2></div>
+<div id="podium-stage" role="img" aria-label="Sheriff Moretti presents the shell on his awards dock"></div>
+<div class="podium-actions"><p id="podium-status" role="status"></p><button id="lift-shell" type="button" disabled>Lift the shell</button><button id="podium-return" type="button">Back to cup book</button></div>
+</dialog>
+<script type="module" src="app/cup-book.js"></script></body></html>

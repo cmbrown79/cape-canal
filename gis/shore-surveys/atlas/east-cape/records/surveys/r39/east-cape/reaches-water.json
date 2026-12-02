@@ -1,0 +1,346 @@
+{
+  "geometrySHA256": "9b0f26a7a231c4cfb628de8b488201910474fb42d4f22f0ac655b223a382ace7",
+  "sourceFiles": {
+    "gis/godseye_cape_coral_canals.geojson": "edab2792eab0d5f608d6ad8bc62a34a875defaf23f0bfc8d9d2a0b426857c210",
+    "cook/captures/r28/loops/lee-hydro.geojson": "82f67ca8eb11de25cba21030a63346d45ad9da978ccc69d54c25aa30bc71af9c",
+    "data/atlas/road-centerlines.geojson.gz": "e70113d1fe16ff917ef84d692132173da48371f6a678cee0168748f2e9acf8ae",
+    "cook/captures/r28/loops/savona-footprints.geojson": "2f5b0b3d919f468806aa3435d6f207be33d3a6ae4d9647301000f2f67355deaf",
+    "cook/captures/r28/loops/savona-aerial.jpg": "80542d75bc4176cf6811ca6e6d8141d66b3581e2c1f9b5e8a59423a4091e45b9",
+    "cook/captures/r28/loops/savona-ground.json": "2d5dbfd5023edab724cfe2c7cb92e0ff5333317f89972470f0d1b49efd82f93e"
+  },
+  "courseMetres": 5951.74,
+  "surveyPlaneLengthM": 5953.378,
+  "mixM": {
+    "city": 3210.47,
+    "countyOnly": 2742.908
+  },
+  "closed": true,
+  "ids": {
+    "city:2382": "PALACO GRANDE CANAL",
+    "lee:15841": "Palaco Grande Canal",
+    "lee:16887": "Caloosahatchee River",
+    "city:2415": "PLATO CANAL",
+    "lee:14885": "Plato Canal",
+    "lee:14299": "Sonata Canal",
+    "city:2551": "SONATA CANAL",
+    "lee:14300": "Primrose Canal",
+    "city:2428": "PRIMROSE CANAL",
+    "lee:14893": "Las Palmas Canal",
+    "city:2779": "LAS PALMAS CANAL",
+    "lee:14892": "Ryan Canal",
+    "city:2780": "RYAN CANAL"
+  },
+  "spans": [
+    [
+      0.0,
+      93.52,
+      [
+        "city:2382",
+        "lee:15841"
+      ]
+    ],
+    [
+      93.52,
+      97.245,
+      [
+        "lee:15841"
+      ]
+    ],
+    [
+      97.245,
+      1319.876,
+      [
+        "lee:16887"
+      ]
+    ],
+    [
+      1319.876,
+      1323.857,
+      [
+        "city:2415",
+        "lee:16887"
+      ]
+    ],
+    [
+      1323.857,
+      1323.862,
+      [
+        "city:2415"
+      ]
+    ],
+    [
+      1323.862,
+      1609.536,
+      [
+        "city:2415",
+        "lee:14885"
+      ]
+    ],
+    [
+      1609.536,
+      1610.441,
+      [
+        "city:2415",
+        "lee:14299"
+      ]
+    ],
+    [
+      1610.441,
+      1962.672,
+      [
+        "city:2551",
+        "lee:14299"
+      ]
+    ],
+    [
+      1962.672,
+      1963.236,
+      [
+        "city:2551",
+        "lee:14300"
+      ]
+    ],
+    [
+      1963.236,
+      2495.99,
+      [
+        "city:2428",
+        "lee:14300"
+      ]
+    ],
+    [
+      2495.99,
+      2496.713,
+      [
+        "city:2551",
+        "lee:14300"
+      ]
+    ],
+    [
+      2496.713,
+      2881.582,
+      [
+        "city:2551",
+        "lee:14299"
+      ]
+    ],
+    [
+      2881.582,
+      2882.096,
+      [
+        "city:2415",
+        "lee:14299"
+      ]
+    ],
+    [
+      2882.096,
+      3207.463,
+      [
+        "city:2415",
+        "lee:14885"
+      ]
+    ],
+    [
+      3207.463,
+      3207.469,
+      [
+        "city:2415"
+      ]
+    ],
+    [
+      3207.469,
+      3214.704,
+      [
+        "city:2415",
+        "lee:16887"
+      ]
+    ],
+    [
+      3214.704,
+      4726.698,
+      [
+        "lee:16887"
+      ]
+    ],
+    [
+      4726.698,
+      4731.252,
+      [
+        "lee:15841"
+      ]
+    ],
+    [
+      4731.252,
+      4955.504,
+      [
+        "city:2382",
+        "lee:15841"
+      ]
+    ],
+    [
+      4955.504,
+      4955.776,
+      [
+        "city:2382",
+        "lee:14893"
+      ]
+    ],
+    [
+      4955.776,
+      5108.97,
+      [
+        "city:2779",
+        "lee:14893"
+      ]
+    ],
+    [
+      5108.97,
+      5111.615,
+      [
+        "city:2779",
+        "lee:14892"
+      ]
+    ],
+    [
+      5111.615,
+      5111.616,
+      [
+        "lee:14892"
+      ]
+    ],
+    [
+      5111.616,
+      5677.326,
+      [
+        "city:2780",
+        "lee:14892"
+      ]
+    ],
+    [
+      5677.326,
+      5677.328,
+      [
+        "lee:14892"
+      ]
+    ],
+    [
+      5677.328,
+      5679.141,
+      [
+        "city:2779",
+        "lee:14892"
+      ]
+    ],
+    [
+      5679.141,
+      5795.887,
+      [
+        "city:2779",
+        "lee:14893"
+      ]
+    ],
+    [
+      5795.887,
+      5796.54,
+      [
+        "city:2382",
+        "lee:14893"
+      ]
+    ],
+    [
+      5796.54,
+      5953.378,
+      [
+        "city:2382",
+        "lee:15841"
+      ]
+    ]
+  ],
+  "exactDryIntervals": [],
+  "hullM": [
+    3.2,
+    1.44
+  ],
+  "exactSamplesPerPoint": 5955,
+  "exactHullDryByPoint": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "sampledUnionBankM": {
+    "cellM": 0.5,
+    "centreMin": 7.5,
+    "median": 22.8,
+    "cornerMin": 6.5
+  },
+  "roadEnvelopeParts": 73,
+  "roadIntersections": [],
+  "roadConnectors": 0,
+  "gates": 52,
+  "width": {
+    "wet_samples": 496,
+    "p10_m": 57.0,
+    "median_m": 141.0,
+    "cap_m": 240
+  },
+  "turns": [
+    [
+      230.0,
+      57
+    ],
+    [
+      1200.0,
+      33
+    ],
+    [
+      1590.0,
+      85
+    ],
+    [
+      1940.0,
+      88
+    ],
+    [
+      2230.0,
+      126
+    ],
+    [
+      2530.0,
+      60
+    ],
+    [
+      2920.0,
+      58
+    ],
+    [
+      4940.0,
+      84
+    ],
+    [
+      5090.0,
+      49
+    ],
+    [
+      5390.0,
+      120
+    ],
+    [
+      5680.0,
+      68
+    ],
+    [
+      5830.0,
+      56
+    ]
+  ],
+  "turnsPerKm": 2.02,
+  "medianBetweenTurnsM": 325.0,
+  "longestBetweenTurnsM": 2020.0,
+  "longestAfterStationM": 2920.0,
+  "gridWGS84": [
+    -81.92827378,
+    26.58518527
+  ]
+}

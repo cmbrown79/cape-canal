@@ -1,0 +1,745 @@
+{
+  "motorSHA256": "3de5fbb7d73a00f98aea87a4f3b692c28e51e170a927a3e881c2714eab71eda0",
+  "originalSHA256": "9b0f26a7a231c4cfb628de8b488201910474fb42d4f22f0ac655b223a382ace7",
+  "trialSHA256": "b51b3d77b5dcfccacfcea028764d3f500288a2ba3318e407dcaf8c4ea0b474d4",
+  "summary": [
+    {
+      "style": "centre",
+      "recovery": [],
+      "tapeSHA256": "4a7c522e1b4d7ea537feda961fcabb7acbd17bc67ec406aaddd55b1d9892c0d6",
+      "original": {
+        "finished": true,
+        "gates": 52,
+        "finishS": 182.60650822898253,
+        "place": 2,
+        "rivalFinishS": 179.70361493717755,
+        "rivalGates": 52,
+        "visitedInvalidAgainstEight": 0,
+        "collisions": {},
+        "trajectory": "c5e16ecb322cf03f800b6485d871d4b704ffbcaf5af37aa7696d30060a8cffe1",
+        "playerTrajectory": "0494bfbffd179da8088ea6ce2503d993792501e5d496401b902867291083c880"
+      },
+      "trial": {
+        "finished": true,
+        "gates": 52,
+        "finishS": 182.60650822898253,
+        "place": 2,
+        "rivalFinishS": 179.70361493717755,
+        "rivalGates": 52,
+        "visitedInvalidAgainstEight": 0,
+        "collisions": {},
+        "trajectory": "c5e16ecb322cf03f800b6485d871d4b704ffbcaf5af37aa7696d30060a8cffe1",
+        "playerTrajectory": "0494bfbffd179da8088ea6ce2503d993792501e5d496401b902867291083c880"
+      },
+      "firstDivergence": {},
+      "maxHullCentreSeparationM": {
+        "player": 0,
+        "rival": 0
+      },
+      "playerGateTicksIdentical": true
+    },
+    {
+      "style": "apex",
+      "recovery": [],
+      "tapeSHA256": "20c8fcf4759b635b01a738f7e9f941f3b7ae079a59fdcb62e1638f587c56f26c",
+      "original": {
+        "finished": true,
+        "gates": 52,
+        "finishS": 184.61759316418525,
+        "place": 2,
+        "rivalFinishS": 179.70619015766067,
+        "rivalGates": 52,
+        "visitedInvalidAgainstEight": 0,
+        "collisions": {},
+        "trajectory": "7b1a8f32d992700d19f2ddf1ae9f306aa28f8ba453a35e3b3a1969a7534670ec",
+        "playerTrajectory": "5381da1ae6488a0d101b6dfefb29532fd0b542957309093d0bb53a1b17e9615d"
+      },
+      "trial": {
+        "finished": true,
+        "gates": 52,
+        "finishS": 184.61759316418525,
+        "place": 2,
+        "rivalFinishS": 179.70619015766067,
+        "rivalGates": 52,
+        "visitedInvalidAgainstEight": 0,
+        "collisions": {},
+        "trajectory": "7b1a8f32d992700d19f2ddf1ae9f306aa28f8ba453a35e3b3a1969a7534670ec",
+        "playerTrajectory": "5381da1ae6488a0d101b6dfefb29532fd0b542957309093d0bb53a1b17e9615d"
+      },
+      "firstDivergence": {},
+      "maxHullCentreSeparationM": {
+        "player": 0,
+        "rival": 0
+      },
+      "playerGateTicksIdentical": true
+    },
+    {
+      "style": "attack",
+      "recovery": [],
+      "tapeSHA256": "0731eac39d48bd544c35c55b8fe542be84ac0d29c3236212f9eda027402d7faa",
+      "original": {
+        "finished": true,
+        "gates": 52,
+        "finishS": 166.35942567721284,
+        "place": 1,
+        "rivalFinishS": null,
+        "rivalGates": 47,
+        "visitedInvalidAgainstEight": 0,
+        "collisions": {},
+        "trajectory": "b53a25131b85511db4a7ac755fb9f026db3be9f34f7c252698836d71458dcf86",
+        "playerTrajectory": "fa720b6a0c1f5750cd6f5b04d0e2781a02759c5456153a8e82317a06aad3034d"
+      },
+      "trial": {
+        "finished": true,
+        "gates": 52,
+        "finishS": 166.35942567721284,
+        "place": 1,
+        "rivalFinishS": null,
+        "rivalGates": 47,
+        "visitedInvalidAgainstEight": 0,
+        "collisions": {},
+        "trajectory": "b53a25131b85511db4a7ac755fb9f026db3be9f34f7c252698836d71458dcf86",
+        "playerTrajectory": "fa720b6a0c1f5750cd6f5b04d0e2781a02759c5456153a8e82317a06aad3034d"
+      },
+      "firstDivergence": {},
+      "maxHullCentreSeparationM": {
+        "player": 0,
+        "rival": 0
+      },
+      "playerGateTicksIdentical": true
+    },
+    {
+      "style": "wake",
+      "recovery": [
+        {
+          "tick": 9240,
+          "original": {
+            "m": 2478.152421927553,
+            "x": 582.1626039613043,
+            "s": 1052.5897575031593,
+            "h": 0.36140657140298915,
+            "passed": 18,
+            "missed": true,
+            "speed": 0.11384690052208421,
+            "gapToPlayer": 115.85307926337919
+          },
+          "trial": {
+            "m": 2478.152421927553,
+            "x": 582.1626039613043,
+            "s": 1052.5897575031593,
+            "h": 0.36140657140298915,
+            "passed": 18,
+            "missed": true,
+            "speed": 0.11384690052208421,
+            "gapToPlayer": 115.85307926337919
+          }
+        },
+        {
+          "tick": 9300,
+          "original": {
+            "m": 2478.1250656031393,
+            "x": 582.1900093400626,
+            "s": 1052.586433541594,
+            "h": 0.4151875711555449,
+            "passed": 18,
+            "missed": true,
+            "speed": 0.13511539315675966,
+            "gapToPlayer": 134.13018091225695
+          },
+          "trial": {
+            "m": 2478.1250656031393,
+            "x": 582.1900093400626,
+            "s": 1052.586433541594,
+            "h": 0.4151875711555449,
+            "passed": 18,
+            "missed": true,
+            "speed": 0.13511539315675966,
+            "gapToPlayer": 134.13018091225695
+          }
+        },
+        {
+          "tick": 9360,
+          "original": {
+            "m": 2478.091269170923,
+            "x": 582.2237793240478,
+            "s": 1052.5885612393752,
+            "h": 0.47351458055598944,
+            "passed": 18,
+            "missed": true,
+            "speed": 0.17025179681550784,
+            "gapToPlayer": 153.08560111506722
+          },
+          "trial": {
+            "m": 2478.091269170923,
+            "x": 582.2237793240478,
+            "s": 1052.5885612393752,
+            "h": 0.47351458055598944,
+            "passed": 18,
+            "missed": true,
+            "speed": 0.17025179681550784,
+            "gapToPlayer": 153.08560111506722
+          }
+        },
+        {
+          "tick": 9420,
+          "original": {
+            "m": 2478.0481210008907,
+            "x": 582.2667983481175,
+            "s": 1052.5981083130027,
+            "h": 0.5392970543651527,
+            "passed": 18,
+            "missed": true,
+            "speed": 0.22862545064925568,
+            "gapToPlayer": 172.55211513653057
+          },
+          "trial": {
+            "m": 2478.0481210008907,
+            "x": 582.2667983481175,
+            "s": 1052.5981083130027,
+            "h": 0.5392970543651527,
+            "passed": 18,
+            "missed": true,
+            "speed": 0.22862545064925568,
+            "gapToPlayer": 172.55211513653057
+          }
+        },
+        {
+          "tick": 9480,
+          "original": {
+            "m": 2477.9896218586705,
+            "x": 582.3250050012635,
+            "s": 1052.6194593707671,
+            "h": 0.6180969484127979,
+            "passed": 18,
+            "missed": true,
+            "speed": 0.3376353119002712,
+            "gapToPlayer": 192.04671280751518
+          },
+          "trial": {
+            "m": 2477.9896218586705,
+            "x": 582.3250050012635,
+            "s": 1052.6194593707671,
+            "h": 0.6180969484127979,
+            "passed": 18,
+            "missed": true,
+            "speed": 0.3376353119002712,
+            "gapToPlayer": 192.04671280751518
+          }
+        },
+        {
+          "tick": 9540,
+          "original": {
+            "m": 2477.8986650882302,
+            "x": 582.415326842898,
+            "s": 1052.6655587254488,
+            "h": 0.7251873845870578,
+            "passed": 18,
+            "missed": true,
+            "speed": 0.6226946890146069,
+            "gapToPlayer": 211.54690291495626
+          },
+          "trial": {
+            "m": 2477.8986650882302,
+            "x": 582.415326842898,
+            "s": 1052.6655587254488,
+            "h": 0.7251873845870578,
+            "passed": 18,
+            "missed": true,
+            "speed": 0.6226946890146069,
+            "gapToPlayer": 211.54690291495626
+          }
+        },
+        {
+          "tick": 9600,
+          "original": {
+            "m": 2477.618285763233,
+            "x": 582.6930906008529,
+            "s": 1052.8548115189967,
+            "h": 0.9893071438495933,
+            "passed": 18,
+            "missed": true,
+            "speed": 4.204241877265809,
+            "gapToPlayer": 231.2365202560013
+          },
+          "trial": {
+            "m": 2477.618285763233,
+            "x": 582.6930906008529,
+            "s": 1052.8548115189967,
+            "h": 0.9893071438495933,
+            "passed": 18,
+            "missed": true,
+            "speed": 4.204241877265809,
+            "gapToPlayer": 231.2365202560013
+          }
+        },
+        {
+          "tick": 9660,
+          "original": {
+            "m": 2475.5048243931174,
+            "x": 584.8223180110398,
+            "s": 1052.8163924694732,
+            "h": 1.8727599100476835,
+            "passed": 18,
+            "missed": true,
+            "speed": 15.163516014189872,
+            "gapToPlayer": 252.78164538037208
+          },
+          "trial": {
+            "m": 2475.5048243931174,
+            "x": 584.8223180110398,
+            "s": 1052.8163924694732,
+            "h": 1.8727599100476835,
+            "passed": 18,
+            "missed": true,
+            "speed": 15.163516014189872,
+            "gapToPlayer": 252.78164538037208
+          }
+        },
+        {
+          "tick": 9720,
+          "original": {
+            "m": 2471.55939613493,
+            "x": 588.7871415320309,
+            "s": 1051.2860913037512,
+            "h": 1.9636909881978635,
+            "passed": 18,
+            "missed": true,
+            "speed": 20.249249999999996,
+            "gapToPlayer": 276.2200484171135
+          },
+          "trial": {
+            "m": 2471.55939613493,
+            "x": 588.7871415320309,
+            "s": 1051.2860913037512,
+            "h": 1.9636909881978635,
+            "passed": 18,
+            "missed": true,
+            "speed": 20.249249999999996,
+            "gapToPlayer": 276.2200484171135
+          }
+        },
+        {
+          "tick": 9780,
+          "original": {
+            "m": 2467.408739886494,
+            "x": 592.9599871131871,
+            "s": 1049.53309888736,
+            "h": 1.970581495831799,
+            "passed": 18,
+            "missed": true,
+            "speed": 20.249249999999996,
+            "gapToPlayer": 299.78420362586985
+          },
+          "trial": {
+            "m": 2467.4232377071808,
+            "x": 592.9450472959938,
+            "s": 1049.5684373011059,
+            "h": 1.970581495831799,
+            "passed": 18,
+            "missed": true,
+            "speed": 14.729812098346786,
+            "gapToPlayer": 299.7697058051831
+          }
+        },
+        {
+          "tick": 9840,
+          "original": {
+            "m": 2463.272657716922,
+            "x": 597.128492299247,
+            "s": 1047.769790314619,
+            "h": 1.971152682597339,
+            "passed": 18,
+            "missed": true,
+            "speed": 20.249249999999996,
+            "gapToPlayer": 323.38854756725596
+          },
+          "trial": {
+            "m": 2467.216809400989,
+            "x": 593.1503885079034,
+            "s": 1049.6568436824643,
+            "h": 1.9730446871005085,
+            "passed": 18,
+            "missed": true,
+            "speed": 0.45612523621689394,
+            "gapToPlayer": 319.4443958831889
+          }
+        },
+        {
+          "tick": 9900,
+          "original": {
+            "m": 2459.5146259563544,
+            "x": 600.9107672490638,
+            "s": 1045.461666598663,
+            "h": 2.610160123702256,
+            "passed": 18,
+            "missed": true,
+            "speed": 20.249249999999996,
+            "gapToPlayer": 346.56826026951967
+          },
+          "trial": {
+            "m": 2467.1232336490484,
+            "x": 593.2434632285598,
+            "s": 1049.6975796913923,
+            "h": 1.9752003478226232,
+            "passed": 18,
+            "missed": true,
+            "speed": 0.4528935339640267,
+            "gapToPlayer": 338.95965257682565
+          }
+        },
+        {
+          "tick": 9960,
+          "original": {
+            "m": 2460.6629041850792,
+            "x": 599.8130983667193,
+            "s": 1040.5972958664286,
+            "h": -2.2947694957222287,
+            "passed": 18,
+            "missed": true,
+            "speed": 28.62089254714314,
+            "gapToPlayer": 364.83969139980536
+          },
+          "trial": {
+            "m": 2467.098415986587,
+            "x": 593.2681474098014,
+            "s": 1049.708431600727,
+            "h": 1.9760065833517118,
+            "passed": 18,
+            "missed": true,
+            "speed": 0,
+            "gapToPlayer": 358.40417959829756
+          }
+        },
+        {
+          "tick": 10020,
+          "original": {
+            "m": 2467.699673960567,
+            "x": 592.7895850490389,
+            "s": 1039.8702025601676,
+            "h": -1.35358812228593,
+            "passed": 19,
+            "missed": false,
+            "speed": 36.9798663329932,
+            "gapToPlayer": 377.19965883756095
+          },
+          "trial": {
+            "m": 2467.098415986587,
+            "x": 593.2681474098014,
+            "s": 1049.708431600727,
+            "h": 1.9760065833517118,
+            "passed": 18,
+            "missed": true,
+            "speed": 0,
+            "gapToPlayer": 377.8009168115409
+          }
+        },
+        {
+          "tick": 10800,
+          "original": {
+            "m": 2645.3959943858204,
+            "x": 518.6668817192246,
+            "s": 924.3644645880975,
+            "h": -3.0427024328737176,
+            "passed": 22,
+            "missed": false,
+            "speed": 76.70701418365861,
+            "gapToPlayer": 424.9454518697089
+          },
+          "trial": {
+            "m": 2467.098415986587,
+            "x": 593.2681474098014,
+            "s": 1049.708431600727,
+            "h": 1.9760065833517118,
+            "passed": 18,
+            "missed": true,
+            "speed": 0,
+            "gapToPlayer": 603.2430302689422
+          }
+        },
+        {
+          "tick": 12000,
+          "original": {
+            "m": 2987.3920476640774,
+            "x": 598.7775673408825,
+            "s": 644.6141680112196,
+            "h": 1.5722901640860736,
+            "passed": 25,
+            "missed": false,
+            "speed": 76.57200351896854,
+            "gapToPlayer": 454.5104619011513
+          },
+          "trial": {
+            "m": 2467.098415986587,
+            "x": 593.2681474098014,
+            "s": 1049.708431600727,
+            "h": 1.9760065833517118,
+            "passed": 18,
+            "missed": true,
+            "speed": 0,
+            "gapToPlayer": 974.8040935786416
+          }
+        },
+        {
+          "tick": 13200,
+          "original": {
+            "m": 3354.222218830187,
+            "x": 944.0714104574186,
+            "s": 565.6748070621103,
+            "h": 1.6838494596523348,
+            "passed": 29,
+            "missed": false,
+            "speed": 85.1114286811635,
+            "gapToPlayer": 472.70627243633
+          },
+          "trial": {
+            "m": 2467.098415986587,
+            "x": 593.2681474098014,
+            "s": 1049.708431600727,
+            "h": 1.9760065833517118,
+            "passed": 18,
+            "missed": true,
+            "speed": 0,
+            "gapToPlayer": 1359.83007527993
+          }
+        },
+        {
+          "tick": 14400,
+          "original": {
+            "m": 3737.853693638132,
+            "x": 1233.9746975408693,
+            "s": 790.0561717869853,
+            "h": 0.5632151792335386,
+            "passed": 33,
+            "missed": false,
+            "speed": 91.8710807179491,
+            "gapToPlayer": 476.1732115479158
+          },
+          "trial": {
+            "m": 2467.098415986587,
+            "x": 593.2681474098014,
+            "s": 1049.708431600727,
+            "h": 1.9760065833517118,
+            "passed": 18,
+            "missed": true,
+            "speed": 0,
+            "gapToPlayer": 1746.9284891994607
+          }
+        },
+        {
+          "tick": 15600,
+          "original": {
+            "m": 4137.611703572491,
+            "x": 1420.57601024648,
+            "s": 1143.4152818400416,
+            "h": 0.42525510734357574,
+            "passed": 35,
+            "missed": false,
+            "speed": 92.42257618136715,
+            "gapToPlayer": 450.92640142799974
+          },
+          "trial": {
+            "m": 2467.098415986587,
+            "x": 593.2681474098014,
+            "s": 1049.708431600727,
+            "h": 1.9760065833517118,
+            "passed": 18,
+            "missed": true,
+            "speed": 0,
+            "gapToPlayer": 2121.4396890139037
+          }
+        },
+        {
+          "tick": 16800,
+          "original": {
+            "m": 4521.810568128059,
+            "x": 1439.0438645590586,
+            "s": 1511.291568952297,
+            "h": -0.650325980021396,
+            "passed": 39,
+            "missed": false,
+            "speed": 82.60091726803513,
+            "gapToPlayer": 433.14137099641266
+          },
+          "trial": {
+            "m": 2467.098415986587,
+            "x": 593.2681474098014,
+            "s": 1049.708431600727,
+            "h": 1.9760065833517118,
+            "passed": 18,
+            "missed": true,
+            "speed": 0,
+            "gapToPlayer": 2487.853523137884
+          }
+        },
+        {
+          "tick": 18000,
+          "original": {
+            "m": 4908.220020493018,
+            "x": 1067.2838086630993,
+            "s": 1563.299760468562,
+            "h": -1.661043926995448,
+            "passed": 42,
+            "missed": false,
+            "speed": 81.73521735976452,
+            "gapToPlayer": 399.79809040433247
+          },
+          "trial": {
+            "m": 2467.098415986587,
+            "x": 593.2681474098014,
+            "s": 1049.708431600727,
+            "h": 1.9760065833517118,
+            "passed": 18,
+            "missed": true,
+            "speed": 0,
+            "gapToPlayer": 2840.919694910763
+          }
+        },
+        {
+          "tick": 19200,
+          "original": {
+            "m": 5220.344836698247,
+            "x": 877.7047211526971,
+            "s": 1719.1001933053433,
+            "h": -1.6242064990312601,
+            "passed": 45,
+            "missed": false,
+            "speed": 82.0626122353485,
+            "gapToPlayer": 404.95348078475035
+          },
+          "trial": {
+            "m": 2467.098415986587,
+            "x": 593.2681474098014,
+            "s": 1049.708431600727,
+            "h": 1.9760065833517118,
+            "passed": 18,
+            "missed": true,
+            "speed": 0,
+            "gapToPlayer": 3158.19990149641
+          }
+        }
+      ],
+      "tapeSHA256": "04a0f228affe146633c56a7e0cf425ba4eec3b7e40bea0f8925443cd09d5f188",
+      "original": {
+        "finished": true,
+        "gates": 52,
+        "finishS": 169.88595543820614,
+        "place": 1,
+        "rivalFinishS": null,
+        "rivalGates": 48,
+        "visitedInvalidAgainstEight": 75,
+        "collisions": {
+          "primrose-north-east-finger rival": {
+            "ticks": 75,
+            "maxAreaM2": 2.699885224010381,
+            "passes": [
+              {
+                "firstTick": 9780,
+                "fromM": 2467.408739886494,
+                "lastTick": 9854,
+                "toM": 2462.3044234571153
+              }
+            ],
+            "atM": 2465.14001285966,
+            "atTick": 9813
+          }
+        },
+        "trajectory": "687822dac15be99d6cd1a5494246f679744cdfde278702ffa97cd19b5e99ec61",
+        "playerTrajectory": "c3074022356db623182cc99046f7758f2a442b79ccece3e659f966ac9ab4e4f1"
+      },
+      "trial": {
+        "finished": true,
+        "gates": 52,
+        "finishS": 169.88595543820614,
+        "place": 1,
+        "rivalFinishS": null,
+        "rivalGates": 18,
+        "visitedInvalidAgainstEight": 0,
+        "collisions": {},
+        "trajectory": "f8ec9f78499b29d9c3b2c73c3f63805eb96ac2d24142f00da2d87eb76c1ffe61",
+        "playerTrajectory": "c3074022356db623182cc99046f7758f2a442b79ccece3e659f966ac9ab4e4f1"
+      },
+      "firstDivergence": {
+        "rival": {
+          "tick": 9780,
+          "stationM": 2467.408739886494,
+          "separationM": 0.03836667334867306
+        }
+      },
+      "maxHullCentreSeparationM": {
+        "player": 0,
+        "rival": 965.4530777567562
+      },
+      "playerGateTicksIdentical": true
+    },
+    {
+      "style": "release",
+      "recovery": [],
+      "tapeSHA256": "501130b4eacecbfb9ec0e24d1c0e0e49e215df27711f83d2e03bcc0843d6652b",
+      "original": {
+        "finished": true,
+        "gates": 52,
+        "finishS": 168.88383916803448,
+        "place": 1,
+        "rivalFinishS": null,
+        "rivalGates": 49,
+        "visitedInvalidAgainstEight": 0,
+        "collisions": {},
+        "trajectory": "41e42db5c38ce31d68c3946c75db3c5838bb2bf0e01eda14636f8f2fdc577b2f",
+        "playerTrajectory": "3b7cdd5a539ff41c80c84fc58524a6155c4f2787add6fa4341ba77319208304b"
+      },
+      "trial": {
+        "finished": true,
+        "gates": 52,
+        "finishS": 168.88383916803448,
+        "place": 1,
+        "rivalFinishS": null,
+        "rivalGates": 49,
+        "visitedInvalidAgainstEight": 0,
+        "collisions": {},
+        "trajectory": "41e42db5c38ce31d68c3946c75db3c5838bb2bf0e01eda14636f8f2fdc577b2f",
+        "playerTrajectory": "3b7cdd5a539ff41c80c84fc58524a6155c4f2787add6fa4341ba77319208304b"
+      },
+      "firstDivergence": {},
+      "maxHullCentreSeparationM": {
+        "player": 0,
+        "rival": 0
+      },
+      "playerGateTicksIdentical": true
+    },
+    {
+      "style": "race",
+      "recovery": [],
+      "tapeSHA256": "7c7b3f9bfcb7860ff3952c429fa1bdd9918222760cdb60aef50e321287900805",
+      "original": {
+        "finished": true,
+        "gates": 52,
+        "finishS": 168.34183419830185,
+        "place": 1,
+        "rivalFinishS": null,
+        "rivalGates": 49,
+        "visitedInvalidAgainstEight": 0,
+        "collisions": {},
+        "trajectory": "5638240d65cfa61a73dfef6aee9241019ef84407beac8a7a38f2f2f6a6f570df",
+        "playerTrajectory": "a3d456d719d9e1344ab5eb7a1b9a1376ec0f1c24826e6066178a835951588046"
+      },
+      "trial": {
+        "finished": true,
+        "gates": 52,
+        "finishS": 168.34183419830185,
+        "place": 1,
+        "rivalFinishS": null,
+        "rivalGates": 49,
+        "visitedInvalidAgainstEight": 0,
+        "collisions": {},
+        "trajectory": "5638240d65cfa61a73dfef6aee9241019ef84407beac8a7a38f2f2f6a6f570df",
+        "playerTrajectory": "a3d456d719d9e1344ab5eb7a1b9a1376ec0f1c24826e6066178a835951588046"
+      },
+      "firstDivergence": {},
+      "maxHullCentreSeparationM": {
+        "player": 0,
+        "rival": 0
+      },
+      "playerGateTicksIdentical": true
+    }
+  ]
+}

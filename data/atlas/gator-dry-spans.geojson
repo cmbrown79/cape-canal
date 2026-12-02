@@ -1,0 +1,487 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Garden Boulevard",
+        "surface": "road surface and median",
+        "fromM": 276,
+        "toM": 299,
+        "lengthM": 23,
+        "isDryRoadDeck": true,
+        "uncertaintyM": 2,
+        "roadOIDs": [
+          76517576,
+          76511239
+        ],
+        "basis": "Lee 2025 orthophoto registered to alignment. Decks can have water below. Crest exposure varies by stage."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.9274157,
+            26.7392088
+          ],
+          [
+            -81.9276197,
+            26.7391111
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "East Gator Circle",
+        "surface": "road surface and median",
+        "fromM": 1187,
+        "toM": 1210,
+        "lengthM": 23,
+        "isDryRoadDeck": true,
+        "uncertaintyM": 2,
+        "roadOIDs": [
+          76526260,
+          76462885
+        ],
+        "basis": "Lee 2025 orthophoto registered to alignment. Decks can have water below. Crest exposure varies by stage."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.9355479,
+            26.7354297
+          ],
+          [
+            -81.9355548,
+            26.7354265
+          ],
+          [
+            -81.9357713,
+            26.7353769
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "West Gator Circle",
+        "surface": "road surface and median",
+        "fromM": 2844,
+        "toM": 2867,
+        "lengthM": 23,
+        "isDryRoadDeck": true,
+        "uncertaintyM": 2,
+        "roadOIDs": [
+          76476422,
+          76470101
+        ],
+        "basis": "Lee 2025 orthophoto registered to alignment. Decks can have water below. Crest exposure varies by stage."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.9503536,
+            26.7286031
+          ],
+          [
+            -81.950378,
+            26.7285926
+          ],
+          [
+            -81.9505579,
+            26.7285149
+          ],
+          [
+            -81.9505618,
+            26.7285129
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Andalusia Boulevard / Weir 19",
+        "surface": "control crest",
+        "fromM": 3584,
+        "toM": 3586,
+        "lengthM": 2,
+        "isDryRoadDeck": false,
+        "uncertaintyM": 2,
+        "roadOIDs": [
+          76526691
+        ],
+        "basis": "Lee 2025 orthophoto registered to alignment. Decks can have water below. Crest exposure varies by stage."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.9569671,
+            26.725572
+          ],
+          [
+            -81.9569728,
+            26.7255695
+          ],
+          [
+            -81.956985,
+            26.7255638
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Andalusia Boulevard / Weir 19",
+        "surface": "bridge deck",
+        "fromM": 3599,
+        "toM": 3609,
+        "lengthM": 10,
+        "isDryRoadDeck": true,
+        "uncertaintyM": 2,
+        "roadOIDs": [
+          76526691
+        ],
+        "basis": "Lee 2025 orthophoto registered to alignment. Decks can have water below. Crest exposure varies by stage."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.9571032,
+            26.7255143
+          ],
+          [
+            -81.9571089,
+            26.7255123
+          ],
+          [
+            -81.9571594,
+            26.7254931
+          ],
+          [
+            -81.9571956,
+            26.7254788
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Chiquita Boulevard / Weir 4",
+        "surface": "bridge deck",
+        "fromM": 9146,
+        "toM": 9157,
+        "lengthM": 11,
+        "isDryRoadDeck": true,
+        "uncertaintyM": 2,
+        "roadOIDs": [
+          76468246
+        ],
+        "basis": "Lee 2025 orthophoto registered to alignment. Decks can have water below. Crest exposure varies by stage."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0064795,
+            26.7025679
+          ],
+          [
+            -82.0065779,
+            26.7025227
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Chiquita Boulevard / Weir 4",
+        "surface": "control crest envelope",
+        "fromM": 9159,
+        "toM": 9165,
+        "lengthM": 6,
+        "isDryRoadDeck": false,
+        "uncertaintyM": 2,
+        "roadOIDs": [
+          76468246
+        ],
+        "basis": "Lee 2025 orthophoto registered to alignment. Decks can have water below. Crest exposure varies by stage."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0065963,
+            26.7025162
+          ],
+          [
+            -82.0066565,
+            26.7025165
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "El Dorado Boulevard",
+        "surface": "bridge deck and median",
+        "fromM": 11122,
+        "toM": 11143,
+        "lengthM": 21,
+        "isDryRoadDeck": true,
+        "uncertaintyM": 2,
+        "roadOIDs": [
+          76472879,
+          76482900
+        ],
+        "basis": "Lee 2025 orthophoto registered to alignment. Decks can have water below. Crest exposure varies by stage."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0228658,
+            26.6994044
+          ],
+          [
+            -82.0230766,
+            26.6993965
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Burnt Store Road / Weir 11",
+        "surface": "control crest",
+        "fromM": 12958,
+        "toM": 12960,
+        "lengthM": 2,
+        "isDryRoadDeck": false,
+        "uncertaintyM": 2,
+        "roadOIDs": [
+          76474071,
+          76466070
+        ],
+        "basis": "Lee 2025 orthophoto registered to alignment. Decks can have water below. Crest exposure varies by stage."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0388588,
+            26.6944059
+          ],
+          [
+            -82.0388789,
+            26.6944057
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Burnt Store Road / Weir 11",
+        "surface": "east bridge deck",
+        "fromM": 12965,
+        "toM": 12985,
+        "lengthM": 20,
+        "isDryRoadDeck": true,
+        "uncertaintyM": 2,
+        "roadOIDs": [
+          76474071,
+          76466070
+        ],
+        "basis": "Lee 2025 orthophoto registered to alignment. Decks can have water below. Crest exposure varies by stage."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0389292,
+            26.6944054
+          ],
+          [
+            -82.0391301,
+            26.6944039
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Burnt Store Road / Weir 11",
+        "surface": "west bridge deck",
+        "fromM": 12997,
+        "toM": 13009,
+        "lengthM": 12,
+        "isDryRoadDeck": true,
+        "uncertaintyM": 2,
+        "roadOIDs": [
+          76474071,
+          76466070
+        ],
+        "basis": "Lee 2025 orthophoto registered to alignment. Decks can have water below. Crest exposure varies by stage."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0392507,
+            26.6944031
+          ],
+          [
+            -82.039272,
+            26.6944029
+          ],
+          [
+            -82.0393712,
+            26.6944059
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Old Burnt Store Road",
+        "surface": "east bridge deck",
+        "fromM": 14820,
+        "toM": 14831,
+        "lengthM": 11,
+        "isDryRoadDeck": true,
+        "uncertaintyM": 2,
+        "roadOIDs": [
+          76487440,
+          76495217
+        ],
+        "basis": "Lee 2025 orthophoto registered to alignment. Decks can have water below. Crest exposure varies by stage."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0555314,
+            26.6880159
+          ],
+          [
+            -82.0556404,
+            26.688022
+          ],
+          [
+            -82.0556418,
+            26.688022
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Old Burnt Store Road",
+        "surface": "west bridge deck",
+        "fromM": 14834,
+        "toM": 14845,
+        "lengthM": 11,
+        "isDryRoadDeck": true,
+        "uncertaintyM": 2,
+        "roadOIDs": [
+          76487440,
+          76495217
+        ],
+        "basis": "Lee 2025 orthophoto registered to alignment. Decks can have water below. Crest exposure varies by stage."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0556719,
+            26.6880218
+          ],
+          [
+            -82.0557824,
+            26.688021
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gator Slough Weir 9",
+        "surface": "physical crest trace",
+        "fromM": 7262.4,
+        "toM": 7320.4,
+        "lengthM": 58.7,
+        "routeIntersectionM": 7283.3,
+        "isDryRoadDeck": false,
+        "uncertaintyM": 3,
+        "roadOIDs": [],
+        "basis": "Actual transverse crest traced in 2020 orthophoto. Station interval is its along-course projection. Exposure varies with water level."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.990161,
+            26.710076
+          ],
+          [
+            -81.9900969,
+            26.7101063
+          ],
+          [
+            -81.9900554,
+            26.7101299
+          ],
+          [
+            -81.9899988,
+            26.7101602
+          ],
+          [
+            -81.9899423,
+            26.7101973
+          ],
+          [
+            -81.9899008,
+            26.7102276
+          ],
+          [
+            -81.9898442,
+            26.7102613
+          ],
+          [
+            -81.9898027,
+            26.7102949
+          ],
+          [
+            -81.9897537,
+            26.7103286
+          ],
+          [
+            -81.989716,
+            26.710359
+          ],
+          [
+            -81.9896821,
+            26.7103825
+          ]
+        ]
+      }
+    }
+  ]
+}

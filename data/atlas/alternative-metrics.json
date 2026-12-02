@@ -1,0 +1,256 @@
+[
+  {
+    "id": "harbour-spreader",
+    "name": "Cape Harbour to the South Spreader",
+    "mode": "point-to-point",
+    "meters": 7101,
+    "estimatedSeconds": 257,
+    "turns": 29,
+    "turnsPerKm": 4.08,
+    "widthP10Meters": 50,
+    "widthMedianMeters": 64,
+    "waterMeters": {
+      "SALT": 7101
+    },
+    "sourceSequence": [
+      2431,
+      4025
+    ],
+    "ramps": 0
+  },
+  {
+    "id": "harbour-basin",
+    "name": "Harbour to Round Table Lake",
+    "mode": "point-to-point",
+    "meters": 1143,
+    "estimatedSeconds": 46,
+    "turns": 7,
+    "turnsPerKm": 6.13,
+    "widthP10Meters": 47,
+    "widthMedianMeters": 72,
+    "waterMeters": {
+      "SALT": 1143
+    },
+    "sourceSequence": [
+      2431,
+      4025,
+      2166,
+      2474
+    ],
+    "ramps": 0
+  },
+  {
+    "id": "bimini-bay",
+    "name": "Bimini Basin to Bay Shore",
+    "mode": "point-to-point",
+    "meters": 2175,
+    "estimatedSeconds": 73,
+    "turns": 2,
+    "turnsPerKm": 0.92,
+    "widthP10Meters": 62,
+    "widthMedianMeters": 66,
+    "waterMeters": {
+      "SALT": 2175
+    },
+    "sourceSequence": [
+      1926,
+      6819,
+      1913
+    ],
+    "ramps": 0
+  },
+  {
+    "id": "palaco-grande",
+    "name": "Palaco Grande to Las Palmas",
+    "mode": "point-to-point",
+    "meters": 1184,
+    "estimatedSeconds": 42,
+    "turns": 2,
+    "turnsPerKm": 1.69,
+    "widthP10Meters": 60,
+    "widthMedianMeters": 60,
+    "waterMeters": {
+      "SALT": 1184
+    },
+    "sourceSequence": [
+      2153,
+      2382,
+      2779
+    ],
+    "ramps": 0
+  },
+  {
+    "id": "shamrock-chain",
+    "name": "Shamrock to Killarney",
+    "mode": "point-to-point",
+    "meters": 1985,
+    "estimatedSeconds": 77,
+    "turns": 6,
+    "turnsPerKm": 3.02,
+    "widthP10Meters": 32,
+    "widthMedianMeters": 52,
+    "waterMeters": {
+      "FRESH": 1985
+    },
+    "sourceSequence": [
+      2533,
+      2728,
+      2452,
+      2216,
+      2217
+    ],
+    "ramps": 0
+  },
+  {
+    "id": "north-spreader",
+    "name": "Laguna to Meadowview",
+    "mode": "point-to-point",
+    "meters": 3778,
+    "estimatedSeconds": 133,
+    "turns": 11,
+    "turnsPerKm": 2.91,
+    "widthP10Meters": 37,
+    "widthMedianMeters": 58,
+    "waterMeters": {
+      "SALT": 3778
+    },
+    "sourceSequence": [
+      2226,
+      2747,
+      2303,
+      2304
+    ],
+    "ramps": 0
+  },
+  {
+    "id": "bimini-basin",
+    "name": "Bimini Basin marks",
+    "mode": "basin circuit",
+    "meters": 807,
+    "estimatedSeconds": 31,
+    "turns": 3,
+    "turnsPerKm": 3.72,
+    "widthP10Meters": 225,
+    "widthMedianMeters": 246,
+    "waterMeters": {
+      "SALT": 807
+    },
+    "sourceSequence": [
+      1926
+    ],
+    "ramps": 0
+  },
+  {
+    "id": "shamrock-basin",
+    "name": "Shamrock Lake marks",
+    "mode": "basin circuit",
+    "meters": 570,
+    "estimatedSeconds": 24,
+    "turns": 2,
+    "turnsPerKm": 3.51,
+    "widthP10Meters": 201,
+    "widthMedianMeters": 244,
+    "waterMeters": {
+      "FRESH": 570
+    },
+    "sourceSequence": [
+      2533
+    ],
+    "ramps": 0
+  },
+  {
+    "id": "castle-basin",
+    "name": "Castle Basin marks",
+    "mode": "basin circuit",
+    "meters": 122,
+    "estimatedSeconds": 7,
+    "turns": 1,
+    "turnsPerKm": 8.17,
+    "widthP10Meters": 110,
+    "widthMedianMeters": 118,
+    "waterMeters": {
+      "SALT": 122
+    },
+    "sourceSequence": [
+      1988
+    ],
+    "ramps": 0
+  },
+  {
+    "id": "yacht-club",
+    "name": "Yacht Club \u00b7 Anchorage to Flamingo",
+    "mode": "point-to-point",
+    "meters": 390,
+    "estimatedSeconds": 18,
+    "turns": 3,
+    "turnsPerKm": 7.7,
+    "widthP10Meters": 53,
+    "widthMedianMeters": 67,
+    "waterMeters": {
+      "SALT": 390
+    },
+    "sourceSequence": [
+      1868,
+      2131
+    ],
+    "ramps": 0
+  },
+  {
+    "id": "four-mile-edge",
+    "name": "Four Mile Cove \u00b7 east spreader approach",
+    "mode": "point-to-point",
+    "meters": 1486,
+    "estimatedSeconds": 55,
+    "turns": 5,
+    "turnsPerKm": 3.36,
+    "widthP10Meters": 16,
+    "widthMedianMeters": 24,
+    "waterMeters": {
+      "SALT": 1486
+    },
+    "sourceSequence": [
+      2249,
+      1989,
+      2080,
+      3593
+    ],
+    "ramps": 0
+  },
+  {
+    "id": "gold-coast",
+    "name": "Gold Coast \u00b7 Everest Canal",
+    "mode": "point-to-point",
+    "meters": 791,
+    "estimatedSeconds": 28,
+    "turns": 0,
+    "turnsPerKm": 0.0,
+    "widthP10Meters": 26,
+    "widthMedianMeters": 28,
+    "waterMeters": {
+      "SALT": 791
+    },
+    "sourceSequence": [
+      2114
+    ],
+    "ramps": 0
+  },
+  {
+    "id": "tarpon-approach",
+    "name": "Cape Harbour toward Tarpon Point",
+    "mode": "point-to-point",
+    "meters": 1282,
+    "estimatedSeconds": 52,
+    "turns": 9,
+    "turnsPerKm": 7.02,
+    "widthP10Meters": 55,
+    "widthMedianMeters": 62,
+    "waterMeters": {
+      "SALT": 1282
+    },
+    "sourceSequence": [
+      2431,
+      4025
+    ],
+    "ramps": 0
+  }
+]

@@ -1,0 +1,1147 @@
+{
+  "type": "FeatureCollection",
+  "name": "Cape Harbour marina landmarks",
+  "survey": {
+    "sourceAerial": "cook/captures/r28/harbour-survey/aerial-0000-0445.jpg",
+    "sourceSha256": "20b30682de567a5dbd54deb4b03fe70f7d5c0692d002e54f710b1576d4bf1537",
+    "aerialDate": "2023-01-16",
+    "extent3857": [
+      -9129668.0,
+      3066378.0,
+      -9128980.0,
+      3066960.0
+    ],
+    "size": [
+      860,
+      728
+    ],
+    "pixelConvention": "Top-left pixel center is (0,0). Add 0.5 before dividing by image width and height to obtain edge-normalized coordinates.",
+    "groundTexture": "data/atlas/ground/registration.json#harbour-marina",
+    "roofDatum": "Visible roof plan in the 2023 orthophoto. Eaves can be displaced from ground walls by perspective.",
+    "receipt": "cook/captures/r29/marina-landmarks",
+    "horizontalResolutionM": [
+      0.716,
+      0.712
+    ],
+    "extentWGS84": [
+      -82.0132030334,
+      26.5420939548,
+      -82.0070226242,
+      26.5467710356
+    ],
+    "membership": "One additional occupied berth and the legible finished roof planes of two waterfront towers and ten waterfront houses. Open construction pads, neighboring lower podiums and ambiguous shared roof edges are omitted.",
+    "method": "Eastern hull follows the R28 maximum-channel threshold of 65 and minimum component size of seven pixels in a hand-isolated row. Roof polygons are independent visual traces of the visible upper eaves. Minor parapet and pixel ambiguities are approximately 2 to 4 pixels. Positional effects of building lean are unmeasured.",
+    "heights": "All heightM fields are rendering estimates. Parcel MAXSTORIES, where supplied, describes the parcel. Direct roof elevations and verified tower floor counts were unavailable in these local records."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "harbour-berth-eastern",
+      "properties": {
+        "name": "Cape Harbour eastern occupied slip row",
+        "kind": "berth",
+        "surveyRow": "eastern occupied row",
+        "lengthM": 97.4,
+        "widthM": 41.1,
+        "areaM2": 3662.3,
+        "axisBearingTrueDeg": 148.1,
+        "reciprocalBearingTrueDeg": 328.1,
+        "fairwayClearanceM": 12.62,
+        "nearestFairwayStationM": 9.94,
+        "startDistanceM": 14.95,
+        "pierAxisLonLat": [
+          [
+            -82.00821918,
+            26.545560024
+          ],
+          [
+            -82.008657558,
+            26.546234594
+          ]
+        ],
+        "pierAxisBasis": "Approximate quay-to-tip center of the visible pier. Convex outline includes boats and finger piers, with zero added safety buffer.",
+        "aerialDate": "2023-01-16",
+        "sourceAerial": "cook/captures/r28/harbour-survey/aerial-0000-0445.jpg"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.008125755,
+              26.54573991
+            ],
+            [
+              -82.00821918,
+              26.545894097
+            ],
+            [
+              -82.00838447,
+              26.546144652
+            ],
+            [
+              -82.008477895,
+              26.546279566
+            ],
+            [
+              -82.008485081,
+              26.54628599
+            ],
+            [
+              -82.008628812,
+              26.546305263
+            ],
+            [
+              -82.008643185,
+              26.546305263
+            ],
+            [
+              -82.008671931,
+              26.546298839
+            ],
+            [
+              -82.008743796,
+              26.546260292
+            ],
+            [
+              -82.008765356,
+              26.546247443
+            ],
+            [
+              -82.008779729,
+              26.54622817
+            ],
+            [
+              -82.008815662,
+              26.546163925
+            ],
+            [
+              -82.008830035,
+              26.546093256
+            ],
+            [
+              -82.008830035,
+              26.546086832
+            ],
+            [
+              -82.008377284,
+              26.545463657
+            ],
+            [
+              -82.008362911,
+              26.545457232
+            ],
+            [
+              -82.008348538,
+              26.545457232
+            ],
+            [
+              -82.008319791,
+              26.545470081
+            ],
+            [
+              -82.00807545,
+              26.545598571
+            ],
+            [
+              -82.008068263,
+              26.545604996
+            ],
+            [
+              -82.008125755,
+              26.54573991
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "harbour-tower-northeast",
+      "properties": {
+        "name": "Cape Harbour northeast waterfront tower",
+        "kind": "marinaBuilding",
+        "lengthM": 65.5,
+        "widthM": 27.9,
+        "roofAreaM2": 1143.3,
+        "heightStatus": "estimate",
+        "heightReference": "metres above adjacent ground to roof",
+        "buildingClass": "waterfront tower",
+        "roofType": "flat",
+        "roofForm": "stepped upper roof plate with rooftop mechanical areas",
+        "heightM": 46.0,
+        "heightRangeM": [
+          35,
+          55
+        ],
+        "heightBasis": "Broad roof and near-north cast-shadow estimate on the 16 January orthophoto."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.00807545,
+              26.545206676
+            ],
+            [
+              -82.00805389,
+              26.545187403
+            ],
+            [
+              -82.007931719,
+              26.545174553
+            ],
+            [
+              -82.007881414,
+              26.545180978
+            ],
+            [
+              -82.007838294,
+              26.545161704
+            ],
+            [
+              -82.007845481,
+              26.545129582
+            ],
+            [
+              -82.007809548,
+              26.545097459
+            ],
+            [
+              -82.007759243,
+              26.545091035
+            ],
+            [
+              -82.007730497,
+              26.545123157
+            ],
+            [
+              -82.007701751,
+              26.545123157
+            ],
+            [
+              -82.007615512,
+              26.545174553
+            ],
+            [
+              -82.007586766,
+              26.545168129
+            ],
+            [
+              -82.007550834,
+              26.545193827
+            ],
+            [
+              -82.007522088,
+              26.545193827
+            ],
+            [
+              -82.007493341,
+              26.545219525
+            ],
+            [
+              -82.007443036,
+              26.545245223
+            ],
+            [
+              -82.007428663,
+              26.54528377
+            ],
+            [
+              -82.007435849,
+              26.545348015
+            ],
+            [
+              -82.007471782,
+              26.545367289
+            ],
+            [
+              -82.007471782,
+              26.54541226
+            ],
+            [
+              -82.007507714,
+              26.545425109
+            ],
+            [
+              -82.007529274,
+              26.545405836
+            ],
+            [
+              -82.007601139,
+              26.545380138
+            ],
+            [
+              -82.007673004,
+              26.545335166
+            ],
+            [
+              -82.007701751,
+              26.545303044
+            ],
+            [
+              -82.007737683,
+              26.545322317
+            ],
+            [
+              -82.007773616,
+              26.545335166
+            ],
+            [
+              -82.007816735,
+              26.545315893
+            ],
+            [
+              -82.007852668,
+              26.545309468
+            ],
+            [
+              -82.0078886,
+              26.545277346
+            ],
+            [
+              -82.008082636,
+              26.545264497
+            ],
+            [
+              -82.00807545,
+              26.545206676
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "harbour-tower-southwest",
+      "properties": {
+        "name": "Cape Harbour southwest waterfront tower",
+        "kind": "marinaBuilding",
+        "lengthM": 83.0,
+        "widthM": 30.3,
+        "roofAreaM2": 1682.0,
+        "heightStatus": "estimate",
+        "heightReference": "metres above adjacent ground to roof",
+        "buildingClass": "waterfront tower",
+        "roofType": "flat",
+        "roofForm": "stepped upper roof plate with rooftop mechanical areas",
+        "heightM": 46.0,
+        "heightRangeM": [
+          35,
+          55
+        ],
+        "heightBasis": "Estimate transferred from the neighboring northeast tower. Both show comparable upper roof mass and shadows. The overlapping waterfront shadow prevents a separate height measurement."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.008909086,
+              26.544686289
+            ],
+            [
+              -82.008779729,
+              26.544679864
+            ],
+            [
+              -82.008729423,
+              26.544679864
+            ],
+            [
+              -82.008686304,
+              26.544667015
+            ],
+            [
+              -82.008671931,
+              26.544628468
+            ],
+            [
+              -82.008635998,
+              26.54460277
+            ],
+            [
+              -82.008578506,
+              26.544589921
+            ],
+            [
+              -82.008528201,
+              26.544609194
+            ],
+            [
+              -82.008513828,
+              26.544634893
+            ],
+            [
+              -82.008456335,
+              26.544654166
+            ],
+            [
+              -82.008441962,
+              26.54467344
+            ],
+            [
+              -82.00840603,
+              26.54467344
+            ],
+            [
+              -82.008348538,
+              26.544711987
+            ],
+            [
+              -82.008319791,
+              26.544705563
+            ],
+            [
+              -82.008276672,
+              26.544731261
+            ],
+            [
+              -82.00824074,
+              26.544724836
+            ],
+            [
+              -82.008190434,
+              26.544756959
+            ],
+            [
+              -82.008125755,
+              26.544769808
+            ],
+            [
+              -82.008125755,
+              26.54481478
+            ],
+            [
+              -82.008097009,
+              26.544853327
+            ],
+            [
+              -82.008118569,
+              26.544879025
+            ],
+            [
+              -82.008118569,
+              26.544923997
+            ],
+            [
+              -82.008161688,
+              26.544943271
+            ],
+            [
+              -82.008161688,
+              26.544988242
+            ],
+            [
+              -82.008190434,
+              26.544994667
+            ],
+            [
+              -82.008226367,
+              26.544975393
+            ],
+            [
+              -82.008276672,
+              26.544981818
+            ],
+            [
+              -82.008319791,
+              26.544943271
+            ],
+            [
+              -82.008370097,
+              26.544936846
+            ],
+            [
+              -82.00840603,
+              26.544904723
+            ],
+            [
+              -82.008477895,
+              26.544879025
+            ],
+            [
+              -82.008528201,
+              26.544846902
+            ],
+            [
+              -82.008564133,
+              26.544827629
+            ],
+            [
+              -82.008585693,
+              26.544853327
+            ],
+            [
+              -82.008628812,
+              26.544834053
+            ],
+            [
+              -82.008693491,
+              26.54481478
+            ],
+            [
+              -82.008750983,
+              26.544776233
+            ],
+            [
+              -82.008916273,
+              26.544769808
+            ],
+            [
+              -82.008909086,
+              26.544686289
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "harbour-fish-north-head-1",
+      "properties": {
+        "name": "Funky Fish Houses, roof 1",
+        "kind": "marinaBuilding",
+        "lengthM": 13.4,
+        "widthM": 12.2,
+        "roofAreaM2": 153.6,
+        "heightStatus": "estimate",
+        "heightReference": "metres above adjacent ground to roof",
+        "buildingClass": "Funky Fish Houses",
+        "roofType": "pitched",
+        "roofForm": "light pitched roof visible on the waterfront row",
+        "heightM": 10.6,
+        "heightRangeM": [
+          9.1,
+          12.1
+        ],
+        "heightBasis": "Lee parcel MAXSTORIES 3 at a probe on this roof. Estimated 3 storeys at 3 m plus 1.6 m for raised floor and roof.",
+        "parcelOIDs": [
+          274317
+        ],
+        "parcelMaxStories": 3
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.009606179,
+              26.544789082
+            ],
+            [
+              -82.009591806,
+              26.544756959
+            ],
+            [
+              -82.009469635,
+              26.544763383
+            ],
+            [
+              -82.009476822,
+              26.544866176
+            ],
+            [
+              -82.009606179,
+              26.544866176
+            ],
+            [
+              -82.009606179,
+              26.544789082
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "harbour-fish-north-head-2",
+      "properties": {
+        "name": "Funky Fish Houses, roof 2",
+        "kind": "marinaBuilding",
+        "lengthM": 14.9,
+        "widthM": 8.6,
+        "roofAreaM2": 121.5,
+        "heightStatus": "estimate",
+        "heightReference": "metres above adjacent ground to roof",
+        "buildingClass": "Funky Fish Houses",
+        "roofType": "pitched",
+        "roofForm": "light pitched roof visible on the waterfront row",
+        "heightM": 7.6,
+        "heightRangeM": [
+          6.1,
+          9.1
+        ],
+        "heightBasis": "Lee parcel MAXSTORIES 2 at a probe on this roof. Estimated 2 storeys at 3 m plus 1.6 m for raised floor and roof.",
+        "parcelOIDs": [
+          481414
+        ],
+        "parcelMaxStories": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.009836148,
+              26.544808355
+            ],
+            [
+              -82.009828961,
+              26.544756959
+            ],
+            [
+              -82.009764282,
+              26.544756959
+            ],
+            [
+              -82.009749909,
+              26.544776233
+            ],
+            [
+              -82.009749909,
+              26.544891874
+            ],
+            [
+              -82.009828961,
+              26.544891874
+            ],
+            [
+              -82.009836148,
+              26.544808355
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "harbour-fish-bend",
+      "properties": {
+        "name": "Funky Fish Houses, roof 3",
+        "kind": "marinaBuilding",
+        "lengthM": 14.3,
+        "widthM": 12.8,
+        "roofAreaM2": 141.6,
+        "heightStatus": "estimate",
+        "heightReference": "metres above adjacent ground to roof",
+        "buildingClass": "Funky Fish Houses",
+        "roofType": "pitched",
+        "roofForm": "light pitched roof visible on the waterfront row",
+        "heightM": 9,
+        "heightRangeM": [
+          6.1,
+          12.1
+        ],
+        "heightBasis": "Typical of the two- and three-storey parcel samples on this curve. Individual parcel and ridge height unresolved."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.010030184,
+              26.544718412
+            ],
+            [
+              -82.010001438,
+              26.544692713
+            ],
+            [
+              -82.009979878,
+              26.544699138
+            ],
+            [
+              -82.009929572,
+              26.544731261
+            ],
+            [
+              -82.009908013,
+              26.544750534
+            ],
+            [
+              -82.009922386,
+              26.544776233
+            ],
+            [
+              -82.009929572,
+              26.544808355
+            ],
+            [
+              -82.009979878,
+              26.54481478
+            ],
+            [
+              -82.010008624,
+              26.544801931
+            ],
+            [
+              -82.010044557,
+              26.544795506
+            ],
+            [
+              -82.010080489,
+              26.544776233
+            ],
+            [
+              -82.010030184,
+              26.544718412
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "harbour-fish-outer-bend",
+      "properties": {
+        "name": "Funky Fish Houses, roof 4",
+        "kind": "marinaBuilding",
+        "lengthM": 14.4,
+        "widthM": 8.2,
+        "roofAreaM2": 102.9,
+        "heightStatus": "estimate",
+        "heightReference": "metres above adjacent ground to roof",
+        "buildingClass": "Funky Fish Houses",
+        "roofType": "pitched",
+        "roofForm": "light pitched roof visible on the waterfront row",
+        "heightM": 7.6,
+        "heightRangeM": [
+          6.1,
+          9.1
+        ],
+        "heightBasis": "Lee parcel MAXSTORIES 2 at a probe on this roof. Estimated 2 storeys at 3 m plus 1.6 m for raised floor and roof.",
+        "parcelOIDs": [
+          9070
+        ],
+        "parcelMaxStories": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.010209847,
+              26.544609194
+            ],
+            [
+              -82.010152355,
+              26.544589921
+            ],
+            [
+              -82.010094862,
+              26.544570647
+            ],
+            [
+              -82.010066116,
+              26.544583496
+            ],
+            [
+              -82.010044557,
+              26.544628468
+            ],
+            [
+              -82.010066116,
+              26.544628468
+            ],
+            [
+              -82.010102049,
+              26.544647742
+            ],
+            [
+              -82.010137982,
+              26.544660591
+            ],
+            [
+              -82.010166728,
+              26.54467344
+            ],
+            [
+              -82.010209847,
+              26.544609194
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "harbour-fish-upper-curve",
+      "properties": {
+        "name": "Funky Fish Houses, roof 5",
+        "kind": "marinaBuilding",
+        "lengthM": 16.4,
+        "widthM": 7.2,
+        "roofAreaM2": 105.2,
+        "heightStatus": "estimate",
+        "heightReference": "metres above adjacent ground to roof",
+        "buildingClass": "Funky Fish Houses",
+        "roofType": "pitched",
+        "roofForm": "light pitched roof visible on the waterfront row",
+        "heightM": 9,
+        "heightRangeM": [
+          6.1,
+          12.1
+        ],
+        "heightBasis": "Typical of the two- and three-storey parcel samples on this curve. Individual parcel and ridge height unresolved."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.010238593,
+              26.544525675
+            ],
+            [
+              -82.010166728,
+              26.544506401
+            ],
+            [
+              -82.010102049,
+              26.544487128
+            ],
+            [
+              -82.010080489,
+              26.544506401
+            ],
+            [
+              -82.010073303,
+              26.544538524
+            ],
+            [
+              -82.010094862,
+              26.544544949
+            ],
+            [
+              -82.010130795,
+              26.544557798
+            ],
+            [
+              -82.010181101,
+              26.544577072
+            ],
+            [
+              -82.01022422,
+              26.544589921
+            ],
+            [
+              -82.010238593,
+              26.544525675
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "harbour-fish-mid-curve",
+      "properties": {
+        "name": "Funky Fish Houses, roof 6",
+        "kind": "marinaBuilding",
+        "lengthM": 19.0,
+        "widthM": 7.2,
+        "roofAreaM2": 118.2,
+        "heightStatus": "estimate",
+        "heightReference": "metres above adjacent ground to roof",
+        "buildingClass": "Funky Fish Houses",
+        "roofType": "pitched",
+        "roofForm": "light pitched roof visible on the waterfront row",
+        "heightM": 7.6,
+        "heightRangeM": [
+          6.1,
+          9.1
+        ],
+        "heightBasis": "Lee parcel MAXSTORIES 2 at a probe on this roof. Estimated 2 storeys at 3 m plus 1.6 m for raised floor and roof.",
+        "parcelOIDs": [
+          8666
+        ],
+        "parcelMaxStories": 2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.010288899,
+              26.544480703
+            ],
+            [
+              -82.010296085,
+              26.544455005
+            ],
+            [
+              -82.010195474,
+              26.544435731
+            ],
+            [
+              -82.010137982,
+              26.544429307
+            ],
+            [
+              -82.010102049,
+              26.54444858
+            ],
+            [
+              -82.010094862,
+              26.544480703
+            ],
+            [
+              -82.010173914,
+              26.544493552
+            ],
+            [
+              -82.010252966,
+              26.544512826
+            ],
+            [
+              -82.010288899,
+              26.544480703
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "harbour-fish-lower-curve",
+      "properties": {
+        "name": "Funky Fish Houses, roof 7",
+        "kind": "marinaBuilding",
+        "lengthM": 17.2,
+        "widthM": 8.3,
+        "roofAreaM2": 125.3,
+        "heightStatus": "estimate",
+        "heightReference": "metres above adjacent ground to roof",
+        "buildingClass": "Funky Fish Houses",
+        "roofType": "pitched",
+        "roofForm": "light pitched roof visible on the waterfront row",
+        "heightM": 9,
+        "heightRangeM": [
+          6.1,
+          12.1
+        ],
+        "heightBasis": "Typical of the two- and three-storey parcel samples on this curve. Individual parcel and ridge height unresolved."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.010324831,
+              26.54437791
+            ],
+            [
+              -82.010310458,
+              26.544365061
+            ],
+            [
+              -82.010231406,
+              26.544345787
+            ],
+            [
+              -82.010166728,
+              26.544339363
+            ],
+            [
+              -82.010152355,
+              26.544365061
+            ],
+            [
+              -82.010145168,
+              26.544410033
+            ],
+            [
+              -82.010195474,
+              26.544416458
+            ],
+            [
+              -82.010288899,
+              26.544429307
+            ],
+            [
+              -82.010324831,
+              26.54437791
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "harbour-fish-south-1",
+      "properties": {
+        "name": "Funky Fish Houses, roof 8",
+        "kind": "marinaBuilding",
+        "lengthM": 14.7,
+        "widthM": 8.8,
+        "roofAreaM2": 124.8,
+        "heightStatus": "estimate",
+        "heightReference": "metres above adjacent ground to roof",
+        "buildingClass": "Funky Fish Houses",
+        "roofType": "pitched",
+        "roofForm": "light pitched roof visible on the waterfront row",
+        "heightM": 9,
+        "heightRangeM": [
+          6.1,
+          12.1
+        ],
+        "heightBasis": "Typical of the two- and three-storey parcel samples on this curve. Individual parcel and ridge height unresolved."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.010324831,
+              26.544262268
+            ],
+            [
+              -82.010245779,
+              26.544249419
+            ],
+            [
+              -82.010181101,
+              26.544242994
+            ],
+            [
+              -82.010173914,
+              26.544268693
+            ],
+            [
+              -82.010173914,
+              26.544320089
+            ],
+            [
+              -82.01022422,
+              26.544326514
+            ],
+            [
+              -82.010310458,
+              26.544339363
+            ],
+            [
+              -82.010324831,
+              26.544262268
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "harbour-fish-south-2",
+      "properties": {
+        "name": "Funky Fish Houses, roof 9",
+        "kind": "marinaBuilding",
+        "lengthM": 13.7,
+        "widthM": 7.5,
+        "roofAreaM2": 95.0,
+        "heightStatus": "estimate",
+        "heightReference": "metres above adjacent ground to roof",
+        "buildingClass": "Funky Fish Houses",
+        "roofType": "pitched",
+        "roofForm": "light pitched roof visible on the waterfront row",
+        "heightM": 9,
+        "heightRangeM": [
+          6.1,
+          12.1
+        ],
+        "heightBasis": "Typical of the two- and three-storey parcel samples on this curve. Individual parcel and ridge height unresolved."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.010332018,
+              26.544178749
+            ],
+            [
+              -82.010303272,
+              26.544172324
+            ],
+            [
+              -82.010195474,
+              26.544165899
+            ],
+            [
+              -82.010188287,
+              26.544223721
+            ],
+            [
+              -82.01022422,
+              26.544230145
+            ],
+            [
+              -82.010317645,
+              26.544242994
+            ],
+            [
+              -82.010332018,
+              26.544178749
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "harbour-fish-south-3",
+      "properties": {
+        "name": "Funky Fish Houses, roof 10",
+        "kind": "marinaBuilding",
+        "lengthM": 13.6,
+        "widthM": 9.3,
+        "roofAreaM2": 116.9,
+        "heightStatus": "estimate",
+        "heightReference": "metres above adjacent ground to roof",
+        "buildingClass": "Funky Fish Houses",
+        "roofType": "pitched",
+        "roofForm": "light pitched roof visible on the waterfront row",
+        "heightM": 9,
+        "heightRangeM": [
+          6.1,
+          12.1
+        ],
+        "heightBasis": "Typical of the two- and three-storey parcel samples on this curve. Individual parcel and ridge height unresolved."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.010332018,
+              26.544108078
+            ],
+            [
+              -82.010332018,
+              26.544069531
+            ],
+            [
+              -82.010195474,
+              26.544069531
+            ],
+            [
+              -82.010195474,
+              26.544140201
+            ],
+            [
+              -82.010209847,
+              26.544146626
+            ],
+            [
+              -82.010317645,
+              26.54415305
+            ],
+            [
+              -82.010332018,
+              26.544108078
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

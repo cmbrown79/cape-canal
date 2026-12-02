@@ -1,0 +1,298 @@
+{
+  "description": "Authored race objects in the Eureka course frame. The city survey supplies the water geometry and landmarks.",
+  "placement": "All distances are metres. Width and length are full extents centered at (x, z=-s). A ramp starts at s and rises to height at s+length. Its landing spans stations landingStart to landingEnd with full landingWidth, following the ramp’s lateral offset from channel center. Buoy side is the side the rider must pass on.",
+  "objects": [
+    {
+      "id": "buoy-2",
+      "kind": "buoy",
+      "s": 104.16040810000001,
+      "x": 3.11374145752731,
+      "width": 0.9,
+      "length": 0.9,
+      "side": "left"
+    },
+    {
+      "id": "cafecito-10",
+      "kind": "cafecito",
+      "s": 144.33656551,
+      "x": 3.95,
+      "width": 2,
+      "length": 2,
+      "formation": "corner-exit",
+      "wingSpacing": 7.8
+    },
+    {
+      "id": "post-16",
+      "kind": "post",
+      "s": 215.76084534999998,
+      "x": -6.327258817016342,
+      "width": 0.8,
+      "length": 0.8
+    },
+    {
+      "id": "south-cut",
+      "kind": "ramp",
+      "s": 242,
+      "x": -8.0,
+      "width": 3.9,
+      "length": 7,
+      "height": 1.14,
+      "landingStart": 254,
+      "landingEnd": 301,
+      "landingWidth": 9
+    },
+    {
+      "id": "buoy-3",
+      "kind": "buoy",
+      "s": 245.52096195000001,
+      "x": -3.229045216790666,
+      "width": 0.9,
+      "length": 0.9,
+      "side": "right"
+    },
+    {
+      "id": "citrus-11",
+      "kind": "citrus",
+      "s": 282.72,
+      "x": -5.6,
+      "width": 2,
+      "length": 2,
+      "formation": "weed-line"
+    },
+    {
+      "id": "weeds-20",
+      "kind": "weeds",
+      "s": 282.7211077,
+      "x": -5.60634838613568,
+      "width": 7,
+      "length": 27
+    },
+    {
+      "id": "slick-22",
+      "kind": "slick",
+      "s": 395.80955078000005,
+      "x": 4.821846324083846,
+      "width": 6,
+      "length": 22
+    },
+    {
+      "id": "buoy-4",
+      "kind": "buoy",
+      "s": 431.52169069999997,
+      "x": 4.46283968120133,
+      "width": 0.9,
+      "length": 0.9,
+      "side": "left"
+    },
+    {
+      "id": "stink-12",
+      "kind": "stink",
+      "s": 453,
+      "x": -2.8,
+      "width": 2,
+      "length": 2,
+      "formation": "corner-exit"
+    },
+    {
+      "id": "obstacle-18",
+      "kind": "obstacle",
+      "s": 461.2818073,
+      "x": 9.23151418234068,
+      "width": 4.4,
+      "length": 3.2
+    },
+    {
+      "id": "buoy-5",
+      "kind": "buoy",
+      "s": 558.00218625,
+      "x": -4.788969050928261,
+      "width": 0.9,
+      "length": 0.9,
+      "side": "right"
+    },
+    {
+      "id": "weir-coffee",
+      "kind": "cafecito",
+      "s": 570,
+      "x": 0,
+      "formation": "weir-approach",
+      "width": 2,
+      "length": 2
+    },
+    {
+      "id": "ramp-0",
+      "kind": "ramp",
+      "s": 597.8,
+      "x": 0,
+      "width": 20.8,
+      "length": 18,
+      "height": 3.65,
+      "landingStart": 638.36704,
+      "landingEnd": 694,
+      "glideS": 688,
+      "landingWidth": 28,
+      "required": true,
+      "guide": {
+        "startS": 542,
+        "halfWidth": 18.4
+      }
+    },
+    {
+      "id": "buoy-6",
+      "kind": "buoy",
+      "s": 788.6430899000001,
+      "x": 3.756833765981088,
+      "width": 0.9,
+      "length": 0.9,
+      "side": "left"
+    },
+    {
+      "id": "cafecito-13",
+      "kind": "cafecito",
+      "s": 805,
+      "x": 7.5,
+      "width": 2,
+      "length": 2,
+      "formation": "corner-exit"
+    },
+    {
+      "id": "gator-24",
+      "kind": "gator",
+      "s": 840.72329395,
+      "x": -12.273447880582504,
+      "width": 5.2,
+      "length": 1.35
+    },
+    {
+      "id": "north-weed",
+      "kind": "stink",
+      "s": 900,
+      "x": 6.8,
+      "formation": "weed-line",
+      "width": 2,
+      "length": 2
+    },
+    {
+      "id": "weeds-21",
+      "kind": "weeds",
+      "s": 907.6835563,
+      "x": 6.784959540129418,
+      "width": 6,
+      "length": 33
+    },
+    {
+      "id": "reed-hop",
+      "kind": "ramp",
+      "s": 916,
+      "x": 6.8,
+      "width": 3.9,
+      "length": 7,
+      "height": 1.14,
+      "landingStart": 928,
+      "landingEnd": 975,
+      "landingWidth": 9
+    },
+    {
+      "id": "buoy-7",
+      "kind": "buoy",
+      "s": 967.2037895000001,
+      "x": -3.9529733605569772,
+      "width": 0.9,
+      "length": 0.9,
+      "side": "right"
+    },
+    {
+      "id": "citrus-14",
+      "kind": "citrus",
+      "s": 996,
+      "x": 2.5,
+      "width": 2,
+      "length": 2,
+      "formation": "corner-exit"
+    },
+    {
+      "id": "post-17",
+      "kind": "post",
+      "s": 1011.8439644000001,
+      "x": 6.219499900484482,
+      "width": 0.8,
+      "length": 0.8
+    },
+    {
+      "id": "ramp-1",
+      "kind": "ramp",
+      "s": 1134.7644891,
+      "x": -4.110097741696748,
+      "width": 7.2,
+      "length": 11,
+      "height": 1.85,
+      "landingStart": 1161.7644891,
+      "landingEnd": 1215.7644891,
+      "landingWidth": 13
+    },
+    {
+      "id": "slick-23",
+      "kind": "slick",
+      "s": 1182.96463485,
+      "x": -4.826047961029528,
+      "width": 6,
+      "length": 25
+    },
+    {
+      "id": "buoy-8",
+      "kind": "buoy",
+      "s": 1235.0448389,
+      "x": 4.933807773191932,
+      "width": 0.9,
+      "length": 0.9,
+      "side": "left"
+    },
+    {
+      "id": "stink-15",
+      "kind": "stink",
+      "s": 1260,
+      "x": -1.5,
+      "width": 2,
+      "length": 2,
+      "formation": "corner-exit"
+    },
+    {
+      "id": "last-lift",
+      "kind": "ramp",
+      "s": 1337,
+      "x": -7.8,
+      "width": 3.9,
+      "length": 7,
+      "height": 1.14,
+      "landingStart": 1349,
+      "landingEnd": 1396,
+      "landingWidth": 9
+    },
+    {
+      "id": "obstacle-19",
+      "kind": "obstacle",
+      "s": 1361.5253344500002,
+      "x": -7.1979215883854275,
+      "width": 3.8,
+      "length": 4
+    },
+    {
+      "id": "buoy-9",
+      "kind": "buoy",
+      "s": 1406.16550935,
+      "x": -3.2460323748173887,
+      "width": 0.9,
+      "length": 0.9,
+      "side": "right"
+    },
+    {
+      "id": "finish-25",
+      "kind": "finish",
+      "s": 1448.00583,
+      "x": 0.742705,
+      "width": 36.580261,
+      "length": 0,
+      "runoutM": 40
+    }
+  ]
+}

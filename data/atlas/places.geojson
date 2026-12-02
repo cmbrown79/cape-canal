@@ -1,0 +1,490 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "cape-harbour",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.007797,
+          26.543897
+        ]
+      },
+      "properties": {
+        "id": "cape-harbour",
+        "name": "Cape Harbour",
+        "position_basis": "Lee County Blueway highlight 37219, marina vicinity",
+        "position_source": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/ParksAndRecreation/MapServer/11",
+        "land_use": "Mixed-use marina, waterfront residences, restaurants and shops.",
+        "recognition": "Wet slips, dry-stack storage and a canal-side commercial waterfront.",
+        "water_context": "Southwest saltwater canal district.",
+        "limit": "The marina waypoint includes shore facilities. Individual slips and lock passage need finer mapping.",
+        "sources": [
+          "https://safeharbor.com/locations/safe-harbor-cape-harbour/",
+          "https://ocean.floridamarine.org/acp/stpacp/maps/GRS_maps/SWPFL-19.pdf"
+        ],
+        "nearest_local_water": {
+          "objectid": 4025,
+          "name": "SOUTH SPREADER WATERWAY",
+          "water_type": "SALT",
+          "nav_system": "SW-B",
+          "basin": "SW-Unspecified",
+          "distance_m": 6.4
+        },
+        "county_hydro_at_point": [],
+        "county_hydro_source": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/Hydrography/MapServer/0",
+        "land_use_receipt": "cook/captures/r28/places/parcel-use.json",
+        "parcel_sample_n": 296
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tarpon-point",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.000034,
+          26.539221
+        ]
+      },
+      "properties": {
+        "id": "tarpon-point",
+        "name": "Tarpon Point Marina",
+        "position_basis": "Lee County Blueway highlight 37241, marina vicinity",
+        "position_source": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/ParksAndRecreation/MapServer/11",
+        "land_use": "Sheltered resort marina, hotel and commercial promenade.",
+        "recognition": "Westin waterfront, marina docks and promenade at a protected basin.",
+        "water_context": "Marina operator documents river access via the Intracoastal Waterway.",
+        "limit": "A distinct marina from Cape Harbour. Proximity alone does not connect their basins.",
+        "sources": [
+          "https://tarponpoint.com/the-marina/"
+        ],
+        "nearest_local_water": {
+          "objectid": 4025,
+          "name": "SOUTH SPREADER WATERWAY",
+          "water_type": "SALT",
+          "nav_system": "SW-B",
+          "basin": "SW-Unspecified",
+          "distance_m": 367.3
+        },
+        "county_hydro_at_point": [
+          {
+            "OBJECTID": 15578,
+            "Name": "Glover Bight",
+            "WATERTYPE": "TIDAL",
+            "TYPE": "WATER"
+          }
+        ],
+        "county_hydro_source": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/Hydrography/MapServer/0",
+        "land_use_receipt": "cook/captures/r28/places/parcel-use.json",
+        "parcel_sample_n": 225
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "yacht-club",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.952247,
+          26.542742
+        ]
+      },
+      "properties": {
+        "id": "yacht-club",
+        "name": "Yacht Club Community Park",
+        "position_basis": "City parks point 39, Yacht Club Boat Ramp",
+        "position_source": "https://capeims.capecoral.gov/arcgis/rest/services/OpenData/Parks/MapServer/0",
+        "land_use": "Public civic waterfront with a beach and marina redevelopment.",
+        "recognition": "Driftwood Parkway terminus and river beach beside the boating basin.",
+        "water_context": "Southern riverfront at the canal-to-estuary edge.",
+        "limit": "Use the site and shoreline for recognition. The City lists phased works and renderings. An installed new pier or restaurant requires separate evidence.",
+        "sources": [
+          "https://www.capecoral.gov/departments/parks_recreation/yacht_club_community_park.php"
+        ],
+        "nearest_local_water": {
+          "objectid": 1868,
+          "name": "ANCHORAGE CANAL",
+          "water_type": "SALT",
+          "nav_system": "SW-D",
+          "basin": "SW-Unspecified",
+          "distance_m": 101.0
+        },
+        "county_hydro_at_point": [],
+        "county_hydro_source": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/Hydrography/MapServer/0",
+        "land_use_receipt": "cook/captures/r28/places/parcel-use.json",
+        "parcel_sample_n": 26
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bimini",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.963065,
+          26.561391
+        ]
+      },
+      "properties": {
+        "id": "bimini",
+        "name": "Bimini Basin / Four Freedoms Park",
+        "position_basis": "Lee County Blueway highlight 37209, park shoreline",
+        "position_source": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/ParksAndRecreation/MapServer/11",
+        "land_use": "Urban saltwater basin with public park, beach and recreation frontage.",
+        "recognition": "Open basin and Four Freedoms Park give a distinct change of scale from residential fingers.",
+        "water_context": "Local Bimini Basin polygon 1926, SALT, SW-D.",
+        "limit": "The published 15-buoy mooring field is a project proposal. The atlas does not count those buoys as installed.",
+        "sources": [
+          "https://www.capecoral.gov/departments/parks_recreation/recreation_facilities/four_freedoms_park/index.php",
+          "https://www.capecoral.gov/departments/public_works/capital_improvements/projects/bimini_basin_mooring_field_project.php"
+        ],
+        "nearest_local_water": {
+          "objectid": 1926,
+          "name": "BIMINI BASIN",
+          "water_type": "SALT",
+          "nav_system": "SW-D",
+          "basin": "SW-Unspecified",
+          "distance_m": 3.0
+        },
+        "county_hydro_at_point": [],
+        "county_hydro_source": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/Hydrography/MapServer/0",
+        "land_use_receipt": "cook/captures/r28/places/parcel-use.json",
+        "parcel_sample_n": 145
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "palaco-grande",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.934188,
+          26.585286
+        ]
+      },
+      "properties": {
+        "id": "palaco-grande",
+        "name": "Palaco Grande Canal",
+        "position_basis": "Interior midpoint of the vertical section through the middle longitude of local water polygon 2382",
+        "position_source": "gis/godseye_cape_coral_canals.geojson",
+        "land_use": "Residential canal with waterfront lots in the eastern Gold Coast district.",
+        "recognition": "Long straight saltwater reach lined by house lots, distinct from either resort marina.",
+        "water_context": "Local Palaco Grande Canal polygon 2382, SALT, SW-E.",
+        "limit": "The named canal is north of Cape Coral Parkway. It cannot establish a south-of-parkway loop.",
+        "sources": [
+          "https://palacogrande.org/",
+          "https://www.goldcoastestates.org/index.html"
+        ],
+        "nearest_local_water": {
+          "objectid": 2382,
+          "name": "PALACO GRANDE CANAL",
+          "water_type": "SALT",
+          "nav_system": "SW-E",
+          "basin": "SW-Unspecified",
+          "distance_m": 0
+        },
+        "county_hydro_at_point": [
+          {
+            "OBJECTID": 15841,
+            "Name": "Palaco Grande Canal",
+            "WATERTYPE": "TIDAL",
+            "TYPE": "WATER"
+          }
+        ],
+        "county_hydro_source": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/Hydrography/MapServer/0",
+        "land_use_receipt": "cook/captures/r28/places/parcel-use.json",
+        "parcel_sample_n": 101
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gold-coast",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.923124,
+          26.606811
+        ]
+      },
+      "properties": {
+        "id": "gold-coast",
+        "name": "Gold Coast Estates entrance",
+        "position_basis": "County road 48273, south-leg endpoint of SE 23rd Avenue at Everest Parkway",
+        "position_source": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/RoadCenterlines/MapServer/2",
+        "land_use": "Low-rise residential streets and waterfront homes south of Everest Parkway.",
+        "recognition": "Paired entrance carriageways at Everest give this residential reach an identifiable landward reference.",
+        "water_context": "Everest Canal is saltwater and connects to the river at Horton Park.",
+        "limit": "The association entrance identifies Gold Coast Estates. The broader Gold Coast label includes additional neighborhoods. The point lies on land.",
+        "sources": [
+          "https://goldcoastestates.org/Documents/GCEA%20Bylaws%2001_2021.pdf",
+          "https://www.capecoral.gov/departments/parks_recreation/eco_tourism_recreation/kayaking.php"
+        ],
+        "nearest_local_water": {
+          "objectid": 2114,
+          "name": "EVEREST CANAL",
+          "water_type": "SALT",
+          "nav_system": "SW-E",
+          "basin": "SW-Unspecified",
+          "distance_m": 58.2
+        },
+        "county_hydro_at_point": [],
+        "county_hydro_source": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/Hydrography/MapServer/0",
+        "land_use_receipt": "cook/captures/r28/places/parcel-use.json",
+        "parcel_sample_n": 70
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "four-mile-cove",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.916143,
+          26.613916
+        ]
+      },
+      "properties": {
+        "id": "four-mile-cove",
+        "name": "Four Mile Cove Ecological Preserve / waterfront",
+        "position_basis": "Lee County Blueway mid-river highlight 37243 in county Fourmile Cove tidal polygon. Associated preserve facility is city park 32",
+        "position_source": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/ParksAndRecreation/MapServer/11",
+        "land_use": "Brackish wetland preserve with a public trail and boardwalk.",
+        "recognition": "Boardwalk, observation piers and a mangrove creek margin north of Veterans Parkway.",
+        "water_context": "Eastern estuarine shore of the Caloosahatchee.",
+        "limit": "The shoreline approach and boardwalk are separate features. Paddling access supplies no evidence of powered-course width or access.",
+        "sources": [
+          "https://www.capecoral.gov/departments/parks_recreation/parks_facilities/four_mile_cove_eco_preserve.php",
+          "https://www.capecoral.gov/departments/parks_recreation/eco_tourism_recreation/kayaking.php"
+        ],
+        "nearest_local_water": {
+          "objectid": 2114,
+          "name": "EVEREST CANAL",
+          "water_type": "SALT",
+          "nav_system": "SW-E",
+          "basin": "SW-Unspecified",
+          "distance_m": 684.6
+        },
+        "county_hydro_at_point": [
+          {
+            "OBJECTID": 15724,
+            "Name": "Fourmile Cove",
+            "WATERTYPE": "TIDAL",
+            "TYPE": "WATER"
+          }
+        ],
+        "county_hydro_source": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/Hydrography/MapServer/0",
+        "land_use_receipt": "cook/captures/r28/places/parcel-use.json",
+        "parcel_sample_n": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "riverfront",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.912503,
+          26.60834
+        ]
+      },
+      "properties": {
+        "id": "riverfront",
+        "name": "Caloosahatchee riverfront / Horton Park",
+        "position_basis": "Lee County Blueway highlight 37221, Horton Park river vicinity",
+        "position_source": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/ParksAndRecreation/MapServer/11",
+        "land_use": "River-edge launch and picnic park at the Everest Canal outlet.",
+        "recognition": "Water opens from canal banks to a broad estuary near the Midpoint crossing.",
+        "water_context": "City identifies the saltwater Everest\u2013Caloosahatchee connection south of the Midpoint Bridge.",
+        "limit": "River extent and usable widths extend beyond the local city canal polygons.",
+        "sources": [
+          "https://www.capecoral.gov/departments/parks_recreation/parks_facilities/horton_park.php",
+          "https://www.capecoral.gov/departments/parks_recreation/eco_tourism_recreation/kayaking.php"
+        ],
+        "nearest_local_water": {
+          "objectid": 2114,
+          "name": "EVEREST CANAL",
+          "water_type": "SALT",
+          "nav_system": "SW-E",
+          "basin": "SW-Unspecified",
+          "distance_m": 58.3
+        },
+        "county_hydro_at_point": [],
+        "county_hydro_source": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/Hydrography/MapServer/0",
+        "land_use_receipt": "cook/captures/r28/places/parcel-use.json",
+        "parcel_sample_n": 7
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gator-inland",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.956697,
+          26.725633
+        ]
+      },
+      "properties": {
+        "id": "gator-inland",
+        "name": "Gator Slough / Weir 19 upstream",
+        "position_basis": "USGS 02293263 monitoring location, WGS84",
+        "position_source": "https://waterdata.usgs.gov/monitoring-location/USGS-02293263/",
+        "land_use": "Inland managed drainage canal in the northern Cape grid.",
+        "recognition": "Weir 19 approach and the Andalusia Boulevard crossing orient the freshwater reach.",
+        "water_context": "Local freshwater branch of the Gator Slough chain.",
+        "limit": "The gauge is upstream. Its coordinate is neither the weir crest nor a ramp takeoff.",
+        "sources": [
+          "https://waterdata.usgs.gov/monitoring-location/USGS-02293263/",
+          "https://www.capecoral.gov/Documents/Document%20Hub/Document%20Center/PW%20Environmental%20Resources/WY_2007.pdf"
+        ],
+        "nearest_local_water": {
+          "objectid": 2756,
+          "name": "GATOR SLOUGH CANAL",
+          "water_type": "FRESH",
+          "nav_system": "FW-Unspecified",
+          "basin": "FW-2",
+          "distance_m": 0
+        },
+        "county_hydro_at_point": [
+          {
+            "OBJECTID": 15003,
+            "Name": "Gator Slough Canal",
+            "WATERTYPE": "FRESH",
+            "TYPE": "WATER"
+          }
+        ],
+        "county_hydro_source": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/Hydrography/MapServer/0",
+        "land_use_receipt": "cook/captures/r28/places/parcel-use.json",
+        "parcel_sample_n": 71
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gator-transition",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.039292,
+          26.694056
+        ]
+      },
+      "properties": {
+        "id": "gator-transition",
+        "name": "Gator Slough / Burnt Store Road",
+        "position_basis": "FDOT bridge point 1929, structure 120025 L",
+        "position_source": "https://services1.arcgis.com/O1JpcwDW8sjYuddV/arcgis/rest/services/BMS_Bridges/FeatureServer/0",
+        "land_use": "Divided arterial over a water-control corridor at the fresh-to-tidal transition.",
+        "recognition": "Parallel road spans beside the documented Weir 11 station. Freshwater and salt-classed polygons terminate on opposite sides.",
+        "water_context": "Local 2683 FRESH, FW-6 to 2682 SALT, SW-A. Mixed salinity west of the road varies with freshwater inflow.",
+        "limit": "The bridge point represents a structure. The hydraulic barrier has its own location. Span inventory alone cannot establish water clearance or an unobstructed jump.",
+        "sources": [
+          "https://www.swflroads.com/project-files/127/%23436928-1_BHR_Final-03-6-2023.pdf",
+          "https://www.capecoral.gov/Documents/Document%20Hub/Document%20Center/PW%20Environmental%20Resources/WY_2011.pdf",
+          "https://www.capecoral.gov/Documents/Departments/Development%20Services/City%20Planning%20Division/Northwest%20Cape%20Seven%20Islands/Technical%20Reports/7%20Islands%20Vision%20Plan-WEB.pdf"
+        ],
+        "nearest_local_water": {
+          "objectid": 2682,
+          "name": "GATOR SLOUGH CANAL",
+          "water_type": "SALT",
+          "nav_system": "SW-A",
+          "basin": "SW-Unspecified",
+          "distance_m": 21.5
+        },
+        "county_hydro_at_point": [],
+        "county_hydro_source": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/Hydrography/MapServer/0",
+        "land_use_receipt": "cook/captures/r28/places/parcel-use.json",
+        "parcel_sample_n": 44
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gator-spreader",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.055586,
+          26.688017
+        ]
+      },
+      "properties": {
+        "id": "gator-spreader",
+        "name": "Gator Slough / North Spreader junction",
+        "position_basis": "FDOT bridge point 2292, structure 125738 R, at Old Burnt Store Road",
+        "position_source": "https://services1.arcgis.com/O1JpcwDW8sjYuddV/arcgis/rest/services/BMS_Bridges/FeatureServer/0",
+        "land_use": "Western saltwater canal edge near the tidal spreader and wetland margin.",
+        "recognition": "Paired Old Burnt Store Road spans and a turn toward the long North Spreader reach.",
+        "water_context": "City monitoring records the North Spreader junction with Gator Slough and Wray Canal here. The spreader continues south to a documented pass opening.",
+        "limit": "This marker is on the road crossing. A hydraulic connection across the western wetland does not establish a navigable passage.",
+        "sources": [
+          "https://www.capecoral.gov/Documents/Document%20Hub/Document%20Center/PW%20Environmental%20Resources/WY_2007.pdf",
+          "https://www.capecoral.gov/Documents/Departments/Development%20Services/City%20Planning%20Division/Northwest%20Cape%20Seven%20Islands/Technical%20Reports/7%20Islands%20Vision%20Plan-WEB.pdf"
+        ],
+        "nearest_local_water": {
+          "objectid": 2682,
+          "name": "GATOR SLOUGH CANAL",
+          "water_type": "SALT",
+          "nav_system": "SW-A",
+          "basin": "SW-Unspecified",
+          "distance_m": 10.4
+        },
+        "county_hydro_at_point": [
+          {
+            "OBJECTID": 14950,
+            "Name": "Gator Slough Canal",
+            "WATERTYPE": "TIDAL",
+            "TYPE": "WATER"
+          }
+        ],
+        "county_hydro_source": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/Hydrography/MapServer/0",
+        "land_use_receipt": "cook/captures/r28/places/parcel-use.json",
+        "parcel_sample_n": 54
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "matlacha-pass",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.067861,
+          26.632556
+        ]
+      },
+      "properties": {
+        "id": "matlacha-pass",
+        "name": "Matlacha Pass / Pine Island Road",
+        "position_basis": "FDOT bridge point 2161, structure 124134",
+        "position_source": "https://services1.arcgis.com/O1JpcwDW8sjYuddV/arcgis/rest/services/BMS_Bridges/FeatureServer/0",
+        "land_use": "Tidal pass and aquatic preserve with a developed island road crossing.",
+        "recognition": "Pine Island Road spans the named pass beyond the spreader canal landscape.",
+        "water_context": "Tidal estuary between the Cape mainland and Pine Island.",
+        "limit": "Regional recognition reference. Any finish here needs separately verified continuous water from the North Spreader south opening. The pass is distinct from the open Gulf.",
+        "sources": [
+          "https://floridadep.gov/rcp/coastal-access-guide/content/lee-county",
+          "https://www.capecoral.gov/Documents/Departments/Development%20Services/City%20Planning%20Division/Northwest%20Cape%20Seven%20Islands/Technical%20Reports/7%20Islands%20Vision%20Plan-WEB.pdf"
+        ],
+        "nearest_local_water": {
+          "objectid": 2747,
+          "name": "NORTH SPREADER WATERWAY",
+          "water_type": "SALT",
+          "nav_system": "SW-A",
+          "basin": "SW-Unspecified",
+          "distance_m": 1397.6
+        },
+        "county_hydro_at_point": [
+          {
+            "OBJECTID": 16998,
+            "Name": "Matlacha Pass",
+            "WATERTYPE": "TIDAL",
+            "TYPE": "WATER"
+          }
+        ],
+        "county_hydro_source": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/Hydrography/MapServer/0",
+        "land_use_receipt": "cook/captures/r28/places/parcel-use.json",
+        "parcel_sample_n": 33
+      }
+    }
+  ]
+}

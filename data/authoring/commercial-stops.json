@@ -1,0 +1,209 @@
+{
+  "collected": "2026-11-17",
+  "parcelLayer": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/ParcelAddress/MapServer/0",
+  "buildingLayer": "https://gismapserver.leegov.com/gisserver910/rest/services/DataExplorer/LandRecords/MapServer/8",
+  "parcelFields": [
+    "LANDUSECOD",
+    "LANDUSEDES",
+    "SITEADDR"
+  ],
+  "buildingFields": [
+    "BasemapClass"
+  ],
+  "method": "Match the operator's public business address to the county site address and existing use. Project the county parcel and building exteriors into the same metre frame as the city water. Building heights, facade treatments, vegetation, signs and race placements are authored for play. The two operators are evidence of use only.",
+  "stops": [
+    {
+      "id": "mast",
+      "objectId": 2296,
+      "part": 0,
+      "kind": "carwash",
+      "name": "Mast Wash Sprint",
+      "origin": [
+        -81.971,
+        26.599933
+      ],
+      "aim": [
+        -81.973517,
+        26.599933
+      ],
+      "length": 242,
+      "address": "2807 SANTA BARBARA BLVD",
+      "code": 2610,
+      "operator": "https://tommys-express.com/locations/fl216/",
+      "useEvidence": "The operator lists paid vehicle wash treatments at this Cape Coral address. This verifies the site's function independently of the combined lube/wash class. Service hours are outside the survey.",
+      "capture": {
+        "s": 239,
+        "eyeOffset": [
+          -11,
+          2.15,
+          -1.95
+        ],
+        "lookAt": [
+          8,
+          1.5,
+          -277
+        ],
+        "fov": 38
+      },
+      "objects": [
+        {
+          "kind": "buoy",
+          "s": 29,
+          "offset": 2,
+          "side": "left"
+        },
+        {
+          "kind": "cafecito",
+          "s": 44,
+          "offset": 0,
+          "formation": "corner-exit"
+        },
+        {
+          "kind": "ramp",
+          "s": 86,
+          "offset": -1.2,
+          "width": 6.8,
+          "length": 9,
+          "height": 1.55,
+          "landingStart": 104,
+          "landingEnd": 155,
+          "landingWidth": 12
+        },
+        {
+          "kind": "buoy",
+          "s": 165,
+          "offset": -3,
+          "side": "right"
+        },
+        {
+          "kind": "citrus",
+          "s": 184,
+          "offset": 1.5,
+          "formation": "corner-exit"
+        },
+        {
+          "kind": "buoy",
+          "s": 207,
+          "offset": 2.7,
+          "side": "left"
+        }
+      ],
+      "contextSurvey": {
+        "layer": "https://gismapserver.leegov.com/gisserver910/rest/services/DataExplorer/LandRecords/MapServer/8",
+        "envelopeWgs84": [
+          -81.97612029089217,
+          26.597902263838254,
+          -81.96989562353306,
+          26.601963736161746
+        ],
+        "buildingFields": [
+          "BasemapClass"
+        ],
+        "precisionDegrees": 7
+      },
+      "siteMeasurements": "commercial-mast-site.json"
+    },
+    {
+      "id": "highlander",
+      "objectId": 2178,
+      "part": 0,
+      "kind": "storage",
+      "name": "Highlander Storage Slalom",
+      "origin": [
+        -81.992541,
+        26.61083
+      ],
+      "aim": [
+        -81.992554,
+        26.60849
+      ],
+      "length": 249,
+      "address": "2314 SKYLINE BLVD",
+      "code": 4800,
+      "operator": "https://www.cubesmart.com/florida-self-storage/cape-coral-self-storage/4546.html",
+      "useEvidence": "The operator lists ground-floor and outdoor drive-up storage units at this Cape Coral address.",
+      "capture": {
+        "s": 72,
+        "eyeOffset": [
+          9,
+          2.3,
+          -2
+        ],
+        "lookAt": [
+          -96,
+          1.5,
+          -139
+        ],
+        "fov": 17
+      },
+      "objects": [
+        {
+          "kind": "buoy",
+          "s": 23,
+          "offset": -2.8,
+          "side": "right"
+        },
+        {
+          "kind": "cafecito",
+          "s": 41,
+          "offset": 0,
+          "formation": "corner-exit"
+        },
+        {
+          "kind": "buoy",
+          "s": 63,
+          "offset": 2.6,
+          "side": "left"
+        },
+        {
+          "kind": "ramp",
+          "s": 94,
+          "offset": 1.4,
+          "width": 7,
+          "length": 9,
+          "height": 1.65,
+          "landingStart": 112,
+          "landingEnd": 163,
+          "landingWidth": 12
+        },
+        {
+          "kind": "buoy",
+          "s": 172,
+          "offset": -2.8,
+          "side": "right"
+        },
+        {
+          "kind": "citrus",
+          "s": 185,
+          "offset": 1.2,
+          "formation": "corner-exit"
+        },
+        {
+          "kind": "buoy",
+          "s": 213,
+          "offset": 3,
+          "side": "left"
+        }
+      ],
+      "contextSurvey": {
+        "layer": "https://gismapserver.leegov.com/gisserver910/rest/services/DataExplorer/LandRecords/MapServer/8",
+        "envelopeWgs84": [
+          -81.99482570961858,
+          26.60621692150388,
+          -81.99027634675407,
+          26.611832931419187
+        ],
+        "buildingFields": [
+          "BasemapClass"
+        ],
+        "precisionDegrees": 7
+      },
+      "siteMeasurements": "commercial-highlander-site.json",
+      "adjoiningWater": {
+        "objectId": 2037,
+        "part": 1,
+        "name": "Cormorant Canal"
+      }
+    }
+  ]
+}

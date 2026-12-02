@@ -1,0 +1,98 @@
+{
+  "DataExplorer/LandRecords/MapServer": {
+    "layers": [
+      [
+        0,
+        "Township Range"
+      ],
+      [
+        1,
+        "Sections"
+      ],
+      [
+        2,
+        "Easements"
+      ],
+      [
+        3,
+        "Subdivisions and Condominiums"
+      ],
+      [
+        4,
+        "Mobile Home Parks"
+      ],
+      [
+        5,
+        "Mobile Home Lots"
+      ],
+      [
+        6,
+        "Parcel Lots"
+      ],
+      [
+        7,
+        "Parcel Dimensions"
+      ],
+      [
+        8,
+        "Building Footprints"
+      ]
+    ],
+    "receipt": {
+      "url": "https://gismapserver.leegov.com/gisserver910/rest/services/DataExplorer/LandRecords/MapServer?f=json",
+      "sha256": "afadc50f3f5821f151574a896f5cf0deba8343038bbdde998d0f770c583b477b"
+    }
+  },
+  "Layers/Marine/MapServer": {
+    "layers": [
+      [
+        15,
+        "Artificial Reef"
+      ],
+      [
+        12,
+        "Boat Traffic Sheds"
+      ],
+      [
+        13,
+        "Boats"
+      ],
+      [
+        11,
+        "Channels"
+      ],
+      [
+        10,
+        "Depths"
+      ],
+      [
+        9,
+        "Derelicts"
+      ],
+      [
+        17,
+        "Historical Benthic Habitat"
+      ],
+      [
+        8,
+        "Landward Limit of Construction"
+      ],
+      [
+        3,
+        "Moorings"
+      ],
+      [
+        1,
+        "Reef Zones"
+      ],
+      [
+        0,
+        "Safety Fairway"
+      ]
+    ],
+    "receipt": {
+      "url": "https://gismapserver.leegov.com/gisserver910/rest/services/Layers/Marine/MapServer?f=json",
+      "sha256": "8f6acec882eeef7903c848c9f80fef907e6b5120dbcb12fa85b6629fc80b504c"
+    }
+  }
+}

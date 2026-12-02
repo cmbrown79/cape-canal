@@ -1,0 +1,163 @@
+{
+  "geometrySHA256": "99dd5ceedf1f317c75cb4da2de8f38dcdf29cfb076bbbffcbfe5652af30a24b1",
+  "sourceFiles": {
+    "gis/godseye_cape_coral_canals.geojson": "edab2792eab0d5f608d6ad8bc62a34a875defaf23f0bfc8d9d2a0b426857c210",
+    "cook/captures/r28/loops/lee-hydro.geojson": "82f67ca8eb11de25cba21030a63346d45ad9da978ccc69d54c25aa30bc71af9c",
+    "data/atlas/road-centerlines.geojson.gz": "e70113d1fe16ff917ef84d692132173da48371f6a678cee0168748f2e9acf8ae",
+    "cook/captures/r28/loops/savona-footprints.geojson": "2f5b0b3d919f468806aa3435d6f207be33d3a6ae4d9647301000f2f67355deaf",
+    "cook/captures/r28/loops/savona-aerial.jpg": "80542d75bc4176cf6811ca6e6d8141d66b3581e2c1f9b5e8a59423a4091e45b9",
+    "cook/captures/r28/loops/savona-ground.json": "2d5dbfd5023edab724cfe2c7cb92e0ff5333317f89972470f0d1b49efd82f93e"
+  },
+  "lengthM": 7344.035,
+  "mixM": {
+    "city": 4601.131,
+    "countyOnly": 2742.904
+  },
+  "closed": true,
+  "ids": {
+    "city:2382": "PALACO GRANDE CANAL",
+    "lee:15841": "Palaco Grande Canal",
+    "lee:16887": "Caloosahatchee River",
+    "city:2415": "PLATO CANAL",
+    "lee:14885": "Plato Canal"
+  },
+  "spans": [
+    [
+      0.0,
+      604.813,
+      [
+        "city:2382",
+        "lee:15841"
+      ]
+    ],
+    [
+      604.813,
+      608.538,
+      [
+        "lee:15841"
+      ]
+    ],
+    [
+      608.538,
+      1831.169,
+      [
+        "lee:16887"
+      ]
+    ],
+    [
+      1831.169,
+      1835.15,
+      [
+        "city:2415",
+        "lee:16887"
+      ]
+    ],
+    [
+      1835.15,
+      1835.155,
+      [
+        "city:2415"
+      ]
+    ],
+    [
+      1835.155,
+      3705.707,
+      [
+        "city:2415",
+        "lee:14885"
+      ]
+    ],
+    [
+      3705.707,
+      3705.712,
+      [
+        "city:2415"
+      ]
+    ],
+    [
+      3705.712,
+      3712.947,
+      [
+        "city:2415",
+        "lee:16887"
+      ]
+    ],
+    [
+      3712.947,
+      5224.941,
+      [
+        "lee:16887"
+      ]
+    ],
+    [
+      5224.941,
+      5229.496,
+      [
+        "lee:15841"
+      ]
+    ],
+    [
+      5229.496,
+      7344.035,
+      [
+        "city:2382",
+        "lee:15841"
+      ]
+    ]
+  ],
+  "exactDryIntervals": [],
+  "hullM": [
+    3.2,
+    1.44
+  ],
+  "exactSamplesPerPoint": 7346,
+  "exactHullDryByPoint": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "sampledUnionBankM": {
+    "cellM": 0.5,
+    "centreMin": 11.0,
+    "median": 18.5,
+    "cornerMin": 10.5
+  },
+  "roadEnvelopeParts": 132,
+  "roadIntersections": [],
+  "roadConnectors": 0,
+  "gates": 51,
+  "width": {
+    "wet_samples": 612,
+    "p10_m": 63.0,
+    "median_m": 111.0,
+    "cap_m": 240
+  },
+  "turns": [
+    [
+      740.0,
+      58
+    ],
+    [
+      1720.0,
+      33
+    ],
+    [
+      2770.0,
+      108
+    ],
+    [
+      6590.0,
+      107
+    ]
+  ],
+  "turnsPerKm": 0.54,
+  "medianBetweenTurnsM": 1272.0,
+  "longestBetweenTurnsM": 3820.0,
+  "longestAfterStationM": 2770.0,
+  "gridWGS84": [
+    -81.93340565,
+    26.585173
+  ]
+}

@@ -1,0 +1,687 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Garden Boulevard",
+        "className": "covered road, portal clearance unverified",
+        "fromM": 276,
+        "toM": 299,
+        "stationM": 287.5,
+        "pointRepresents": "road envelope midpoint",
+        "roads": [
+          {
+            "oid": 76517576,
+            "stationM": 281.39,
+            "wgs84": [
+              -81.9274636,
+              26.7391859
+            ]
+          },
+          {
+            "oid": 76511239,
+            "stationM": 293.66,
+            "wgs84": [
+              -81.9275724,
+              26.7391338
+            ]
+          }
+        ],
+        "bridgeInventory": [],
+        "disposition": "conditional covered-road connector",
+        "ramp": {
+          "takeoffM": 268,
+          "landingM": 307,
+          "takeoff": [
+            -81.9273448,
+            26.7392428
+          ],
+          "landing": [
+            -81.927691,
+            26.7390777
+          ],
+          "baselineSeparationM": 39,
+          "basis": "Illustrative water anchors 8 m outside the complete obstacle envelope; flight and headroom untested."
+        },
+        "evidence": "cook/captures/r28/gator/sources/aerial-garden.jpg",
+        "surveyLineOIDs": [
+          1918895
+        ],
+        "nearbyWaterFootprints": [
+          {
+            "layer": "city",
+            "oid": 5612,
+            "part": 0
+          }
+        ],
+        "navigationType": "road"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.9275177,
+          26.73916
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "East Gator Circle",
+        "className": "covered road, portal clearance unverified",
+        "fromM": 1187,
+        "toM": 1210,
+        "stationM": 1198.5,
+        "pointRepresents": "road envelope midpoint",
+        "roads": [
+          {
+            "oid": 76526260,
+            "stationM": 1193.15,
+            "wgs84": [
+              -81.9356071,
+              26.7354145
+            ]
+          },
+          {
+            "oid": 76462885,
+            "stationM": 1205.65,
+            "wgs84": [
+              -81.9357289,
+              26.7353866
+            ]
+          }
+        ],
+        "bridgeInventory": [],
+        "disposition": "conditional covered-road connector",
+        "ramp": {
+          "takeoffM": 1179,
+          "landingM": 1218,
+          "takeoff": [
+            -81.9354766,
+            26.7354631
+          ],
+          "landing": [
+            -81.9358419,
+            26.7353431
+          ],
+          "baselineSeparationM": 39,
+          "basis": "Illustrative water anchors 8 m outside the complete obstacle envelope; flight and headroom untested."
+        },
+        "evidence": "cook/captures/r28/gator/sources/aerial-east-gator.jpg",
+        "surveyLineOIDs": [
+          3928795
+        ],
+        "nearbyWaterFootprints": [
+          {
+            "layer": "city",
+            "oid": 5612,
+            "part": 0
+          },
+          {
+            "layer": "city",
+            "oid": 5612,
+            "part": 1
+          },
+          {
+            "layer": "county",
+            "oid": 14625,
+            "part": 0
+          }
+        ],
+        "navigationType": "road"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.9356593,
+          26.7354026
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "West Gator Circle",
+        "className": "covered road, portal clearance unverified",
+        "fromM": 2844,
+        "toM": 2867,
+        "stationM": 2855.5,
+        "pointRepresents": "road envelope midpoint",
+        "roads": [
+          {
+            "oid": 76476422,
+            "stationM": 2849.5,
+            "wgs84": [
+              -81.9504035,
+              26.7285816
+            ]
+          },
+          {
+            "oid": 76470101,
+            "stationM": 2861.65,
+            "wgs84": [
+              -81.9505135,
+              26.7285341
+            ]
+          }
+        ],
+        "bridgeInventory": [],
+        "disposition": "conditional covered-road connector",
+        "ramp": {
+          "takeoffM": 2836,
+          "landingM": 2875,
+          "takeoff": [
+            -81.9502812,
+            26.7286344
+          ],
+          "landing": [
+            -81.9506321,
+            26.7284779
+          ],
+          "baselineSeparationM": 39,
+          "basis": "Illustrative water anchors 8 m outside the complete obstacle envelope; flight and headroom untested."
+        },
+        "evidence": "cook/captures/r28/gator/sources/aerial-west-gator.jpg",
+        "surveyLineOIDs": [
+          9745105
+        ],
+        "nearbyWaterFootprints": [
+          {
+            "layer": "city",
+            "oid": 2756,
+            "part": 0
+          },
+          {
+            "layer": "city",
+            "oid": 2756,
+            "part": 1
+          },
+          {
+            "layer": "county",
+            "oid": 14625,
+            "part": 0
+          }
+        ],
+        "navigationType": "road"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.9504578,
+          26.7285581
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Andalusia Boulevard / Weir 19",
+        "className": "weir and fixed bridge",
+        "fromM": 3584,
+        "toM": 3609,
+        "stationM": 3585.0,
+        "pointRepresents": "control crest on route",
+        "roads": [
+          {
+            "oid": 76526691,
+            "stationM": 3603.82,
+            "wgs84": [
+              -81.9571479,
+              26.7254975
+            ]
+          }
+        ],
+        "bridgeInventory": [
+          {
+            "oid": 82188,
+            "structure": "125650",
+            "facility": "ANDALUSIA BLVD.",
+            "feature": "GATOR SLOUGH CANAL"
+          }
+        ],
+        "disposition": "required control bypass",
+        "ramp": {
+          "takeoffM": 3576,
+          "landingM": 3617,
+          "takeoff": [
+            -81.9568946,
+            26.7256033
+          ],
+          "landing": [
+            -81.9572688,
+            26.7254489
+          ],
+          "baselineSeparationM": 41,
+          "basis": "Illustrative water anchors 8 m outside the complete obstacle envelope; flight and headroom untested."
+        },
+        "evidence": "cook/captures/r28/gator/sources/aerial-andalusia.jpg",
+        "surveyLineOIDs": [
+          8848339
+        ],
+        "nearbyWaterFootprints": [
+          {
+            "layer": "city",
+            "oid": 2756,
+            "part": 0
+          },
+          {
+            "layer": "county",
+            "oid": 15002,
+            "part": 0
+          }
+        ],
+        "navigationType": "water-control weir"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.9569761,
+          26.725568
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gator Slough Weir 9",
+        "stationM": 7283.3,
+        "fromM": 7262.4,
+        "toM": 7320.4,
+        "className": "diagonal stepped weir without a road",
+        "disposition": "required control bypass",
+        "ramp": {
+          "takeoffM": 7254.4,
+          "landingM": 7328.4,
+          "takeoff": [
+            -81.9895894,
+            26.7103786
+          ],
+          "landing": [
+            -81.9902498,
+            26.7100733
+          ],
+          "baselineSeparationM": 73.9,
+          "basis": "Conservative whole-crest envelope in the direction of travel. A narrower funnel needs a separate lateral clearance and flight check."
+        },
+        "evidence": "Lee 2015, 2020 and 2026 orthophotos and CHNEP task 5d figure 1; crest vertices read on the 2020 frame",
+        "crestDigitizedPixels": [
+          [
+            184,
+            386
+          ],
+          [
+            201,
+            377
+          ],
+          [
+            212,
+            370
+          ],
+          [
+            227,
+            361
+          ],
+          [
+            242,
+            350
+          ],
+          [
+            253,
+            341
+          ],
+          [
+            268,
+            331
+          ],
+          [
+            279,
+            321
+          ],
+          [
+            292,
+            311
+          ],
+          [
+            302,
+            302
+          ],
+          [
+            311,
+            295
+          ]
+        ],
+        "surveyLineOIDs": [
+          29172246
+        ],
+        "nearbyWaterFootprints": [
+          {
+            "layer": "city",
+            "oid": 2756,
+            "part": 0
+          }
+        ],
+        "navigationType": "water-control weir"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.9898475,
+          26.7102593
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Chiquita Boulevard / Weir 4",
+        "className": "fixed bridge and labyrinth weir",
+        "fromM": 9146,
+        "toM": 9165,
+        "stationM": 9162.0,
+        "pointRepresents": "control crest on route",
+        "roads": [
+          {
+            "oid": 76468246,
+            "stationM": 9151.54,
+            "wgs84": [
+              -82.006529,
+              26.7025451
+            ]
+          }
+        ],
+        "bridgeInventory": [
+          {
+            "oid": 82213,
+            "structure": "125690",
+            "facility": "CHIQUITA BLVD.",
+            "feature": "GATOR SLOUGH"
+          }
+        ],
+        "disposition": "required control bypass",
+        "ramp": {
+          "takeoffM": 9138,
+          "landingM": 9173,
+          "takeoff": [
+            -82.0064079,
+            26.7026007
+          ],
+          "landing": [
+            -82.0067369,
+            26.7025169
+          ],
+          "baselineSeparationM": 35,
+          "basis": "Illustrative water anchors 8 m outside the complete obstacle envelope; flight and headroom untested."
+        },
+        "evidence": "cook/captures/r28/gator/sources/aerial-chiquita.jpg",
+        "surveyLineOIDs": [
+          2366080
+        ],
+        "nearbyWaterFootprints": [
+          {
+            "layer": "city",
+            "oid": 2685,
+            "part": 0
+          },
+          {
+            "layer": "county",
+            "oid": 14998,
+            "part": 0
+          },
+          {
+            "layer": "county",
+            "oid": 15002,
+            "part": 0
+          }
+        ],
+        "navigationType": "water-control weir"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.0066264,
+          26.7025164
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "El Dorado Boulevard",
+        "className": "fixed bridge, underpass clearance unverified",
+        "fromM": 11122,
+        "toM": 11143,
+        "stationM": 11132.5,
+        "pointRepresents": "road envelope midpoint",
+        "roads": [
+          {
+            "oid": 76472879,
+            "stationM": 11126.75,
+            "wgs84": [
+              -82.0229135,
+              26.6994026
+            ]
+          },
+          {
+            "oid": 76482900,
+            "stationM": 11138.75,
+            "wgs84": [
+              -82.023034,
+              26.6993981
+            ]
+          }
+        ],
+        "bridgeInventory": [
+          {
+            "oid": 82218,
+            "structure": "125716",
+            "facility": "EL DORADO BLVD.",
+            "feature": "GATOR SLOUGH"
+          }
+        ],
+        "disposition": "underpass study; no ramp proposed",
+        "ramp": null,
+        "evidence": "cook/captures/r28/gator/sources/aerial-el-dorado.jpg",
+        "surveyLineOIDs": [
+          20299194
+        ],
+        "nearbyWaterFootprints": [
+          {
+            "layer": "city",
+            "oid": 2419,
+            "part": 0
+          },
+          {
+            "layer": "city",
+            "oid": 2683,
+            "part": 0
+          },
+          {
+            "layer": "county",
+            "oid": 15000,
+            "part": 0
+          },
+          {
+            "layer": "county",
+            "oid": 15001,
+            "part": 0
+          }
+        ],
+        "navigationType": "road"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.0229712,
+          26.6994004
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Burnt Store Road / Weir 11",
+        "className": "weir upstream of two highway bridges",
+        "fromM": 12958,
+        "toM": 13009,
+        "stationM": 12959.0,
+        "pointRepresents": "control crest on route",
+        "roads": [
+          {
+            "oid": 76474071,
+            "stationM": 12976.61,
+            "wgs84": [
+              -82.0390459,
+              26.6944045
+            ]
+          },
+          {
+            "oid": 76466070,
+            "stationM": 13003.4,
+            "wgs84": [
+              -82.039315,
+              26.6944042
+            ]
+          }
+        ],
+        "bridgeInventory": [
+          {
+            "oid": 82107,
+            "structure": "124140",
+            "facility": "CR-765 NB",
+            "feature": "Gator Slough Canal"
+          },
+          {
+            "oid": 81870,
+            "structure": "120025",
+            "facility": "CR765-BURNT STORE",
+            "feature": "GATOR SLOUGH CANAL"
+          }
+        ],
+        "disposition": "required control bypass",
+        "ramp": {
+          "takeoffM": 12950,
+          "landingM": 13017,
+          "takeoff": [
+            -82.0387785,
+            26.6944065
+          ],
+          "landing": [
+            -82.0394516,
+            26.6944083
+          ],
+          "baselineSeparationM": 67,
+          "basis": "Illustrative water anchors 8 m outside the complete obstacle envelope; flight and headroom untested."
+        },
+        "evidence": "cook/captures/r28/gator/sources/aerial-burnt-store.jpg",
+        "surveyLineOIDs": [
+          13786232
+        ],
+        "nearbyWaterFootprints": [
+          {
+            "layer": "city",
+            "oid": 2683,
+            "part": 0
+          },
+          {
+            "layer": "county",
+            "oid": 14950,
+            "part": 0
+          },
+          {
+            "layer": "county",
+            "oid": 15000,
+            "part": 0
+          }
+        ],
+        "navigationType": "water-control weir"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.0388689,
+          26.6944058
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Old Burnt Store Road",
+        "className": "two fixed bridges, underpass clearance unverified",
+        "fromM": 14820,
+        "toM": 14845,
+        "stationM": 14832.5,
+        "pointRepresents": "road envelope midpoint",
+        "roads": [
+          {
+            "oid": 76487440,
+            "stationM": 14826.49,
+            "wgs84": [
+              -82.0555966,
+              26.6880195
+            ]
+          },
+          {
+            "oid": 76495217,
+            "stationM": 14838.38,
+            "wgs84": [
+              -82.0557159,
+              26.6880214
+            ]
+          }
+        ],
+        "bridgeInventory": [
+          {
+            "oid": 82232,
+            "structure": "125737",
+            "facility": "OLD BURNT ST RD SB",
+            "feature": "GATOR SLOUGH"
+          },
+          {
+            "oid": 82233,
+            "structure": "125738",
+            "facility": "OLD BURNT ST RD NB",
+            "feature": "GATOR SLOUGH"
+          }
+        ],
+        "disposition": "underpass study; no ramp proposed",
+        "ramp": null,
+        "evidence": "cook/captures/r28/gator/sources/aerial-old-burnt.jpg",
+        "surveyLineOIDs": [
+          12215277
+        ],
+        "nearbyWaterFootprints": [
+          {
+            "layer": "city",
+            "oid": 2682,
+            "part": 0
+          },
+          {
+            "layer": "city",
+            "oid": 2747,
+            "part": 0
+          },
+          {
+            "layer": "county",
+            "oid": 14950,
+            "part": 0
+          },
+          {
+            "layer": "county",
+            "oid": 14951,
+            "part": 0
+          }
+        ],
+        "navigationType": "road"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.0556568,
+          26.6880219
+        ]
+      }
+    }
+  ]
+}

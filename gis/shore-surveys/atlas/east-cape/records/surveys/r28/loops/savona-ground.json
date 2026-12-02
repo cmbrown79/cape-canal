@@ -1,0 +1,738 @@
+{
+  "source": "https://gisimageserver.leegov.com/imageserver/rest/services/LiDAR/DEM2018_1M_feet/ImageServer/getSamples",
+  "query": {
+    "geometry": "{\"points\":[[-81.94173153,26.58077953],[-81.94172913,26.58079746],[-81.94172674,26.58081538],[-81.94172435,26.5808333],[-81.94172076,26.58086018],[-81.94171717,26.58088707],[-81.94171359,26.58091395],[-81.94171,26.58094083],[-81.94170641,26.58096772],[-81.94170282,26.5809946],[-81.94169924,26.58102149],[-81.94169565,26.58104837],[-81.94169206,26.58107525],[-81.94168847,26.58110214],[-81.94168489,26.58112902],[-81.9416813,26.5811559],[-81.94167771,26.58118279],[-81.94167412,26.58120967],[-81.94167054,26.58123656],[-81.94166695,26.58126344],[-81.94166336,26.58129032],[-81.94165977,26.58131721],[-81.94165619,26.58134409],[-81.9416526,26.58137097],[-81.94164901,26.58139786],[-81.94164542,26.58142474],[-81.94164184,26.58145163],[-81.94163825,26.58147851],[-81.94163466,26.58150539],[-81.94163107,26.58153228],[-81.94162749,26.58155916],[-81.9416239,26.58158604],[-81.94162031,26.58161293],[-81.94161672,26.58163981],[-81.94161314,26.5816667],[-81.94160955,26.58169358],[-81.94160596,26.58172046],[-81.94160237,26.58174735],[-81.94159879,26.58177423],[-81.9415952,26.58180111],[-81.94159161,26.581828],[-81.94159062,26.58183542],[-81.94158823,26.58185334],[-81.94158584,26.58187126],[-81.94158344,26.58188919]],\"spatialReference\":{\"wkid\":4326}}",
+    "geometryType": "esriGeometryMultipoint",
+    "returnFirstValueOnly": "true",
+    "interpolation": "RSP_NearestNeighbor",
+    "f": "json"
+  },
+  "stationFromFirstBankM": [
+    -6,
+    -4,
+    -2,
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    39,
+    42,
+    45,
+    48,
+    51,
+    54,
+    57,
+    60,
+    63,
+    66,
+    69,
+    72,
+    75,
+    78,
+    81,
+    84,
+    87,
+    90,
+    93,
+    96,
+    99,
+    102,
+    105,
+    108,
+    111,
+    111.82821317194231,
+    113.82821317194231,
+    115.82821317194231,
+    117.82821317194231
+  ],
+  "samples": [
+    {
+      "location": {
+        "x": -81.94173153,
+        "y": 26.58077953,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 0,
+      "value": "-0.918635190",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94172913,
+        "y": 26.58079746,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 1,
+      "value": "-0.918635190",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94172674,
+        "y": 26.58081538,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 2,
+      "value": "-0.918635190",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94172435,
+        "y": 26.5808333,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 3,
+      "value": "0.360532612",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94172076,
+        "y": 26.58086018,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 4,
+      "value": "5.114723682",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94171717,
+        "y": 26.58088707,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 5,
+      "value": "6.924534321",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94171359,
+        "y": 26.58091395,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 6,
+      "value": "7.550950527",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94171,
+        "y": 26.58094083,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 7,
+      "value": "8.389998436",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94170641,
+        "y": 26.58096772,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 8,
+      "value": "8.518089294",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94170282,
+        "y": 26.5809946,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 9,
+      "value": "8.519472122",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94169924,
+        "y": 26.58102149,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 10,
+      "value": "8.635543823",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94169565,
+        "y": 26.58104837,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 11,
+      "value": "8.734957695",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94169206,
+        "y": 26.58107525,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 12,
+      "value": "8.818318367",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94168847,
+        "y": 26.58110214,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 13,
+      "value": "8.696624756",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94168489,
+        "y": 26.58112902,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 14,
+      "value": "8.108875275",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.9416813,
+        "y": 26.5811559,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 15,
+      "value": "8.112419128",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94167771,
+        "y": 26.58118279,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 16,
+      "value": "7.903889656",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94167412,
+        "y": 26.58120967,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 17,
+      "value": "6.660370350",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94167054,
+        "y": 26.58123656,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 18,
+      "value": "6.576655388",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94166695,
+        "y": 26.58126344,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 19,
+      "value": "6.834878922",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94166336,
+        "y": 26.58129032,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 20,
+      "value": "7.268726349",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94165977,
+        "y": 26.58131721,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 21,
+      "value": "8.127873421",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94165619,
+        "y": 26.58134409,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 22,
+      "value": "8.217978477",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.9416526,
+        "y": 26.58137097,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 23,
+      "value": "7.307033539",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94164901,
+        "y": 26.58139786,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 24,
+      "value": "7.116556644",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94164542,
+        "y": 26.58142474,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 25,
+      "value": "6.728802204",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94164184,
+        "y": 26.58145163,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 26,
+      "value": "6.880084515",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94163825,
+        "y": 26.58147851,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 27,
+      "value": "7.622170925",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94163466,
+        "y": 26.58150539,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 28,
+      "value": "8.055824280",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94163107,
+        "y": 26.58153228,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 29,
+      "value": "8.445344925",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94162749,
+        "y": 26.58155916,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 30,
+      "value": "8.285391808",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.9416239,
+        "y": 26.58158604,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 31,
+      "value": "7.871646881",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94162031,
+        "y": 26.58161293,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 32,
+      "value": "7.816499233",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94161672,
+        "y": 26.58163981,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 33,
+      "value": "7.747183323",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94161314,
+        "y": 26.5816667,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 34,
+      "value": "7.763683319",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94160955,
+        "y": 26.58169358,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 35,
+      "value": "7.964323521",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94160596,
+        "y": 26.58172046,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 36,
+      "value": "7.827488422",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94160237,
+        "y": 26.58174735,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 37,
+      "value": "7.344457626",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94159879,
+        "y": 26.58177423,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 38,
+      "value": "6.797492981",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.9415952,
+        "y": 26.58180111,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 39,
+      "value": "5.946687222",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94159161,
+        "y": 26.581828,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 40,
+      "value": "3.300777435",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94159062,
+        "y": 26.58183542,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 41,
+      "value": "0.090145469",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94158823,
+        "y": 26.58185334,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 42,
+      "value": "-0.918635190",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94158584,
+        "y": 26.58187126,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 43,
+      "value": "-0.918635190",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    },
+    {
+      "location": {
+        "x": -81.94158344,
+        "y": 26.58188919,
+        "spatialReference": {
+          "wkid": 4326,
+          "latestWkid": 4326
+        }
+      },
+      "locationId": 44,
+      "value": "-0.918635190",
+      "rasterId": 1,
+      "resolution": 3.28083333333333
+    }
+  ],
+  "wetReferenceFeet": -0.91863519,
+  "relativeGroundM": [
+    0.0,
+    0.0,
+    0.0,
+    0.38989112583185165,
+    1.8389714621285242,
+    2.390602848158496,
+    2.5815348896113797,
+    2.8372772037592076,
+    2.8763193753619505,
+    2.8767408621793242,
+    2.912119587401575,
+    2.942420996189992,
+    2.96782937983236,
+    2.930737093014986,
+    2.751590692913386,
+    2.7526708614681232,
+    2.6891109512827023,
+    2.3100855087630174,
+    2.2845691373126744,
+    2.3632758278892556,
+    2.495512788112776,
+    2.757381339395479,
+    2.784845415392431,
+    2.5071888429768863,
+    2.4491313692659387,
+    2.330943579578359,
+    2.3770545201930404,
+    2.603242910337821,
+    2.7354207172974343,
+    2.854146847345695,
+    2.8053930397764795,
+    2.6792833338074677,
+    2.662474297078994,
+    2.6413467654559306,
+    2.6463759742951485,
+    2.7075312301752605,
+    2.665823808585217,
+    2.518595727508255,
+    2.3518805702819408,
+    2.092554456286513,
+    1.2860795402590808,
+    0.30747695981711964,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "peakGroundAboveWetM": 2.96782937983236
+}

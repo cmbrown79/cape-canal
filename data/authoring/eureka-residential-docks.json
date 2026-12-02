@@ -1,0 +1,289 @@
+{
+  "courseId": 2113,
+  "geometrySha256": "ad92245e603f42426839302f2f4f858acb5b7812a72ba8835dc068616697fcc7",
+  "coordinates": "Eureka local metres. Station s = -world Z. Rectangles are centre-based. Length follows +s at zero yaw; positive yaw (radians) rotates length toward +x. Heights are metres above local game water.",
+  "provenance": {
+    "footprints": "gis/shore-surveys/eureka-footprints.geojson",
+    "parcels": "gis/shore-surveys/eureka-parcels.geojson",
+    "ortho": "gis/shore-surveys/eureka-aerial.png",
+    "method": "Zero-based GeoJSON feature indices. House and parcel IDs are local hashes of the projected exterior rings, not assessor identifiers. Each house and its dry boarding frontage lie in the same SINGLE FAMILY RESIDENTIAL, CANAL parcel. The 2025 ortho provides neighborhood and shoreline context. Fixtures, lift types, craft, dimensions and courier points are contemporary game placements. Individual lift installations are unverified."
+  },
+  "fixtures": [
+    {
+      "id": "eu-dock-b3e3bae0ab3e",
+      "houseId": "eu-house-b3e3bae0ab3e",
+      "parcelId": "eu-parcel-b3824c4ca06c",
+      "house": {
+        "x": -37.98,
+        "s": 12.57,
+        "footprintFeature": 29,
+        "parcelFeature": 164
+      },
+      "bankSide": -1,
+      "finish": "timber",
+      "boat": null,
+      "interactionPoint": {
+        "x": -15.077,
+        "s": 8.272
+      },
+      "approachZ": -8.272,
+      "solids": [
+        {
+          "id": "eu-dock-b3e3bae0ab3e-dock",
+          "kind": "dock",
+          "x": -17.748,
+          "s": 9.799,
+          "length": 4.8,
+          "width": 1.65,
+          "yaw": 0.002631
+        }
+      ]
+    },
+    {
+      "id": "eu-dock-2ff2e8f578b6",
+      "houseId": "eu-house-2ff2e8f578b6",
+      "parcelId": "eu-parcel-2122d2202bd6",
+      "house": {
+        "x": -39.97,
+        "s": 117.53,
+        "footprintFeature": 13,
+        "parcelFeature": 196
+      },
+      "bankSide": -1,
+      "finish": "timber",
+      "boat": "skiff",
+      "interactionPoint": {
+        "x": -14.566,
+        "s": 115.87
+      },
+      "approachZ": -115.87,
+      "solids": [
+        {
+          "id": "eu-dock-2ff2e8f578b6-dock",
+          "kind": "dock",
+          "x": -17.491,
+          "s": 121,
+          "length": 8.7,
+          "width": 2.15,
+          "yaw": -0.000055
+        },
+        {
+          "id": "eu-dock-2ff2e8f578b6-lift",
+          "kind": "lift",
+          "x": -15.001,
+          "s": 121.55,
+          "length": 6.2,
+          "width": 2.83,
+          "yaw": -0.000055
+        }
+      ]
+    },
+    {
+      "id": "eu-dock-bbc576c69740",
+      "houseId": "eu-house-bbc576c69740",
+      "parcelId": "eu-parcel-509f74c8eddf",
+      "house": {
+        "x": 36.38,
+        "s": 410.74,
+        "footprintFeature": 16,
+        "parcelFeature": 180
+      },
+      "bankSide": 1,
+      "finish": "composite",
+      "boat": "runabout",
+      "interactionPoint": {
+        "x": 14.612,
+        "s": 406.92
+      },
+      "approachZ": -406.92,
+      "solids": [
+        {
+          "id": "eu-dock-bbc576c69740-dock",
+          "kind": "dock",
+          "x": 17.537,
+          "s": 412.5,
+          "length": 9.6,
+          "width": 2.15,
+          "yaw": -0.000053
+        },
+        {
+          "id": "eu-dock-bbc576c69740-lift",
+          "kind": "lift",
+          "x": 14.932,
+          "s": 413.05,
+          "length": 6.6,
+          "width": 3.06,
+          "yaw": -0.000053
+        }
+      ]
+    },
+    {
+      "id": "eu-dock-a5dae45924fa",
+      "houseId": "eu-house-a5dae45924fa",
+      "parcelId": "eu-parcel-489eb7a6d968",
+      "house": {
+        "x": 37.2,
+        "s": 504.87,
+        "footprintFeature": 3,
+        "parcelFeature": 92
+      },
+      "bankSide": 1,
+      "finish": "timber",
+      "boat": null,
+      "interactionPoint": {
+        "x": 14.856,
+        "s": 505.98
+      },
+      "approachZ": -505.98,
+      "solids": [
+        {
+          "id": "eu-dock-a5dae45924fa-dock",
+          "kind": "dock",
+          "x": 17.656,
+          "s": 508,
+          "length": 5.8,
+          "width": 1.9,
+          "yaw": -0.000066
+        }
+      ]
+    },
+    {
+      "id": "eu-dock-b966d3a489db",
+      "houseId": "eu-house-b966d3a489db",
+      "parcelId": "eu-parcel-65cb48c43d1c",
+      "house": {
+        "x": 39.73,
+        "s": 706.75,
+        "footprintFeature": 10,
+        "parcelFeature": 124
+      },
+      "bankSide": 1,
+      "finish": "composite",
+      "boat": null,
+      "interactionPoint": {
+        "x": 14.895,
+        "s": 702.88
+      },
+      "approachZ": -702.88,
+      "solids": [
+        {
+          "id": "eu-dock-b966d3a489db-dock",
+          "kind": "dock",
+          "x": 17.67,
+          "s": 705.5,
+          "length": 7,
+          "width": 1.85,
+          "yaw": -0.000063
+        }
+      ]
+    },
+    {
+      "id": "eu-dock-6ec2adce78f2",
+      "houseId": "eu-house-6ec2adce78f2",
+      "parcelId": "eu-parcel-8f0383b7743c",
+      "house": {
+        "x": -38.72,
+        "s": 982.06,
+        "footprintFeature": 21,
+        "parcelFeature": 27
+      },
+      "bankSide": -1,
+      "finish": "timber",
+      "boat": "skiff",
+      "interactionPoint": {
+        "x": -14.533,
+        "s": 975.616
+      },
+      "approachZ": -975.616,
+      "solids": [
+        {
+          "id": "eu-dock-6ec2adce78f2-dock",
+          "kind": "dock",
+          "x": -17.402,
+          "s": 980.799,
+          "length": 8.8,
+          "width": 2.05,
+          "yaw": 0.001218
+        },
+        {
+          "id": "eu-dock-6ec2adce78f2-lift",
+          "kind": "lift",
+          "x": -14.962,
+          "s": 981.346,
+          "length": 6.2,
+          "width": 2.83,
+          "yaw": 0.001218
+        }
+      ]
+    },
+    {
+      "id": "eu-dock-62234f9d56d9",
+      "houseId": "eu-house-62234f9d56d9",
+      "parcelId": "eu-parcel-189f3c80cd4a",
+      "house": {
+        "x": 35.93,
+        "s": 1099.89,
+        "footprintFeature": 37,
+        "parcelFeature": 193
+      },
+      "bankSide": 1,
+      "finish": "composite",
+      "boat": "runabout",
+      "interactionPoint": {
+        "x": 14.918,
+        "s": 1092.675
+      },
+      "approachZ": -1092.675,
+      "solids": [
+        {
+          "id": "eu-dock-62234f9d56d9-dock",
+          "kind": "dock",
+          "x": 17.845,
+          "s": 1098.201,
+          "length": 9.5,
+          "width": 2.14,
+          "yaw": 0.001223
+        },
+        {
+          "id": "eu-dock-62234f9d56d9-lift",
+          "kind": "lift",
+          "x": 15.246,
+          "s": 1098.754,
+          "length": 6.6,
+          "width": 3.06,
+          "yaw": 0.001223
+        }
+      ]
+    },
+    {
+      "id": "eu-dock-c2a8e30cd5ea",
+      "houseId": "eu-house-c2a8e30cd5ea",
+      "parcelId": "eu-parcel-d45f85da0216",
+      "house": {
+        "x": 39.41,
+        "s": 1252.42,
+        "footprintFeature": 20,
+        "parcelFeature": 119
+      },
+      "bankSide": 1,
+      "finish": "timber",
+      "boat": null,
+      "interactionPoint": {
+        "x": 15.504,
+        "s": 1252.984
+      },
+      "approachZ": -1252.984,
+      "solids": [
+        {
+          "id": "eu-dock-c2a8e30cd5ea-dock",
+          "kind": "dock",
+          "x": 18.232,
+          "s": 1255.001,
+          "length": 5.8,
+          "width": 1.75,
+          "yaw": 0.001224
+        }
+      ]
+    }
+  ]
+}

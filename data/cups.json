@@ -1,0 +1,83 @@
+[
+  {
+    "id": "seawall",
+    "name": "Seawall Cup",
+    "races": [
+      {
+        "course": "eureka",
+        "light": "day"
+      },
+      {
+        "course": "shamrock-chain",
+        "light": "sunset"
+      },
+      {
+        "course": "eureka-loop",
+        "light": "day"
+      },
+      {
+        "course": "weir-run",
+        "light": "day"
+      },
+      {
+        "course": "kings-approach",
+        "label": "Mound Key Approach",
+        "light": "sunset"
+      }
+    ]
+  },
+  {
+    "id": "spreader",
+    "name": "Spreader Cup",
+    "races": [
+      {
+        "course": "tarpon-approach",
+        "light": "dawn"
+      },
+      {
+        "course": "north-spreader",
+        "light": "day"
+      },
+      {
+        "course": "harbour",
+        "light": "day"
+      },
+      {
+        "course": "bikini",
+        "light": "sunset"
+      },
+      {
+        "course": "kings-tide",
+        "label": "The King's Tide",
+        "light": "dawn"
+      }
+    ]
+  },
+  {
+    "id": "gulf",
+    "name": "Gulf Cup",
+    "races": [
+      {
+        "course": "four-mile-edge",
+        "light": "day"
+      },
+      {
+        "course": "bimini-block",
+        "light": "sunset"
+      },
+      {
+        "course": "gator-endurance",
+        "light": "day"
+      },
+      {
+        "course": "east-cape-reaches",
+        "light": "sunset"
+      },
+      {
+        "course": "kings-watercourt",
+        "label": "Mound Key Watercourts",
+        "light": "night"
+      }
+    ]
+  }
+]

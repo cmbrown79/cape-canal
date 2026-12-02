@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Character sheets · Cape Canal</title><style>
+*{box-sizing:border-box}body{margin:0;font:16px Arial,sans-serif;background:#d4dfdb;color:#152e2e}header,footer{display:flex;align-items:center;padding:0 3vw}
+header{height:12vh;min-height:64px;border-bottom:1px solid #859d98;gap:20px;background:#eef1e9}
+h1{margin:0;font-size:clamp(23px,3.1vw,50px);line-height:1;letter-spacing:-.055em}#strike{margin:4px 0 0;color:#3b5755;font-size:13px}select{margin-left:auto;max-width:42vw;padding:7px;background:transparent;border:1px solid #789692;border-radius:3px;color:inherit}canvas{width:100%;height:78vh;display:block}footer{padding:0;height:10vh;border-top:1px solid #97a9a3}footer button{width:33.333%;font:600 13px Arial,sans-serif;letter-spacing:.04em;color:inherit;background:transparent;border:0}footer button:disabled{color:inherit}
+@media(max-width:650px){header{height:14dvh}canvas{height:76dvh}footer{height:10dvh}footer button{height:100%;cursor:pointer}footer button[aria-pressed=true]{background:#183839;color:#f6f7e7}}
+.sheet-selectors{margin-left:auto;display:grid;justify-items:end;gap:.3rem}.sheet-selectors select{margin:0}.sheet-selectors label{font:13px Arial,sans-serif;white-space:nowrap}.sheet-selectors label[hidden]{display:none}
+.sheet-selectors button{border:0;background:transparent;color:inherit;padding:.2rem 0;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+#regalia{width:min(39rem,94vw);max-height:85dvh;padding:1.4rem 1.6rem;color:#21352f;background:#f5f1e6;border:1px solid #81745e;border-radius:4px}
+#regalia::backdrop{background:#0e1917aa}#regalia h2{font:normal clamp(1.7rem,4vw,2.35rem) Georgia,serif;margin:0}#regalia h3{font-size:1rem;margin:1.1rem 0 .3rem}#regalia p{font-size:.94rem;line-height:1.5;margin:.3rem 0 .8rem}#regalia a{color:#325449}#regalia form{display:flex;justify-content:flex-end}#regalia button{padding:.5rem .8rem;color:inherit;background:#e9e6d9;border:1px solid #87938a;cursor:pointer}
+@media(max-width:650px){header{gap:.5rem}header h1{font-size:clamp(18px,5vw,26px)}.sheet-selectors label{font-size:11px}.sheet-selectors select{padding:4px}}
+body[data-accession] footer{height:4vh;min-height:32px}
+body[data-accession] footer button{width:50%;height:100%;cursor:pointer}
+body[data-accession] footer button[aria-pressed=true]{background:#183839;color:#f6f7e7}
+#study{min-height:6vh;padding:0 3vw;display:flex;gap:.85rem;align-items:center;justify-content:center;border-top:1px solid #859d98;background:#eef1e9}
+#study select,#study button{padding:.3rem .55rem;font:inherit;color:inherit}#study a{color:inherit}#study label{white-space:nowrap}
+@media(max-width:650px){#study{flex-wrap:wrap}#study label{display:grid;gap:2px}#study select{max-width:49vw;margin:0}}
+@media(max-width:650px){body[data-accession] header{height:auto;min-height:17dvh;padding-block:.55rem}body[data-accession] canvas{height:64dvh}body[data-accession] footer{height:8dvh}#study{min-height:10dvh;padding:.35rem .5rem;gap:.5rem;font-size:.85rem}body[data-accession] #strike{line-height:1.25}body[data-accession] #open-regalia{max-width:6rem}}
+#dock-return{display:inline-flex;align-items:center;min-width:44px;min-height:24px;font-size:13px;line-height:1.4;color:#31534d;text-underline-offset:.16em}
+@media (pointer:coarse) and (min-height:550px){#dock-return{min-height:44px}}
+#dock-return:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+</style></head><body><header><div><a id="dock-return" href="index.html#dock">← Dock</a><h1></h1><p id="strike"></p></div><div class="sheet-selectors"><select id="sheet-rider" aria-label="Choose character sheet"></select><label id="wardrobe-field" hidden>Wardrobe <select id="wardrobe"><option value="ceremonial">Ceremonial</option><option value="tactical">Tactical</option><option value="duty">Duty</option></select></label><button id="open-regalia" type="button" hidden>Sources for the regalia</button></div></header>
+<canvas aria-label="Character model views"></canvas><footer><button>Front</button><button>Profile</button><button>Face</button></footer>
+<template id="court-angles"><button type="button" value="wide">Wide court</button><button type="button" value="side">Close side</button></template>
+<template id="accession-controls"><section id="study" aria-label="Felipe receives the chaguala">
+  <label>Gesture <select id="beat"><option value="0">Lift the plate</option><option selected value="2">Place on Felipe’s brow</option><option value="3.8">Withdraw the hand</option></select></label>
+  <button id="play" type="button">Play gesture</button><a href="sheets.html?id=king-carlos">Back to Carlos</a>
+</section></template>
+<dialog id="regalia" aria-labelledby="regalia-title">
+  <h2 id="regalia-title">The court at Mound Key</h2>
+  <p>Calusa builders cut a canal between the shell mounds at their capital and enclosed tidal water beside it. Excavators interpret the watercourts as places to hold live fish. In 1566 Pedro Menéndez, governor of Spanish Florida, climbed the mound for an audience with Caalus in the king’s great house. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7165460/">Watercourt excavations</a> · <a href="https://www.floridamuseum.ufl.edu/science/investigating-the-calusa/">Florida Museum field account</a></p>
+  <p>The Spanish established a garrison on Mound Key later that year and withdrew in 1569. Archaeologist Charles Cobb places the later Spanish raids in that longer history of Calusa independence. <a href="https://www.floridamuseum.ufl.edu/rrc/blog/documenting-the-1614-spanish-attack-on-the-calusa-realm/">Cobb’s field report at the Randell Research Center</a></p>
+  <h3>The gold on his forehead</h3>
+  <p>In a 1568 letter Juan Rogel described the old ruler placing a chaguala on his heir’s forehead. The heir wore beads over his head and on his legs. A separate account from 1612 describes palm-sized gold pieces. The artist used that scale for the plate. <a href="https://dpanther.fiu.edu/sobek/content/FI/18/05/09/00/00073/FI18050900_00073_00004.pdf">Accounts in <i>Tequesta</i>, pp. 44–45</a></p>
+  <p id="accession-link"><a href="sheets.html?id=king-carlos&amp;view=accession">View Felipe receiving the chaguala</a></p>
+  <h3>Paint, feathers and court wealth</h3>
+  <p>When Felipe took office in 1567, village leaders brought feathers, mats and food as tribute. Juan Rogel recorded the occasion the following year. For Carlos’s fan, the artist chose egret, heron, spoonbill, ibis and osprey. <a href="https://digitalcommons.fiu.edu/nanna/record/10361/files/10361_ferdinando_2015_atlantic_ais_sixteenth_se.pdf?registerDownload=1&amp;version=1&amp;withMetadata=0&amp;withWatermark=0#page=162">Rogel’s letter, quoted by Ferdinando, note 304</a></p>
+  <p>MacMahon and Marquardt trace black staining of the face and body to Rogel’s account. Barrientos described pearls, precious stones and gold beads worn by the ruler’s wife. The artist used that collar for Carlos’s upper strands and designed the pattern on his hide mantle. <a href="https://d2r6h7ytneza1l.cloudfront.net/title/dd993bcb-560e-45e8-8ab6-a0f605dc2686/20240530T164207Z_MacMahon-and-Marquardt-Excerpt.pdf">MacMahon and Marquardt on body paint</a> · <a href="https://dpanther.fiu.edu/sobek/content/FI/18/05/09/00/00073/FI18050900_00073_00004.pdf">Barrientos’s account</a></p>
+  <p>At Key Marco, a maker carved whelk shell into the shape of a scallop and pierced it for suspension. The Florida Museum dates that neck ornament, A-4419, to AD 700–1500. Its outline and pierced neck are the source for the pendant fitted to Carlos in the game. <a href="https://www.floridamuseum.ufl.edu/sflarch/archaeology-collections/key-marco/">Key Marco shell ornament, A-4419</a></p>
+  <h3>The king on the water</h3>
+  <p>Gonzalo Solís de Merás described Carlos arriving with a fleet of up to twelve canoes. Two were fastened together, with mat awnings stretched over hoops above their decks. <a href="https://www.floridamuseum.ufl.edu/wp-content/uploads/sites/16/2017/03/Inquiry-Boxes-FL-Native-People-Teachers-Guide-Full.pdf#page=22">Solís de Merás’s account in the Florida Museum guide, p. 21</a></p>
+  <p>Visitors in 1566 approached the ruler on a high seat. Carved and painted wood survives from Key Marco, including a bird plaque. The seat’s joinery, its bird-shaped armrests and the standards on the stern are designs for the game. <a href="https://www.floridamuseum.ufl.edu/sflarch/archaeology-collections/key-marco/">Key Marco collection</a></p>
+  <p>Download the <a href="source/calusa-court/record.md" download>character research notes</a> or the <a href="source/calusa-court/desk-review.md" download>source review</a>. <a href="source/calusa-court/reviewed-sheet.png">See the sheet examined in that review</a>.</p>
+  <form method="dialog"><button>Back to the sheet</button></form>
+</dialog><script type="module" src="app/sheets.js"></script></body></html>

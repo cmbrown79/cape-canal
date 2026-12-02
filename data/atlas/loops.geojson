@@ -1,0 +1,2732 @@
+{
+  "type": "FeatureCollection",
+  "name": "Southern Cape Coral circuit atlas",
+  "metadata": {
+    "city": "gis/godseye_cape_coral_canals.geojson",
+    "county_hydro": "cook/captures/r28/loops/lee-hydro.geojson",
+    "county_roads": "cook/captures/r28/loops/lee-roads.geojson",
+    "units": "metres",
+    "estimate_speed_mps": 26.0,
+    "timing": "Flying lap, 26 m/s observed short-sprint proxy. Bounds at 22 and 32 m/s. No turns, jump or contact simulated.",
+    "turn_rule": "Heading difference of at least 30 degrees over two 35 m chords; peaks at least 95 m apart.",
+    "projection": {
+      "origin_lonlat": [
+        -81.981,
+        26.607
+      ],
+      "latitude": 26.57,
+      "east_metres_per_degree": 99629.62036464216,
+      "north_metres_per_degree": 110796.79290584967
+    },
+    "source_sha256": {
+      "gis/godseye_cape_coral_canals.geojson": "edab2792eab0d5f608d6ad8bc62a34a875defaf23f0bfc8d9d2a0b426857c210",
+      "cook/captures/r28/loops/lee-hydro.geojson": "82f67ca8eb11de25cba21030a63346d45ad9da978ccc69d54c25aa30bc71af9c",
+      "cook/captures/r28/loops/lee-roads.geojson": "6c83b9fc99df3483b76bd529e9a479522fabf63aac02559907647642c7d19135"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "el-dorado",
+      "properties": {
+        "id": "el-dorado",
+        "name": "El Dorado Parkway E \u00b7 Waikiki to Malaluka",
+        "role": "ramp_connector",
+        "street": "EL DORADO PKWY E",
+        "closed": false,
+        "length_m": 108.0,
+        "dry_m": 59.45,
+        "bank_to_bank_lonlat": [
+          [
+            -81.95174163,
+            26.55282401
+          ],
+          [
+            -81.95174163,
+            26.5533606
+          ]
+        ],
+        "road_crossings": [
+          {
+            "station_m": 45.16,
+            "street": "EL DORADO PKWY E",
+            "object_id": 76517687,
+            "road_id": 26150,
+            "lanes": 2,
+            "surface": "PAVED",
+            "lonlat": [
+              -81.95174163,
+              26.55303783
+            ]
+          },
+          {
+            "station_m": 57.22,
+            "street": "EL DORADO PKWY E",
+            "object_id": 76461673,
+            "road_id": 17773,
+            "lanes": 2,
+            "surface": "PAVED",
+            "lonlat": [
+              -81.95174163,
+              26.55314666
+            ]
+          }
+        ],
+        "roof_clearance_m": 11.81,
+        "stock_flight": {
+          "wedge_id": "ramp-0",
+          "height_m": 3.65,
+          "length_m": 18,
+          "bank_to_bank_min_mph": 81.6,
+          "min_mph_with_3m_each_side": 86.5,
+          "flat_water_range_m": {
+            "60": 36.7,
+            "65": 41.5,
+            "70": 46.6,
+            "75": 51.9,
+            "80": 57.6,
+            "85": 63.6
+          },
+          "ground_profile": {
+            "lip_height_m": 3.65,
+            "face_length_m": 18,
+            "minimum_mph_forward_reverse": [
+              88.4,
+              88.5
+            ],
+            "max_ground_above_local_water_m": 2.43,
+            "terrain_source": "cook/captures/r28/loops/el-dorado-ground.json",
+            "deck_clearance_verified": false
+          },
+          "alternate_face_study": {
+            "lip_height_m": 5,
+            "face_length_m": 16,
+            "minimum_mph_forward_reverse": [
+              70.5,
+              70.5
+            ],
+            "max_ground_above_local_water_m": 2.43,
+            "terrain_source": "cook/captures/r28/loops/el-dorado-ground.json",
+            "deck_clearance_verified": false
+          }
+        },
+        "aerial_file": "cook/captures/r28/loops/el-dorado-aerial.jpg",
+        "footprint_file": "cook/captures/r28/loops/el-dorado-footprints.geojson",
+        "source_ids": [
+          "city:2271",
+          "city:2763",
+          "lee:13931",
+          "lee:13948"
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.95174163,
+            26.5526302
+          ],
+          [
+            -81.95174163,
+            26.55360495
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mikado",
+      "properties": {
+        "id": "mikado",
+        "name": "El Dorado Court \u00b7 Normandy to Mikado",
+        "role": "ramp_connector",
+        "street": "EL DORADO CT",
+        "closed": false,
+        "length_m": 71.56,
+        "dry_m": 50.12,
+        "bank_to_bank_lonlat": [
+          [
+            -81.94618659,
+            26.55327097
+          ],
+          [
+            -81.94646074,
+            26.5528917
+          ]
+        ],
+        "road_crossings": [
+          {
+            "station_m": 32.24,
+            "street": "EL DORADO CT",
+            "object_id": 76485700,
+            "road_id": 61876,
+            "lanes": 2,
+            "surface": "PAVED",
+            "lonlat": [
+              -81.94631726,
+              26.55309019
+            ]
+          }
+        ],
+        "roof_clearance_m": 10.09,
+        "stock_flight": {
+          "wedge_id": "ramp-0",
+          "height_m": 3.65,
+          "length_m": 18,
+          "bank_to_bank_min_mph": 73.4,
+          "min_mph_with_3m_each_side": 78.7,
+          "flat_water_range_m": {
+            "60": 36.7,
+            "65": 41.5,
+            "70": 46.6,
+            "75": 51.9,
+            "80": 57.6,
+            "85": 63.6
+          },
+          "ground_profile": {
+            "lip_height_m": 3.65,
+            "face_length_m": 18,
+            "minimum_mph_forward_reverse": [
+              82.1,
+              81.6
+            ],
+            "max_ground_above_local_water_m": 2.56,
+            "terrain_source": "cook/captures/r28/loops/mikado-ground.json",
+            "deck_clearance_verified": false
+          },
+          "alternate_face_study": {
+            "lip_height_m": 5,
+            "face_length_m": 16,
+            "minimum_mph_forward_reverse": [
+              65.3,
+              64.8
+            ],
+            "max_ground_above_local_water_m": 2.56,
+            "terrain_source": "cook/captures/r28/loops/mikado-ground.json",
+            "deck_clearance_verified": false
+          }
+        },
+        "aerial_file": "cook/captures/r28/loops/mikado-aerial.jpg",
+        "footprint_file": "cook/captures/r28/loops/mikado-footprints.geojson",
+        "source_ids": [
+          "city:2312",
+          "city:3604",
+          "lee:13928",
+          "lee:14825"
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.94614089,
+            26.55333419
+          ],
+          [
+            -81.94653234,
+            26.55279265
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bimini-block",
+      "properties": {
+        "id": "bimini-block",
+        "name": "Bimini\u2013Malibu street block",
+        "role": "main_lap",
+        "closed": true,
+        "length_m": 3764.79,
+        "city_canal_m": 2676.53,
+        "county_only_water_m": 1028.8,
+        "dry_m": 59.46,
+        "seam_m": 0.00732,
+        "water_mix_m": {
+          "salt_tidal": 3705.33,
+          "fresh": 0
+        },
+        "source_ids": [
+          "city:2271",
+          "city:2316",
+          "city:2763",
+          "city:6811",
+          "city:6819",
+          "lee:13929",
+          "lee:13931",
+          "lee:13933",
+          "lee:13948",
+          "lee:14830",
+          "lee:14831",
+          "lee:16887"
+        ],
+        "connector_ids": [
+          "el-dorado"
+        ],
+        "ramp_count": 1,
+        "turns": 7,
+        "turns_per_km": 1.86,
+        "estimated_s": 144.8,
+        "estimated_range_s": [
+          117.6,
+          171.1
+        ],
+        "channel_width": {
+          "wet_samples": 309,
+          "p10_m": 30.0,
+          "median_m": 66.0,
+          "cap_m": 240
+        },
+        "group": "bimini-block",
+        "mode": "street-block circuit",
+        "recommendation": "Preferred street-block alignment for an atlas prototype",
+        "recognition": "High \u00b7 Bimini entrance, Malibu Basin and Yacht Club waterfront",
+        "dressing_cost": "High \u00b7 residential seawalls, docks, median, trees and river edge"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.94942305,
+            26.55698953
+          ],
+          [
+            -81.94626134,
+            26.55698953
+          ],
+          [
+            -81.94517732,
+            26.55698953
+          ],
+          [
+            -81.94448475,
+            26.55693537
+          ],
+          [
+            -81.94415353,
+            26.55679999
+          ],
+          [
+            -81.94397286,
+            26.55663753
+          ],
+          [
+            -81.94294907,
+            26.55590646
+          ],
+          [
+            -81.94315985,
+            26.5544714
+          ],
+          [
+            -81.94406319,
+            26.55284681
+          ],
+          [
+            -81.94517732,
+            26.55122221
+          ],
+          [
+            -81.94586989,
+            26.55013915
+          ],
+          [
+            -81.94638178,
+            26.549381
+          ],
+          [
+            -81.9466829,
+            26.54940808
+          ],
+          [
+            -81.94767658,
+            26.54946223
+          ],
+          [
+            -81.94827881,
+            26.54946223
+          ],
+          [
+            -81.94915204,
+            26.54940808
+          ],
+          [
+            -81.94945316,
+            26.54970592
+          ],
+          [
+            -81.94939293,
+            26.55013915
+          ],
+          [
+            -81.94927249,
+            26.55114098
+          ],
+          [
+            -81.9490316,
+            26.55195328
+          ],
+          [
+            -81.94873048,
+            26.55238651
+          ],
+          [
+            -81.94927249,
+            26.55238651
+          ],
+          [
+            -81.94948327,
+            26.55198036
+          ],
+          [
+            -81.94951338,
+            26.55114098
+          ],
+          [
+            -81.94951338,
+            26.55013915
+          ],
+          [
+            -81.94954349,
+            26.54967885
+          ],
+          [
+            -81.94975427,
+            26.54946223
+          ],
+          [
+            -81.94987472,
+            26.54946223
+          ],
+          [
+            -81.95128996,
+            26.54943516
+          ],
+          [
+            -81.95150074,
+            26.54946223
+          ],
+          [
+            -81.95174163,
+            26.54967885
+          ],
+          [
+            -81.95174163,
+            26.54986838
+          ],
+          [
+            -81.95174163,
+            26.5526302
+          ],
+          [
+            -81.95174163,
+            26.55360495
+          ],
+          [
+            -81.95174163,
+            26.55520247
+          ],
+          [
+            -81.95174163,
+            26.55698953
+          ],
+          [
+            -81.94942305,
+            26.55698953
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bimini-block-fast",
+      "properties": {
+        "id": "bimini-block-fast",
+        "name": "Bimini\u2013Malibu street block \u00b7 ramp line",
+        "role": "shortcut_lap",
+        "closed": true,
+        "length_m": 3426.5,
+        "city_canal_m": 3285.11,
+        "county_only_water_m": 31.82,
+        "dry_m": 109.5717,
+        "seam_m": 0,
+        "water_mix_m": {
+          "salt_tidal": 3316.92,
+          "fresh": 0
+        },
+        "source_ids": [
+          "city:2271",
+          "city:2312",
+          "city:2316",
+          "city:2763",
+          "city:3604",
+          "city:6811",
+          "city:6819",
+          "lee:13928",
+          "lee:13929",
+          "lee:13931",
+          "lee:13933",
+          "lee:13948",
+          "lee:14825",
+          "lee:14830",
+          "lee:14831"
+        ],
+        "connector_ids": [
+          "el-dorado",
+          "mikado"
+        ],
+        "ramp_count": 2,
+        "turns": 7,
+        "turns_per_km": 2.04,
+        "estimated_s": 131.8,
+        "estimated_range_s": [
+          107.1,
+          155.7
+        ],
+        "channel_width": {
+          "wet_samples": 277,
+          "p10_m": 24.0,
+          "median_m": 33.0,
+          "cap_m": 240
+        },
+        "group": "bimini-block",
+        "mode": "street-block circuit",
+        "recommendation": "Preferred street-block alignment for an atlas prototype",
+        "recognition": "High \u00b7 Bimini entrance, Malibu Basin and Yacht Club waterfront",
+        "dressing_cost": "High \u00b7 residential seawalls, docks, median, trees and river edge"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.94942305,
+            26.55698953
+          ],
+          [
+            -81.94626134,
+            26.55698953
+          ],
+          [
+            -81.94517732,
+            26.55698953
+          ],
+          [
+            -81.94532788,
+            26.55590646
+          ],
+          [
+            -81.94547844,
+            26.55577108
+          ],
+          [
+            -81.94568922,
+            26.55474217
+          ],
+          [
+            -81.94568922,
+            26.55430894
+          ],
+          [
+            -81.94577955,
+            26.55384864
+          ],
+          [
+            -81.94602044,
+            26.55346957
+          ],
+          [
+            -81.94614089,
+            26.55333419
+          ],
+          [
+            -81.94653234,
+            26.55279265
+          ],
+          [
+            -81.94677323,
+            26.55257604
+          ],
+          [
+            -81.94683345,
+            26.55257604
+          ],
+          [
+            -81.94704423,
+            26.55238651
+          ],
+          [
+            -81.94734535,
+            26.55203451
+          ],
+          [
+            -81.94761635,
+            26.55162836
+          ],
+          [
+            -81.94761635,
+            26.55152005
+          ],
+          [
+            -81.94776691,
+            26.55138467
+          ],
+          [
+            -81.94788736,
+            26.55116806
+          ],
+          [
+            -81.94818847,
+            26.55022038
+          ],
+          [
+            -81.94827881,
+            26.54946223
+          ],
+          [
+            -81.94915204,
+            26.54940808
+          ],
+          [
+            -81.94945316,
+            26.54970592
+          ],
+          [
+            -81.94939293,
+            26.55013915
+          ],
+          [
+            -81.94927249,
+            26.55114098
+          ],
+          [
+            -81.9490316,
+            26.55195328
+          ],
+          [
+            -81.94873048,
+            26.55238651
+          ],
+          [
+            -81.94927249,
+            26.55238651
+          ],
+          [
+            -81.94948327,
+            26.55198036
+          ],
+          [
+            -81.94951338,
+            26.55114098
+          ],
+          [
+            -81.94951338,
+            26.55013915
+          ],
+          [
+            -81.94954349,
+            26.54967885
+          ],
+          [
+            -81.94975427,
+            26.54946223
+          ],
+          [
+            -81.94987472,
+            26.54946223
+          ],
+          [
+            -81.95128996,
+            26.54943516
+          ],
+          [
+            -81.95150074,
+            26.54946223
+          ],
+          [
+            -81.95174163,
+            26.54967885
+          ],
+          [
+            -81.95174163,
+            26.54986838
+          ],
+          [
+            -81.95174163,
+            26.5526302
+          ],
+          [
+            -81.95174163,
+            26.55360495
+          ],
+          [
+            -81.95174163,
+            26.55520247
+          ],
+          [
+            -81.95174163,
+            26.55698953
+          ],
+          [
+            -81.94942305,
+            26.55698953
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bimini-block-outside",
+      "properties": {
+        "id": "bimini-block-outside",
+        "name": "Bimini\u2013Malibu street block \u00b7 outside branch",
+        "role": "outside_branch",
+        "closed": false,
+        "length_m": 1260.34,
+        "city_canal_m": 263.35,
+        "county_only_water_m": 996.98,
+        "dry_m": 0.0073,
+        "seam_m": 0.00732,
+        "water_mix_m": {
+          "salt_tidal": 1260.33,
+          "fresh": 0
+        },
+        "source_ids": [
+          "city:2316",
+          "city:6819",
+          "lee:13933",
+          "lee:14831",
+          "lee:16887"
+        ],
+        "connector_ids": [],
+        "ramp_count": 0,
+        "turns": 2,
+        "turns_per_km": 1.59,
+        "estimated_s": 48.5,
+        "estimated_range_s": [
+          39.4,
+          57.3
+        ],
+        "channel_width": {
+          "wet_samples": 105,
+          "p10_m": 66.0,
+          "median_m": 210.0,
+          "cap_m": 240
+        },
+        "group": "bimini-block",
+        "fork_lonlat": [
+          -81.94517732,
+          26.55698953
+        ],
+        "rejoin_lonlat": [
+          -81.94827881,
+          26.54946223
+        ],
+        "full_lap_saving_m": 338.29,
+        "gross_saving_s_at_26_mps": 13.01
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.94517732,
+            26.55698953
+          ],
+          [
+            -81.94448475,
+            26.55693537
+          ],
+          [
+            -81.94415353,
+            26.55679999
+          ],
+          [
+            -81.94397286,
+            26.55663753
+          ],
+          [
+            -81.94294907,
+            26.55590646
+          ],
+          [
+            -81.94315985,
+            26.5544714
+          ],
+          [
+            -81.94406319,
+            26.55284681
+          ],
+          [
+            -81.94517732,
+            26.55122221
+          ],
+          [
+            -81.94586989,
+            26.55013915
+          ],
+          [
+            -81.94638178,
+            26.549381
+          ],
+          [
+            -81.9466829,
+            26.54940808
+          ],
+          [
+            -81.94767658,
+            26.54946223
+          ],
+          [
+            -81.94827881,
+            26.54946223
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bimini-block-cut",
+      "properties": {
+        "id": "bimini-block-cut",
+        "name": "Bimini\u2013Malibu street block \u00b7 shortcut branch",
+        "role": "shortcut_branch",
+        "closed": false,
+        "length_m": 922.05,
+        "city_canal_m": 871.93,
+        "county_only_water_m": 0,
+        "dry_m": 50.119,
+        "seam_m": 0,
+        "water_mix_m": {
+          "salt_tidal": 871.93,
+          "fresh": 0
+        },
+        "source_ids": [
+          "city:2312",
+          "city:2316",
+          "city:3604",
+          "city:6819",
+          "lee:13928",
+          "lee:13933",
+          "lee:14825",
+          "lee:14831"
+        ],
+        "connector_ids": [
+          "mikado"
+        ],
+        "ramp_count": 1,
+        "turns": 0,
+        "turns_per_km": 0.0,
+        "estimated_s": 35.5,
+        "estimated_range_s": [
+          28.8,
+          41.9
+        ],
+        "channel_width": {
+          "wet_samples": 73,
+          "p10_m": 24.0,
+          "median_m": 27.0,
+          "cap_m": 240
+        },
+        "group": "bimini-block",
+        "fork_lonlat": [
+          -81.94517732,
+          26.55698953
+        ],
+        "rejoin_lonlat": [
+          -81.94827881,
+          26.54946223
+        ],
+        "full_lap_saving_m": 338.29,
+        "gross_saving_s_at_26_mps": 13.01
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.94517732,
+            26.55698953
+          ],
+          [
+            -81.94532788,
+            26.55590646
+          ],
+          [
+            -81.94547844,
+            26.55577108
+          ],
+          [
+            -81.94568922,
+            26.55474217
+          ],
+          [
+            -81.94568922,
+            26.55430894
+          ],
+          [
+            -81.94577955,
+            26.55384864
+          ],
+          [
+            -81.94602044,
+            26.55346957
+          ],
+          [
+            -81.94614089,
+            26.55333419
+          ],
+          [
+            -81.94653234,
+            26.55279265
+          ],
+          [
+            -81.94677323,
+            26.55257604
+          ],
+          [
+            -81.94683345,
+            26.55257604
+          ],
+          [
+            -81.94704423,
+            26.55238651
+          ],
+          [
+            -81.94734535,
+            26.55203451
+          ],
+          [
+            -81.94761635,
+            26.55162836
+          ],
+          [
+            -81.94761635,
+            26.55152005
+          ],
+          [
+            -81.94776691,
+            26.55138467
+          ],
+          [
+            -81.94788736,
+            26.55116806
+          ],
+          [
+            -81.94818847,
+            26.55022038
+          ],
+          [
+            -81.94827881,
+            26.54946223
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "causeway",
+      "properties": {
+        "id": "causeway",
+        "name": "Cape Coral Bridge Road \u00b7 west abutment",
+        "role": "ramp_connector",
+        "street": "CAPE CORAL BRIDGE RD",
+        "closed": false,
+        "length_m": 84.0,
+        "dry_m": 38.31,
+        "bank_to_bank_lonlat": [
+          [
+            -81.93268104,
+            26.56268432
+          ],
+          [
+            -81.93268104,
+            26.56233858
+          ]
+        ],
+        "road_crossings": [
+          {
+            "station_m": 43.62,
+            "street": "CAPE CORAL BRIDGE RD",
+            "object_id": 76505929,
+            "road_id": 71434,
+            "lanes": 2,
+            "surface": "PAVED",
+            "lonlat": [
+              -81.93268104,
+              26.56247149
+            ]
+          },
+          {
+            "station_m": 58.03,
+            "street": "CAPE CORAL BRIDGE RD",
+            "object_id": 76497939,
+            "road_id": 70921,
+            "lanes": 2,
+            "surface": "PAVED",
+            "lonlat": [
+              -81.93268104,
+              26.56234138
+            ]
+          }
+        ],
+        "roof_clearance_m": null,
+        "stock_flight": {
+          "wedge_id": "ramp-0",
+          "height_m": 3.65,
+          "length_m": 18,
+          "bank_to_bank_min_mph": 61.7,
+          "min_mph_with_3m_each_side": 67.8,
+          "flat_water_range_m": {
+            "60": 36.7,
+            "65": 41.5,
+            "70": 46.6,
+            "75": 51.9,
+            "80": 57.6,
+            "85": 63.6
+          },
+          "ground_profile": {
+            "lip_height_m": 3.65,
+            "face_length_m": 18,
+            "minimum_mph_forward_reverse": [
+              67.8,
+              67.8
+            ],
+            "max_ground_above_local_water_m": 2.17,
+            "terrain_source": "cook/captures/r28/loops/causeway-ground.json",
+            "deck_clearance_verified": false
+          },
+          "alternate_face_study": {
+            "lip_height_m": 5,
+            "face_length_m": 16,
+            "minimum_mph_forward_reverse": [
+              55.5,
+              55.5
+            ],
+            "max_ground_above_local_water_m": 2.17,
+            "terrain_source": "cook/captures/r28/loops/causeway-ground.json",
+            "deck_clearance_verified": false
+          }
+        },
+        "aerial_file": "cook/captures/r28/loops/causeway-aerial.jpg",
+        "footprint_file": "cook/captures/r28/loops/causeway-footprints.geojson",
+        "source_ids": [
+          "lee:16887"
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.93268104,
+            26.56286515
+          ],
+          [
+            -81.93268104,
+            26.562107
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bikini-bridge",
+      "properties": {
+        "id": "bikini-bridge",
+        "name": "Bikini Basin\u2013Cape Coral Bridge",
+        "role": "main_lap",
+        "closed": true,
+        "length_m": 5368.6,
+        "city_canal_m": 1010.61,
+        "county_only_water_m": 4358.0,
+        "dry_m": 0,
+        "seam_m": 0,
+        "water_mix_m": {
+          "salt_tidal": 5368.6,
+          "fresh": 0
+        },
+        "source_ids": [
+          "city:2766",
+          "city:2767",
+          "lee:13938",
+          "lee:15843",
+          "lee:16887"
+        ],
+        "connector_ids": [],
+        "ramp_count": 0,
+        "turns": 16,
+        "turns_per_km": 2.98,
+        "estimated_s": 206.5,
+        "estimated_range_s": [
+          167.8,
+          244.0
+        ],
+        "channel_width": {
+          "wet_samples": 447,
+          "p10_m": 57.6,
+          "median_m": 240.0,
+          "cap_m": 240
+        },
+        "group": "bikini-bridge",
+        "mode": "tidal basin and river circuit",
+        "recommendation": "Independently wet lap with optional causeway crossing",
+        "recognition": "High \u00b7 Bikini Basin and west bridge approach",
+        "dressing_cost": "High \u00b7 twin bridge decks, piers and marina frontage"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.93433717,
+            26.56457097
+          ],
+          [
+            -81.93331338,
+            26.56354206
+          ],
+          [
+            -81.93241003,
+            26.56332545
+          ],
+          [
+            -81.93171747,
+            26.56264854
+          ],
+          [
+            -81.93177769,
+            26.56202577
+          ],
+          [
+            -81.93283159,
+            26.5616467
+          ],
+          [
+            -81.93593308,
+            26.56143009
+          ],
+          [
+            -81.93692676,
+            26.56069902
+          ],
+          [
+            -81.9372881,
+            26.56056364
+          ],
+          [
+            -81.93795055,
+            26.56029287
+          ],
+          [
+            -81.93810111,
+            26.56018457
+          ],
+          [
+            -81.93909479,
+            26.56018457
+          ],
+          [
+            -81.93915501,
+            26.56023872
+          ],
+          [
+            -81.93954646,
+            26.56021164
+          ],
+          [
+            -81.9396368,
+            26.56029287
+          ],
+          [
+            -81.93987769,
+            26.56029287
+          ],
+          [
+            -81.9401487,
+            26.56053656
+          ],
+          [
+            -81.9401487,
+            26.56061779
+          ],
+          [
+            -81.94066059,
+            26.56091563
+          ],
+          [
+            -81.9412026,
+            26.56094271
+          ],
+          [
+            -81.94159405,
+            26.56080733
+          ],
+          [
+            -81.94141338,
+            26.56034703
+          ],
+          [
+            -81.94126282,
+            26.5599138
+          ],
+          [
+            -81.94038959,
+            26.56007626
+          ],
+          [
+            -81.9396368,
+            26.56010334
+          ],
+          [
+            -81.93915501,
+            26.56007626
+          ],
+          [
+            -81.93795055,
+            26.56015749
+          ],
+          [
+            -81.93722788,
+            26.56040118
+          ],
+          [
+            -81.93707732,
+            26.56040118
+          ],
+          [
+            -81.93632453,
+            26.55972426
+          ],
+          [
+            -81.93632453,
+            26.55934519
+          ],
+          [
+            -81.93433717,
+            26.55744983
+          ],
+          [
+            -81.92982044,
+            26.55617723
+          ],
+          [
+            -81.92560483,
+            26.55753106
+          ],
+          [
+            -81.92488215,
+            26.56061779
+          ],
+          [
+            -81.92548438,
+            26.56430021
+          ],
+          [
+            -81.92771263,
+            26.56657464
+          ],
+          [
+            -81.9318078,
+            26.56738694
+          ],
+          [
+            -81.93463829,
+            26.56603311
+          ],
+          [
+            -81.93433717,
+            26.56457097
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bikini-bridge-fast",
+      "properties": {
+        "id": "bikini-bridge-fast",
+        "name": "Bikini Basin\u2013Cape Coral Bridge \u00b7 ramp line",
+        "role": "shortcut_lap",
+        "closed": true,
+        "length_m": 5232.77,
+        "city_canal_m": 1010.61,
+        "county_only_water_m": 4183.85,
+        "dry_m": 38.3086,
+        "seam_m": 0,
+        "water_mix_m": {
+          "salt_tidal": 5194.46,
+          "fresh": 0
+        },
+        "source_ids": [
+          "city:2766",
+          "city:2767",
+          "lee:13938",
+          "lee:15843",
+          "lee:16887"
+        ],
+        "connector_ids": [
+          "causeway"
+        ],
+        "ramp_count": 1,
+        "turns": 14,
+        "turns_per_km": 2.68,
+        "estimated_s": 201.3,
+        "estimated_range_s": [
+          163.5,
+          237.9
+        ],
+        "channel_width": {
+          "wet_samples": 434,
+          "p10_m": 48.9,
+          "median_m": 240.0,
+          "cap_m": 240
+        },
+        "group": "bikini-bridge",
+        "mode": "tidal basin and river circuit",
+        "recommendation": "Independently wet lap with optional causeway crossing",
+        "recognition": "High \u00b7 Bikini Basin and west bridge approach",
+        "dressing_cost": "High \u00b7 twin bridge decks, piers and marina frontage"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.93433717,
+            26.56457097
+          ],
+          [
+            -81.93331338,
+            26.56354206
+          ],
+          [
+            -81.93274126,
+            26.56305468
+          ],
+          [
+            -81.93268104,
+            26.56286515
+          ],
+          [
+            -81.93268104,
+            26.562107
+          ],
+          [
+            -81.93268104,
+            26.56178208
+          ],
+          [
+            -81.93283159,
+            26.5616467
+          ],
+          [
+            -81.93593308,
+            26.56143009
+          ],
+          [
+            -81.93692676,
+            26.56069902
+          ],
+          [
+            -81.9372881,
+            26.56056364
+          ],
+          [
+            -81.93795055,
+            26.56029287
+          ],
+          [
+            -81.93810111,
+            26.56018457
+          ],
+          [
+            -81.93909479,
+            26.56018457
+          ],
+          [
+            -81.93915501,
+            26.56023872
+          ],
+          [
+            -81.93954646,
+            26.56021164
+          ],
+          [
+            -81.9396368,
+            26.56029287
+          ],
+          [
+            -81.93987769,
+            26.56029287
+          ],
+          [
+            -81.9401487,
+            26.56053656
+          ],
+          [
+            -81.9401487,
+            26.56061779
+          ],
+          [
+            -81.94066059,
+            26.56091563
+          ],
+          [
+            -81.9412026,
+            26.56094271
+          ],
+          [
+            -81.94159405,
+            26.56080733
+          ],
+          [
+            -81.94141338,
+            26.56034703
+          ],
+          [
+            -81.94126282,
+            26.5599138
+          ],
+          [
+            -81.94038959,
+            26.56007626
+          ],
+          [
+            -81.9396368,
+            26.56010334
+          ],
+          [
+            -81.93915501,
+            26.56007626
+          ],
+          [
+            -81.93795055,
+            26.56015749
+          ],
+          [
+            -81.93722788,
+            26.56040118
+          ],
+          [
+            -81.93707732,
+            26.56040118
+          ],
+          [
+            -81.93632453,
+            26.55972426
+          ],
+          [
+            -81.93632453,
+            26.55934519
+          ],
+          [
+            -81.93433717,
+            26.55744983
+          ],
+          [
+            -81.92982044,
+            26.55617723
+          ],
+          [
+            -81.92560483,
+            26.55753106
+          ],
+          [
+            -81.92488215,
+            26.56061779
+          ],
+          [
+            -81.92548438,
+            26.56430021
+          ],
+          [
+            -81.92771263,
+            26.56657464
+          ],
+          [
+            -81.9318078,
+            26.56738694
+          ],
+          [
+            -81.93463829,
+            26.56603311
+          ],
+          [
+            -81.93433717,
+            26.56457097
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bikini-bridge-outside",
+      "properties": {
+        "id": "bikini-bridge-outside",
+        "name": "Bikini Basin\u2013Cape Coral Bridge \u00b7 outside branch",
+        "role": "outside_branch",
+        "closed": false,
+        "length_m": 377.41,
+        "city_canal_m": 0,
+        "county_only_water_m": 377.41,
+        "dry_m": 0,
+        "seam_m": 0,
+        "water_mix_m": {
+          "salt_tidal": 377.41,
+          "fresh": 0
+        },
+        "source_ids": [
+          "lee:16887"
+        ],
+        "connector_ids": [],
+        "ramp_count": 0,
+        "turns": 2,
+        "turns_per_km": 5.3,
+        "estimated_s": 14.5,
+        "estimated_range_s": [
+          11.8,
+          17.2
+        ],
+        "channel_width": {
+          "wet_samples": 31,
+          "p10_m": 192.0,
+          "median_m": 207.0,
+          "cap_m": 240
+        },
+        "group": "bikini-bridge",
+        "fork_lonlat": [
+          -81.93331338,
+          26.56354206
+        ],
+        "rejoin_lonlat": [
+          -81.93283159,
+          26.5616467
+        ],
+        "full_lap_saving_m": 135.84,
+        "gross_saving_s_at_26_mps": 5.22
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.93331338,
+            26.56354206
+          ],
+          [
+            -81.93241003,
+            26.56332545
+          ],
+          [
+            -81.93171747,
+            26.56264854
+          ],
+          [
+            -81.93177769,
+            26.56202577
+          ],
+          [
+            -81.93283159,
+            26.5616467
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bikini-bridge-cut",
+      "properties": {
+        "id": "bikini-bridge-cut",
+        "name": "Bikini Basin\u2013Cape Coral Bridge \u00b7 shortcut branch",
+        "role": "shortcut_branch",
+        "closed": false,
+        "length_m": 241.57,
+        "city_canal_m": 0,
+        "county_only_water_m": 203.26,
+        "dry_m": 38.3086,
+        "seam_m": 0,
+        "water_mix_m": {
+          "salt_tidal": 203.26,
+          "fresh": 0
+        },
+        "source_ids": [
+          "lee:16887"
+        ],
+        "connector_ids": [
+          "causeway"
+        ],
+        "ramp_count": 1,
+        "turns": 1,
+        "turns_per_km": 4.14,
+        "estimated_s": 9.3,
+        "estimated_range_s": [
+          7.5,
+          11.0
+        ],
+        "channel_width": {
+          "wet_samples": 17,
+          "p10_m": 138.0,
+          "median_m": 183.0,
+          "cap_m": 240
+        },
+        "group": "bikini-bridge",
+        "fork_lonlat": [
+          -81.93331338,
+          26.56354206
+        ],
+        "rejoin_lonlat": [
+          -81.93283159,
+          26.5616467
+        ],
+        "full_lap_saving_m": 135.84,
+        "gross_saving_s_at_26_mps": 5.22
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.93331338,
+            26.56354206
+          ],
+          [
+            -81.93274126,
+            26.56305468
+          ],
+          [
+            -81.93268104,
+            26.56286515
+          ],
+          [
+            -81.93268104,
+            26.562107
+          ],
+          [
+            -81.93268104,
+            26.56178208
+          ],
+          [
+            -81.93283159,
+            26.5616467
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bimini-district",
+      "properties": {
+        "id": "bimini-district",
+        "name": "Bimini Basin\u2013Yacht Club perimeter",
+        "role": "main_lap",
+        "closed": true,
+        "length_m": 9373.7,
+        "city_canal_m": 4453.55,
+        "county_only_water_m": 4920.14,
+        "dry_m": 0.0111,
+        "seam_m": 0.0111,
+        "water_mix_m": {
+          "salt_tidal": 9373.69,
+          "fresh": 0
+        },
+        "source_ids": [
+          "city:1926",
+          "city:6819",
+          "lee:13958",
+          "lee:13961",
+          "lee:13967",
+          "lee:14823",
+          "lee:14830",
+          "lee:14831",
+          "lee:15722",
+          "lee:16887"
+        ],
+        "connector_ids": [],
+        "ramp_count": 0,
+        "turns": 12,
+        "turns_per_km": 1.28,
+        "estimated_s": 360.5,
+        "estimated_range_s": [
+          292.9,
+          426.1
+        ],
+        "channel_width": {
+          "wet_samples": 781,
+          "p10_m": 36.0,
+          "median_m": 159.0,
+          "cap_m": 240
+        },
+        "group": "bimini-district",
+        "mode": "district perimeter circuit",
+        "recommendation": "Long-format reserve",
+        "recognition": "High \u00b7 Bimini Basin, Yacht Club peninsula and both river mouths",
+        "dressing_cost": "Very high \u00b7 longest residential and estuary frontage"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.96414758,
+            26.56007626
+          ],
+          [
+            -81.96213011,
+            26.56034703
+          ],
+          [
+            -81.96185911,
+            26.56034703
+          ],
+          [
+            -81.96101598,
+            26.55988672
+          ],
+          [
+            -81.9608052,
+            26.55969719
+          ],
+          [
+            -81.96047398,
+            26.55958888
+          ],
+          [
+            -81.95987175,
+            26.55923688
+          ],
+          [
+            -81.95966096,
+            26.55904735
+          ],
+          [
+            -81.95942007,
+            26.5589932
+          ],
+          [
+            -81.95872751,
+            26.55861412
+          ],
+          [
+            -81.95851673,
+            26.55845166
+          ],
+          [
+            -81.95839628,
+            26.55855997
+          ],
+          [
+            -81.95737249,
+            26.55855997
+          ],
+          [
+            -81.95716171,
+            26.55837043
+          ],
+          [
+            -81.9568907,
+            26.55831628
+          ],
+          [
+            -81.95622825,
+            26.55793721
+          ],
+          [
+            -81.95598736,
+            26.5577206
+          ],
+          [
+            -81.9558368,
+            26.5577206
+          ],
+          [
+            -81.95559591,
+            26.55763937
+          ],
+          [
+            -81.95523457,
+            26.55734152
+          ],
+          [
+            -81.95502379,
+            26.55734152
+          ],
+          [
+            -81.95502379,
+            26.55728737
+          ],
+          [
+            -81.95469256,
+            26.55698953
+          ],
+          [
+            -81.95174163,
+            26.55698953
+          ],
+          [
+            -81.94888104,
+            26.55698953
+          ],
+          [
+            -81.94626134,
+            26.55698953
+          ],
+          [
+            -81.94526765,
+            26.55698953
+          ],
+          [
+            -81.94448475,
+            26.55693537
+          ],
+          [
+            -81.94391264,
+            26.55669168
+          ],
+          [
+            -81.94376208,
+            26.5565563
+          ],
+          [
+            -81.9435513,
+            26.55509417
+          ],
+          [
+            -81.94526765,
+            26.55195328
+          ],
+          [
+            -81.946171,
+            26.54924562
+          ],
+          [
+            -81.94686357,
+            26.5454549
+          ],
+          [
+            -81.9474658,
+            26.54193494
+          ],
+          [
+            -81.94734535,
+            26.54182663
+          ],
+          [
+            -81.94734535,
+            26.54055403
+          ],
+          [
+            -81.94788736,
+            26.54006665
+          ],
+          [
+            -81.94999516,
+            26.53993127
+          ],
+          [
+            -81.95490334,
+            26.54228694
+          ],
+          [
+            -81.95851673,
+            26.54399276
+          ],
+          [
+            -81.96303346,
+            26.54526536
+          ],
+          [
+            -81.96643606,
+            26.54553613
+          ],
+          [
+            -81.970471,
+            26.54553613
+          ],
+          [
+            -81.97218736,
+            26.54399276
+          ],
+          [
+            -81.97417472,
+            26.54399276
+          ],
+          [
+            -81.97498773,
+            26.543722
+          ],
+          [
+            -81.97528885,
+            26.54599643
+          ],
+          [
+            -81.97528885,
+            26.54897485
+          ],
+          [
+            -81.97456617,
+            26.55149298
+          ],
+          [
+            -81.97414461,
+            26.55187205
+          ],
+          [
+            -81.97390372,
+            26.55246774
+          ],
+          [
+            -81.97291004,
+            26.55336126
+          ],
+          [
+            -81.97278959,
+            26.5535508
+          ],
+          [
+            -81.97257881,
+            26.55374034
+          ],
+          [
+            -81.97233792,
+            26.55411941
+          ],
+          [
+            -81.97233792,
+            26.55457971
+          ],
+          [
+            -81.97221747,
+            26.55457971
+          ],
+          [
+            -81.97143457,
+            26.5552837
+          ],
+          [
+            -81.97128401,
+            26.55552739
+          ],
+          [
+            -81.97104312,
+            26.555744
+          ],
+          [
+            -81.9709829,
+            26.55590646
+          ],
+          [
+            -81.97035056,
+            26.55669168
+          ],
+          [
+            -81.97035056,
+            26.55709783
+          ],
+          [
+            -81.96794163,
+            26.5577206
+          ],
+          [
+            -81.96414758,
+            26.56007626
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bimini-district-fast",
+      "properties": {
+        "id": "bimini-district-fast",
+        "name": "Bimini Basin\u2013Yacht Club perimeter \u00b7 ramp line",
+        "role": "shortcut_lap",
+        "closed": true,
+        "length_m": 9080.58,
+        "city_canal_m": 4933.77,
+        "county_only_water_m": 4087.35,
+        "dry_m": 59.4643,
+        "seam_m": 0.01158,
+        "water_mix_m": {
+          "salt_tidal": 9021.11,
+          "fresh": 0
+        },
+        "source_ids": [
+          "city:1926",
+          "city:2271",
+          "city:2316",
+          "city:2763",
+          "city:6819",
+          "lee:13931",
+          "lee:13933",
+          "lee:13948",
+          "lee:13958",
+          "lee:13961",
+          "lee:13967",
+          "lee:14823",
+          "lee:14830",
+          "lee:15722",
+          "lee:16887"
+        ],
+        "connector_ids": [
+          "el-dorado"
+        ],
+        "ramp_count": 1,
+        "turns": 14,
+        "turns_per_km": 1.54,
+        "estimated_s": 349.3,
+        "estimated_range_s": [
+          283.8,
+          412.8
+        ],
+        "channel_width": {
+          "wet_samples": 752,
+          "p10_m": 33.0,
+          "median_m": 147.0,
+          "cap_m": 240
+        },
+        "group": "bimini-district",
+        "mode": "district perimeter circuit",
+        "recommendation": "Long-format reserve",
+        "recognition": "High \u00b7 Bimini Basin, Yacht Club peninsula and both river mouths",
+        "dressing_cost": "Very high \u00b7 longest residential and estuary frontage"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.96414758,
+            26.56007626
+          ],
+          [
+            -81.96213011,
+            26.56034703
+          ],
+          [
+            -81.96185911,
+            26.56034703
+          ],
+          [
+            -81.96101598,
+            26.55988672
+          ],
+          [
+            -81.9608052,
+            26.55969719
+          ],
+          [
+            -81.96047398,
+            26.55958888
+          ],
+          [
+            -81.95987175,
+            26.55923688
+          ],
+          [
+            -81.95966096,
+            26.55904735
+          ],
+          [
+            -81.95942007,
+            26.5589932
+          ],
+          [
+            -81.95872751,
+            26.55861412
+          ],
+          [
+            -81.95851673,
+            26.55845166
+          ],
+          [
+            -81.95839628,
+            26.55855997
+          ],
+          [
+            -81.95737249,
+            26.55855997
+          ],
+          [
+            -81.95716171,
+            26.55837043
+          ],
+          [
+            -81.9568907,
+            26.55831628
+          ],
+          [
+            -81.95622825,
+            26.55793721
+          ],
+          [
+            -81.95598736,
+            26.5577206
+          ],
+          [
+            -81.9558368,
+            26.5577206
+          ],
+          [
+            -81.95559591,
+            26.55763937
+          ],
+          [
+            -81.95523457,
+            26.55734152
+          ],
+          [
+            -81.95502379,
+            26.55734152
+          ],
+          [
+            -81.95502379,
+            26.55728737
+          ],
+          [
+            -81.95469256,
+            26.55698953
+          ],
+          [
+            -81.95174163,
+            26.55698953
+          ],
+          [
+            -81.95174163,
+            26.55520247
+          ],
+          [
+            -81.95174163,
+            26.55360495
+          ],
+          [
+            -81.95174163,
+            26.5526302
+          ],
+          [
+            -81.95174163,
+            26.54986838
+          ],
+          [
+            -81.95174163,
+            26.54967885
+          ],
+          [
+            -81.95150074,
+            26.54946223
+          ],
+          [
+            -81.95128996,
+            26.54943516
+          ],
+          [
+            -81.94864015,
+            26.54943516
+          ],
+          [
+            -81.94758624,
+            26.54951639
+          ],
+          [
+            -81.946171,
+            26.54924562
+          ],
+          [
+            -81.94686357,
+            26.5454549
+          ],
+          [
+            -81.9474658,
+            26.54193494
+          ],
+          [
+            -81.94734535,
+            26.54182663
+          ],
+          [
+            -81.94734535,
+            26.54055403
+          ],
+          [
+            -81.94788736,
+            26.54006665
+          ],
+          [
+            -81.94999516,
+            26.53993127
+          ],
+          [
+            -81.95490334,
+            26.54228694
+          ],
+          [
+            -81.95851673,
+            26.54399276
+          ],
+          [
+            -81.96303346,
+            26.54526536
+          ],
+          [
+            -81.96643606,
+            26.54553613
+          ],
+          [
+            -81.970471,
+            26.54553613
+          ],
+          [
+            -81.97218736,
+            26.54399276
+          ],
+          [
+            -81.97417472,
+            26.54399276
+          ],
+          [
+            -81.97498773,
+            26.543722
+          ],
+          [
+            -81.97528885,
+            26.54599643
+          ],
+          [
+            -81.97528885,
+            26.54897485
+          ],
+          [
+            -81.97456617,
+            26.55149298
+          ],
+          [
+            -81.97414461,
+            26.55187205
+          ],
+          [
+            -81.97390372,
+            26.55246774
+          ],
+          [
+            -81.97291004,
+            26.55336126
+          ],
+          [
+            -81.97278959,
+            26.5535508
+          ],
+          [
+            -81.97257881,
+            26.55374034
+          ],
+          [
+            -81.97233792,
+            26.55411941
+          ],
+          [
+            -81.97233792,
+            26.55457971
+          ],
+          [
+            -81.97221747,
+            26.55457971
+          ],
+          [
+            -81.97143457,
+            26.5552837
+          ],
+          [
+            -81.97128401,
+            26.55552739
+          ],
+          [
+            -81.97104312,
+            26.555744
+          ],
+          [
+            -81.9709829,
+            26.55590646
+          ],
+          [
+            -81.97035056,
+            26.55669168
+          ],
+          [
+            -81.97035056,
+            26.55709783
+          ],
+          [
+            -81.96794163,
+            26.5577206
+          ],
+          [
+            -81.96414758,
+            26.56007626
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bimini-district-outside",
+      "properties": {
+        "id": "bimini-district-outside",
+        "name": "Bimini Basin\u2013Yacht Club perimeter \u00b7 outside branch",
+        "role": "outside_branch",
+        "closed": false,
+        "length_m": 1671.82,
+        "city_canal_m": 753.33,
+        "county_only_water_m": 918.49,
+        "dry_m": 0.0045,
+        "seam_m": 0.00452,
+        "water_mix_m": {
+          "salt_tidal": 1671.82,
+          "fresh": 0
+        },
+        "source_ids": [
+          "city:6819",
+          "lee:14830",
+          "lee:14831",
+          "lee:16887"
+        ],
+        "connector_ids": [],
+        "ramp_count": 0,
+        "turns": 1,
+        "turns_per_km": 0.6,
+        "estimated_s": 64.3,
+        "estimated_range_s": [
+          52.2,
+          76.0
+        ],
+        "channel_width": {
+          "wet_samples": 139,
+          "p10_m": 36.0,
+          "median_m": 144.0,
+          "cap_m": 240
+        },
+        "group": "bimini-district",
+        "fork_lonlat": [
+          -81.95174163,
+          26.55698953
+        ],
+        "rejoin_lonlat": [
+          -81.946171,
+          26.54924562
+        ],
+        "full_lap_saving_m": 293.13,
+        "gross_saving_s_at_26_mps": 11.27
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.95174163,
+            26.55698953
+          ],
+          [
+            -81.94888104,
+            26.55698953
+          ],
+          [
+            -81.94626134,
+            26.55698953
+          ],
+          [
+            -81.94526765,
+            26.55698953
+          ],
+          [
+            -81.94448475,
+            26.55693537
+          ],
+          [
+            -81.94391264,
+            26.55669168
+          ],
+          [
+            -81.94376208,
+            26.5565563
+          ],
+          [
+            -81.9435513,
+            26.55509417
+          ],
+          [
+            -81.94526765,
+            26.55195328
+          ],
+          [
+            -81.946171,
+            26.54924562
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bimini-district-cut",
+      "properties": {
+        "id": "bimini-district-cut",
+        "name": "Bimini Basin\u2013Yacht Club perimeter \u00b7 shortcut branch",
+        "role": "shortcut_branch",
+        "closed": false,
+        "length_m": 1378.7,
+        "city_canal_m": 1233.54,
+        "county_only_water_m": 85.7,
+        "dry_m": 59.4577,
+        "seam_m": 0.00499,
+        "water_mix_m": {
+          "salt_tidal": 1319.24,
+          "fresh": 0
+        },
+        "source_ids": [
+          "city:2271",
+          "city:2316",
+          "city:2763",
+          "city:6819",
+          "lee:13931",
+          "lee:13933",
+          "lee:13948",
+          "lee:14830",
+          "lee:16887"
+        ],
+        "connector_ids": [
+          "el-dorado"
+        ],
+        "ramp_count": 1,
+        "turns": 1,
+        "turns_per_km": 0.73,
+        "estimated_s": 53.0,
+        "estimated_range_s": [
+          43.1,
+          62.7
+        ],
+        "channel_width": {
+          "wet_samples": 111,
+          "p10_m": 30.0,
+          "median_m": 30.0,
+          "cap_m": 240
+        },
+        "group": "bimini-district",
+        "fork_lonlat": [
+          -81.95174163,
+          26.55698953
+        ],
+        "rejoin_lonlat": [
+          -81.946171,
+          26.54924562
+        ],
+        "full_lap_saving_m": 293.13,
+        "gross_saving_s_at_26_mps": 11.27
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.95174163,
+            26.55698953
+          ],
+          [
+            -81.95174163,
+            26.55520247
+          ],
+          [
+            -81.95174163,
+            26.55360495
+          ],
+          [
+            -81.95174163,
+            26.5526302
+          ],
+          [
+            -81.95174163,
+            26.54986838
+          ],
+          [
+            -81.95174163,
+            26.54967885
+          ],
+          [
+            -81.95150074,
+            26.54946223
+          ],
+          [
+            -81.95128996,
+            26.54943516
+          ],
+          [
+            -81.94864015,
+            26.54943516
+          ],
+          [
+            -81.94758624,
+            26.54951639
+          ],
+          [
+            -81.946171,
+            26.54924562
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "savona",
+      "properties": {
+        "id": "savona",
+        "name": "Savona Parkway \u00b7 Rainbow to Glen Cove",
+        "role": "ramp_connector",
+        "street": "SAVONA PKWY",
+        "closed": false,
+        "length_m": 151.08,
+        "dry_m": 111.83,
+        "bank_to_bank_lonlat": [
+          [
+            -81.94172435,
+            26.5808333
+          ],
+          [
+            -81.94159062,
+            26.58183542
+          ]
+        ],
+        "road_crossings": [
+          {
+            "station_m": 66.4,
+            "street": "SAVONA PKWY",
+            "object_id": 76504915,
+            "road_id": 61975,
+            "lanes": 2,
+            "surface": "PAVED",
+            "lonlat": [
+              -81.9416652,
+              26.58127654
+            ]
+          },
+          {
+            "station_m": 78.23,
+            "street": "SAVONA PKWY",
+            "object_id": 76472223,
+            "road_id": 26506,
+            "lanes": 2,
+            "surface": "PAVED",
+            "lonlat": [
+              -81.94165106,
+              26.58138255
+            ]
+          }
+        ],
+        "roof_clearance_m": 0.0,
+        "stock_flight": {
+          "wedge_id": "ramp-0",
+          "height_m": 3.65,
+          "length_m": 18,
+          "bank_to_bank_min_mph": 118.4,
+          "min_mph_with_3m_each_side": 122.0,
+          "flat_water_range_m": {
+            "60": 36.7,
+            "65": 41.5,
+            "70": 46.6,
+            "75": 51.9,
+            "80": 57.6,
+            "85": 63.6
+          },
+          "ground_profile": {
+            "lip_height_m": 3.65,
+            "face_length_m": 18,
+            "minimum_mph_forward_reverse": [
+              124.0,
+              123.8
+            ],
+            "max_ground_above_local_water_m": 2.97,
+            "terrain_source": "cook/captures/r28/loops/savona-ground.json",
+            "deck_clearance_verified": false
+          },
+          "alternate_face_study": {
+            "lip_height_m": 5,
+            "face_length_m": 16,
+            "minimum_mph_forward_reverse": [
+              99.3,
+              99.0
+            ],
+            "max_ground_above_local_water_m": 2.97,
+            "terrain_source": "cook/captures/r28/loops/savona-ground.json",
+            "deck_clearance_verified": false
+          }
+        },
+        "aerial_file": "cook/captures/r28/loops/savona-aerial.jpg",
+        "footprint_file": "cook/captures/r28/loops/savona-footprints.geojson",
+        "source_ids": [
+          "city:2153",
+          "city:2439",
+          "lee:14316",
+          "lee:14891"
+        ]
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.94174461,
+            26.58068155
+          ],
+          [
+            -81.94156394,
+            26.58203538
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "palaco-plato",
+      "properties": {
+        "id": "palaco-plato",
+        "name": "Palaco Grande\u2013Plato",
+        "role": "ramp_closed_lap",
+        "closed": true,
+        "length_m": 4697.28,
+        "city_canal_m": 3220.34,
+        "county_only_water_m": 1365.11,
+        "dry_m": 111.8286,
+        "seam_m": 0,
+        "water_mix_m": {
+          "salt_tidal": 4585.45,
+          "fresh": 0
+        },
+        "source_ids": [
+          "city:2153",
+          "city:2158",
+          "city:2382",
+          "city:2409",
+          "city:2415",
+          "city:2439",
+          "lee:14297",
+          "lee:14316",
+          "lee:14885",
+          "lee:14890",
+          "lee:14891",
+          "lee:15841",
+          "lee:16887"
+        ],
+        "connector_ids": [
+          "savona"
+        ],
+        "ramp_count": 1,
+        "turns": 8,
+        "turns_per_km": 1.7,
+        "estimated_s": 180.7,
+        "estimated_range_s": [
+          146.8,
+          213.5
+        ],
+        "channel_width": {
+          "wet_samples": 382,
+          "p10_m": 33.0,
+          "median_m": 66.0,
+          "cap_m": 240
+        },
+        "group": "palaco-plato",
+        "mode": "street-block circuit",
+        "recommendation": "Screened out for the demo jump",
+        "recognition": "High \u00b7 Palaco Grande river entrance and Savona Parkway",
+        "dressing_cost": "High \u00b7 residential gardens, median and commercial corner"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.93283159,
+            26.58533872
+          ],
+          [
+            -81.92930855,
+            26.58533872
+          ],
+          [
+            -81.92780297,
+            26.58533872
+          ],
+          [
+            -81.92680929,
+            26.58498673
+          ],
+          [
+            -81.92548438,
+            26.58271229
+          ],
+          [
+            -81.92608661,
+            26.57965264
+          ],
+          [
+            -81.9284052,
+            26.57721574
+          ],
+          [
+            -81.93060334,
+            26.57675544
+          ],
+          [
+            -81.93177769,
+            26.57729697
+          ],
+          [
+            -81.93481895,
+            26.57729697
+          ],
+          [
+            -81.93683643,
+            26.57729697
+          ],
+          [
+            -81.93683643,
+            26.57848834
+          ],
+          [
+            -81.93783011,
+            26.57851542
+          ],
+          [
+            -81.94165427,
+            26.57851542
+          ],
+          [
+            -81.94186505,
+            26.57851542
+          ],
+          [
+            -81.94204572,
+            26.57867788
+          ],
+          [
+            -81.94201561,
+            26.57930064
+          ],
+          [
+            -81.94195539,
+            26.57951726
+          ],
+          [
+            -81.94180483,
+            26.57965264
+          ],
+          [
+            -81.94174461,
+            26.58068155
+          ],
+          [
+            -81.94156394,
+            26.58203538
+          ],
+          [
+            -81.94144349,
+            26.58352459
+          ],
+          [
+            -81.94135316,
+            26.58525749
+          ],
+          [
+            -81.93813122,
+            26.58528457
+          ],
+          [
+            -81.93283159,
+            26.58533872
+          ]
+        ]
+      }
+    }
+  ]
+}

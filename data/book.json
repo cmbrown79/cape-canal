@@ -1,0 +1,12 @@
+{
+  "operator": "Moretti Motel",
+  "register": "CASH ONLY · NO REFUNDS",
+  "board": [
+    {"id": "chains", "name": "Chains", "odds": 2},
+    {"id": "gasparilla", "name": "Pirate", "odds": 3},
+    {"id": "gator", "name": "Gator", "odds": 8}
+  ],
+  "unlistedOdds": 4,
+  "courtesy": {"heldItems": 1, "superFractionOfFullBar": 0.3, "emptyTabEntries": 1},
+  "escrow": {"enabled": false, "currency": "doubloons", "stakes": [], "pot": 0, "cut": null, "payouts": []}
+}

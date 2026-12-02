@@ -1,0 +1,12 @@
+{
+ "name": "Cape Coral Gauntlet",
+ "real_length_m": 3375,
+ "vertices": 34,
+ "scale_game_per_m": 0.2815,
+ "centroid_lng_lat": [
+  -81.9783,
+  26.566
+ ],
+ "source": "OSM/NHD canal ways (Overpass export cape_coral_canals.json, Mar 2026); cycle extracted from snapped canal graph in the Gauntlet footprint",
+ "game_length_units": 950
+}

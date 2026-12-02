@@ -1,0 +1,839 @@
+{
+  "candidateSHA256": "9b0f26a7a231c4cfb628de8b488201910474fb42d4f22f0ac655b223a382ace7",
+  "productionSHA256": "b51b3d77b5dcfccacfcea028764d3f500288a2ba3318e407dcaf8c4ea0b474d4",
+  "motorSHA256": {
+    "race.js": "3485df25bcc85d5b60517a2fb8f7e7e63d32d4f053c65707f87f7dc00454c845",
+    "atlas-navigation.js": "3de5fbb7d73a00f98aea87a4f3b692c28e51e170a927a3e881c2714eab71eda0",
+    "loop.js": "e504b1606a49d5cacbc2dccf89d7a1712db236928e492ee099aa8b4ae2bc2dd8",
+    "ride.js": "802388f4b08fca5d06db9698e896fa37480191b1d0a9eb5e46c7a6188e47d32a"
+  },
+  "apertures": [
+    {
+      "number": 1,
+      "m": 130.7,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 1,
+      "nearestOpposed": {
+        "atM": 4694.343752931455,
+        "lateralM": 33.76647807590017,
+        "hullToOpeningM": 26.723331138430677
+      }
+    },
+    {
+      "number": 2,
+      "m": 203.8,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 4602.562637277108,
+        "lateralM": 60.797765162454525,
+        "hullToOpeningM": 53.56569240284603
+      }
+    },
+    {
+      "number": 3,
+      "m": 238.8,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 1,
+      "nearestOpposed": {
+        "atM": 4472.846901796991,
+        "lateralM": 103.7976273952176,
+        "hullToOpeningM": 96.5269730024571
+      }
+    },
+    {
+      "number": 4,
+      "m": 478.4,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 1,
+      "nearestOpposed": {
+        "atM": 4173.4455609829265,
+        "lateralM": 169.44038063154346,
+        "hullToOpeningM": 162.65366138531456
+      }
+    },
+    {
+      "number": 5,
+      "m": 688.4,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 1,
+      "nearestOpposed": {
+        "atM": 3950.818242155063,
+        "lateralM": 180.08410222331275,
+        "hullToOpeningM": 173.31549441613186
+      }
+    },
+    {
+      "number": 6,
+      "m": 784.1,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 1,
+      "nearestOpposed": {
+        "atM": 3861.2585476826666,
+        "lateralM": 182.17093156287166,
+        "hullToOpeningM": 175.44547930897386
+      }
+    },
+    {
+      "number": 7,
+      "m": 994.1,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 3661.6085569047564,
+        "lateralM": 158.48630171735175,
+        "hullToOpeningM": 151.37925692239784
+      }
+    },
+    {
+      "number": 8,
+      "m": 1134.1,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 3486.7382051441114,
+        "lateralM": 102.48420698213575,
+        "hullToOpeningM": 95.26459927752069
+      }
+    },
+    {
+      "number": 9,
+      "m": 1167.1,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 3415.775660202062,
+        "lateralM": 80.48332599975909,
+        "hullToOpeningM": 73.35725745581624
+      }
+    },
+    {
+      "number": 10,
+      "m": 1208.3,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 3330.161973957274,
+        "lateralM": 56.901344617776694,
+        "hullToOpeningM": 49.81145838360886
+      }
+    },
+    {
+      "number": 11,
+      "m": 1340.2,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 3183.112995068372,
+        "lateralM": 27.083878773421038,
+        "hullToOpeningM": 20.266217687004154
+      }
+    },
+    {
+      "number": 12,
+      "m": 1591.3,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 2919.2546464343404,
+        "lateralM": 22.698971492829955,
+        "hullToOpeningM": 15.914706484535563
+      }
+    },
+    {
+      "number": 13,
+      "m": 1801.3,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 2689.705396442664,
+        "lateralM": 25.397573927623206,
+        "hullToOpeningM": 18.667286279416018
+      }
+    },
+    {
+      "number": 14,
+      "m": 1941.3,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 2532.80472163593,
+        "lateralM": 20.641995184800436,
+        "hullToOpeningM": 13.76365544214239
+      }
+    },
+    {
+      "number": 15,
+      "m": 2151.3,
+      "widthM": 10,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 3,
+      "nearestOpposed": {
+        "atM": 2306.4432237640935,
+        "lateralM": 26.285299319569265,
+        "hullToOpeningM": 20.516264008727813
+      }
+    },
+    {
+      "number": 16,
+      "m": 2207.1,
+      "widthM": 10,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 2255.8739652342456,
+        "lateralM": 28.33636726453026,
+        "hullToOpeningM": 22.379280637870025
+      }
+    },
+    {
+      "number": 17,
+      "m": 2229.1,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 2537.4339907916074,
+        "lateralM": 296.8675365345299,
+        "hullToOpeningM": 289.2864017831331
+      }
+    },
+    {
+      "number": 18,
+      "m": 2251,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 3,
+      "nearestOpposed": {
+        "atM": 2202.2641088659198,
+        "lateralM": 28.341429625843773,
+        "hullToOpeningM": 21.378268382195436
+      }
+    },
+    {
+      "number": 19,
+      "m": 2461,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 1997.3907220862395,
+        "lateralM": 22.506076722831263,
+        "hullToOpeningM": 15.75216324331246
+      }
+    },
+    {
+      "number": 20,
+      "m": 2513.7,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 1947.3946263518035,
+        "lateralM": 21.06796995350777,
+        "hullToOpeningM": 14.07374397182065
+      }
+    },
+    {
+      "number": 21,
+      "m": 2532.4,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 1941.1463035330737,
+        "lateralM": 20.708741011021896,
+        "hullToOpeningM": 13.675580994449799
+      }
+    },
+    {
+      "number": 22,
+      "m": 2557.7,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 1931.3610990691006,
+        "lateralM": 21.964460094712102,
+        "hullToOpeningM": 14.971164576051759
+      }
+    },
+    {
+      "number": 23,
+      "m": 2767.7,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 1723.2383115022287,
+        "lateralM": 25.280337369806073,
+        "hullToOpeningM": 18.544473091500585
+      }
+    },
+    {
+      "number": 24,
+      "m": 2893,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 1600.18274621602,
+        "lateralM": 22.985929766858668,
+        "hullToOpeningM": 16.059501095698096
+      }
+    },
+    {
+      "number": 25,
+      "m": 2924.1,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 3,
+      "nearestOpposed": {
+        "atM": 1589.8322529956372,
+        "lateralM": 23.244571210797638,
+        "hullToOpeningM": 16.082677713738537
+      }
+    },
+    {
+      "number": 26,
+      "m": 3134.1,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 3,
+      "nearestOpposed": {
+        "atM": 1393.21308526791,
+        "lateralM": 27.26616770108601,
+        "hullToOpeningM": 20.52049299161804
+      }
+    },
+    {
+      "number": 27,
+      "m": 3182.8,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 1339.6158226172656,
+        "lateralM": 27.068220395235173,
+        "hullToOpeningM": 20.330844725796766
+      }
+    },
+    {
+      "number": 28,
+      "m": 3222.9,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 1289.790588037634,
+        "lateralM": 30.69444688094267,
+        "hullToOpeningM": 23.77618103954
+      }
+    },
+    {
+      "number": 29,
+      "m": 3327,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 1192.9955597362184,
+        "lateralM": 61.22791361414283,
+        "hullToOpeningM": 53.75089871264462
+      }
+    },
+    {
+      "number": 30,
+      "m": 3393.1,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 1154.9085603683072,
+        "lateralM": 81.49131223470793,
+        "hullToOpeningM": 73.99211147055469
+      }
+    },
+    {
+      "number": 31,
+      "m": 3440.9,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 1,
+      "nearestOpposed": {
+        "atM": 1127.0246184164873,
+        "lateralM": 97.13650496343324,
+        "hullToOpeningM": 89.67341777775928
+      }
+    },
+    {
+      "number": 32,
+      "m": 3511.6,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 1078.112810153543,
+        "lateralM": 121.41731282293648,
+        "hullToOpeningM": 114.08128361835733
+      }
+    },
+    {
+      "number": 33,
+      "m": 3710.9,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 1,
+      "nearestOpposed": {
+        "atM": 912.5448685141862,
+        "lateralM": 172.78812629711314,
+        "hullToOpeningM": 165.79717025652627
+      }
+    },
+    {
+      "number": 34,
+      "m": 3920.9,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 1,
+      "nearestOpposed": {
+        "atM": 725.2444052159059,
+        "lateralM": 180.99624305067644,
+        "hullToOpeningM": 174.23265560291978
+      }
+    },
+    {
+      "number": 35,
+      "m": 4105.2,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 1,
+      "nearestOpposed": {
+        "atM": 540.1584395827649,
+        "lateralM": 173.32757471374208,
+        "hullToOpeningM": 166.49143158671194
+      }
+    },
+    {
+      "number": 36,
+      "m": 4228,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 1,
+      "nearestOpposed": {
+        "atM": 444.2497540967708,
+        "lateralM": 167.06046133728893,
+        "hullToOpeningM": 160.2248245158023
+      }
+    },
+    {
+      "number": 37,
+      "m": 4371.6,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 1,
+      "nearestOpposed": {
+        "atM": 349.6694561498723,
+        "lateralM": 153.63444077130126,
+        "hullToOpeningM": 146.44810484428126
+      }
+    },
+    {
+      "number": 38,
+      "m": 4461.5,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 1,
+      "nearestOpposed": {
+        "atM": 293.6602758348724,
+        "lateralM": 129.2513370729547,
+        "hullToOpeningM": 121.76263302657664
+      }
+    },
+    {
+      "number": 39,
+      "m": 4509.9,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 1,
+      "nearestOpposed": {
+        "atM": 2660.9092333932986,
+        "lateralM": 1099.1330863735184,
+        "hullToOpeningM": 1091.6649153681137
+      }
+    },
+    {
+      "number": 40,
+      "m": 4555.4,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 1,
+      "nearestOpposed": {
+        "atM": 3155.8792991054133,
+        "lateralM": 1101.0827850069552,
+        "hullToOpeningM": 1093.5807591358225
+      }
+    },
+    {
+      "number": 41,
+      "m": 4618.4,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 1,
+      "nearestOpposed": {
+        "atM": 214.6951203464203,
+        "lateralM": 62.12460247400065,
+        "hullToOpeningM": 54.67824067206836
+      }
+    },
+    {
+      "number": 42,
+      "m": 4828.4,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 1,
+      "nearestOpposed": {
+        "atM": 4.6090743995715595,
+        "lateralM": 29.992234523464095,
+        "hullToOpeningM": 23.27049418627914
+      }
+    },
+    {
+      "number": 43,
+      "m": 4939,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 5832.577395397406,
+        "lateralM": 22.395616243683403,
+        "hullToOpeningM": 15.659964846835544
+      }
+    },
+    {
+      "number": 44,
+      "m": 5061.5,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 1,
+      "nearestOpposed": {
+        "atM": 5694.116062744982,
+        "lateralM": 20.64870017696952,
+        "hullToOpeningM": 13.8589661138514
+      }
+    },
+    {
+      "number": 45,
+      "m": 5102.3,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 3,
+      "nearestOpposed": {
+        "atM": 5674.138532080839,
+        "lateralM": 23.73692438402451,
+        "hullToOpeningM": 16.771571665786603
+      }
+    },
+    {
+      "number": 46,
+      "m": 5312.3,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 3,
+      "nearestOpposed": {
+        "atM": 5471.362738249747,
+        "lateralM": 26.34629551209264,
+        "hullToOpeningM": 19.54201886338869
+      }
+    },
+    {
+      "number": 47,
+      "m": 5368.7,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 5420.27806913575,
+        "lateralM": 30.201341115017797,
+        "hullToOpeningM": 23.295118098953992
+      }
+    },
+    {
+      "number": 48,
+      "m": 5415.7,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 3,
+      "nearestOpposed": {
+        "atM": 5364.091318153334,
+        "lateralM": 30.196491896366435,
+        "hullToOpeningM": 23.291868287780737
+      }
+    },
+    {
+      "number": 49,
+      "m": 5625.7,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 5158.916294743017,
+        "lateralM": 25.483260450274585,
+        "hullToOpeningM": 18.75567822959731
+      }
+    },
+    {
+      "number": 50,
+      "m": 5680.3,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 2,
+      "nearestOpposed": {
+        "atM": 5089.761690508042,
+        "lateralM": 22.30492235611952,
+        "hullToOpeningM": 15.443437272942774
+      }
+    },
+    {
+      "number": 51,
+      "m": 5890.3,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 1,
+      "nearestOpposed": {
+        "atM": 4893.722771310829,
+        "lateralM": 29.131862151840423,
+        "hullToOpeningM": 22.33239713329968
+      }
+    },
+    {
+      "number": 52,
+      "m": 5951.74,
+      "widthM": 12,
+      "apertureHullFailures": 0,
+      "opposingCrossings": 1,
+      "nearestOpposed": {
+        "atM": 4833.121186804171,
+        "lateralM": 30,
+        "hullToOpeningM": 23.28
+      }
+    }
+  ],
+  "minimumOpposedHullToApertureM": 13.675580994449799,
+  "fullWidthCheckedEveryM": 0.1,
+  "twoHullCentersOffsetM": [
+    -1.4,
+    1.4
+  ],
+  "preservedGateSHA256": "5a880a1f08d23fa417c8833ed03376a0ecfa711a65be5a903e71f7ffe2b98544",
+  "preservedPickupsSHA256": "0bfb1fe1b3c6272348b56d27d79cbd9ba4fd925be7f601a63d04b18c5d6a54aa",
+  "replays": [
+    {
+      "policy": "centre",
+      "archive": "reaches-forward-centre.trace.json.gz",
+      "archiveSHA256": "4a7c522e1b4d7ea537feda961fcabb7acbd17bc67ec406aaddd55b1d9892c0d6",
+      "controls": 3621,
+      "controlsSHA256": "8f88574cea53aea937fa51f15d44a56abf7f761d9685b64f4787f8a5c32242cb",
+      "nativeTicks": 21913,
+      "matchedSamples": 1827,
+      "trajectorySHA256": "c5e16ecb322cf03f800b6485d871d4b704ffbcaf5af37aa7696d30060a8cffe1",
+      "originalTwoHullSHA256": "c5e16ecb322cf03f800b6485d871d4b704ffbcaf5af37aa7696d30060a8cffe1",
+      "originalPlayerHashMatched": true,
+      "gateTicksMatched": 52,
+      "waterFailures": 0,
+      "place": 2,
+      "finishS": 182.60650822898253,
+      "rivalGates": 52
+    },
+    {
+      "policy": "apex",
+      "archive": "reaches-forward-apex.trace.json.gz",
+      "archiveSHA256": "20c8fcf4759b635b01a738f7e9f941f3b7ae079a59fdcb62e1638f587c56f26c",
+      "controls": 3661,
+      "controlsSHA256": "4506c1da129d6f4985fd1e40fd06594738ac596c1619634d06caef4c927dec82",
+      "nativeTicks": 22155,
+      "matchedSamples": 1847,
+      "trajectorySHA256": "7b1a8f32d992700d19f2ddf1ae9f306aa28f8ba453a35e3b3a1969a7534670ec",
+      "originalTwoHullSHA256": "7b1a8f32d992700d19f2ddf1ae9f306aa28f8ba453a35e3b3a1969a7534670ec",
+      "originalPlayerHashMatched": true,
+      "gateTicksMatched": 52,
+      "waterFailures": 0,
+      "place": 2,
+      "finishS": 184.61759316418525,
+      "rivalGates": 52
+    },
+    {
+      "policy": "attack",
+      "archive": "reaches-forward-attack.trace.json.gz",
+      "archiveSHA256": "0731eac39d48bd544c35c55b8fe542be84ac0d29c3236212f9eda027402d7faa",
+      "controls": 3283,
+      "controlsSHA256": "5992a56ec175c298d52021911a3cdc84de5fc243000337f8ae43ca9f4a785bd2",
+      "nativeTicks": 19964,
+      "matchedSamples": 1664,
+      "trajectorySHA256": "b53a25131b85511db4a7ac755fb9f026db3be9f34f7c252698836d71458dcf86",
+      "originalTwoHullSHA256": "b53a25131b85511db4a7ac755fb9f026db3be9f34f7c252698836d71458dcf86",
+      "originalPlayerHashMatched": true,
+      "gateTicksMatched": 52,
+      "waterFailures": 0,
+      "place": 1,
+      "finishS": 166.35942567721284,
+      "rivalGates": 47
+    },
+    {
+      "policy": "wake",
+      "archive": "../designer/reaches-forward-wake.trace.json.gz",
+      "archiveSHA256": "04a0f228affe146633c56a7e0cf425ba4eec3b7e40bea0f8925443cd09d5f188",
+      "controls": 1436,
+      "controlsSHA256": "496dd60bfaee57d0b995f61ca2e8ee794a6a411e2c6856c4a6a5e49daa5586d7",
+      "nativeTicks": 20387,
+      "matchedSamples": 1699,
+      "trajectorySHA256": "f8ec9f78499b29d9c3b2c73c3f63805eb96ac2d24142f00da2d87eb76c1ffe61",
+      "originalTwoHullSHA256": "687822dac15be99d6cd1a5494246f679744cdfde278702ffa97cd19b5e99ec61",
+      "originalPlayerHashMatched": true,
+      "gateTicksMatched": 52,
+      "waterFailures": 0,
+      "place": 1,
+      "finishS": 169.88595543820614,
+      "rivalGates": 18
+    },
+    {
+      "policy": "release",
+      "archive": "../designer/reaches-forward-release.trace.json.gz",
+      "archiveSHA256": "501130b4eacecbfb9ec0e24d1c0e0e49e215df27711f83d2e03bcc0843d6652b",
+      "controls": 1257,
+      "controlsSHA256": "c0294bfab4053fd37e65f76d1ba6a713473ee23d1e5a0efb977ac30d6ae278ae",
+      "nativeTicks": 20267,
+      "matchedSamples": 1689,
+      "trajectorySHA256": "41e42db5c38ce31d68c3946c75db3c5838bb2bf0e01eda14636f8f2fdc577b2f",
+      "originalTwoHullSHA256": "41e42db5c38ce31d68c3946c75db3c5838bb2bf0e01eda14636f8f2fdc577b2f",
+      "originalPlayerHashMatched": true,
+      "gateTicksMatched": 52,
+      "waterFailures": 0,
+      "place": 1,
+      "finishS": 168.88383916803448,
+      "rivalGates": 49
+    },
+    {
+      "policy": "race",
+      "archive": "../designer/reaches-forward-race.trace.json.gz",
+      "archiveSHA256": "7c7b3f9bfcb7860ff3952c429fa1bdd9918222760cdb60aef50e321287900805",
+      "controls": 1344,
+      "controlsSHA256": "2a24f2764f307cd48f856f13aa64ca3851ddacb3076d9be356b8fea3037bc623",
+      "nativeTicks": 20202,
+      "matchedSamples": 1684,
+      "trajectorySHA256": "5638240d65cfa61a73dfef6aee9241019ef84407beac8a7a38f2f2f6a6f570df",
+      "originalTwoHullSHA256": "5638240d65cfa61a73dfef6aee9241019ef84407beac8a7a38f2f2f6a6f570df",
+      "originalPlayerHashMatched": true,
+      "gateTicksMatched": 52,
+      "waterFailures": 0,
+      "place": 1,
+      "finishS": 168.34183419830185,
+      "rivalGates": 49
+    }
+  ],
+  "centerlineFullHullStepM": 0.1,
+  "docks": [
+    {
+      "id": "primrose-north-west-finger",
+      "minimumRecordedHullClearanceM": 1.5528081662797715,
+      "nearestRecordedPass": {
+        "policy": "attack",
+        "tick": 8640,
+        "hull": "player"
+      },
+      "minimumCentrelineHullClearanceM": 1.5652439304821504,
+      "stationM": 2501.3
+    },
+    {
+      "id": "primrose-north-east-finger",
+      "minimumRecordedHullClearanceM": 0.000007508138635045252,
+      "nearestRecordedPass": {
+        "policy": "wake",
+        "tick": 9926,
+        "hull": "rival"
+      },
+      "minimumCentrelineHullClearanceM": 1.1159799604052518,
+      "stationM": 2473.6000000000004
+    },
+    {
+      "id": "sonata-east-slip",
+      "minimumRecordedHullClearanceM": 12.535919961039495,
+      "nearestRecordedPass": {
+        "policy": "apex",
+        "tick": 7325,
+        "hull": "player"
+      },
+      "minimumCentrelineHullClearanceM": 13.520472952355812,
+      "stationM": 1912.4
+    },
+    {
+      "id": "sonata-west-finger",
+      "minimumRecordedHullClearanceM": 6.42929120763529,
+      "nearestRecordedPass": {
+        "policy": "race",
+        "tick": 8972,
+        "hull": "player"
+      },
+      "minimumCentrelineHullClearanceM": 6.579999999999927,
+      "stationM": 2590.4
+    },
+    {
+      "id": "ryan-north-deck",
+      "minimumRecordedHullClearanceM": 10.522024667530927,
+      "nearestRecordedPass": {
+        "policy": "release",
+        "tick": 18356,
+        "hull": "rival"
+      },
+      "minimumCentrelineHullClearanceM": 11.2199999999998,
+      "stationM": 5133.200000000001
+    },
+    {
+      "id": "las-palmas-west-upper-slip",
+      "minimumRecordedHullClearanceM": 53.60770173702799,
+      "nearestRecordedPass": {
+        "policy": "attack",
+        "tick": 16866,
+        "hull": "player"
+      },
+      "minimumCentrelineHullClearanceM": 54.45829697017076,
+      "stationM": 5120.400000000001
+    },
+    {
+      "id": "las-palmas-west-lower-finger",
+      "minimumRecordedHullClearanceM": 46.3733034446254,
+      "nearestRecordedPass": {
+        "policy": "attack",
+        "tick": 16861,
+        "hull": "player"
+      },
+      "minimumCentrelineHullClearanceM": 47.2699560906666,
+      "stationM": 5120.400000000001
+    },
+    {
+      "id": "las-palmas-east-finger",
+      "minimumRecordedHullClearanceM": 52.197952978258826,
+      "nearestRecordedPass": {
+        "policy": "attack",
+        "tick": 16772,
+        "hull": "player"
+      },
+      "minimumCentrelineHullClearanceM": 52.5142461068281,
+      "stationM": 5091.6
+    }
+  ]
+}

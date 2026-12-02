@@ -1,0 +1,4782 @@
+{
+  "version": 1,
+  "courseId": 2113,
+  "geometrySha256": "ad92245e603f42426839302f2f4f858acb5b7812a72ba8835dc068616697fcc7",
+  "bandsMetres": {
+    "toe": [
+      0,
+      6
+    ],
+    "inland": [
+      6,
+      26
+    ]
+  },
+  "origin": {
+    "lon": -81.96143471878597,
+    "lat": 26.69690128444468
+  },
+  "projection": {
+    "method": "Local linear WGS84 ellipsoid at origin latitude, rotated in the horizontal plane",
+    "sourceCrs": "OGC:CRS84",
+    "sourceOrder": [
+      "longitude",
+      "latitude"
+    ],
+    "metresPerDegreeLon": 99519.61224697783,
+    "metresPerDegreeLat": 110798.77044959688,
+    "forwardBearingDegTrue": 0.569498595306898,
+    "forwardEN": [
+      0.009939461908262549,
+      0.9999506023284221
+    ],
+    "rightEN": [
+      0.9999506023284221,
+      -0.009939461908262549
+    ]
+  },
+  "length": 1488.00583,
+  "frame": "s = -z along the course axis. Positive x is rider right (east). Depth is lateral metres landward from each interpolated GIS bank.",
+  "photoChecks": [
+    {
+      "view": "north",
+      "path": "references/ground-truth/eureka-canal-north.jpg",
+      "sha256": "4c0f8a6129e79d809dd190dd2cc9256d7658aeceb750820b986056d05cc3c1bf",
+      "influenceS": [
+        638.68,
+        744.68
+      ],
+      "bank": {
+        "west": {
+          "toe": {
+            "form": "low-shrub",
+            "boxPx": [
+              305,
+              597,
+              360,
+              638
+            ],
+            "pixels": 2255,
+            "medianLuma": 0.277,
+            "p10p90": [
+              0.172,
+              0.396
+            ]
+          },
+          "inland": {
+            "form": "broken-crowns",
+            "boxPx": [
+              349,
+              476,
+              406,
+              519
+            ],
+            "pixels": 2451,
+            "medianLuma": 0.24,
+            "p10p90": [
+              0.188,
+              0.381
+            ]
+          }
+        },
+        "east": {
+          "toe": {
+            "form": "overhang",
+            "boxPx": [
+              1090,
+              606,
+              1181,
+              655
+            ],
+            "pixels": 4459,
+            "medianLuma": 0.057,
+            "p10p90": [
+              0.015,
+              0.212
+            ]
+          },
+          "inland": {
+            "form": "broken-crowns",
+            "boxPx": [
+              863,
+              504,
+              929,
+              555
+            ],
+            "pixels": 3366,
+            "medianLuma": 0.19,
+            "p10p90": [
+              0.122,
+              0.316
+            ]
+          }
+        }
+      }
+    },
+    {
+      "view": "south",
+      "path": "references/ground-truth/eureka-canal-south.jpg",
+      "sha256": "cff90c168113033278362f6685169f0efb46b2ffcb507951e871185762e9be80",
+      "influenceS": [
+        519.39,
+        620.39
+      ],
+      "bank": {
+        "east": {
+          "toe": {
+            "form": "reed-wall",
+            "boxPx": [
+              92,
+              788,
+              189,
+              845
+            ],
+            "pixels": 5529,
+            "medianLuma": 0.547,
+            "p10p90": [
+              0.413,
+              0.701
+            ]
+          },
+          "inland": {
+            "form": "low-scrub",
+            "boxPx": [
+              130,
+              665,
+              233,
+              732
+            ],
+            "pixels": 6901,
+            "medianLuma": 0.378,
+            "p10p90": [
+              0.172,
+              0.566
+            ]
+          }
+        },
+        "west": {
+          "toe": {
+            "form": "shaded-scrub",
+            "boxPx": [
+              1066,
+              755,
+              1131,
+              808
+            ],
+            "pixels": 3445,
+            "medianLuma": 0.094,
+            "p10p90": [
+              0.024,
+              0.228
+            ]
+          },
+          "inland": {
+            "form": "palm-clump",
+            "boxPx": [
+              1182,
+              609,
+              1246,
+              707
+            ],
+            "pixels": 6272,
+            "medianLuma": 0.236,
+            "p10p90": [
+              0.072,
+              0.512
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "photoMethod": "Manual form readings and median Rec.709 luma of sRGB crop values. Compare east and west within one exposure. Toe and upper-layer crops are visible in oblique perspective. influenceS and lateral form depth are art direction; individual roots cannot be geolocated from these photos.",
+  "confidence": "High for photo orientation and visible contrasting forms, moderate for within-photo brightness comparison, low for exact station and inland depth inferred from perspective. Local captures can establish image agreement. Camera range and individual stems are uncalibrated.",
+  "aerialCandidates": {
+    "naip2023": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2023_CONUS/ImageServer",
+    "lee2025": "https://gisimageserver.leegov.com/imageserver/rest/services/Aerials/Aerials2025/ImageServer"
+  },
+  "importRequest": {
+    "bbox": [
+      -9123970,
+      3085650,
+      -9123820,
+      3087330
+    ],
+    "bboxSR": 3857,
+    "imageSR": 3857,
+    "size": [
+      250,
+      2800
+    ],
+    "bandIds": [
+      0,
+      1,
+      2
+    ],
+    "format": "png24",
+    "f": "pjson"
+  },
+  "aerial": {
+    "service": "https://gisimageserver.leegov.com/imageserver/rest/services/Aerials/Aerials2025/ImageServer",
+    "source": "lee2025",
+    "extent": {
+      "xmin": -9123970,
+      "ymin": 3085650,
+      "xmax": -9123820,
+      "ymax": 3087330,
+      "spatialReference": {
+        "wkid": 102100,
+        "latestWkid": 3857
+      }
+    },
+    "rasterSha256": "505e2833b5fc9aa57bcfe63d007efdf7b83fc79a95b4d2336fef22ddd2fb83f2",
+    "metadataSha256": "ef69c7f505a15db3a2458d1e2dc0f7218f5eb36f3249031a1a7549573672289c",
+    "size": [
+      250,
+      2800
+    ],
+    "approxGroundMetresPerPixelXS": [
+      0.536,
+      0.534
+    ],
+    "method": "Course inverse local WGS84 frame, then returned image CRS and north-up extent. Two-metre along-bank samples at listed depth offsets, 16 m summaries, mouths and county roofs masked. RGB green-excess must exceed the 97.5th percentile luma of center-channel samples. The held-out water controls sit 8 m channelward of each bank. Normalized luma contrast >= 0.14 over a +/-1 m stencil assigns rough texture. All observed samples enter each fraction, including dark, brown and ambiguous ground; these remain unclassified. luma is null when no confident vegetation texture was observed.",
+    "offsetsMetres": {
+      "toe": [
+        1.5,
+        3,
+        4.5
+      ],
+      "inland": [
+        8,
+        12,
+        16,
+        20,
+        24
+      ]
+    },
+    "registrationControls": {
+      "road": {
+        "gisMidS": 629.53651,
+        "scanMetres": 0.25,
+        "paleRoadRangeS": [
+          627.04,
+          632.04
+        ],
+        "centerDifferenceM": 0.0
+      },
+      "mouths": [
+        {
+          "sourceId": 2534,
+          "s": 197.71357,
+          "mouthLuma": 0.132,
+          "channelLuma": 0.139,
+          "oppositeBankLuma": 0.447,
+          "beforeAfterLuma": [
+            0.448,
+            0.472
+          ]
+        },
+        {
+          "sourceId": 2735,
+          "s": 1471.36478,
+          "mouthLuma": 0.135,
+          "channelLuma": 0.136,
+          "oppositeBankLuma": 0.515,
+          "beforeAfterLuma": [
+            0.436,
+            null
+          ]
+        }
+      ],
+      "method": "Independent of the green rule. Longest contiguous bright, low-chroma roadway across seven samples spanning the central 12 m. At each opening, compare median luma of 3 x 3 samples 13 m into the side channel with the main channel, opposite bank and both flanks. Null means the strip ends before the whole patch."
+    },
+    "waterControlN": 183,
+    "waterTrainingN": 357,
+    "waterP975Luma": 0.23166,
+    "waterFlaggedGreenBeforeLumaN": 127,
+    "waterFlaggedGreenN": 21,
+    "waterFlaggedGreenFraction": 0.115,
+    "edgeControls": [
+      {
+        "s": 56.0,
+        "bank": "west",
+        "greenEdgeOffsetM": -1.5
+      },
+      {
+        "s": 88.0,
+        "bank": "west",
+        "greenEdgeOffsetM": -0.5
+      },
+      {
+        "s": 152.0,
+        "bank": "west",
+        "greenEdgeOffsetM": 3.5
+      },
+      {
+        "s": 167.43,
+        "bank": "west",
+        "greenEdgeOffsetM": -3.5
+      },
+      {
+        "s": 296.0,
+        "bank": "west",
+        "greenEdgeOffsetM": -1.5
+      },
+      {
+        "s": 520.0,
+        "bank": "west",
+        "greenEdgeOffsetM": -3.5
+      },
+      {
+        "s": 552.0,
+        "bank": "west",
+        "greenEdgeOffsetM": -0.5
+      },
+      {
+        "s": 568.0,
+        "bank": "west",
+        "greenEdgeOffsetM": 4.5
+      },
+      {
+        "s": 600.0,
+        "bank": "west",
+        "greenEdgeOffsetM": -1.5
+      },
+      {
+        "s": 8.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -6.5
+      },
+      {
+        "s": 88.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -5.5
+      },
+      {
+        "s": 120.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -2.5
+      },
+      {
+        "s": 152.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -3.5
+      },
+      {
+        "s": 184.0,
+        "bank": "east",
+        "greenEdgeOffsetM": 2.5
+      },
+      {
+        "s": 216.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -4.5
+      },
+      {
+        "s": 248.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -2.5
+      },
+      {
+        "s": 392.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -3.5
+      },
+      {
+        "s": 408.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -1.5
+      },
+      {
+        "s": 488.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -6.5
+      },
+      {
+        "s": 536.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -3.5
+      },
+      {
+        "s": 568.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -4.5
+      },
+      {
+        "s": 639.5,
+        "bank": "west",
+        "greenEdgeOffsetM": -0.5
+      },
+      {
+        "s": 680.0,
+        "bank": "west",
+        "greenEdgeOffsetM": -3.5
+      },
+      {
+        "s": 696.0,
+        "bank": "west",
+        "greenEdgeOffsetM": -0.5
+      },
+      {
+        "s": 712.0,
+        "bank": "west",
+        "greenEdgeOffsetM": 3.5
+      },
+      {
+        "s": 824.0,
+        "bank": "west",
+        "greenEdgeOffsetM": -3.5
+      },
+      {
+        "s": 872.0,
+        "bank": "west",
+        "greenEdgeOffsetM": -0.5
+      },
+      {
+        "s": 952.0,
+        "bank": "west",
+        "greenEdgeOffsetM": -2.5
+      },
+      {
+        "s": 968.0,
+        "bank": "west",
+        "greenEdgeOffsetM": -0.5
+      },
+      {
+        "s": 1016.0,
+        "bank": "west",
+        "greenEdgeOffsetM": -2.5
+      },
+      {
+        "s": 1032.0,
+        "bank": "west",
+        "greenEdgeOffsetM": -0.5
+      },
+      {
+        "s": 1096.0,
+        "bank": "west",
+        "greenEdgeOffsetM": -1.5
+      },
+      {
+        "s": 1128.0,
+        "bank": "west",
+        "greenEdgeOffsetM": -2.5
+      },
+      {
+        "s": 1176.0,
+        "bank": "west",
+        "greenEdgeOffsetM": -0.5
+      },
+      {
+        "s": 1240.0,
+        "bank": "west",
+        "greenEdgeOffsetM": -3.5
+      },
+      {
+        "s": 1256.0,
+        "bank": "west",
+        "greenEdgeOffsetM": -5.5
+      },
+      {
+        "s": 1368.0,
+        "bank": "west",
+        "greenEdgeOffsetM": 0.5
+      },
+      {
+        "s": 1416.0,
+        "bank": "west",
+        "greenEdgeOffsetM": 0.5
+      },
+      {
+        "s": 680.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -4.5
+      },
+      {
+        "s": 712.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -0.5
+      },
+      {
+        "s": 744.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -6.5
+      },
+      {
+        "s": 808.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -5.5
+      },
+      {
+        "s": 840.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -4.5
+      },
+      {
+        "s": 904.0,
+        "bank": "east",
+        "greenEdgeOffsetM": 5.5
+      },
+      {
+        "s": 1000.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -2.5
+      },
+      {
+        "s": 1032.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -3.5
+      },
+      {
+        "s": 1080.0,
+        "bank": "east",
+        "greenEdgeOffsetM": 1.5
+      },
+      {
+        "s": 1144.0,
+        "bank": "east",
+        "greenEdgeOffsetM": 2.5
+      },
+      {
+        "s": 1176.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -0.5
+      },
+      {
+        "s": 1192.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -1.5
+      },
+      {
+        "s": 1208.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -3.5
+      },
+      {
+        "s": 1448.0,
+        "bank": "east",
+        "greenEdgeOffsetM": 1.5
+      },
+      {
+        "s": 1464.0,
+        "bank": "east",
+        "greenEdgeOffsetM": -0.5
+      }
+    ],
+    "medianAbsGreenEdgeOffsetM": 2.5,
+    "controlMethod": "At each segment midpoint compare the GIS toe with one unambiguous transition from three non-green pixels sampled at 1 m spacing to three green samples. Positive offset means landward. Reeds, water stage and overhanging crowns also move this edge. This discrepancy includes real vegetation setback and cannot isolate survey registration error.",
+    "uncertainty": "Moderate for supported vegetated texture. Smooth green includes turf and other low-texture vegetation. Shadows, dry grass, mixed pixels, mowing, date mismatch and GIS/aerial shoreline shift confound both classes. Tree height and species require independent evidence. Pixel size measures sampling resolution, not positional accuracy.",
+    "overlayKey": "Cyan city water outline, white county roofs, gold toe samples, magenta inland samples."
+  },
+  "segments": [
+    {
+      "bank": "west",
+      "startS": 0.0,
+      "endS": 16,
+      "toe": {
+        "n": 24,
+        "green": 0.5,
+        "rough": 0.333,
+        "smooth": 0.167,
+        "roughN": 8,
+        "smoothN": 4,
+        "luma": 0.505
+      },
+      "inland": {
+        "n": 10,
+        "green": 0.4,
+        "rough": 0.2,
+        "smooth": 0.2,
+        "roughN": 2,
+        "smoothN": 2,
+        "luma": 0.472
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 16,
+      "endS": 32,
+      "toe": {
+        "n": 24,
+        "green": 0.583,
+        "rough": 0.333,
+        "smooth": 0.25,
+        "roughN": 8,
+        "smoothN": 6,
+        "luma": 0.434
+      },
+      "inland": {
+        "n": 26,
+        "green": 0.115,
+        "rough": 0.077,
+        "smooth": 0.038,
+        "roughN": 2,
+        "smoothN": 1,
+        "luma": 0.482
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 32,
+      "endS": 48,
+      "toe": {
+        "n": 24,
+        "green": 0.875,
+        "rough": 0.5,
+        "smooth": 0.375,
+        "roughN": 12,
+        "smoothN": 9,
+        "luma": 0.382
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.125,
+        "rough": 0.05,
+        "smooth": 0.075,
+        "roughN": 2,
+        "smoothN": 3,
+        "luma": 0.428
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 48,
+      "endS": 64,
+      "toe": {
+        "n": 24,
+        "green": 0.625,
+        "rough": 0.375,
+        "smooth": 0.25,
+        "roughN": 9,
+        "smoothN": 6,
+        "luma": 0.37
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 64,
+      "endS": 80,
+      "toe": {
+        "n": 24,
+        "green": 0.625,
+        "rough": 0.458,
+        "smooth": 0.167,
+        "roughN": 11,
+        "smoothN": 4,
+        "luma": 0.393
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 80,
+      "endS": 96,
+      "toe": {
+        "n": 24,
+        "green": 0.792,
+        "rough": 0.708,
+        "smooth": 0.083,
+        "roughN": 17,
+        "smoothN": 2,
+        "luma": 0.363
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.1,
+        "rough": 0.025,
+        "smooth": 0.075,
+        "roughN": 1,
+        "smoothN": 3,
+        "luma": 0.409
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 96,
+      "endS": 112,
+      "toe": {
+        "n": 24,
+        "green": 0.167,
+        "rough": 0.167,
+        "smooth": 0.0,
+        "roughN": 4,
+        "smoothN": 0,
+        "luma": 0.322
+      },
+      "inland": {
+        "n": 31,
+        "green": 0.129,
+        "rough": 0.0,
+        "smooth": 0.129,
+        "roughN": 0,
+        "smoothN": 4,
+        "luma": 0.448
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 112,
+      "endS": 128,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.125,
+        "smooth": 0.0,
+        "roughN": 3,
+        "smoothN": 0,
+        "luma": 0.442
+      },
+      "inland": {
+        "n": 10,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 128,
+      "endS": 144,
+      "toe": {
+        "n": 24,
+        "green": 0.375,
+        "rough": 0.333,
+        "smooth": 0.042,
+        "roughN": 8,
+        "smoothN": 1,
+        "luma": 0.393
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.025,
+        "smooth": 0.0,
+        "roughN": 1,
+        "smoothN": 0,
+        "luma": 0.415
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 144,
+      "endS": 160,
+      "toe": {
+        "n": 24,
+        "green": 0.417,
+        "rough": 0.208,
+        "smooth": 0.208,
+        "roughN": 5,
+        "smoothN": 5,
+        "luma": 0.446
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.0,
+        "smooth": 0.025,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.494
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 160,
+      "endS": 174.85163,
+      "toe": {
+        "n": 24,
+        "green": 0.25,
+        "rough": 0.125,
+        "smooth": 0.125,
+        "roughN": 3,
+        "smoothN": 3,
+        "luma": 0.369
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 220.57552,
+      "endS": 224,
+      "toe": {
+        "n": 6,
+        "green": 0.167,
+        "rough": 0.167,
+        "smooth": 0.0,
+        "roughN": 1,
+        "smoothN": 0,
+        "luma": 0.316
+      },
+      "inland": {
+        "n": 10,
+        "green": 0.1,
+        "rough": 0.0,
+        "smooth": 0.1,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.504
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 224,
+      "endS": 240,
+      "toe": {
+        "n": 24,
+        "green": 0.333,
+        "rough": 0.292,
+        "smooth": 0.042,
+        "roughN": 7,
+        "smoothN": 1,
+        "luma": 0.379
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.025,
+        "smooth": 0.0,
+        "roughN": 1,
+        "smoothN": 0,
+        "luma": 0.624
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 240,
+      "endS": 256,
+      "toe": {
+        "n": 24,
+        "green": 0.25,
+        "rough": 0.042,
+        "smooth": 0.208,
+        "roughN": 1,
+        "smoothN": 5,
+        "luma": 0.395
+      },
+      "inland": {
+        "n": 19,
+        "green": 0.105,
+        "rough": 0.0,
+        "smooth": 0.105,
+        "roughN": 0,
+        "smoothN": 2,
+        "luma": 0.368
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 256,
+      "endS": 272,
+      "toe": {
+        "n": 24,
+        "green": 0.458,
+        "rough": 0.25,
+        "smooth": 0.208,
+        "roughN": 6,
+        "smoothN": 5,
+        "luma": 0.438
+      },
+      "inland": {
+        "n": 28,
+        "green": 0.393,
+        "rough": 0.107,
+        "smooth": 0.286,
+        "roughN": 3,
+        "smoothN": 8,
+        "luma": 0.442
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 272,
+      "endS": 288,
+      "toe": {
+        "n": 24,
+        "green": 0.792,
+        "rough": 0.542,
+        "smooth": 0.25,
+        "roughN": 13,
+        "smoothN": 6,
+        "luma": 0.44
+      },
+      "inland": {
+        "n": 22,
+        "green": 0.227,
+        "rough": 0.0,
+        "smooth": 0.227,
+        "roughN": 0,
+        "smoothN": 5,
+        "luma": 0.416
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 288,
+      "endS": 304,
+      "toe": {
+        "n": 24,
+        "green": 0.375,
+        "rough": 0.333,
+        "smooth": 0.042,
+        "roughN": 8,
+        "smoothN": 1,
+        "luma": 0.388
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.375,
+        "rough": 0.025,
+        "smooth": 0.35,
+        "roughN": 1,
+        "smoothN": 14,
+        "luma": 0.71
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 304,
+      "endS": 320,
+      "toe": {
+        "n": 24,
+        "green": 0.25,
+        "rough": 0.167,
+        "smooth": 0.083,
+        "roughN": 4,
+        "smoothN": 2,
+        "luma": 0.344
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.0,
+        "smooth": 0.025,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.382
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 320,
+      "endS": 336,
+      "toe": {
+        "n": 24,
+        "green": 0.083,
+        "rough": 0.042,
+        "smooth": 0.042,
+        "roughN": 1,
+        "smoothN": 1,
+        "luma": 0.322
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.1,
+        "rough": 0.025,
+        "smooth": 0.075,
+        "roughN": 1,
+        "smoothN": 3,
+        "luma": 0.373
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 336,
+      "endS": 352,
+      "toe": {
+        "n": 24,
+        "green": 0.292,
+        "rough": 0.208,
+        "smooth": 0.083,
+        "roughN": 5,
+        "smoothN": 2,
+        "luma": 0.348
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.0,
+        "smooth": 0.025,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.472
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 352,
+      "endS": 368,
+      "toe": {
+        "n": 24,
+        "green": 0.417,
+        "rough": 0.292,
+        "smooth": 0.125,
+        "roughN": 7,
+        "smoothN": 3,
+        "luma": 0.357
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 368,
+      "endS": 384,
+      "toe": {
+        "n": 24,
+        "green": 0.25,
+        "rough": 0.167,
+        "smooth": 0.083,
+        "roughN": 4,
+        "smoothN": 2,
+        "luma": 0.433
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.1,
+        "rough": 0.05,
+        "smooth": 0.05,
+        "roughN": 2,
+        "smoothN": 2,
+        "luma": 0.426
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 384,
+      "endS": 400,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.125,
+        "smooth": 0.0,
+        "roughN": 3,
+        "smoothN": 0,
+        "luma": 0.424
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.325,
+        "rough": 0.025,
+        "smooth": 0.3,
+        "roughN": 1,
+        "smoothN": 12,
+        "luma": 0.735
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 400,
+      "endS": 416,
+      "toe": {
+        "n": 24,
+        "green": 0.542,
+        "rough": 0.292,
+        "smooth": 0.25,
+        "roughN": 7,
+        "smoothN": 6,
+        "luma": 0.572
+      },
+      "inland": {
+        "n": 5,
+        "green": 0.6,
+        "rough": 0.2,
+        "smooth": 0.4,
+        "roughN": 1,
+        "smoothN": 2,
+        "luma": 0.544
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 416,
+      "endS": 432,
+      "toe": {
+        "n": 24,
+        "green": 0.292,
+        "rough": 0.125,
+        "smooth": 0.167,
+        "roughN": 3,
+        "smoothN": 4,
+        "luma": 0.45
+      },
+      "inland": {
+        "n": 30,
+        "green": 0.2,
+        "rough": 0.1,
+        "smooth": 0.1,
+        "roughN": 3,
+        "smoothN": 3,
+        "luma": 0.668
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 432,
+      "endS": 448,
+      "toe": {
+        "n": 24,
+        "green": 0.208,
+        "rough": 0.208,
+        "smooth": 0.0,
+        "roughN": 5,
+        "smoothN": 0,
+        "luma": 0.332
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 448,
+      "endS": 464,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.125,
+        "smooth": 0.0,
+        "roughN": 3,
+        "smoothN": 0,
+        "luma": 0.31
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 464,
+      "endS": 480,
+      "toe": {
+        "n": 24,
+        "green": 0.292,
+        "rough": 0.208,
+        "smooth": 0.083,
+        "roughN": 5,
+        "smoothN": 2,
+        "luma": 0.358
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 480,
+      "endS": 496,
+      "toe": {
+        "n": 24,
+        "green": 0.542,
+        "rough": 0.292,
+        "smooth": 0.25,
+        "roughN": 7,
+        "smoothN": 6,
+        "luma": 0.385
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 496,
+      "endS": 512,
+      "toe": {
+        "n": 24,
+        "green": 0.417,
+        "rough": 0.25,
+        "smooth": 0.167,
+        "roughN": 6,
+        "smoothN": 4,
+        "luma": 0.429
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 512,
+      "endS": 528,
+      "toe": {
+        "n": 24,
+        "green": 0.625,
+        "rough": 0.25,
+        "smooth": 0.375,
+        "roughN": 6,
+        "smoothN": 9,
+        "luma": 0.385
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 528,
+      "endS": 544,
+      "toe": {
+        "n": 24,
+        "green": 0.375,
+        "rough": 0.333,
+        "smooth": 0.042,
+        "roughN": 8,
+        "smoothN": 1,
+        "luma": 0.41
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 544,
+      "endS": 560,
+      "toe": {
+        "n": 24,
+        "green": 0.458,
+        "rough": 0.417,
+        "smooth": 0.042,
+        "roughN": 10,
+        "smoothN": 1,
+        "luma": 0.426
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 560,
+      "endS": 576,
+      "toe": {
+        "n": 24,
+        "green": 0.417,
+        "rough": 0.333,
+        "smooth": 0.083,
+        "roughN": 8,
+        "smoothN": 2,
+        "luma": 0.334
+      },
+      "inland": {
+        "n": 36,
+        "green": 0.194,
+        "rough": 0.167,
+        "smooth": 0.028,
+        "roughN": 6,
+        "smoothN": 1,
+        "luma": 0.438
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 576,
+      "endS": 592,
+      "toe": {
+        "n": 24,
+        "green": 0.792,
+        "rough": 0.417,
+        "smooth": 0.375,
+        "roughN": 10,
+        "smoothN": 9,
+        "luma": 0.407
+      },
+      "inland": {
+        "n": 15,
+        "green": 0.133,
+        "rough": 0.133,
+        "smooth": 0.0,
+        "roughN": 2,
+        "smoothN": 0,
+        "luma": 0.328
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 592,
+      "endS": 608,
+      "toe": {
+        "n": 24,
+        "green": 0.667,
+        "rough": 0.5,
+        "smooth": 0.167,
+        "roughN": 12,
+        "smoothN": 4,
+        "luma": 0.414
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.225,
+        "rough": 0.125,
+        "smooth": 0.1,
+        "roughN": 5,
+        "smoothN": 4,
+        "luma": 0.355
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 608,
+      "endS": 620.07804,
+      "toe": {
+        "n": 21,
+        "green": 0.286,
+        "rough": 0.238,
+        "smooth": 0.048,
+        "roughN": 5,
+        "smoothN": 1,
+        "luma": 0.355
+      },
+      "inland": {
+        "n": 35,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 0.0,
+      "endS": 16,
+      "toe": {
+        "n": 24,
+        "green": 0.333,
+        "rough": 0.208,
+        "smooth": 0.125,
+        "roughN": 5,
+        "smoothN": 3,
+        "luma": 0.577
+      },
+      "inland": {
+        "n": 23,
+        "green": 0.087,
+        "rough": 0.0,
+        "smooth": 0.087,
+        "roughN": 0,
+        "smoothN": 2,
+        "luma": 0.559
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 16,
+      "endS": 32,
+      "toe": {
+        "n": 24,
+        "green": 0.375,
+        "rough": 0.167,
+        "smooth": 0.208,
+        "roughN": 4,
+        "smoothN": 5,
+        "luma": 0.425
+      },
+      "inland": {
+        "n": 34,
+        "green": 0.382,
+        "rough": 0.206,
+        "smooth": 0.176,
+        "roughN": 7,
+        "smoothN": 6,
+        "luma": 0.621
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 32,
+      "endS": 48,
+      "toe": {
+        "n": 24,
+        "green": 0.042,
+        "rough": 0.042,
+        "smooth": 0.0,
+        "roughN": 1,
+        "smoothN": 0,
+        "luma": 0.419
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.075,
+        "rough": 0.025,
+        "smooth": 0.05,
+        "roughN": 1,
+        "smoothN": 2,
+        "luma": 0.521
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 48,
+      "endS": 64,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.0,
+        "smooth": 0.125,
+        "roughN": 0,
+        "smoothN": 3,
+        "luma": 0.469
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.125,
+        "rough": 0.05,
+        "smooth": 0.075,
+        "roughN": 2,
+        "smoothN": 3,
+        "luma": 0.46
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 64,
+      "endS": 80,
+      "toe": {
+        "n": 24,
+        "green": 0.208,
+        "rough": 0.042,
+        "smooth": 0.167,
+        "roughN": 1,
+        "smoothN": 4,
+        "luma": 0.498
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.1,
+        "rough": 0.0,
+        "smooth": 0.1,
+        "roughN": 0,
+        "smoothN": 4,
+        "luma": 0.471
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 80,
+      "endS": 96,
+      "toe": {
+        "n": 24,
+        "green": 0.542,
+        "rough": 0.25,
+        "smooth": 0.292,
+        "roughN": 6,
+        "smoothN": 7,
+        "luma": 0.45
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.05,
+        "rough": 0.025,
+        "smooth": 0.025,
+        "roughN": 1,
+        "smoothN": 1,
+        "luma": 0.423
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 96,
+      "endS": 112,
+      "toe": {
+        "n": 24,
+        "green": 0.25,
+        "rough": 0.167,
+        "smooth": 0.083,
+        "roughN": 4,
+        "smoothN": 2,
+        "luma": 0.414
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.075,
+        "rough": 0.0,
+        "smooth": 0.075,
+        "roughN": 0,
+        "smoothN": 3,
+        "luma": 0.467
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 112,
+      "endS": 128,
+      "toe": {
+        "n": 24,
+        "green": 0.042,
+        "rough": 0.042,
+        "smooth": 0.0,
+        "roughN": 1,
+        "smoothN": 0,
+        "luma": 0.292
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.0,
+        "smooth": 0.025,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.431
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 128,
+      "endS": 144,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.125,
+        "smooth": 0.0,
+        "roughN": 3,
+        "smoothN": 0,
+        "luma": 0.466
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.0,
+        "smooth": 0.025,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.456
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 144,
+      "endS": 160,
+      "toe": {
+        "n": 24,
+        "green": 0.417,
+        "rough": 0.208,
+        "smooth": 0.208,
+        "roughN": 5,
+        "smoothN": 5,
+        "luma": 0.386
+      },
+      "inland": {
+        "n": 38,
+        "green": 0.132,
+        "rough": 0.105,
+        "smooth": 0.026,
+        "roughN": 4,
+        "smoothN": 1,
+        "luma": 0.373
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 160,
+      "endS": 176,
+      "toe": {
+        "n": 24,
+        "green": 0.25,
+        "rough": 0.125,
+        "smooth": 0.125,
+        "roughN": 3,
+        "smoothN": 3,
+        "luma": 0.437
+      },
+      "inland": {
+        "n": 9,
+        "green": 0.333,
+        "rough": 0.222,
+        "smooth": 0.111,
+        "roughN": 2,
+        "smoothN": 1,
+        "luma": 0.667
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 176,
+      "endS": 192,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.125,
+        "smooth": 0.0,
+        "roughN": 3,
+        "smoothN": 0,
+        "luma": 0.291
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.2,
+        "rough": 0.125,
+        "smooth": 0.075,
+        "roughN": 5,
+        "smoothN": 3,
+        "luma": 0.427
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 192,
+      "endS": 208,
+      "toe": {
+        "n": 24,
+        "green": 0.292,
+        "rough": 0.167,
+        "smooth": 0.125,
+        "roughN": 4,
+        "smoothN": 3,
+        "luma": 0.395
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.125,
+        "rough": 0.0,
+        "smooth": 0.125,
+        "roughN": 0,
+        "smoothN": 5,
+        "luma": 0.472
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 208,
+      "endS": 224,
+      "toe": {
+        "n": 24,
+        "green": 0.167,
+        "rough": 0.083,
+        "smooth": 0.083,
+        "roughN": 2,
+        "smoothN": 2,
+        "luma": 0.453
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.0,
+        "smooth": 0.025,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.447
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 224,
+      "endS": 240,
+      "toe": {
+        "n": 24,
+        "green": 0.042,
+        "rough": 0.042,
+        "smooth": 0.0,
+        "roughN": 1,
+        "smoothN": 0,
+        "luma": 0.395
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.1,
+        "rough": 0.0,
+        "smooth": 0.1,
+        "roughN": 0,
+        "smoothN": 4,
+        "luma": 0.48
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 240,
+      "endS": 256,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.125,
+        "smooth": 0.0,
+        "roughN": 3,
+        "smoothN": 0,
+        "luma": 0.404
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.075,
+        "rough": 0.0,
+        "smooth": 0.075,
+        "roughN": 0,
+        "smoothN": 3,
+        "luma": 0.444
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 256,
+      "endS": 272,
+      "toe": {
+        "n": 24,
+        "green": 0.083,
+        "rough": 0.083,
+        "smooth": 0.0,
+        "roughN": 2,
+        "smoothN": 0,
+        "luma": 0.408
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.075,
+        "rough": 0.0,
+        "smooth": 0.075,
+        "roughN": 0,
+        "smoothN": 3,
+        "luma": 0.452
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 272,
+      "endS": 288,
+      "toe": {
+        "n": 24,
+        "green": 0.292,
+        "rough": 0.25,
+        "smooth": 0.042,
+        "roughN": 6,
+        "smoothN": 1,
+        "luma": 0.376
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 288,
+      "endS": 304,
+      "toe": {
+        "n": 24,
+        "green": 0.167,
+        "rough": 0.125,
+        "smooth": 0.042,
+        "roughN": 3,
+        "smoothN": 1,
+        "luma": 0.427
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 304,
+      "endS": 320,
+      "toe": {
+        "n": 24,
+        "green": 0.042,
+        "rough": 0.042,
+        "smooth": 0.0,
+        "roughN": 1,
+        "smoothN": 0,
+        "luma": 0.415
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 320,
+      "endS": 336,
+      "toe": {
+        "n": 24,
+        "green": 0.083,
+        "rough": 0.042,
+        "smooth": 0.042,
+        "roughN": 1,
+        "smoothN": 1,
+        "luma": 0.464
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 336,
+      "endS": 352,
+      "toe": {
+        "n": 24,
+        "green": 0.042,
+        "rough": 0.042,
+        "smooth": 0.0,
+        "roughN": 1,
+        "smoothN": 0,
+        "luma": 0.353
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.0,
+        "smooth": 0.025,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.447
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 352,
+      "endS": 368,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.042,
+        "smooth": 0.083,
+        "roughN": 1,
+        "smoothN": 2,
+        "luma": 0.442
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 368,
+      "endS": 384,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.042,
+        "smooth": 0.083,
+        "roughN": 1,
+        "smoothN": 2,
+        "luma": 0.51
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 384,
+      "endS": 400,
+      "toe": {
+        "n": 24,
+        "green": 0.417,
+        "rough": 0.375,
+        "smooth": 0.042,
+        "roughN": 9,
+        "smoothN": 1,
+        "luma": 0.402
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.225,
+        "rough": 0.05,
+        "smooth": 0.175,
+        "roughN": 2,
+        "smoothN": 7,
+        "luma": 0.454
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 400,
+      "endS": 416,
+      "toe": {
+        "n": 12,
+        "green": 0.583,
+        "rough": 0.25,
+        "smooth": 0.333,
+        "roughN": 3,
+        "smoothN": 4,
+        "luma": 0.543
+      },
+      "inland": {
+        "n": 10,
+        "green": 0.2,
+        "rough": 0.1,
+        "smooth": 0.1,
+        "roughN": 1,
+        "smoothN": 1,
+        "luma": 0.364
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 416,
+      "endS": 432,
+      "toe": {
+        "n": 24,
+        "green": 0.542,
+        "rough": 0.458,
+        "smooth": 0.083,
+        "roughN": 11,
+        "smoothN": 2,
+        "luma": 0.4
+      },
+      "inland": {
+        "n": 34,
+        "green": 0.265,
+        "rough": 0.206,
+        "smooth": 0.059,
+        "roughN": 7,
+        "smoothN": 2,
+        "luma": 0.516
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 432,
+      "endS": 448,
+      "toe": {
+        "n": 24,
+        "green": 0.042,
+        "rough": 0.0,
+        "smooth": 0.042,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.509
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.15,
+        "rough": 0.1,
+        "smooth": 0.05,
+        "roughN": 4,
+        "smoothN": 2,
+        "luma": 0.678
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 448,
+      "endS": 464,
+      "toe": {
+        "n": 24,
+        "green": 0.042,
+        "rough": 0.042,
+        "smooth": 0.0,
+        "roughN": 1,
+        "smoothN": 0,
+        "luma": 0.537
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.05,
+        "rough": 0.0,
+        "smooth": 0.05,
+        "roughN": 0,
+        "smoothN": 2,
+        "luma": 0.465
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 464,
+      "endS": 480,
+      "toe": {
+        "n": 24,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 480,
+      "endS": 496,
+      "toe": {
+        "n": 24,
+        "green": 0.083,
+        "rough": 0.083,
+        "smooth": 0.0,
+        "roughN": 2,
+        "smoothN": 0,
+        "luma": 0.533
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.0,
+        "smooth": 0.025,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.482
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 496,
+      "endS": 512,
+      "toe": {
+        "n": 24,
+        "green": 0.042,
+        "rough": 0.0,
+        "smooth": 0.042,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.435
+      },
+      "inland": {
+        "n": 19,
+        "green": 0.211,
+        "rough": 0.105,
+        "smooth": 0.105,
+        "roughN": 2,
+        "smoothN": 2,
+        "luma": 0.575
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 512,
+      "endS": 528,
+      "toe": {
+        "n": 24,
+        "green": 0.5,
+        "rough": 0.083,
+        "smooth": 0.417,
+        "roughN": 2,
+        "smoothN": 10,
+        "luma": 0.455
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.1,
+        "rough": 0.05,
+        "smooth": 0.05,
+        "roughN": 2,
+        "smoothN": 2,
+        "luma": 0.473
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 528,
+      "endS": 544,
+      "toe": {
+        "n": 24,
+        "green": 0.083,
+        "rough": 0.0,
+        "smooth": 0.083,
+        "roughN": 0,
+        "smoothN": 2,
+        "luma": 0.588
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 544,
+      "endS": 560,
+      "toe": {
+        "n": 24,
+        "green": 0.042,
+        "rough": 0.0,
+        "smooth": 0.042,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.237
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 560,
+      "endS": 576,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.125,
+        "smooth": 0.0,
+        "roughN": 3,
+        "smoothN": 0,
+        "luma": 0.401
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 576,
+      "endS": 592,
+      "toe": {
+        "n": 24,
+        "green": 0.042,
+        "rough": 0.0,
+        "smooth": 0.042,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.412
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 592,
+      "endS": 608,
+      "toe": {
+        "n": 24,
+        "green": 0.042,
+        "rough": 0.042,
+        "smooth": 0.0,
+        "roughN": 1,
+        "smoothN": 0,
+        "luma": 0.423
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 608,
+      "endS": 620.07804,
+      "toe": {
+        "n": 21,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      },
+      "inland": {
+        "n": 35,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 638.99497,
+      "endS": 640,
+      "toe": {
+        "n": 3,
+        "green": 0.667,
+        "rough": 0.0,
+        "smooth": 0.667,
+        "roughN": 0,
+        "smoothN": 2,
+        "luma": 0.33
+      },
+      "inland": {
+        "n": 5,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 640,
+      "endS": 656,
+      "toe": {
+        "n": 24,
+        "green": 0.167,
+        "rough": 0.042,
+        "smooth": 0.125,
+        "roughN": 1,
+        "smoothN": 3,
+        "luma": 0.432
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.075,
+        "rough": 0.075,
+        "smooth": 0.0,
+        "roughN": 3,
+        "smoothN": 0,
+        "luma": 0.358
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 656,
+      "endS": 672,
+      "toe": {
+        "n": 24,
+        "green": 0.208,
+        "rough": 0.167,
+        "smooth": 0.042,
+        "roughN": 4,
+        "smoothN": 1,
+        "luma": 0.384
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 672,
+      "endS": 688,
+      "toe": {
+        "n": 24,
+        "green": 0.542,
+        "rough": 0.292,
+        "smooth": 0.25,
+        "roughN": 7,
+        "smoothN": 6,
+        "luma": 0.367
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.05,
+        "rough": 0.025,
+        "smooth": 0.025,
+        "roughN": 1,
+        "smoothN": 1,
+        "luma": 0.386
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 688,
+      "endS": 704,
+      "toe": {
+        "n": 24,
+        "green": 0.333,
+        "rough": 0.333,
+        "smooth": 0.0,
+        "roughN": 8,
+        "smoothN": 0,
+        "luma": 0.313
+      },
+      "inland": {
+        "n": 30,
+        "green": 0.267,
+        "rough": 0.1,
+        "smooth": 0.167,
+        "roughN": 3,
+        "smoothN": 5,
+        "luma": 0.482
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 704,
+      "endS": 720,
+      "toe": {
+        "n": 24,
+        "green": 0.25,
+        "rough": 0.167,
+        "smooth": 0.083,
+        "roughN": 4,
+        "smoothN": 2,
+        "luma": 0.406
+      },
+      "inland": {
+        "n": 32,
+        "green": 0.312,
+        "rough": 0.156,
+        "smooth": 0.156,
+        "roughN": 5,
+        "smoothN": 5,
+        "luma": 0.454
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 720,
+      "endS": 736,
+      "toe": {
+        "n": 24,
+        "green": 0.417,
+        "rough": 0.292,
+        "smooth": 0.125,
+        "roughN": 7,
+        "smoothN": 3,
+        "luma": 0.38
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 736,
+      "endS": 752,
+      "toe": {
+        "n": 24,
+        "green": 0.25,
+        "rough": 0.167,
+        "smooth": 0.083,
+        "roughN": 4,
+        "smoothN": 2,
+        "luma": 0.326
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.0,
+        "smooth": 0.025,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.435
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 752,
+      "endS": 768,
+      "toe": {
+        "n": 24,
+        "green": 0.208,
+        "rough": 0.208,
+        "smooth": 0.0,
+        "roughN": 5,
+        "smoothN": 0,
+        "luma": 0.426
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.15,
+        "rough": 0.05,
+        "smooth": 0.1,
+        "roughN": 2,
+        "smoothN": 4,
+        "luma": 0.63
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 768,
+      "endS": 784,
+      "toe": {
+        "n": 24,
+        "green": 0.083,
+        "rough": 0.0,
+        "smooth": 0.083,
+        "roughN": 0,
+        "smoothN": 2,
+        "luma": 0.5
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.175,
+        "rough": 0.05,
+        "smooth": 0.125,
+        "roughN": 2,
+        "smoothN": 5,
+        "luma": 0.667
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 784,
+      "endS": 800,
+      "toe": {
+        "n": 24,
+        "green": 0.083,
+        "rough": 0.083,
+        "smooth": 0.0,
+        "roughN": 2,
+        "smoothN": 0,
+        "luma": 0.395
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.0,
+        "smooth": 0.025,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.699
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 800,
+      "endS": 816,
+      "toe": {
+        "n": 24,
+        "green": 0.292,
+        "rough": 0.25,
+        "smooth": 0.042,
+        "roughN": 6,
+        "smoothN": 1,
+        "luma": 0.302
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 816,
+      "endS": 832,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.125,
+        "smooth": 0.0,
+        "roughN": 3,
+        "smoothN": 0,
+        "luma": 0.289
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 832,
+      "endS": 848,
+      "toe": {
+        "n": 24,
+        "green": 0.417,
+        "rough": 0.333,
+        "smooth": 0.083,
+        "roughN": 8,
+        "smoothN": 2,
+        "luma": 0.367
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.05,
+        "rough": 0.025,
+        "smooth": 0.025,
+        "roughN": 1,
+        "smoothN": 1,
+        "luma": 0.573
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 848,
+      "endS": 864,
+      "toe": {
+        "n": 24,
+        "green": 0.458,
+        "rough": 0.208,
+        "smooth": 0.25,
+        "roughN": 5,
+        "smoothN": 6,
+        "luma": 0.457
+      },
+      "inland": {
+        "n": 11,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 864,
+      "endS": 880,
+      "toe": {
+        "n": 24,
+        "green": 0.292,
+        "rough": 0.25,
+        "smooth": 0.042,
+        "roughN": 6,
+        "smoothN": 1,
+        "luma": 0.44
+      },
+      "inland": {
+        "n": 36,
+        "green": 0.306,
+        "rough": 0.25,
+        "smooth": 0.056,
+        "roughN": 9,
+        "smoothN": 2,
+        "luma": 0.425
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 880,
+      "endS": 896,
+      "toe": {
+        "n": 24,
+        "green": 0.292,
+        "rough": 0.25,
+        "smooth": 0.042,
+        "roughN": 6,
+        "smoothN": 1,
+        "luma": 0.369
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.025,
+        "smooth": 0.0,
+        "roughN": 1,
+        "smoothN": 0,
+        "luma": 0.389
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 896,
+      "endS": 912,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.083,
+        "smooth": 0.042,
+        "roughN": 2,
+        "smoothN": 1,
+        "luma": 0.451
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.0,
+        "smooth": 0.025,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.635
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 912,
+      "endS": 928,
+      "toe": {
+        "n": 24,
+        "green": 0.375,
+        "rough": 0.208,
+        "smooth": 0.167,
+        "roughN": 5,
+        "smoothN": 4,
+        "luma": 0.339
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.0,
+        "smooth": 0.025,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.477
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 928,
+      "endS": 944,
+      "toe": {
+        "n": 24,
+        "green": 0.333,
+        "rough": 0.292,
+        "smooth": 0.042,
+        "roughN": 7,
+        "smoothN": 1,
+        "luma": 0.31
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 944,
+      "endS": 960,
+      "toe": {
+        "n": 24,
+        "green": 0.25,
+        "rough": 0.25,
+        "smooth": 0.0,
+        "roughN": 6,
+        "smoothN": 0,
+        "luma": 0.3
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.05,
+        "rough": 0.0,
+        "smooth": 0.05,
+        "roughN": 0,
+        "smoothN": 2,
+        "luma": 0.468
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 960,
+      "endS": 976,
+      "toe": {
+        "n": 24,
+        "green": 0.292,
+        "rough": 0.208,
+        "smooth": 0.083,
+        "roughN": 5,
+        "smoothN": 2,
+        "luma": 0.372
+      },
+      "inland": {
+        "n": 34,
+        "green": 0.088,
+        "rough": 0.0,
+        "smooth": 0.088,
+        "roughN": 0,
+        "smoothN": 3,
+        "luma": 0.647
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 976,
+      "endS": 992,
+      "toe": {
+        "n": 24,
+        "green": 0.375,
+        "rough": 0.125,
+        "smooth": 0.25,
+        "roughN": 3,
+        "smoothN": 6,
+        "luma": 0.425
+      },
+      "inland": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.125,
+        "smooth": 0.0,
+        "roughN": 3,
+        "smoothN": 0,
+        "luma": 0.621
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 992,
+      "endS": 1008,
+      "toe": {
+        "n": 24,
+        "green": 0.292,
+        "rough": 0.292,
+        "smooth": 0.0,
+        "roughN": 7,
+        "smoothN": 0,
+        "luma": 0.467
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1008,
+      "endS": 1024,
+      "toe": {
+        "n": 24,
+        "green": 0.417,
+        "rough": 0.292,
+        "smooth": 0.125,
+        "roughN": 7,
+        "smoothN": 3,
+        "luma": 0.372
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1024,
+      "endS": 1040,
+      "toe": {
+        "n": 24,
+        "green": 0.333,
+        "rough": 0.167,
+        "smooth": 0.167,
+        "roughN": 4,
+        "smoothN": 4,
+        "luma": 0.39
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1040,
+      "endS": 1056,
+      "toe": {
+        "n": 24,
+        "green": 0.167,
+        "rough": 0.125,
+        "smooth": 0.042,
+        "roughN": 3,
+        "smoothN": 1,
+        "luma": 0.408
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1056,
+      "endS": 1072,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.042,
+        "smooth": 0.083,
+        "roughN": 1,
+        "smoothN": 2,
+        "luma": 0.482
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1072,
+      "endS": 1088,
+      "toe": {
+        "n": 24,
+        "green": 0.417,
+        "rough": 0.292,
+        "smooth": 0.125,
+        "roughN": 7,
+        "smoothN": 3,
+        "luma": 0.415
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.125,
+        "rough": 0.05,
+        "smooth": 0.075,
+        "roughN": 2,
+        "smoothN": 3,
+        "luma": 0.625
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1088,
+      "endS": 1104,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.125,
+        "smooth": 0.0,
+        "roughN": 3,
+        "smoothN": 0,
+        "luma": 0.33
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.1,
+        "rough": 0.0,
+        "smooth": 0.1,
+        "roughN": 0,
+        "smoothN": 4,
+        "luma": 0.66
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1104,
+      "endS": 1120,
+      "toe": {
+        "n": 24,
+        "green": 0.25,
+        "rough": 0.208,
+        "smooth": 0.042,
+        "roughN": 5,
+        "smoothN": 1,
+        "luma": 0.395
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.075,
+        "rough": 0.025,
+        "smooth": 0.05,
+        "roughN": 1,
+        "smoothN": 2,
+        "luma": 0.599
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1120,
+      "endS": 1136,
+      "toe": {
+        "n": 24,
+        "green": 0.625,
+        "rough": 0.25,
+        "smooth": 0.375,
+        "roughN": 6,
+        "smoothN": 9,
+        "luma": 0.418
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.075,
+        "rough": 0.0,
+        "smooth": 0.075,
+        "roughN": 0,
+        "smoothN": 3,
+        "luma": 0.577
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1136,
+      "endS": 1152,
+      "toe": {
+        "n": 24,
+        "green": 0.417,
+        "rough": 0.333,
+        "smooth": 0.083,
+        "roughN": 8,
+        "smoothN": 2,
+        "luma": 0.394
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.05,
+        "rough": 0.025,
+        "smooth": 0.025,
+        "roughN": 1,
+        "smoothN": 1,
+        "luma": 0.691
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1152,
+      "endS": 1168,
+      "toe": {
+        "n": 24,
+        "green": 0.333,
+        "rough": 0.208,
+        "smooth": 0.125,
+        "roughN": 5,
+        "smoothN": 3,
+        "luma": 0.331
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.075,
+        "rough": 0.025,
+        "smooth": 0.05,
+        "roughN": 1,
+        "smoothN": 2,
+        "luma": 0.388
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1168,
+      "endS": 1184,
+      "toe": {
+        "n": 24,
+        "green": 0.792,
+        "rough": 0.458,
+        "smooth": 0.333,
+        "roughN": 11,
+        "smoothN": 8,
+        "luma": 0.41
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.075,
+        "rough": 0.05,
+        "smooth": 0.025,
+        "roughN": 2,
+        "smoothN": 1,
+        "luma": 0.423
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1184,
+      "endS": 1200,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.125,
+        "smooth": 0.0,
+        "roughN": 3,
+        "smoothN": 0,
+        "luma": 0.334
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1200,
+      "endS": 1216,
+      "toe": {
+        "n": 24,
+        "green": 0.333,
+        "rough": 0.208,
+        "smooth": 0.125,
+        "roughN": 5,
+        "smoothN": 3,
+        "luma": 0.36
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1216,
+      "endS": 1232,
+      "toe": {
+        "n": 24,
+        "green": 0.333,
+        "rough": 0.25,
+        "smooth": 0.083,
+        "roughN": 6,
+        "smoothN": 2,
+        "luma": 0.354
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1232,
+      "endS": 1248,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.083,
+        "smooth": 0.042,
+        "roughN": 2,
+        "smoothN": 1,
+        "luma": 0.503
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.1,
+        "rough": 0.0,
+        "smooth": 0.1,
+        "roughN": 0,
+        "smoothN": 4,
+        "luma": 0.765
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1248,
+      "endS": 1264,
+      "toe": {
+        "n": 24,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.2,
+        "rough": 0.025,
+        "smooth": 0.175,
+        "roughN": 1,
+        "smoothN": 7,
+        "luma": 0.724
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1264,
+      "endS": 1280,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.042,
+        "smooth": 0.083,
+        "roughN": 1,
+        "smoothN": 2,
+        "luma": 0.346
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.0,
+        "smooth": 0.025,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.602
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1280,
+      "endS": 1296,
+      "toe": {
+        "n": 24,
+        "green": 0.167,
+        "rough": 0.125,
+        "smooth": 0.042,
+        "roughN": 3,
+        "smoothN": 1,
+        "luma": 0.304
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1296,
+      "endS": 1312,
+      "toe": {
+        "n": 24,
+        "green": 0.083,
+        "rough": 0.042,
+        "smooth": 0.042,
+        "roughN": 1,
+        "smoothN": 1,
+        "luma": 0.385
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.0,
+        "smooth": 0.025,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.517
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1312,
+      "endS": 1328,
+      "toe": {
+        "n": 24,
+        "green": 0.167,
+        "rough": 0.042,
+        "smooth": 0.125,
+        "roughN": 1,
+        "smoothN": 3,
+        "luma": 0.496
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.05,
+        "rough": 0.0,
+        "smooth": 0.05,
+        "roughN": 0,
+        "smoothN": 2,
+        "luma": 0.664
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1328,
+      "endS": 1344,
+      "toe": {
+        "n": 24,
+        "green": 0.333,
+        "rough": 0.292,
+        "smooth": 0.042,
+        "roughN": 7,
+        "smoothN": 1,
+        "luma": 0.394
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.0,
+        "smooth": 0.025,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.741
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1344,
+      "endS": 1360,
+      "toe": {
+        "n": 24,
+        "green": 0.167,
+        "rough": 0.083,
+        "smooth": 0.083,
+        "roughN": 2,
+        "smoothN": 2,
+        "luma": 0.432
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1360,
+      "endS": 1376,
+      "toe": {
+        "n": 24,
+        "green": 0.458,
+        "rough": 0.167,
+        "smooth": 0.292,
+        "roughN": 4,
+        "smoothN": 7,
+        "luma": 0.414
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.025,
+        "smooth": 0.0,
+        "roughN": 1,
+        "smoothN": 0,
+        "luma": 0.282
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1376,
+      "endS": 1392,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.125,
+        "smooth": 0.0,
+        "roughN": 3,
+        "smoothN": 0,
+        "luma": 0.493
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1392,
+      "endS": 1408,
+      "toe": {
+        "n": 24,
+        "green": 0.375,
+        "rough": 0.167,
+        "smooth": 0.208,
+        "roughN": 4,
+        "smoothN": 5,
+        "luma": 0.417
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.075,
+        "rough": 0.05,
+        "smooth": 0.025,
+        "roughN": 2,
+        "smoothN": 1,
+        "luma": 0.303
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1408,
+      "endS": 1424,
+      "toe": {
+        "n": 24,
+        "green": 0.625,
+        "rough": 0.25,
+        "smooth": 0.375,
+        "roughN": 6,
+        "smoothN": 9,
+        "luma": 0.372
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.1,
+        "rough": 0.05,
+        "smooth": 0.05,
+        "roughN": 2,
+        "smoothN": 2,
+        "luma": 0.424
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1424,
+      "endS": 1440,
+      "toe": {
+        "n": 24,
+        "green": 0.042,
+        "rough": 0.042,
+        "smooth": 0.0,
+        "roughN": 1,
+        "smoothN": 0,
+        "luma": 0.26
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "west",
+      "startS": 1440,
+      "endS": 1453.72374,
+      "toe": {
+        "n": 21,
+        "green": 0.095,
+        "rough": 0.095,
+        "smooth": 0.0,
+        "roughN": 2,
+        "smoothN": 0,
+        "luma": 0.382
+      },
+      "inland": {
+        "n": 35,
+        "green": 0.086,
+        "rough": 0.0,
+        "smooth": 0.086,
+        "roughN": 0,
+        "smoothN": 3,
+        "luma": 0.415
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 638.99497,
+      "endS": 640,
+      "toe": {
+        "n": 3,
+        "green": 0.667,
+        "rough": 0.667,
+        "smooth": 0.0,
+        "roughN": 2,
+        "smoothN": 0,
+        "luma": 0.367
+      },
+      "inland": {
+        "n": 5,
+        "green": 0.4,
+        "rough": 0.4,
+        "smooth": 0.0,
+        "roughN": 2,
+        "smoothN": 0,
+        "luma": 0.639
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 640,
+      "endS": 656,
+      "toe": {
+        "n": 24,
+        "green": 0.208,
+        "rough": 0.125,
+        "smooth": 0.083,
+        "roughN": 3,
+        "smoothN": 2,
+        "luma": 0.451
+      },
+      "inland": {
+        "n": 12,
+        "green": 0.25,
+        "rough": 0.167,
+        "smooth": 0.083,
+        "roughN": 2,
+        "smoothN": 1,
+        "luma": 0.766
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 656,
+      "endS": 672,
+      "toe": {
+        "n": 24,
+        "green": 0.333,
+        "rough": 0.333,
+        "smooth": 0.0,
+        "roughN": 8,
+        "smoothN": 0,
+        "luma": 0.343
+      },
+      "inland": {
+        "n": 23,
+        "green": 0.087,
+        "rough": 0.087,
+        "smooth": 0.0,
+        "roughN": 2,
+        "smoothN": 0,
+        "luma": 0.347
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 672,
+      "endS": 688,
+      "toe": {
+        "n": 24,
+        "green": 0.292,
+        "rough": 0.125,
+        "smooth": 0.167,
+        "roughN": 3,
+        "smoothN": 4,
+        "luma": 0.446
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 688,
+      "endS": 704,
+      "toe": {
+        "n": 24,
+        "green": 0.167,
+        "rough": 0.042,
+        "smooth": 0.125,
+        "roughN": 1,
+        "smoothN": 3,
+        "luma": 0.45
+      },
+      "inland": {
+        "n": 24,
+        "green": 0.208,
+        "rough": 0.083,
+        "smooth": 0.125,
+        "roughN": 2,
+        "smoothN": 3,
+        "luma": 0.437
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 704,
+      "endS": 720,
+      "toe": {
+        "n": 24,
+        "green": 0.333,
+        "rough": 0.333,
+        "smooth": 0.0,
+        "roughN": 8,
+        "smoothN": 0,
+        "luma": 0.51
+      },
+      "inland": {
+        "n": 17,
+        "green": 0.176,
+        "rough": 0.118,
+        "smooth": 0.059,
+        "roughN": 2,
+        "smoothN": 1,
+        "luma": 0.385
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 720,
+      "endS": 736,
+      "toe": {
+        "n": 24,
+        "green": 0.25,
+        "rough": 0.083,
+        "smooth": 0.167,
+        "roughN": 2,
+        "smoothN": 4,
+        "luma": 0.411
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.25,
+        "rough": 0.1,
+        "smooth": 0.15,
+        "roughN": 4,
+        "smoothN": 6,
+        "luma": 0.436
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 736,
+      "endS": 752,
+      "toe": {
+        "n": 24,
+        "green": 0.083,
+        "rough": 0.042,
+        "smooth": 0.042,
+        "roughN": 1,
+        "smoothN": 1,
+        "luma": 0.415
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.175,
+        "rough": 0.125,
+        "smooth": 0.05,
+        "roughN": 5,
+        "smoothN": 2,
+        "luma": 0.359
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 752,
+      "endS": 768,
+      "toe": {
+        "n": 24,
+        "green": 0.208,
+        "rough": 0.167,
+        "smooth": 0.042,
+        "roughN": 4,
+        "smoothN": 1,
+        "luma": 0.374
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 768,
+      "endS": 784,
+      "toe": {
+        "n": 24,
+        "green": 0.208,
+        "rough": 0.167,
+        "smooth": 0.042,
+        "roughN": 4,
+        "smoothN": 1,
+        "luma": 0.417
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 784,
+      "endS": 800,
+      "toe": {
+        "n": 24,
+        "green": 0.375,
+        "rough": 0.333,
+        "smooth": 0.042,
+        "roughN": 8,
+        "smoothN": 1,
+        "luma": 0.374
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.0,
+        "smooth": 0.025,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.733
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 800,
+      "endS": 816,
+      "toe": {
+        "n": 24,
+        "green": 0.042,
+        "rough": 0.042,
+        "smooth": 0.0,
+        "roughN": 1,
+        "smoothN": 0,
+        "luma": 0.235
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.275,
+        "rough": 0.15,
+        "smooth": 0.125,
+        "roughN": 6,
+        "smoothN": 5,
+        "luma": 0.725
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 816,
+      "endS": 832,
+      "toe": {
+        "n": 24,
+        "green": 0.083,
+        "rough": 0.0,
+        "smooth": 0.083,
+        "roughN": 0,
+        "smoothN": 2,
+        "luma": 0.5
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.025,
+        "smooth": 0.0,
+        "roughN": 1,
+        "smoothN": 0,
+        "luma": 0.324
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 832,
+      "endS": 848,
+      "toe": {
+        "n": 24,
+        "green": 0.042,
+        "rough": 0.042,
+        "smooth": 0.0,
+        "roughN": 1,
+        "smoothN": 0,
+        "luma": 0.461
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 848,
+      "endS": 864,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.042,
+        "smooth": 0.083,
+        "roughN": 1,
+        "smoothN": 2,
+        "luma": 0.431
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.075,
+        "rough": 0.0,
+        "smooth": 0.075,
+        "roughN": 0,
+        "smoothN": 3,
+        "luma": 0.692
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 864,
+      "endS": 880,
+      "toe": {
+        "n": 24,
+        "green": 0.042,
+        "rough": 0.0,
+        "smooth": 0.042,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.65
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.3,
+        "rough": 0.025,
+        "smooth": 0.275,
+        "roughN": 1,
+        "smoothN": 11,
+        "luma": 0.722
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 880,
+      "endS": 896,
+      "toe": {
+        "n": 24,
+        "green": 0.042,
+        "rough": 0.0,
+        "smooth": 0.042,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.581
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.25,
+        "rough": 0.0,
+        "smooth": 0.25,
+        "roughN": 0,
+        "smoothN": 10,
+        "luma": 0.713
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 896,
+      "endS": 912,
+      "toe": {
+        "n": 24,
+        "green": 0.083,
+        "rough": 0.0,
+        "smooth": 0.083,
+        "roughN": 0,
+        "smoothN": 2,
+        "luma": 0.699
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.475,
+        "rough": 0.075,
+        "smooth": 0.4,
+        "roughN": 3,
+        "smoothN": 16,
+        "luma": 0.739
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 912,
+      "endS": 928,
+      "toe": {
+        "n": 24,
+        "green": 0.167,
+        "rough": 0.042,
+        "smooth": 0.125,
+        "roughN": 1,
+        "smoothN": 3,
+        "luma": 0.516
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.325,
+        "rough": 0.0,
+        "smooth": 0.325,
+        "roughN": 0,
+        "smoothN": 13,
+        "luma": 0.693
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 928,
+      "endS": 944,
+      "toe": {
+        "n": 24,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.05,
+        "rough": 0.0,
+        "smooth": 0.05,
+        "roughN": 0,
+        "smoothN": 2,
+        "luma": 0.66
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 944,
+      "endS": 960,
+      "toe": {
+        "n": 24,
+        "green": 0.25,
+        "rough": 0.083,
+        "smooth": 0.167,
+        "roughN": 2,
+        "smoothN": 4,
+        "luma": 0.41
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 960,
+      "endS": 976,
+      "toe": {
+        "n": 24,
+        "green": 0.208,
+        "rough": 0.083,
+        "smooth": 0.125,
+        "roughN": 2,
+        "smoothN": 3,
+        "luma": 0.401
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.1,
+        "rough": 0.0,
+        "smooth": 0.1,
+        "roughN": 0,
+        "smoothN": 4,
+        "luma": 0.667
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 976,
+      "endS": 992,
+      "toe": {
+        "n": 24,
+        "green": 0.208,
+        "rough": 0.167,
+        "smooth": 0.042,
+        "roughN": 4,
+        "smoothN": 1,
+        "luma": 0.329
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.125,
+        "rough": 0.0,
+        "smooth": 0.125,
+        "roughN": 0,
+        "smoothN": 5,
+        "luma": 0.741
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 992,
+      "endS": 1008,
+      "toe": {
+        "n": 24,
+        "green": 0.083,
+        "rough": 0.042,
+        "smooth": 0.042,
+        "roughN": 1,
+        "smoothN": 1,
+        "luma": 0.56
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1008,
+      "endS": 1024,
+      "toe": {
+        "n": 24,
+        "green": 0.042,
+        "rough": 0.0,
+        "smooth": 0.042,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.51
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1024,
+      "endS": 1040,
+      "toe": {
+        "n": 24,
+        "green": 0.458,
+        "rough": 0.083,
+        "smooth": 0.375,
+        "roughN": 2,
+        "smoothN": 9,
+        "luma": 0.443
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.0,
+        "smooth": 0.025,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.505
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1040,
+      "endS": 1056,
+      "toe": {
+        "n": 24,
+        "green": 0.542,
+        "rough": 0.25,
+        "smooth": 0.292,
+        "roughN": 6,
+        "smoothN": 7,
+        "luma": 0.428
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.325,
+        "rough": 0.075,
+        "smooth": 0.25,
+        "roughN": 3,
+        "smoothN": 10,
+        "luma": 0.685
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1056,
+      "endS": 1072,
+      "toe": {
+        "n": 24,
+        "green": 0.292,
+        "rough": 0.042,
+        "smooth": 0.25,
+        "roughN": 1,
+        "smoothN": 6,
+        "luma": 0.467
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.175,
+        "rough": 0.05,
+        "smooth": 0.125,
+        "roughN": 2,
+        "smoothN": 5,
+        "luma": 0.641
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1072,
+      "endS": 1088,
+      "toe": {
+        "n": 24,
+        "green": 0.375,
+        "rough": 0.083,
+        "smooth": 0.292,
+        "roughN": 2,
+        "smoothN": 7,
+        "luma": 0.767
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.225,
+        "rough": 0.0,
+        "smooth": 0.225,
+        "roughN": 0,
+        "smoothN": 9,
+        "luma": 0.684
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1088,
+      "endS": 1104,
+      "toe": {
+        "n": 24,
+        "green": 0.542,
+        "rough": 0.208,
+        "smooth": 0.333,
+        "roughN": 5,
+        "smoothN": 8,
+        "luma": 0.46
+      },
+      "inland": {
+        "n": 11,
+        "green": 0.182,
+        "rough": 0.182,
+        "smooth": 0.0,
+        "roughN": 2,
+        "smoothN": 0,
+        "luma": 0.653
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1104,
+      "endS": 1120,
+      "toe": {
+        "n": 24,
+        "green": 0.417,
+        "rough": 0.208,
+        "smooth": 0.208,
+        "roughN": 5,
+        "smoothN": 5,
+        "luma": 0.558
+      },
+      "inland": {
+        "n": 21,
+        "green": 0.286,
+        "rough": 0.143,
+        "smooth": 0.143,
+        "roughN": 3,
+        "smoothN": 3,
+        "luma": 0.457
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1120,
+      "endS": 1136,
+      "toe": {
+        "n": 24,
+        "green": 0.417,
+        "rough": 0.125,
+        "smooth": 0.292,
+        "roughN": 3,
+        "smoothN": 7,
+        "luma": 0.427
+      },
+      "inland": {
+        "n": 21,
+        "green": 0.381,
+        "rough": 0.238,
+        "smooth": 0.143,
+        "roughN": 5,
+        "smoothN": 3,
+        "luma": 0.465
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1136,
+      "endS": 1152,
+      "toe": {
+        "n": 24,
+        "green": 0.5,
+        "rough": 0.292,
+        "smooth": 0.208,
+        "roughN": 7,
+        "smoothN": 5,
+        "luma": 0.399
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.075,
+        "rough": 0.025,
+        "smooth": 0.05,
+        "roughN": 1,
+        "smoothN": 2,
+        "luma": 0.662
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1152,
+      "endS": 1168,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.083,
+        "smooth": 0.042,
+        "roughN": 2,
+        "smoothN": 1,
+        "luma": 0.37
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1168,
+      "endS": 1184,
+      "toe": {
+        "n": 24,
+        "green": 0.458,
+        "rough": 0.167,
+        "smooth": 0.292,
+        "roughN": 4,
+        "smoothN": 7,
+        "luma": 0.417
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.0,
+        "smooth": 0.025,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.367
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1184,
+      "endS": 1200,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.042,
+        "smooth": 0.083,
+        "roughN": 1,
+        "smoothN": 2,
+        "luma": 0.433
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1200,
+      "endS": 1216,
+      "toe": {
+        "n": 24,
+        "green": 0.25,
+        "rough": 0.042,
+        "smooth": 0.208,
+        "roughN": 1,
+        "smoothN": 5,
+        "luma": 0.426
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1216,
+      "endS": 1232,
+      "toe": {
+        "n": 24,
+        "green": 0.542,
+        "rough": 0.25,
+        "smooth": 0.292,
+        "roughN": 6,
+        "smoothN": 7,
+        "luma": 0.382
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.05,
+        "rough": 0.025,
+        "smooth": 0.025,
+        "roughN": 1,
+        "smoothN": 1,
+        "luma": 0.413
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1232,
+      "endS": 1248,
+      "toe": {
+        "n": 24,
+        "green": 0.083,
+        "rough": 0.042,
+        "smooth": 0.042,
+        "roughN": 1,
+        "smoothN": 1,
+        "luma": 0.397
+      },
+      "inland": {
+        "n": 32,
+        "green": 0.062,
+        "rough": 0.0,
+        "smooth": 0.062,
+        "roughN": 0,
+        "smoothN": 2,
+        "luma": 0.568
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1248,
+      "endS": 1264,
+      "toe": {
+        "n": 24,
+        "green": 0.042,
+        "rough": 0.0,
+        "smooth": 0.042,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.51
+      },
+      "inland": {
+        "n": 15,
+        "green": 0.067,
+        "rough": 0.0,
+        "smooth": 0.067,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.441
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1264,
+      "endS": 1280,
+      "toe": {
+        "n": 24,
+        "green": 0.208,
+        "rough": 0.0,
+        "smooth": 0.208,
+        "roughN": 0,
+        "smoothN": 5,
+        "luma": 0.483
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.05,
+        "rough": 0.0,
+        "smooth": 0.05,
+        "roughN": 0,
+        "smoothN": 2,
+        "luma": 0.434
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1280,
+      "endS": 1296,
+      "toe": {
+        "n": 24,
+        "green": 0.25,
+        "rough": 0.167,
+        "smooth": 0.083,
+        "roughN": 4,
+        "smoothN": 2,
+        "luma": 0.395
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1296,
+      "endS": 1312,
+      "toe": {
+        "n": 24,
+        "green": 0.167,
+        "rough": 0.083,
+        "smooth": 0.083,
+        "roughN": 2,
+        "smoothN": 2,
+        "luma": 0.362
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1312,
+      "endS": 1328,
+      "toe": {
+        "n": 24,
+        "green": 0.208,
+        "rough": 0.125,
+        "smooth": 0.083,
+        "roughN": 3,
+        "smoothN": 2,
+        "luma": 0.442
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1328,
+      "endS": 1344,
+      "toe": {
+        "n": 24,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1344,
+      "endS": 1360,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.042,
+        "smooth": 0.083,
+        "roughN": 1,
+        "smoothN": 2,
+        "luma": 0.415
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1360,
+      "endS": 1376,
+      "toe": {
+        "n": 24,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.0,
+        "smooth": 0.025,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.632
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1376,
+      "endS": 1392,
+      "toe": {
+        "n": 24,
+        "green": 0.125,
+        "rough": 0.042,
+        "smooth": 0.083,
+        "roughN": 1,
+        "smoothN": 2,
+        "luma": 0.476
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.025,
+        "rough": 0.0,
+        "smooth": 0.025,
+        "roughN": 0,
+        "smoothN": 1,
+        "luma": 0.744
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1392,
+      "endS": 1408,
+      "toe": {
+        "n": 24,
+        "green": 0.042,
+        "rough": 0.042,
+        "smooth": 0.0,
+        "roughN": 1,
+        "smoothN": 0,
+        "luma": 0.242
+      },
+      "inland": {
+        "n": 21,
+        "green": 0.095,
+        "rough": 0.0,
+        "smooth": 0.095,
+        "roughN": 0,
+        "smoothN": 2,
+        "luma": 0.554
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1408,
+      "endS": 1424,
+      "toe": {
+        "n": 24,
+        "green": 0.042,
+        "rough": 0.042,
+        "smooth": 0.0,
+        "roughN": 1,
+        "smoothN": 0,
+        "luma": 0.674
+      },
+      "inland": {
+        "n": 34,
+        "green": 0.059,
+        "rough": 0.029,
+        "smooth": 0.029,
+        "roughN": 1,
+        "smoothN": 1,
+        "luma": 0.523
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1424,
+      "endS": 1440,
+      "toe": {
+        "n": 24,
+        "green": 0.25,
+        "rough": 0.167,
+        "smooth": 0.083,
+        "roughN": 4,
+        "smoothN": 2,
+        "luma": 0.397
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1440,
+      "endS": 1456,
+      "toe": {
+        "n": 24,
+        "green": 0.25,
+        "rough": 0.167,
+        "smooth": 0.083,
+        "roughN": 4,
+        "smoothN": 2,
+        "luma": 0.397
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1456,
+      "endS": 1472,
+      "toe": {
+        "n": 24,
+        "green": 0.792,
+        "rough": 0.417,
+        "smooth": 0.375,
+        "roughN": 10,
+        "smoothN": 9,
+        "luma": 0.4
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.05,
+        "rough": 0.0,
+        "smooth": 0.05,
+        "roughN": 0,
+        "smoothN": 2,
+        "luma": 0.562
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1472,
+      "endS": 1488,
+      "toe": {
+        "n": 24,
+        "green": 0.458,
+        "rough": 0.292,
+        "smooth": 0.167,
+        "roughN": 7,
+        "smoothN": 4,
+        "luma": 0.382
+      },
+      "inland": {
+        "n": 40,
+        "green": 0.05,
+        "rough": 0.0,
+        "smooth": 0.05,
+        "roughN": 0,
+        "smoothN": 2,
+        "luma": 0.498
+      }
+    },
+    {
+      "bank": "east",
+      "startS": 1488,
+      "endS": 1488.00583,
+      "toe": {
+        "n": 3,
+        "green": 0.333,
+        "rough": 0.333,
+        "smooth": 0.0,
+        "roughN": 1,
+        "smoothN": 0,
+        "luma": 0.49
+      },
+      "inland": {
+        "n": 5,
+        "green": 0.0,
+        "rough": 0.0,
+        "smooth": 0.0,
+        "roughN": 0,
+        "smoothN": 0,
+        "luma": null
+      }
+    }
+  ]
+}

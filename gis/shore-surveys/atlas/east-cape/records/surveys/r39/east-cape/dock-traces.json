@@ -1,0 +1,13 @@
+{
+  "pixelConvention": "Pixel-edge coordinates from top left in the original 768 px county chips. Trace exposed fixed deck surfaces. Inland points associate the water-facing installation with a land parcel.",
+  "docks": [
+    {"id":"primrose-north-west-finger","chip":"primrose","inland":[445,261],"pixels":[[432,292],[442,292],[440,304],[439,328],[433,328]]},
+    {"id":"primrose-north-east-finger","chip":"primrose","inland":[626,263],"pixels":[[608,293],[616,293],[614,313],[576,328],[573,324],[606,310]]},
+    {"id":"sonata-east-slip","chip":"primrose","inland":[492,549],"pixels":[[441,529],[446,529],[446,565],[466,565],[466,571],[441,571]]},
+    {"id":"sonata-west-finger","chip":"primrose","inland":[172,661],"pixels":[[206,665],[228,657],[235,628],[241,628],[239,674],[207,674]]},
+    {"id":"ryan-north-deck","chip":"ryan","inland":[151,251],"pixels":[[158,283],[174,283],[174,306],[110,306],[110,301],[158,301]]},
+    {"id":"las-palmas-west-upper-slip","chip":"ryan","inland":[243,91],"pixels":[[265,71],[306,69],[306,75],[274,78],[274,101],[308,101],[308,111],[263,114]]},
+    {"id":"las-palmas-west-lower-finger","chip":"ryan","inland":[246,137],"pixels":[[267,138],[311,137],[309,144],[269,147]]},
+    {"id":"las-palmas-east-finger","chip":"ryan","inland":[531,170],"pixels":[[487,149],[513,147],[513,154],[497,156],[494,161],[495,193],[489,193]]}
+  ]
+}

@@ -1,0 +1,38 @@
+#control-scheme { color:var(--gold); white-space:nowrap }
+#webview-tilt {
+  position:absolute; top:max(52px,env(safe-area-inset-top)); right:var(--right);
+  padding:4px 7px; background:#173638; border:1px solid var(--stroke);
+  font-size:11px; color:var(--ink); pointer-events:none;
+}
+#control-settings { margin:12px 0; border-block:1px solid var(--stroke); padding:10px 0 }
+#control-settings summary { cursor:pointer; font-weight:750 }
+.binding-form { display:grid; gap:8px; padding-top:12px }
+.binding-form label { display:grid; grid-template-columns:5em minmax(0,1fr); align-items:center }
+.binding-form select { min-width:0; padding:6px; font:inherit; background:#132d30; color:var(--ink) }
+.binding-tools { display:flex; gap:8px }
+.binding-form p { margin:0; color:var(--muted); font-size:.82rem }
+.binding-form p:empty { display:none }
+.binding-form [aria-pressed=true] { outline:2px solid var(--gold) }
+.ride[data-scheme=TOUCH] #actions kbd, .ride[data-scheme=TILT] #actions kbd { display:none }
+@media (any-pointer:coarse) {
+  #touch { display:flex; justify-content:space-between; gap:4px; pointer-events:none }
+  #touch > div { display:flex; gap:4px }
+  #touch button { pointer-events:auto; touch-action:none; min-width:44px; min-height:44px }
+}
+@media (max-width:480px) {
+  #recenter-tilt { padding-inline:5px; font-size:10px }
+  .trackname { min-width:0 }
+  .trackname small { letter-spacing:0 }
+}
+
+#dual-help { margin:5px 0 9px; font-size:11px; color:var(--muted); line-height:1.3 }
+@media (max-height:530px) { #guide.staging-drag #dual-help { display:none } }
+
+#touch #recenter-tilt { pointer-events:auto; align-self:center; white-space:nowrap; padding:4px; font-size:10px }
+#guide.staging-drag #dual-help { display:none }
+@media (max-width:370px) {
+  #touch { gap:2px }
+  #touch > div { gap:2px }
+  #touch button { padding-inline:4px }
+  #touch .gas { min-width:44px }
+}

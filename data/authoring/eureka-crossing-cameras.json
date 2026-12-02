@@ -1,0 +1,4 @@
+{
+  "E1": {"verticalFov":60, "gapIndex":1, "stationOffset":-1.58, "eyeX":7.02, "eyeY":3.50, "lookOffset":[-2.49,-11.88,-60]},
+  "E2": {"verticalFov":60, "gapIndex":0, "stationOffset":2.24, "eyeX":5.30, "eyeY":3.54, "lookOffset":[-2.30,-6.52,60]}
+}

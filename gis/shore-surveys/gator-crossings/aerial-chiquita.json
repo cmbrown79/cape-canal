@@ -1,0 +1,14 @@
+{
+  "source": "https://gisimageserver.leegov.com/imageserver/rest/services/Aerials/Aerials2025/ImageServer/exportImage?bbox=-9129025.9056%2C3086257.4561%2C-9128824.4171%2C3086458.9446&bboxSR=3857&imageSR=3857&size=640%2C640&format=jpg&f=image",
+  "bbox3857": [
+    -9129025.905555647,
+    3086257.456111885,
+    -9128824.417090978,
+    3086458.9445765535
+  ],
+  "size": [
+    640,
+    640
+  ],
+  "sha256": "aa1b85e15fd0367d649c86b6380db41988beac71e65ba344ed5c181eca19a972"
+}

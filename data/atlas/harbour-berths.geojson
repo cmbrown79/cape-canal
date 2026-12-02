@@ -1,0 +1,263 @@
+{
+  "type": "FeatureCollection",
+  "name": "Cape Harbour occupied slip rows",
+  "survey": {
+    "scope": "Two occupied envelopes corresponding to the original marina crossings around stations 20–60 m and 90–120 m.",
+    "aerialService": "https://imagery.geoplatform.gov/iipp/rest/services/NAIP/NAIP2023_CONUS/ImageServer",
+    "aerialManifest": "cook/captures/r28/harbour-survey/manifest.json",
+    "aerialSHA256": "20b30682de567a5dbd54deb4b03fe70f7d5c0692d002e54f710b1576d4bf1537",
+    "reviewOverlay": "cook/captures/r28/harbour-fairway/launch.jpg",
+    "fairway": "data/atlas/harbour-fairway.geojson",
+    "geometryMethod": "R28 surveyed convex hulls of visible boats and finger piers, converted from north-up export pixel centres to WGS84. No added clearance buffer.",
+    "dimensionMethod": "Length and width are the long and short sides of the minimum-area enclosing rectangle in the atlas local metre frame. Axis bearings are clockwise from true north, with the reciprocal also supplied. Area is the polygon area.",
+    "clearanceMethod": "Shortest horizontal distance from the corrected fairway centreline to each closed polygon. Stations are metres along the named line from its own start."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "harbour-berth-middle",
+      "properties": {
+        "name": "Cape Harbour middle occupied slip row",
+        "surveyRow": "middle occupied row",
+        "lengthM": 96.8,
+        "widthM": 37.8,
+        "areaM2": 3220.1,
+        "axisBearingTrueDeg": 146.7,
+        "reciprocalBearingTrueDeg": 326.7,
+        "fairwayClearanceM": 10.69,
+        "nearestFairwayStationM": 96.5,
+        "originalCrossingStationsM": [
+          18.54,
+          63.74
+        ],
+        "sourceSurvey": "cook/captures/r28/harbour-fairway/survey.json",
+        "sourceAerial": "cook/captures/r28/harbour-survey/aerial-0000-0445.jpg",
+        "aerialDate": "2023-01-16"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.008528201,
+              26.545380138
+            ],
+            [
+              -82.008585693,
+              26.54548293
+            ],
+            [
+              -82.008830035,
+              26.545817004
+            ],
+            [
+              -82.008909086,
+              26.545906946
+            ],
+            [
+              -82.009074376,
+              26.546029011
+            ],
+            [
+              -82.009088749,
+              26.546035436
+            ],
+            [
+              -82.009103122,
+              26.546035436
+            ],
+            [
+              -82.009124682,
+              26.546029011
+            ],
+            [
+              -82.009153428,
+              26.546016163
+            ],
+            [
+              -82.009189361,
+              26.545996889
+            ],
+            [
+              -82.00921092,
+              26.54598404
+            ],
+            [
+              -82.00923248,
+              26.545964767
+            ],
+            [
+              -82.009246853,
+              26.545919795
+            ],
+            [
+              -82.009261226,
+              26.545849126
+            ],
+            [
+              -82.009261226,
+              26.545842702
+            ],
+            [
+              -82.009218107,
+              26.545727061
+            ],
+            [
+              -82.008973765,
+              26.545392987
+            ],
+            [
+              -82.008966578,
+              26.545386562
+            ],
+            [
+              -82.008873154,
+              26.545315893
+            ],
+            [
+              -82.008758169,
+              26.545251648
+            ],
+            [
+              -82.008750983,
+              26.545251648
+            ],
+            [
+              -82.008686304,
+              26.545270921
+            ],
+            [
+              -82.008528201,
+              26.545341591
+            ],
+            [
+              -82.008528201,
+              26.545380138
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "harbour-berth-western",
+      "properties": {
+        "name": "Cape Harbour western occupied slip row",
+        "surveyRow": "western occupied row",
+        "lengthM": 77.9,
+        "widthM": 37.8,
+        "areaM2": 2642.7,
+        "axisBearingTrueDeg": 146.2,
+        "reciprocalBearingTrueDeg": 326.2,
+        "fairwayClearanceM": 9.15,
+        "nearestFairwayStationM": 149.15,
+        "originalCrossingStationsM": [
+          83.01,
+          121.16
+        ],
+        "sourceSurvey": "cook/captures/r28/harbour-fairway/survey.json",
+        "sourceAerial": "cook/captures/r28/harbour-survey/aerial-0000-0445.jpg",
+        "aerialDate": "2023-01-16"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.008995325,
+              26.545168129
+            ],
+            [
+              -82.009297159,
+              26.5455536
+            ],
+            [
+              -82.009383397,
+              26.545572873
+            ],
+            [
+              -82.009419329,
+              26.545579298
+            ],
+            [
+              -82.009433702,
+              26.545579298
+            ],
+            [
+              -82.009455262,
+              26.545572873
+            ],
+            [
+              -82.009498381,
+              26.545547175
+            ],
+            [
+              -82.009548687,
+              26.545515053
+            ],
+            [
+              -82.00956306,
+              26.545495779
+            ],
+            [
+              -82.009570246,
+              26.545476506
+            ],
+            [
+              -82.009570246,
+              26.545328742
+            ],
+            [
+              -82.009505568,
+              26.545238799
+            ],
+            [
+              -82.009275599,
+              26.544930421
+            ],
+            [
+              -82.009268412,
+              26.544923997
+            ],
+            [
+              -82.009254039,
+              26.544917572
+            ],
+            [
+              -82.009167801,
+              26.544917572
+            ],
+            [
+              -82.009124682,
+              26.544936846
+            ],
+            [
+              -82.009060003,
+              26.544968969
+            ],
+            [
+              -82.009009698,
+              26.544994667
+            ],
+            [
+              -82.009002511,
+              26.545001091
+            ],
+            [
+              -82.008988138,
+              26.545058912
+            ],
+            [
+              -82.008980952,
+              26.545091035
+            ],
+            [
+              -82.008995325,
+              26.545168129
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

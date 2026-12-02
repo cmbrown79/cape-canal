@@ -1,0 +1,100 @@
+{
+  "source": {
+    "layer": "https://gisimageserver.leegov.com/imageserver/rest/services/Aerials/Aerials2025/ImageServer/exportImage",
+    "bbox3857": [
+      -9125554,
+      3073217,
+      -9124834,
+      3073937
+    ],
+    "size": [
+      1800,
+      1800
+    ],
+    "format": "jpg",
+    "sha256": "6ea1aa7bf2f5a6d62c36623718ba2facf042328e9cb7974b76b2120079fa66ff",
+    "survey": "2025 ortho. Street, apron, curb, roof, parking-row, dock and vegetation positions hand-read on a georeferenced local metre grid. Measurements approximate, generally to 1\u20133 m. No raster used by renderer. Enclosures, equipment, boats, parked vehicles, landscaping species and all above-grade dimensions are illustrative. Signage uses the fictional brands in the art direction."
+  },
+  "coordinates": "Local metres [x,z] relative to the course origin, forward along negative z. Dock tuples give bank side (-1 or +1), z, along-bank length, waterward depth and treatment. Pool tuples give x, z, width and length. Grove tuples give centre x,z and approximate canopy radii.",
+  "roads": [
+    {"width":12,"path":[[-242,-337],[-80,-335],[43,-333],[227,-332]],"mark":"divided"},
+    {"width":12,"path":[[-242,-319],[-80,-319],[43,-317],[227,-316]],"mark":"divided"},
+    {"width":10,"path":[[71,141],[69,-194],[67,-254],[62,-310],[61,-337],[64,-419],[68,-511]],"mark":"collector"},
+    {"width":8,"path":[[-65,140],[-66,-208],[-68,-308],[-67,-507]],"mark":"local"},
+    {"width":8,"path":[[171,126],[169,-202],[168,-224],[164,-231],[76,-231]],"mark":"local"},
+    {"width":7,"path":[[-218,-220],[-75,-221],[-66,-224]],"mark":"local"},
+    {"width":7,"path":[[79,-377],[146,-376],[190,-374]],"mark":"local"}
+  ],
+  "pavement": [
+    {"surface":"asphalt","outline":[[-59,-269],[-46,-268],[-35,-273],[-29,-277],[-30,-291],[-28,-298],[-19,-303],[-8,-306],[30,-306],[38,-303],[42,-296],[43,-281],[44,-271],[50,-268],[53,-268],[53,-259],[41,-261],[34,-264],[31,-265],[31,-259],[-29,-259],[-30,-266],[-35,-266],[-45,-262],[-59,-260]]},
+    {"surface":"concrete","outline":[[-30,-279],[-30,-290],[-29,-296],[-24,-299],[-15,-303],[-6,-305],[4,-305],[4,-296],[-11,-295],[-21,-296],[-24,-293],[-24,-290],[-21,-288],[-11,-287],[-11,-284],[-24,-283],[-27,-286],[-27,-279]]},
+    {"surface":"concrete","outline":[[-29,-260],[31,-260],[31,-258],[-29,-258]]},
+    {"surface":"asphalt","outline":[[85,-304],[164,-304],[161,-294],[124,-294],[124,-249],[91,-248],[85,-253]]}
+  ],
+  "walks": [
+    {"width":1.7,"path":[[-61,-306],[-61,-236]]},
+    {"width":1.8,"path":[[53,-305],[53,-251]]},
+    {"width":2,"path":[[-63,-311],[1,-309],[46,-310],[55,-305]]}
+  ],
+  "fences": [
+    {"style":"yard","path":[[-52,-237],[-17,-237],[-17,-244]]},
+    {"style":"screen","path":[[-46,-279],[-44,-283],[-39,-281],[-41,-277]]}
+  ],
+  "parking": [
+    {"start":[-25,-260],"count":10,"step":5.65,"side":-1},
+    {"start":[-25,-279],"count":10,"step":5.65,"side":1},
+    {"start":[92,-302],"count":11,"step":3.1,"side":1}
+  ],
+  "docks": [
+    [-1,-218,8.0,3.5,"lift"],
+    [-1,-191,4,1.6,"deck"],
+    [-1,-167,8.3,4.2,"lift"],
+    [-1,-147,3,0.9,"deck"],
+    [-1,-125,11.2,4.8,"deck"],
+    [-1,-101,5.9,2.1,"deck"],
+    [-1,-69,5.5,2,"deck"],
+    [-1,-16,8.6,4.5,"deck"],
+    [-1,58,10,3.7,"deck"],
+    [1,-230,7.3,3.8,"lift"],
+    [1,-203,9,4.6,"deck"],
+    [1,-159,7.1,2.7,"lift"],
+    [1,-104,6.8,2.8,"lift"],
+    [1,-58,7.1,2.8,"lift"],
+    [1,-13,7.6,2.7,"lift"],
+    [1,18,5.2,1.5,"deck"],
+    [1,65,8.4,3.3,"lift"]
+  ],
+  "pools": [
+    [-24,-173,5,8],
+    [-23,-125,4,8],
+    [23,-149,5.3,8],
+    [24,-74,4.6,8.4],
+    [22,-52,4,7],
+    [24,-33,5.4,7],
+    [24,18,4.5,8]
+  ],
+  "groves": [
+    [-18,10,3,12],
+    [-20,-34,4,8],
+    [-18,-142,4,10],
+    [-19,-156,3,8],
+    [-19,61,3,7],
+    [16,-120,3,11],
+    [16,-85,2,7],
+    [21,-182,3,5],
+    [-51,-236,5,3],
+    [38,-244,6,4],
+    [-43,-257,6,3],
+    [-47,-296,6,4],
+    [-25,-383,5,12],
+    [15,-401,8,14],
+    [43,-373,7,5],
+    [74,-305,2,7],
+    [86,-240,3,8],
+    [135,-267,5,11],
+    [-77,-192,5,8],
+    [-88,-119,4,8],
+    [-91,-78,5,7],
+    [120,-155,6,14]
+  ]
+}

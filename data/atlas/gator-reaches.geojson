@@ -1,0 +1,4779 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GATOR SLOUGH CANAL",
+        "polygonSource": "city",
+        "polygonOID": 5612,
+        "polygonPart": 0,
+        "cityBasin": "FW-1",
+        "cityNavigationSystem": "FW-Unspecified",
+        "cityWaterType": "FRESH",
+        "sourceLineOIDs": [
+          1918895,
+          3928795,
+          4377326,
+          17829533,
+          21646104
+        ],
+        "fromM": 0.0,
+        "toM": 1180.97,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.9249497,
+            26.7403427
+          ],
+          [
+            -81.9251031,
+            26.74029
+          ],
+          [
+            -81.925246,
+            26.7402512
+          ],
+          [
+            -81.9272804,
+            26.7392736
+          ],
+          [
+            -81.9276482,
+            26.7390975
+          ],
+          [
+            -81.9289269,
+            26.7385067
+          ],
+          [
+            -81.9298303,
+            26.7380975
+          ],
+          [
+            -81.9324816,
+            26.7368404
+          ],
+          [
+            -81.9334264,
+            26.7364234
+          ],
+          [
+            -81.9354942,
+            26.7354549
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Covered road crossing",
+        "polygonSource": null,
+        "polygonOID": null,
+        "polygonPart": null,
+        "cityBasin": null,
+        "cityNavigationSystem": null,
+        "cityWaterType": null,
+        "sourceLineOIDs": [
+          3928795
+        ],
+        "fromM": 1180.97,
+        "toM": 1210.97,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.9354942,
+            26.7354549
+          ],
+          [
+            -81.9355548,
+            26.7354265
+          ],
+          [
+            -81.9357807,
+            26.7353748
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gator Slough Canal",
+        "polygonSource": "county",
+        "polygonOID": 14625,
+        "polygonPart": 0,
+        "cityBasin": null,
+        "cityNavigationSystem": null,
+        "cityWaterType": null,
+        "sourceLineOIDs": [
+          3928795
+        ],
+        "fromM": 1210.97,
+        "toM": 1211.97,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.9357807,
+            26.7353748
+          ],
+          [
+            -81.9357832,
+            26.7353742
+          ],
+          [
+            -81.9357896,
+            26.7353708
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GATOR SLOUGH CANAL",
+        "polygonSource": "city",
+        "polygonOID": 5612,
+        "polygonPart": 1,
+        "cityBasin": "FW-1",
+        "cityNavigationSystem": "FW-Unspecified",
+        "cityWaterType": "FRESH",
+        "sourceLineOIDs": [
+          3928795,
+          22544563
+        ],
+        "fromM": 1211.97,
+        "toM": 1536.96,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.9357896,
+            26.7353708
+          ],
+          [
+            -81.9370744,
+            26.7346906
+          ],
+          [
+            -81.9386666,
+            26.7339858
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GATOR SLOUGH CANAL",
+        "polygonSource": "city",
+        "polygonOID": 2756,
+        "polygonPart": 1,
+        "cityBasin": "FW-2",
+        "cityNavigationSystem": "FW-Unspecified",
+        "cityWaterType": "FRESH",
+        "sourceLineOIDs": [
+          6166344,
+          6613583,
+          9745105,
+          11766402,
+          14010511,
+          22544563,
+          26364212
+        ],
+        "fromM": 1536.96,
+        "toM": 2837.93,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.9386666,
+            26.7339858
+          ],
+          [
+            -81.9387806,
+            26.7339353
+          ],
+          [
+            -81.9409125,
+            26.7328921
+          ],
+          [
+            -81.9423849,
+            26.7322622
+          ],
+          [
+            -81.9445587,
+            26.7312682
+          ],
+          [
+            -81.9464019,
+            26.7304003
+          ],
+          [
+            -81.9481437,
+            26.729558
+          ],
+          [
+            -81.9502986,
+            26.7286269
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gator Slough Canal",
+        "polygonSource": "county",
+        "polygonOID": 14625,
+        "polygonPart": 0,
+        "cityBasin": null,
+        "cityNavigationSystem": null,
+        "cityWaterType": null,
+        "sourceLineOIDs": [
+          9745105
+        ],
+        "fromM": 2837.93,
+        "toM": 2843.93,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.9502986,
+            26.7286269
+          ],
+          [
+            -81.9503529,
+            26.7286034
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Covered road crossing",
+        "polygonSource": null,
+        "polygonOID": null,
+        "polygonPart": null,
+        "cityBasin": null,
+        "cityNavigationSystem": null,
+        "cityWaterType": null,
+        "sourceLineOIDs": [
+          9745105
+        ],
+        "fromM": 2843.93,
+        "toM": 2867.92,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.9503529,
+            26.7286034
+          ],
+          [
+            -81.950378,
+            26.7285926
+          ],
+          [
+            -81.9505579,
+            26.7285149
+          ],
+          [
+            -81.9505699,
+            26.7285089
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GATOR SLOUGH CANAL",
+        "polygonSource": "city",
+        "polygonOID": 2756,
+        "polygonPart": 0,
+        "cityBasin": "FW-2",
+        "cityNavigationSystem": "FW-Unspecified",
+        "cityWaterType": "FRESH",
+        "sourceLineOIDs": [
+          8848339,
+          9745105,
+          16033910
+        ],
+        "fromM": 2867.92,
+        "toM": 3609.91,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.9505699,
+            26.7285089
+          ],
+          [
+            -81.9505731,
+            26.7285073
+          ],
+          [
+            -81.9506886,
+            26.7284497
+          ],
+          [
+            -81.9535502,
+            26.727021
+          ],
+          [
+            -81.955152,
+            26.7262276
+          ],
+          [
+            -81.9556999,
+            26.726009
+          ],
+          [
+            -81.9557925,
+            26.7259737
+          ],
+          [
+            -81.9558443,
+            26.7259555
+          ],
+          [
+            -81.9558858,
+            26.7259394
+          ],
+          [
+            -81.9559791,
+            26.7259053
+          ],
+          [
+            -81.9560738,
+            26.7258734
+          ],
+          [
+            -81.9561694,
+            26.7258431
+          ],
+          [
+            -81.9562656,
+            26.725814
+          ],
+          [
+            -81.9563621,
+            26.7257854
+          ],
+          [
+            -81.9564586,
+            26.7257566
+          ],
+          [
+            -81.9565545,
+            26.7257269
+          ],
+          [
+            -81.9566497,
+            26.7256959
+          ],
+          [
+            -81.9567438,
+            26.7256629
+          ],
+          [
+            -81.9568365,
+            26.7256276
+          ],
+          [
+            -81.9569278,
+            26.7255895
+          ],
+          [
+            -81.9569728,
+            26.7255695
+          ],
+          [
+            -81.9570174,
+            26.7255487
+          ],
+          [
+            -81.957046,
+            26.7255349
+          ],
+          [
+            -81.9571089,
+            26.7255123
+          ],
+          [
+            -81.9571594,
+            26.7254931
+          ],
+          [
+            -81.9572006,
+            26.7254768
+          ],
+          [
+            -81.9572039,
+            26.7254754
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gator Slough Canal",
+        "polygonSource": "county",
+        "polygonOID": 15002,
+        "polygonPart": 0,
+        "cityBasin": null,
+        "cityNavigationSystem": null,
+        "cityWaterType": null,
+        "sourceLineOIDs": [
+          8848339
+        ],
+        "fromM": 3609.91,
+        "toM": 3680.9,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.9572039,
+            26.7254754
+          ],
+          [
+            -81.9572479,
+            26.7254573
+          ],
+          [
+            -81.9572912,
+            26.7254398
+          ],
+          [
+            -81.9573811,
+            26.7254018
+          ],
+          [
+            -81.9574703,
+            26.7253623
+          ],
+          [
+            -81.957546,
+            26.7253279
+          ],
+          [
+            -81.957558,
+            26.7253201
+          ],
+          [
+            -81.9576402,
+            26.725266
+          ],
+          [
+            -81.9577226,
+            26.7252125
+          ],
+          [
+            -81.9578058,
+            26.72516
+          ],
+          [
+            -81.9578174,
+            26.725153
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GATOR SLOUGH CANAL",
+        "polygonSource": "city",
+        "polygonOID": 2756,
+        "polygonPart": 0,
+        "cityBasin": "FW-2",
+        "cityNavigationSystem": "FW-Unspecified",
+        "cityWaterType": "FRESH",
+        "sourceLineOIDs": [
+          8848339
+        ],
+        "fromM": 3680.9,
+        "toM": 4787.87,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.9578174,
+            26.725153
+          ],
+          [
+            -81.9578897,
+            26.7251093
+          ],
+          [
+            -81.9579751,
+            26.7250607
+          ],
+          [
+            -81.9580617,
+            26.7250147
+          ],
+          [
+            -81.9581499,
+            26.7249714
+          ],
+          [
+            -81.9590903,
+            26.7245294
+          ],
+          [
+            -81.9639477,
+            26.7223225
+          ],
+          [
+            -81.9665078,
+            26.7211299
+          ],
+          [
+            -81.9676587,
+            26.7206422
+          ],
+          [
+            -81.9677252,
+            26.7206122
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gator Slough Canal",
+        "polygonSource": "county",
+        "polygonOID": 15002,
+        "polygonPart": 0,
+        "cityBasin": null,
+        "cityNavigationSystem": null,
+        "cityWaterType": null,
+        "sourceLineOIDs": [
+          8848339
+        ],
+        "fromM": 4787.87,
+        "toM": 5172.86,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.9677252,
+            26.7206122
+          ],
+          [
+            -81.9694671,
+            26.7198272
+          ],
+          [
+            -81.9711029,
+            26.7190658
+          ],
+          [
+            -81.9711714,
+            26.7190326
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GATOR SLOUGH CANAL",
+        "polygonSource": "city",
+        "polygonOID": 2756,
+        "polygonPart": 0,
+        "cityBasin": "FW-2",
+        "cityNavigationSystem": "FW-Unspecified",
+        "cityWaterType": "FRESH",
+        "sourceLineOIDs": [
+          8848339
+        ],
+        "fromM": 5172.86,
+        "toM": 6485.83,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.9711714,
+            26.7190326
+          ],
+          [
+            -81.9733039,
+            26.718001
+          ],
+          [
+            -81.9736252,
+            26.7177988
+          ],
+          [
+            -81.9744104,
+            26.717424
+          ],
+          [
+            -81.9755347,
+            26.7169005
+          ],
+          [
+            -81.9769326,
+            26.7162521
+          ],
+          [
+            -81.9786934,
+            26.7154312
+          ],
+          [
+            -81.9821972,
+            26.7138251
+          ],
+          [
+            -81.9826909,
+            26.7135574
+          ],
+          [
+            -81.9827784,
+            26.7134401
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gator Slough Canal",
+        "polygonSource": "county",
+        "polygonOID": 15002,
+        "polygonPart": 0,
+        "cityBasin": null,
+        "cityNavigationSystem": null,
+        "cityWaterType": null,
+        "sourceLineOIDs": [
+          8848339,
+          29172246
+        ],
+        "fromM": 6485.83,
+        "toM": 6492.83,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.9827784,
+            26.7134401
+          ],
+          [
+            -81.982802,
+            26.7134084
+          ],
+          [
+            -81.9828194,
+            26.713428
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GATOR SLOUGH CANAL",
+        "polygonSource": "city",
+        "polygonOID": 2756,
+        "polygonPart": 0,
+        "cityBasin": "FW-2",
+        "cityNavigationSystem": "FW-Unspecified",
+        "cityWaterType": "FRESH",
+        "sourceLineOIDs": [
+          2366080,
+          29172246
+        ],
+        "fromM": 6492.83,
+        "toM": 9124.76,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -81.9828194,
+            26.713428
+          ],
+          [
+            -81.9828813,
+            26.7134979
+          ],
+          [
+            -81.9830835,
+            26.7134086
+          ],
+          [
+            -81.9840056,
+            26.7129565
+          ],
+          [
+            -81.9857009,
+            26.7121892
+          ],
+          [
+            -81.9876045,
+            26.7113028
+          ],
+          [
+            -81.9892761,
+            26.7105235
+          ],
+          [
+            -81.9919649,
+            26.7092803
+          ],
+          [
+            -81.9941302,
+            26.7082988
+          ],
+          [
+            -81.9943367,
+            26.7081254
+          ],
+          [
+            -81.9969788,
+            26.7069291
+          ],
+          [
+            -82.0062894,
+            26.7026551
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gator Slough Canal",
+        "polygonSource": "county",
+        "polygonOID": 15002,
+        "polygonPart": 0,
+        "cityBasin": null,
+        "cityNavigationSystem": null,
+        "cityWaterType": null,
+        "sourceLineOIDs": [
+          2366080
+        ],
+        "fromM": 9124.76,
+        "toM": 9156.76,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0062894,
+            26.7026551
+          ],
+          [
+            -82.0065758,
+            26.7025237
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Telstar Canal",
+        "polygonSource": "county",
+        "polygonOID": 14998,
+        "polygonPart": 0,
+        "cityBasin": null,
+        "cityNavigationSystem": null,
+        "cityWaterType": null,
+        "sourceLineOIDs": [
+          2366080
+        ],
+        "fromM": 9156.76,
+        "toM": 9160.76,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0065758,
+            26.7025237
+          ],
+          [
+            -82.006592,
+            26.7025162
+          ],
+          [
+            -82.0066139,
+            26.7025163
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "TELSTAR CANAL",
+        "polygonSource": "city",
+        "polygonOID": 2685,
+        "polygonPart": 0,
+        "cityBasin": "FW-6",
+        "cityNavigationSystem": "FW-Unspecified",
+        "cityWaterType": "FRESH",
+        "sourceLineOIDs": [
+          2366080,
+          16257984,
+          20971548
+        ],
+        "fromM": 9160.76,
+        "toM": 10332.73,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0066139,
+            26.7025163
+          ],
+          [
+            -82.0106844,
+            26.7025365
+          ],
+          [
+            -82.01256,
+            26.7025322
+          ],
+          [
+            -82.0183905,
+            26.7024904
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "TELSTAR LAKE",
+        "polygonSource": "city",
+        "polygonOID": 2587,
+        "polygonPart": 0,
+        "cityBasin": "FW-6",
+        "cityNavigationSystem": "FW-Unspecified",
+        "cityWaterType": "FRESH",
+        "sourceLineOIDs": [
+          16257984,
+          20299194
+        ],
+        "fromM": 10332.73,
+        "toM": 10389.73,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0183905,
+            26.7024904
+          ],
+          [
+            -82.0186176,
+            26.7024888
+          ],
+          [
+            -82.0186203,
+            26.7021783
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "VIZCAYA CANAL",
+        "polygonSource": "city",
+        "polygonOID": 2637,
+        "polygonPart": 0,
+        "cityBasin": "FW-6",
+        "cityNavigationSystem": "FW-Unspecified",
+        "cityWaterType": "FRESH",
+        "sourceLineOIDs": [
+          20299194
+        ],
+        "fromM": 10389.73,
+        "toM": 10723.72,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0186203,
+            26.7021783
+          ],
+          [
+            -82.0186452,
+            26.6993645
+          ],
+          [
+            -82.0188684,
+            26.6993629
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "POMEROY CANAL",
+        "polygonSource": "city",
+        "polygonOID": 2419,
+        "polygonPart": 0,
+        "cityBasin": "FW-6",
+        "cityNavigationSystem": "FW-Unspecified",
+        "cityWaterType": "FRESH",
+        "sourceLineOIDs": [
+          20299194
+        ],
+        "fromM": 10723.72,
+        "toM": 11115.71,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0188684,
+            26.6993629
+          ],
+          [
+            -82.0221798,
+            26.6993391
+          ],
+          [
+            -82.0228002,
+            26.6994068
+          ],
+          [
+            -82.0228026,
+            26.6994067
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Pomeroy Canal",
+        "polygonSource": "county",
+        "polygonOID": 15001,
+        "polygonPart": 0,
+        "cityBasin": null,
+        "cityNavigationSystem": null,
+        "cityWaterType": null,
+        "sourceLineOIDs": [
+          20299194
+        ],
+        "fromM": 11115.71,
+        "toM": 11132.71,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0228026,
+            26.6994067
+          ],
+          [
+            -82.0229733,
+            26.6994004
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gator Slough Canal",
+        "polygonSource": "county",
+        "polygonOID": 15000,
+        "polygonPart": 0,
+        "cityBasin": null,
+        "cityNavigationSystem": null,
+        "cityWaterType": null,
+        "sourceLineOIDs": [
+          20299194
+        ],
+        "fromM": 11132.71,
+        "toM": 11146.71,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0229733,
+            26.6994004
+          ],
+          [
+            -82.0231139,
+            26.6993951
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GATOR SLOUGH CANAL",
+        "polygonSource": "city",
+        "polygonOID": 2683,
+        "polygonPart": 0,
+        "cityBasin": "FW-6",
+        "cityNavigationSystem": "FW-Unspecified",
+        "cityWaterType": "FRESH",
+        "sourceLineOIDs": [
+          13786232,
+          20299194
+        ],
+        "fromM": 11146.71,
+        "toM": 12960.66,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0231139,
+            26.6993951
+          ],
+          [
+            -82.0231444,
+            26.699394
+          ],
+          [
+            -82.0274368,
+            26.6994249
+          ],
+          [
+            -82.0280348,
+            26.6994023
+          ],
+          [
+            -82.0285106,
+            26.6991168
+          ],
+          [
+            -82.0306426,
+            26.6969848
+          ],
+          [
+            -82.0312328,
+            26.6966421
+          ],
+          [
+            -82.03188,
+            26.6966231
+          ],
+          [
+            -82.0323559,
+            26.6964708
+          ],
+          [
+            -82.0327808,
+            26.6956507
+          ],
+          [
+            -82.0330302,
+            26.6952596
+          ],
+          [
+            -82.0337134,
+            26.6948977
+          ],
+          [
+            -82.0350804,
+            26.6942712
+          ],
+          [
+            -82.036,
+            26.6941022
+          ],
+          [
+            -82.0366866,
+            26.6941297
+          ],
+          [
+            -82.0377538,
+            26.6943004
+          ],
+          [
+            -82.0385676,
+            26.694408
+          ],
+          [
+            -82.0388856,
+            26.6944057
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gator Slough Canal",
+        "polygonSource": "county",
+        "polygonOID": 15000,
+        "polygonPart": 0,
+        "cityBasin": null,
+        "cityNavigationSystem": null,
+        "cityWaterType": null,
+        "sourceLineOIDs": [
+          13786232
+        ],
+        "fromM": 12960.66,
+        "toM": 13005.66,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0388856,
+            26.6944057
+          ],
+          [
+            -82.039272,
+            26.6944029
+          ],
+          [
+            -82.0393377,
+            26.6944049
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gator Slough Canal",
+        "polygonSource": "county",
+        "polygonOID": 14950,
+        "polygonPart": 0,
+        "cityBasin": null,
+        "cityNavigationSystem": null,
+        "cityWaterType": null,
+        "sourceLineOIDs": [
+          13786232
+        ],
+        "fromM": 13005.66,
+        "toM": 13022.66,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0393377,
+            26.6944049
+          ],
+          [
+            -82.0395084,
+            26.69441
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "GATOR SLOUGH CANAL",
+        "polygonSource": "city",
+        "polygonOID": 2682,
+        "polygonPart": 0,
+        "cityBasin": "SW-Unspecified",
+        "cityNavigationSystem": "SW-A",
+        "cityWaterType": "SALT",
+        "sourceLineOIDs": [
+          7283581,
+          7284517,
+          9073582,
+          10419361,
+          11092347,
+          11990435,
+          12215277,
+          13786232,
+          14235295,
+          23665695,
+          27262165
+        ],
+        "fromM": 13022.66,
+        "toM": 14814.61,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0395084,
+            26.69441
+          ],
+          [
+            -82.0401392,
+            26.6944289
+          ],
+          [
+            -82.0425736,
+            26.6939893
+          ],
+          [
+            -82.044639,
+            26.6935304
+          ],
+          [
+            -82.0477508,
+            26.6927132
+          ],
+          [
+            -82.0498494,
+            26.6912417
+          ],
+          [
+            -82.0503386,
+            26.6910175
+          ],
+          [
+            -82.0523624,
+            26.6894141
+          ],
+          [
+            -82.0535108,
+            26.6887879
+          ],
+          [
+            -82.0541338,
+            26.6882413
+          ],
+          [
+            -82.0549104,
+            26.6879812
+          ],
+          [
+            -82.0554774,
+            26.6880129
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gator Slough Canal",
+        "polygonSource": "county",
+        "polygonOID": 14950,
+        "polygonPart": 0,
+        "cityBasin": null,
+        "cityNavigationSystem": null,
+        "cityWaterType": null,
+        "sourceLineOIDs": [
+          12215277
+        ],
+        "fromM": 14814.61,
+        "toM": 14832.61,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0554774,
+            26.6880129
+          ],
+          [
+            -82.0556404,
+            26.688022
+          ],
+          [
+            -82.0556579,
+            26.6880219
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Gator Slough Canal",
+        "polygonSource": "county",
+        "polygonOID": 14951,
+        "polygonPart": 0,
+        "cityBasin": null,
+        "cityNavigationSystem": null,
+        "cityWaterType": null,
+        "sourceLineOIDs": [
+          12215277
+        ],
+        "fromM": 14832.61,
+        "toM": 14844.61,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0556579,
+            26.6880219
+          ],
+          [
+            -82.0557785,
+            26.688021
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "NORTH SPREADER WATERWAY",
+        "polygonSource": "city",
+        "polygonOID": 2747,
+        "polygonPart": 0,
+        "cityBasin": "SW-Unspecified",
+        "cityNavigationSystem": "SW-A",
+        "cityWaterType": "SALT",
+        "sourceLineOIDs": [
+          12215277,
+          31108134,
+          31108141,
+          31108147,
+          31108155,
+          31108156,
+          31108157,
+          31108158,
+          31108159,
+          31108162,
+          31108163,
+          31108164,
+          31108166,
+          31108188,
+          31112594,
+          31112601,
+          31112610,
+          31112620,
+          31112625,
+          31112630,
+          31112637,
+          31112642,
+          31112647,
+          31112649,
+          31112650,
+          31112651,
+          31112652,
+          31112653,
+          31112654,
+          31112655,
+          31112656,
+          31112657,
+          31112658,
+          31112659,
+          31112660,
+          31112661,
+          31112662,
+          31112663,
+          31112664,
+          31112665,
+          31112666,
+          31112667,
+          31112668,
+          31112669,
+          31112670,
+          31112671,
+          31112672,
+          31112673,
+          31112674,
+          31112675,
+          31112676,
+          31112677,
+          31112678,
+          31112679,
+          31112680,
+          31112681,
+          31112682,
+          31112683,
+          31112684,
+          31112686,
+          31112687,
+          31112688,
+          31112691,
+          31112692,
+          31112693,
+          31112694,
+          31112701,
+          31112712,
+          31112726,
+          31112732,
+          31112742,
+          31112750,
+          31112756,
+          31112766,
+          31112773,
+          31112787,
+          31112793,
+          31112806,
+          31112832,
+          31112837,
+          31112839,
+          31112841,
+          31112842,
+          31112844,
+          31112847,
+          31112848,
+          31112850,
+          31112852,
+          31112854,
+          31112918,
+          31112930,
+          31112944,
+          31112961,
+          31112973,
+          31112983,
+          31112993,
+          31113002,
+          31113015,
+          31113022,
+          31113031,
+          31113076,
+          31113081,
+          31113101,
+          31113104,
+          31113112,
+          31113113,
+          31113116,
+          31113117,
+          31113118,
+          31113119,
+          31113120,
+          31113121,
+          31113122,
+          31113123,
+          31113124,
+          31113125,
+          31113126,
+          31113127,
+          31113128,
+          31113129,
+          31113130,
+          31113131,
+          31113132,
+          31113133,
+          31113134,
+          31113135,
+          31113136,
+          31113137,
+          31113138,
+          31113139,
+          31113140,
+          31113141,
+          31113142,
+          31113143,
+          31113145,
+          31113149,
+          31113163,
+          31113167,
+          31113173,
+          31113177,
+          31113192,
+          31113200,
+          31113206,
+          31113209,
+          31113216,
+          31113224,
+          31113231,
+          31113235,
+          31113240,
+          31113247,
+          31113255,
+          31113261,
+          31113269,
+          31113275,
+          31113280,
+          31113291,
+          31113300,
+          31113308,
+          31113313,
+          31113319,
+          31113328,
+          31113337,
+          31113344,
+          31113353,
+          31113358,
+          31113369,
+          31113380,
+          31113392,
+          31113411,
+          31113522,
+          31113532,
+          31113540,
+          31113548,
+          31113556,
+          31113565,
+          31113575,
+          31113582,
+          31113588,
+          31113600,
+          31113607,
+          31113613,
+          31113615,
+          31113621,
+          31113624,
+          31113636,
+          31113649,
+          31113659,
+          31113671,
+          31113681,
+          31113691,
+          31113699,
+          31113709,
+          31113717,
+          31113728,
+          31113735,
+          31113744,
+          31113753,
+          31113768,
+          31113777,
+          31113784,
+          31113792,
+          31113806,
+          31113811,
+          31113816,
+          31113824,
+          31113829,
+          31113837,
+          31113847,
+          31113856,
+          31113867,
+          31113877,
+          31113879,
+          31113880,
+          31113881,
+          31113882,
+          31113883,
+          31113884,
+          31113885,
+          31113886,
+          31113887,
+          31113888,
+          31113889,
+          31113890,
+          31113891,
+          31113892,
+          31113893,
+          31113894,
+          31113895,
+          31113896,
+          31113897,
+          31113898,
+          31113907,
+          31113915,
+          31113924,
+          31113932,
+          31113939,
+          31113947,
+          31113955,
+          31113965,
+          31113975,
+          31113981,
+          31113988,
+          31113996,
+          31114003,
+          31114012,
+          31114018,
+          31114026,
+          31114030,
+          31114032,
+          31114034,
+          31114036,
+          31114037,
+          31114039,
+          31114041,
+          31114043,
+          31114045,
+          31114047,
+          31114058,
+          31114068,
+          31114078,
+          31114085,
+          31114086,
+          31114122,
+          31114156,
+          31114166,
+          31114173,
+          31114205,
+          31114222,
+          31114232,
+          31114241,
+          31114253,
+          31114271,
+          31114284,
+          31114293,
+          31114303,
+          31114312,
+          31114316,
+          31114330,
+          31114353,
+          31114362,
+          31114377,
+          31114395,
+          31114420,
+          31114422,
+          31114423,
+          31114424,
+          31114425,
+          31114427,
+          31114428,
+          31114429,
+          31114430,
+          31114447,
+          31114472,
+          31114486,
+          31114494,
+          31114495,
+          31114499,
+          31114500,
+          31114505,
+          31114525,
+          31114532,
+          31114539,
+          31114546,
+          31114553,
+          31114561,
+          31114569,
+          31114576,
+          31114582,
+          31114590,
+          31114598,
+          31114605,
+          31114612,
+          31114617,
+          31114623,
+          31114629,
+          31114637,
+          31114645,
+          31114654,
+          31114658,
+          31114662,
+          31114664,
+          31114666,
+          31114669,
+          31114671,
+          31114673,
+          31114675,
+          31114677,
+          31114679,
+          31114691,
+          31114697,
+          31114700,
+          31114701,
+          31114703,
+          31114705,
+          31114706,
+          31114707,
+          31114708,
+          31114709,
+          31114710,
+          31114715,
+          31114720,
+          31114726,
+          31114735,
+          31114754,
+          31114777,
+          31114792,
+          31114807,
+          31114818,
+          31114826,
+          31114835,
+          31114841,
+          31114853,
+          31114862,
+          31114874,
+          31114884,
+          31114895,
+          31114913,
+          31114921,
+          31114932,
+          31114940,
+          31114950,
+          31114965,
+          31114972,
+          31114999,
+          31115004,
+          31115010,
+          31115017,
+          31115025,
+          31115033,
+          31115040,
+          31115048,
+          31115057,
+          31115066,
+          31115074,
+          31115084,
+          31115094,
+          31115107,
+          31115116,
+          31115124,
+          31115135,
+          31115147,
+          31115158,
+          31115171,
+          31115180,
+          31115190,
+          31115199,
+          31115209,
+          31115217,
+          31115225,
+          31115234,
+          31115244,
+          31115252,
+          31115262,
+          31115278,
+          31115331,
+          31115421,
+          31115428,
+          31115434,
+          31115489,
+          31115498,
+          31115505,
+          31115513,
+          31115521,
+          31115530,
+          31115537,
+          31115548,
+          31115554,
+          31115560,
+          31115567,
+          31115572,
+          31115581,
+          31115588,
+          31115595,
+          31115599,
+          31115607,
+          31115615,
+          31115623,
+          31115639,
+          31115648,
+          31115654,
+          31115662,
+          31115673,
+          31115682,
+          31115697,
+          31115705,
+          31115714,
+          31115722,
+          31115729,
+          31115739,
+          31115746,
+          31115755,
+          31115769,
+          31115833,
+          31115843,
+          31115852,
+          31115941,
+          31115954,
+          31115972,
+          31115981,
+          31115990,
+          31116000,
+          31116008,
+          31116016,
+          31116025,
+          31116033,
+          31116044,
+          31116050,
+          31116057,
+          31116080,
+          31116119,
+          31116125,
+          31116132,
+          31116138,
+          31116146,
+          31116156,
+          31116174,
+          31116179,
+          31116185,
+          31116199,
+          31116213,
+          31116220,
+          31116230,
+          31116238,
+          31116246,
+          31116254,
+          31116261,
+          31116268,
+          31116277,
+          31116288,
+          31116296,
+          31116303,
+          31116315,
+          31116325,
+          31116331,
+          31116339,
+          31116349,
+          31116356,
+          31116365,
+          31116371,
+          31116376,
+          31116379,
+          31116383,
+          31116385,
+          31116388,
+          31116390,
+          31116393,
+          31116394,
+          31116396,
+          31116404,
+          31116411,
+          31116418,
+          31116423,
+          31116428,
+          31116435,
+          31116439,
+          31116446,
+          31116453,
+          31116463,
+          31116484,
+          31116594,
+          31116625,
+          31116636,
+          31116643,
+          31116652,
+          31116679,
+          31116700,
+          31116706,
+          31116714,
+          31116725,
+          31116734,
+          31116781,
+          31116827,
+          31116860,
+          31116866,
+          31116882,
+          31116888,
+          31116894,
+          31116900,
+          31116907,
+          31116914,
+          31116966,
+          31117013,
+          31117019,
+          31117035,
+          31117049,
+          31117057,
+          31117062,
+          31117068,
+          31117073,
+          31117080,
+          31117084,
+          31117090,
+          31117098,
+          31117108,
+          31117116,
+          31117127,
+          31117137,
+          31117145,
+          31117156,
+          31117164,
+          31117172,
+          31117185,
+          31117198,
+          31117228,
+          31117246,
+          31117409,
+          31117417,
+          31117426,
+          31117436,
+          31117448,
+          31117482,
+          31117493,
+          31117500,
+          31117507,
+          31117524,
+          31117540,
+          31117550,
+          31117556,
+          31117565,
+          31117575,
+          31117584,
+          31117593,
+          31117601,
+          31117610,
+          31117616,
+          31117624,
+          31117627,
+          31117633,
+          31117634,
+          31117642,
+          31131582,
+          31131626,
+          31131644,
+          31131645,
+          31131646,
+          31131647,
+          31131648,
+          31131649,
+          31131650,
+          31131651
+        ],
+        "fromM": 14844.61,
+        "toM": 22020.42,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0557785,
+            26.688021
+          ],
+          [
+            -82.0564399,
+            26.6880161
+          ],
+          [
+            -82.0564373,
+            26.6879584
+          ],
+          [
+            -82.056438,
+            26.6878429
+          ],
+          [
+            -82.0564372,
+            26.6877474
+          ],
+          [
+            -82.0564381,
+            26.6875944
+          ],
+          [
+            -82.0564382,
+            26.6875186
+          ],
+          [
+            -82.0564363,
+            26.6874417
+          ],
+          [
+            -82.0564354,
+            26.687346
+          ],
+          [
+            -82.0564362,
+            26.6872698
+          ],
+          [
+            -82.0564388,
+            26.6871572
+          ],
+          [
+            -82.0564355,
+            26.687061
+          ],
+          [
+            -82.0564333,
+            26.6869661
+          ],
+          [
+            -82.0564292,
+            26.6867779
+          ],
+          [
+            -82.056792,
+            26.6868274
+          ],
+          [
+            -82.056934,
+            26.6868375
+          ],
+          [
+            -82.057046,
+            26.686844
+          ],
+          [
+            -82.0571856,
+            26.6868498
+          ],
+          [
+            -82.0573831,
+            26.686853
+          ],
+          [
+            -82.0575523,
+            26.6868555
+          ],
+          [
+            -82.0576373,
+            26.686857
+          ],
+          [
+            -82.0577498,
+            26.686858
+          ],
+          [
+            -82.0578632,
+            26.6868588
+          ],
+          [
+            -82.0579763,
+            26.6868567
+          ],
+          [
+            -82.0580896,
+            26.6868558
+          ],
+          [
+            -82.0582018,
+            26.6868537
+          ],
+          [
+            -82.0583143,
+            26.6868536
+          ],
+          [
+            -82.0584552,
+            26.686856
+          ],
+          [
+            -82.0585685,
+            26.6868578
+          ],
+          [
+            -82.0586805,
+            26.6868588
+          ],
+          [
+            -82.0587936,
+            26.6868615
+          ],
+          [
+            -82.0589058,
+            26.6868614
+          ],
+          [
+            -82.0590183,
+            26.6868585
+          ],
+          [
+            -82.0591311,
+            26.6868572
+          ],
+          [
+            -82.059272,
+            26.6868606
+          ],
+          [
+            -82.0594129,
+            26.6868648
+          ],
+          [
+            -82.0595537,
+            26.6868665
+          ],
+          [
+            -82.0596671,
+            26.686869
+          ],
+          [
+            -82.0598079,
+            26.6868733
+          ],
+          [
+            -82.05995,
+            26.686877
+          ],
+          [
+            -82.0600633,
+            26.6868768
+          ],
+          [
+            -82.0601772,
+            26.6868767
+          ],
+          [
+            -82.0602899,
+            26.6868753
+          ],
+          [
+            -82.0604314,
+            26.686873
+          ],
+          [
+            -82.0605725,
+            26.6868754
+          ],
+          [
+            -82.060685,
+            26.6868791
+          ],
+          [
+            -82.060827,
+            26.6868838
+          ],
+          [
+            -82.0609679,
+            26.6868858
+          ],
+          [
+            -82.0611385,
+            26.6868871
+          ],
+          [
+            -82.0612504,
+            26.686889
+          ],
+          [
+            -82.0613624,
+            26.6868895
+          ],
+          [
+            -82.0615022,
+            26.6868887
+          ],
+          [
+            -82.0616337,
+            26.6868916
+          ],
+          [
+            -82.0617922,
+            26.6869011
+          ],
+          [
+            -82.0619399,
+            26.6869007
+          ],
+          [
+            -82.062053,
+            26.6868752
+          ],
+          [
+            -82.0622877,
+            26.6869078
+          ],
+          [
+            -82.0624489,
+            26.6869098
+          ],
+          [
+            -82.0625823,
+            26.6869075
+          ],
+          [
+            -82.0627963,
+            26.6869038
+          ],
+          [
+            -82.0629831,
+            26.6869092
+          ],
+          [
+            -82.0631152,
+            26.6869128
+          ],
+          [
+            -82.0632215,
+            26.6869144
+          ],
+          [
+            -82.0633279,
+            26.6869168
+          ],
+          [
+            -82.0634586,
+            26.6869173
+          ],
+          [
+            -82.0635779,
+            26.6869079
+          ],
+          [
+            -82.0636548,
+            26.6868286
+          ],
+          [
+            -82.0636706,
+            26.6867134
+          ],
+          [
+            -82.0636661,
+            26.6865733
+          ],
+          [
+            -82.0636678,
+            26.6864803
+          ],
+          [
+            -82.0636734,
+            26.686338
+          ],
+          [
+            -82.0636783,
+            26.686196
+          ],
+          [
+            -82.0636848,
+            26.6860784
+          ],
+          [
+            -82.0636907,
+            26.685963
+          ],
+          [
+            -82.0636908,
+            26.6858465
+          ],
+          [
+            -82.0636854,
+            26.6857295
+          ],
+          [
+            -82.0636853,
+            26.6855897
+          ],
+          [
+            -82.063687,
+            26.6854957
+          ],
+          [
+            -82.0636882,
+            26.6853791
+          ],
+          [
+            -82.0636969,
+            26.6848218
+          ],
+          [
+            -82.0636921,
+            26.6847293
+          ],
+          [
+            -82.0636931,
+            26.6844974
+          ],
+          [
+            -82.0636932,
+            26.6843811
+          ],
+          [
+            -82.0636924,
+            26.6842885
+          ],
+          [
+            -82.0636947,
+            26.6841956
+          ],
+          [
+            -82.0636959,
+            26.6840794
+          ],
+          [
+            -82.0636964,
+            26.6839865
+          ],
+          [
+            -82.0636985,
+            26.6838712
+          ],
+          [
+            -82.063699,
+            26.6837322
+          ],
+          [
+            -82.0636999,
+            26.6835708
+          ],
+          [
+            -82.0637015,
+            26.6834779
+          ],
+          [
+            -82.0637036,
+            26.6833632
+          ],
+          [
+            -82.063702,
+            26.6832714
+          ],
+          [
+            -82.0637021,
+            26.6831564
+          ],
+          [
+            -82.0637036,
+            26.6830412
+          ],
+          [
+            -82.0637083,
+            26.6828794
+          ],
+          [
+            -82.0637088,
+            26.6828092
+          ],
+          [
+            -82.0637101,
+            26.6826708
+          ],
+          [
+            -82.0637094,
+            26.6825317
+          ],
+          [
+            -82.0637117,
+            26.6824389
+          ],
+          [
+            -82.0637145,
+            26.682346
+          ],
+          [
+            -82.0637127,
+            26.6822308
+          ],
+          [
+            -82.0636958,
+            26.6821168
+          ],
+          [
+            -82.0636779,
+            26.6820271
+          ],
+          [
+            -82.0636272,
+            26.6819129
+          ],
+          [
+            -82.0635389,
+            26.6818793
+          ],
+          [
+            -82.0633844,
+            26.6818659
+          ],
+          [
+            -82.0632826,
+            26.681856
+          ],
+          [
+            -82.0631802,
+            26.6818481
+          ],
+          [
+            -82.0630519,
+            26.681841
+          ],
+          [
+            -82.0629488,
+            26.6818398
+          ],
+          [
+            -82.0628462,
+            26.6818414
+          ],
+          [
+            -82.0627185,
+            26.681843
+          ],
+          [
+            -82.0625901,
+            26.6818429
+          ],
+          [
+            -82.0624881,
+            26.6818414
+          ],
+          [
+            -82.0623592,
+            26.6818385
+          ],
+          [
+            -82.0622566,
+            26.6818339
+          ],
+          [
+            -82.0621542,
+            26.6818302
+          ],
+          [
+            -82.0620522,
+            26.6818299
+          ],
+          [
+            -82.061951,
+            26.6818322
+          ],
+          [
+            -82.0618495,
+            26.681835
+          ],
+          [
+            -82.0617477,
+            26.681835
+          ],
+          [
+            -82.0616459,
+            26.6818318
+          ],
+          [
+            -82.0615438,
+            26.6818265
+          ],
+          [
+            -82.0614414,
+            26.6818219
+          ],
+          [
+            -82.0611566,
+            26.6818112
+          ],
+          [
+            -82.0610276,
+            26.6818102
+          ],
+          [
+            -82.0609258,
+            26.6818082
+          ],
+          [
+            -82.0608226,
+            26.6818056
+          ],
+          [
+            -82.0606697,
+            26.6818049
+          ],
+          [
+            -82.0605684,
+            26.6818033
+          ],
+          [
+            -82.0604697,
+            26.6818025
+          ],
+          [
+            -82.0603797,
+            26.6818005
+          ],
+          [
+            -82.0602773,
+            26.6817909
+          ],
+          [
+            -82.0601996,
+            26.6817751
+          ],
+          [
+            -82.0601284,
+            26.681748
+          ],
+          [
+            -82.0599908,
+            26.6815524
+          ],
+          [
+            -82.0599649,
+            26.6814833
+          ],
+          [
+            -82.0599439,
+            26.6813989
+          ],
+          [
+            -82.0599172,
+            26.6813373
+          ],
+          [
+            -82.0599226,
+            26.6810968
+          ],
+          [
+            -82.0599247,
+            26.6810177
+          ],
+          [
+            -82.0599279,
+            26.6809365
+          ],
+          [
+            -82.05993,
+            26.6808564
+          ],
+          [
+            -82.0599301,
+            26.6807776
+          ],
+          [
+            -82.0599268,
+            26.6806788
+          ],
+          [
+            -82.0599249,
+            26.6805778
+          ],
+          [
+            -82.0599263,
+            26.6804977
+          ],
+          [
+            -82.059929,
+            26.6804181
+          ],
+          [
+            -82.059931,
+            26.6803359
+          ],
+          [
+            -82.0599335,
+            26.6802353
+          ],
+          [
+            -82.0599355,
+            26.6801158
+          ],
+          [
+            -82.0599357,
+            26.6800347
+          ],
+          [
+            -82.0599358,
+            26.6799547
+          ],
+          [
+            -82.0599354,
+            26.6798761
+          ],
+          [
+            -82.0599352,
+            26.6797762
+          ],
+          [
+            -82.0599351,
+            26.6796361
+          ],
+          [
+            -82.059935,
+            26.6795352
+          ],
+          [
+            -82.0599327,
+            26.6794555
+          ],
+          [
+            -82.0599313,
+            26.6793555
+          ],
+          [
+            -82.0599311,
+            26.6792547
+          ],
+          [
+            -82.0599289,
+            26.6791342
+          ],
+          [
+            -82.0599294,
+            26.6790326
+          ],
+          [
+            -82.0599265,
+            26.678912
+          ],
+          [
+            -82.0599278,
+            26.6788329
+          ],
+          [
+            -82.0599312,
+            26.678753
+          ],
+          [
+            -82.0599338,
+            26.6786725
+          ],
+          [
+            -82.0599362,
+            26.6785721
+          ],
+          [
+            -82.0599383,
+            26.6784916
+          ],
+          [
+            -82.059939,
+            26.67841
+          ],
+          [
+            -82.0599386,
+            26.6783305
+          ],
+          [
+            -82.0599393,
+            26.6782509
+          ],
+          [
+            -82.0599443,
+            26.6781519
+          ],
+          [
+            -82.0599459,
+            26.6780511
+          ],
+          [
+            -82.059943,
+            26.6779703
+          ],
+          [
+            -82.0599388,
+            26.67789
+          ],
+          [
+            -82.0599347,
+            26.67783
+          ],
+          [
+            -82.0599287,
+            26.6777494
+          ],
+          [
+            -82.0599237,
+            26.6776691
+          ],
+          [
+            -82.0599202,
+            26.6775893
+          ],
+          [
+            -82.0599169,
+            26.677488
+          ],
+          [
+            -82.0599142,
+            26.6773869
+          ],
+          [
+            -82.0599107,
+            26.6772671
+          ],
+          [
+            -82.0599058,
+            26.677151
+          ],
+          [
+            -82.0599379,
+            26.6770411
+          ],
+          [
+            -82.0600329,
+            26.6770067
+          ],
+          [
+            -82.0601707,
+            26.6770087
+          ],
+          [
+            -82.0602625,
+            26.6770148
+          ],
+          [
+            -82.0603781,
+            26.6770172
+          ],
+          [
+            -82.0604941,
+            26.6770139
+          ],
+          [
+            -82.0606333,
+            26.6770078
+          ],
+          [
+            -82.0607491,
+            26.6770064
+          ],
+          [
+            -82.0608647,
+            26.6770075
+          ],
+          [
+            -82.0609565,
+            26.6770111
+          ],
+          [
+            -82.061049,
+            26.6770123
+          ],
+          [
+            -82.0611648,
+            26.6770114
+          ],
+          [
+            -82.0613026,
+            26.677012
+          ],
+          [
+            -82.0614176,
+            26.677015
+          ],
+          [
+            -82.0615321,
+            26.6770172
+          ],
+          [
+            -82.0616465,
+            26.6770208
+          ],
+          [
+            -82.0617612,
+            26.6770181
+          ],
+          [
+            -82.0618745,
+            26.677016
+          ],
+          [
+            -82.0619865,
+            26.6770112
+          ],
+          [
+            -82.0620921,
+            26.6770159
+          ],
+          [
+            -82.0621999,
+            26.677013
+          ],
+          [
+            -82.0622637,
+            26.6769213
+          ],
+          [
+            -82.0622721,
+            26.6768401
+          ],
+          [
+            -82.062273,
+            26.6767179
+          ],
+          [
+            -82.0622678,
+            26.6766156
+          ],
+          [
+            -82.0622633,
+            26.6765131
+          ],
+          [
+            -82.0622575,
+            26.6764117
+          ],
+          [
+            -82.0622512,
+            26.6763088
+          ],
+          [
+            -82.0622448,
+            26.676206
+          ],
+          [
+            -82.0622426,
+            26.6760832
+          ],
+          [
+            -82.0622426,
+            26.6759809
+          ],
+          [
+            -82.062249,
+            26.6758589
+          ],
+          [
+            -82.0622556,
+            26.6757381
+          ],
+          [
+            -82.0622598,
+            26.6756367
+          ],
+          [
+            -82.0622668,
+            26.6754931
+          ],
+          [
+            -82.0622687,
+            26.6753905
+          ],
+          [
+            -82.0622703,
+            26.675288
+          ],
+          [
+            -82.0622731,
+            26.675206
+          ],
+          [
+            -82.0622767,
+            26.6751038
+          ],
+          [
+            -82.0622797,
+            26.6750024
+          ],
+          [
+            -82.0622835,
+            26.6748999
+          ],
+          [
+            -82.0622838,
+            26.6747763
+          ],
+          [
+            -82.0622849,
+            26.6746738
+          ],
+          [
+            -82.0622893,
+            26.6745729
+          ],
+          [
+            -82.0622946,
+            26.6744492
+          ],
+          [
+            -82.062297,
+            26.6743469
+          ],
+          [
+            -82.062296,
+            26.6742235
+          ],
+          [
+            -82.0622972,
+            26.6741208
+          ],
+          [
+            -82.0623008,
+            26.6740201
+          ],
+          [
+            -82.0623013,
+            26.6739181
+          ],
+          [
+            -82.0623086,
+            26.6737964
+          ],
+          [
+            -82.0623188,
+            26.6736746
+          ],
+          [
+            -82.0623222,
+            26.6735945
+          ],
+          [
+            -82.062322,
+            26.673493
+          ],
+          [
+            -82.0623229,
+            26.6734134
+          ],
+          [
+            -82.0623263,
+            26.6732927
+          ],
+          [
+            -82.0623323,
+            26.6731908
+          ],
+          [
+            -82.0623342,
+            26.673051
+          ],
+          [
+            -82.0623274,
+            26.6728691
+          ],
+          [
+            -82.0623235,
+            26.6727668
+          ],
+          [
+            -82.0623202,
+            26.672665
+          ],
+          [
+            -82.062318,
+            26.672542
+          ],
+          [
+            -82.0623181,
+            26.6723574
+          ],
+          [
+            -82.062319,
+            26.6722377
+          ],
+          [
+            -82.0623205,
+            26.6721503
+          ],
+          [
+            -82.0623201,
+            26.6720693
+          ],
+          [
+            -82.0623202,
+            26.6719894
+          ],
+          [
+            -82.0623228,
+            26.6719089
+          ],
+          [
+            -82.0623255,
+            26.6717968
+          ],
+          [
+            -82.0623229,
+            26.6716902
+          ],
+          [
+            -82.0623158,
+            26.6715881
+          ],
+          [
+            -82.062252,
+            26.671433
+          ],
+          [
+            -82.0621437,
+            26.6712205
+          ],
+          [
+            -82.0620018,
+            26.6709835
+          ],
+          [
+            -82.0618862,
+            26.6709765
+          ],
+          [
+            -82.0617698,
+            26.6709709
+          ],
+          [
+            -82.0616536,
+            26.6709676
+          ],
+          [
+            -82.0615378,
+            26.6709643
+          ],
+          [
+            -82.0612588,
+            26.6709474
+          ],
+          [
+            -82.0611418,
+            26.6709417
+          ],
+          [
+            -82.0610274,
+            26.6709371
+          ],
+          [
+            -82.0609118,
+            26.6709312
+          ],
+          [
+            -82.0607954,
+            26.6709245
+          ],
+          [
+            -82.0606798,
+            26.6709184
+          ],
+          [
+            -82.0605636,
+            26.6709109
+          ],
+          [
+            -82.0604698,
+            26.6709059
+          ],
+          [
+            -82.0603298,
+            26.6708974
+          ],
+          [
+            -82.0602117,
+            26.6708902
+          ],
+          [
+            -82.060094,
+            26.6708837
+          ],
+          [
+            -82.0599764,
+            26.6708755
+          ],
+          [
+            -82.0598589,
+            26.6708675
+          ],
+          [
+            -82.0597422,
+            26.6708593
+          ],
+          [
+            -82.0596252,
+            26.670853
+          ],
+          [
+            -82.0595077,
+            26.6708453
+          ],
+          [
+            -82.0593902,
+            26.6708386
+          ],
+          [
+            -82.0592738,
+            26.6708333
+          ],
+          [
+            -82.0591814,
+            26.6708363
+          ],
+          [
+            -82.0590221,
+            26.6707655
+          ],
+          [
+            -82.0589626,
+            26.6706861
+          ],
+          [
+            -82.0589351,
+            26.67059
+          ],
+          [
+            -82.0589112,
+            26.670496
+          ],
+          [
+            -82.058919,
+            26.6703734
+          ],
+          [
+            -82.0589313,
+            26.6702711
+          ],
+          [
+            -82.0589426,
+            26.6701684
+          ],
+          [
+            -82.0589508,
+            26.6700664
+          ],
+          [
+            -82.058957,
+            26.6699629
+          ],
+          [
+            -82.0589606,
+            26.6698596
+          ],
+          [
+            -82.0589627,
+            26.669777
+          ],
+          [
+            -82.0589659,
+            26.6696732
+          ],
+          [
+            -82.0589691,
+            26.6695912
+          ],
+          [
+            -82.0589734,
+            26.6694883
+          ],
+          [
+            -82.0589803,
+            26.6693855
+          ],
+          [
+            -82.0589835,
+            26.6692817
+          ],
+          [
+            -82.0589846,
+            26.6691788
+          ],
+          [
+            -82.0589864,
+            26.6690753
+          ],
+          [
+            -82.0589898,
+            26.6689524
+          ],
+          [
+            -82.0589928,
+            26.6688499
+          ],
+          [
+            -82.0589922,
+            26.6687479
+          ],
+          [
+            -82.058987,
+            26.6686456
+          ],
+          [
+            -82.0589861,
+            26.6685224
+          ],
+          [
+            -82.0589878,
+            26.6684197
+          ],
+          [
+            -82.0589897,
+            26.6683172
+          ],
+          [
+            -82.0589909,
+            26.6682144
+          ],
+          [
+            -82.0589926,
+            26.6681105
+          ],
+          [
+            -82.0589951,
+            26.6680072
+          ],
+          [
+            -82.058995,
+            26.667904
+          ],
+          [
+            -82.0589923,
+            26.6677795
+          ],
+          [
+            -82.058989,
+            26.667676
+          ],
+          [
+            -82.0589883,
+            26.6675725
+          ],
+          [
+            -82.0589877,
+            26.6674694
+          ],
+          [
+            -82.0589888,
+            26.6673659
+          ],
+          [
+            -82.0589926,
+            26.6672629
+          ],
+          [
+            -82.0589994,
+            26.667159
+          ],
+          [
+            -82.0590024,
+            26.6670569
+          ],
+          [
+            -82.0589878,
+            26.6669613
+          ],
+          [
+            -82.0589093,
+            26.6668764
+          ],
+          [
+            -82.0587991,
+            26.6668513
+          ],
+          [
+            -82.058684,
+            26.6668424
+          ],
+          [
+            -82.058569,
+            26.6668361
+          ],
+          [
+            -82.0584314,
+            26.6668248
+          ],
+          [
+            -82.0583177,
+            26.6668121
+          ],
+          [
+            -82.058204,
+            26.6668089
+          ],
+          [
+            -82.0580888,
+            26.6668076
+          ],
+          [
+            -82.0579757,
+            26.6668071
+          ],
+          [
+            -82.0578431,
+            26.6667987
+          ],
+          [
+            -82.0577261,
+            26.6667527
+          ],
+          [
+            -82.0576423,
+            26.6666642
+          ],
+          [
+            -82.0575867,
+            26.6665643
+          ],
+          [
+            -82.0575876,
+            26.6664446
+          ],
+          [
+            -82.0575921,
+            26.6663248
+          ],
+          [
+            -82.0576013,
+            26.6662053
+          ],
+          [
+            -82.0576127,
+            26.6660514
+          ],
+          [
+            -82.0576267,
+            26.6658624
+          ],
+          [
+            -82.0576242,
+            26.6656912
+          ],
+          [
+            -82.0576193,
+            26.6655718
+          ],
+          [
+            -82.057616,
+            26.665469
+          ],
+          [
+            -82.0576095,
+            26.6653832
+          ],
+          [
+            -82.0576092,
+            26.6652465
+          ],
+          [
+            -82.057608,
+            26.6651096
+          ],
+          [
+            -82.0576091,
+            26.6649719
+          ],
+          [
+            -82.0576075,
+            26.6648512
+          ],
+          [
+            -82.0576067,
+            26.664748
+          ],
+          [
+            -82.05761,
+            26.6646282
+          ],
+          [
+            -82.057609,
+            26.6645077
+          ],
+          [
+            -82.0576074,
+            26.6643875
+          ],
+          [
+            -82.0576104,
+            26.664285
+          ],
+          [
+            -82.0576138,
+            26.6641655
+          ],
+          [
+            -82.0576178,
+            26.6640448
+          ],
+          [
+            -82.0576173,
+            26.6639261
+          ],
+          [
+            -82.0576173,
+            26.6638226
+          ],
+          [
+            -82.0576128,
+            26.6636851
+          ],
+          [
+            -82.0576097,
+            26.6635823
+          ],
+          [
+            -82.0576079,
+            26.6634626
+          ],
+          [
+            -82.0576084,
+            26.663325
+          ],
+          [
+            -82.0576146,
+            26.6631209
+          ],
+          [
+            -82.0576201,
+            26.6629834
+          ],
+          [
+            -82.0576241,
+            26.6629012
+          ],
+          [
+            -82.0576231,
+            26.6628128
+          ],
+          [
+            -82.0576234,
+            26.6627267
+          ],
+          [
+            -82.0576255,
+            26.6626414
+          ],
+          [
+            -82.0576264,
+            26.6625556
+          ],
+          [
+            -82.0576275,
+            26.662454
+          ],
+          [
+            -82.0576288,
+            26.662352
+          ],
+          [
+            -82.0576303,
+            26.6622653
+          ],
+          [
+            -82.0576356,
+            26.6621469
+          ],
+          [
+            -82.0576351,
+            26.6620237
+          ],
+          [
+            -82.0576353,
+            26.6619428
+          ],
+          [
+            -82.0576243,
+            26.6618203
+          ],
+          [
+            -82.0576191,
+            26.6617204
+          ],
+          [
+            -82.0576191,
+            26.661653
+          ],
+          [
+            -82.0576196,
+            26.6615504
+          ],
+          [
+            -82.0576241,
+            26.6614654
+          ],
+          [
+            -82.0576256,
+            26.6613453
+          ],
+          [
+            -82.057628,
+            26.6612079
+          ],
+          [
+            -82.0576287,
+            26.6610701
+          ],
+          [
+            -82.0576348,
+            26.6609379
+          ],
+          [
+            -82.0576351,
+            26.6608507
+          ],
+          [
+            -82.0576324,
+            26.6607146
+          ],
+          [
+            -82.0576289,
+            26.660594
+          ],
+          [
+            -82.0576307,
+            26.6604928
+          ],
+          [
+            -82.0576318,
+            26.6603903
+          ],
+          [
+            -82.0576352,
+            26.6603065
+          ],
+          [
+            -82.0576346,
+            26.6602011
+          ],
+          [
+            -82.0576411,
+            26.6600844
+          ],
+          [
+            -82.0576452,
+            26.6599845
+          ],
+          [
+            -82.0576521,
+            26.659883
+          ],
+          [
+            -82.0576549,
+            26.6597615
+          ],
+          [
+            -82.0576539,
+            26.6596433
+          ],
+          [
+            -82.0576517,
+            26.659578
+          ],
+          [
+            -82.0576536,
+            26.6594723
+          ],
+          [
+            -82.0576506,
+            26.6593204
+          ],
+          [
+            -82.057654,
+            26.6592032
+          ],
+          [
+            -82.0576524,
+            26.659077
+          ],
+          [
+            -82.0576577,
+            26.6589581
+          ],
+          [
+            -82.0576642,
+            26.6588369
+          ],
+          [
+            -82.0576698,
+            26.6587343
+          ],
+          [
+            -82.0576729,
+            26.6586313
+          ],
+          [
+            -82.0576732,
+            26.6585102
+          ],
+          [
+            -82.0576712,
+            26.6584072
+          ],
+          [
+            -82.0576666,
+            26.6583041
+          ],
+          [
+            -82.057668,
+            26.6581847
+          ],
+          [
+            -82.0576724,
+            26.6580812
+          ],
+          [
+            -82.0576762,
+            26.6579774
+          ],
+          [
+            -82.0576798,
+            26.6578788
+          ],
+          [
+            -82.0576826,
+            26.6577944
+          ],
+          [
+            -82.0576835,
+            26.6576706
+          ],
+          [
+            -82.0576888,
+            26.6575509
+          ],
+          [
+            -82.0576918,
+            26.6574497
+          ],
+          [
+            -82.0576858,
+            26.6573614
+          ],
+          [
+            -82.0576863,
+            26.6572602
+          ],
+          [
+            -82.0576874,
+            26.6571599
+          ],
+          [
+            -82.0576858,
+            26.6570385
+          ],
+          [
+            -82.0576814,
+            26.6569307
+          ],
+          [
+            -82.0576848,
+            26.6568124
+          ],
+          [
+            -82.0576924,
+            26.6566948
+          ],
+          [
+            -82.0576975,
+            26.6565899
+          ],
+          [
+            -82.0577035,
+            26.6564185
+          ],
+          [
+            -82.0577048,
+            26.6563189
+          ],
+          [
+            -82.0576921,
+            26.6562127
+          ],
+          [
+            -82.0576974,
+            26.6560952
+          ],
+          [
+            -82.0576951,
+            26.6559711
+          ],
+          [
+            -82.0576979,
+            26.6558513
+          ],
+          [
+            -82.0576955,
+            26.6557309
+          ],
+          [
+            -82.0576876,
+            26.6556076
+          ],
+          [
+            -82.0576925,
+            26.6555056
+          ],
+          [
+            -82.0576942,
+            26.6553837
+          ],
+          [
+            -82.0577006,
+            26.6552656
+          ],
+          [
+            -82.0577,
+            26.6551604
+          ],
+          [
+            -82.0576996,
+            26.6550359
+          ],
+          [
+            -82.0577039,
+            26.6549006
+          ],
+          [
+            -82.0577044,
+            26.6547649
+          ],
+          [
+            -82.0577005,
+            26.6546586
+          ],
+          [
+            -82.0577012,
+            26.6545551
+          ],
+          [
+            -82.0577058,
+            26.6544349
+          ],
+          [
+            -82.0577063,
+            26.6543003
+          ],
+          [
+            -82.0577039,
+            26.6541798
+          ],
+          [
+            -82.0577046,
+            26.6540745
+          ],
+          [
+            -82.0577111,
+            26.6539564
+          ],
+          [
+            -82.0577125,
+            26.6538371
+          ],
+          [
+            -82.0577031,
+            26.6536983
+          ],
+          [
+            -82.0577067,
+            26.6535952
+          ],
+          [
+            -82.0577173,
+            26.6534586
+          ],
+          [
+            -82.0577227,
+            26.6533709
+          ],
+          [
+            -82.0577247,
+            26.6532494
+          ],
+          [
+            -82.0577273,
+            26.653146
+          ],
+          [
+            -82.0577338,
+            26.6530257
+          ],
+          [
+            -82.0577327,
+            26.6529046
+          ],
+          [
+            -82.0577296,
+            26.6527655
+          ],
+          [
+            -82.0577345,
+            26.6525941
+          ],
+          [
+            -82.057731,
+            26.6523972
+          ],
+          [
+            -82.0577342,
+            26.6522853
+          ],
+          [
+            -82.057726,
+            26.652142
+          ],
+          [
+            -82.0577174,
+            26.6520287
+          ],
+          [
+            -82.0577091,
+            26.6518871
+          ],
+          [
+            -82.0577042,
+            26.6517727
+          ],
+          [
+            -82.0577005,
+            26.6516592
+          ],
+          [
+            -82.0576969,
+            26.6515456
+          ],
+          [
+            -82.0576926,
+            26.6514333
+          ],
+          [
+            -82.0576903,
+            26.6513478
+          ],
+          [
+            -82.0576904,
+            26.6512337
+          ],
+          [
+            -82.0576944,
+            26.6511489
+          ],
+          [
+            -82.0577008,
+            26.6510351
+          ],
+          [
+            -82.0577073,
+            26.6509219
+          ],
+          [
+            -82.057711,
+            26.6508093
+          ],
+          [
+            -82.057715,
+            26.650697
+          ],
+          [
+            -82.0577157,
+            26.6505829
+          ],
+          [
+            -82.0577139,
+            26.6504699
+          ],
+          [
+            -82.0577148,
+            26.6503855
+          ],
+          [
+            -82.0577199,
+            26.6502735
+          ],
+          [
+            -82.0577224,
+            26.6501645
+          ],
+          [
+            -82.0577208,
+            26.6500842
+          ],
+          [
+            -82.0577005,
+            26.6499792
+          ],
+          [
+            -82.0576354,
+            26.6498925
+          ],
+          [
+            -82.0575332,
+            26.6498362
+          ],
+          [
+            -82.057425,
+            26.6497972
+          ],
+          [
+            -82.0573169,
+            26.6497632
+          ],
+          [
+            -82.0572072,
+            26.6497326
+          ],
+          [
+            -82.0570978,
+            26.6497041
+          ],
+          [
+            -82.0570143,
+            26.6496852
+          ],
+          [
+            -82.0569035,
+            26.6496645
+          ],
+          [
+            -82.0567941,
+            26.6496618
+          ],
+          [
+            -82.0566609,
+            26.6496476
+          ],
+          [
+            -82.0566759,
+            26.6495403
+          ],
+          [
+            -82.0566879,
+            26.6494323
+          ],
+          [
+            -82.0566994,
+            26.6493246
+          ],
+          [
+            -82.0567095,
+            26.6492426
+          ],
+          [
+            -82.0567209,
+            26.649132
+          ],
+          [
+            -82.0567293,
+            26.6490213
+          ],
+          [
+            -82.0567325,
+            26.6489383
+          ],
+          [
+            -82.0567383,
+            26.6488272
+          ],
+          [
+            -82.0567471,
+            26.6487163
+          ],
+          [
+            -82.0567522,
+            26.6486042
+          ],
+          [
+            -82.0567562,
+            26.648492
+          ],
+          [
+            -82.0567575,
+            26.6483817
+          ],
+          [
+            -82.0567582,
+            26.6482697
+          ],
+          [
+            -82.0567575,
+            26.6481301
+          ],
+          [
+            -82.0567582,
+            26.6480192
+          ],
+          [
+            -82.0567582,
+            26.6479085
+          ],
+          [
+            -82.0567577,
+            26.6477972
+          ],
+          [
+            -82.0567558,
+            26.6476849
+          ],
+          [
+            -82.0567559,
+            26.6475737
+          ],
+          [
+            -82.0567555,
+            26.647491
+          ],
+          [
+            -82.0567581,
+            26.6473802
+          ],
+          [
+            -82.0567594,
+            26.6472711
+          ],
+          [
+            -82.0567423,
+            26.6471645
+          ],
+          [
+            -82.0567362,
+            26.646833
+          ],
+          [
+            -82.05677,
+            26.6467368
+          ],
+          [
+            -82.0567761,
+            26.6466098
+          ],
+          [
+            -82.0567745,
+            26.6464827
+          ],
+          [
+            -82.0567726,
+            26.6461563
+          ],
+          [
+            -82.056777,
+            26.6460563
+          ],
+          [
+            -82.0567781,
+            26.645956
+          ],
+          [
+            -82.0567772,
+            26.6458305
+          ],
+          [
+            -82.0567745,
+            26.6457344
+          ],
+          [
+            -82.0567693,
+            26.6456374
+          ],
+          [
+            -82.0567622,
+            26.645542
+          ],
+          [
+            -82.056774,
+            26.6454729
+          ],
+          [
+            -82.0567632,
+            26.6453707
+          ],
+          [
+            -82.0567341,
+            26.6452729
+          ],
+          [
+            -82.0566983,
+            26.6452034
+          ],
+          [
+            -82.0566338,
+            26.6451196
+          ],
+          [
+            -82.056557,
+            26.6450436
+          ],
+          [
+            -82.0564714,
+            26.644975
+          ],
+          [
+            -82.0563889,
+            26.6449046
+          ],
+          [
+            -82.05629,
+            26.6448506
+          ],
+          [
+            -82.0562088,
+            26.6447788
+          ],
+          [
+            -82.0561232,
+            26.6447102
+          ],
+          [
+            -82.0560388,
+            26.6446401
+          ],
+          [
+            -82.055977,
+            26.6445519
+          ],
+          [
+            -82.0559289,
+            26.6444575
+          ],
+          [
+            -82.0558954,
+            26.6443611
+          ],
+          [
+            -82.0558848,
+            26.6442086
+          ],
+          [
+            -82.0558987,
+            26.6441001
+          ],
+          [
+            -82.0558965,
+            26.6440063
+          ],
+          [
+            -82.0559104,
+            26.6438289
+          ],
+          [
+            -82.0559217,
+            26.6437276
+          ],
+          [
+            -82.0559346,
+            26.6436282
+          ],
+          [
+            -82.0559461,
+            26.6435146
+          ],
+          [
+            -82.0559608,
+            26.6434301
+          ],
+          [
+            -82.0559714,
+            26.6433283
+          ],
+          [
+            -82.0559853,
+            26.643221
+          ],
+          [
+            -82.0559939,
+            26.6430857
+          ],
+          [
+            -82.0560768,
+            26.6429156
+          ],
+          [
+            -82.0561001,
+            26.642733
+          ],
+          [
+            -82.056066,
+            26.642705
+          ],
+          [
+            -82.0560453,
+            26.6426677
+          ],
+          [
+            -82.056043,
+            26.6426218
+          ],
+          [
+            -82.0560499,
+            26.6425485
+          ],
+          [
+            -82.0560667,
+            26.6424605
+          ],
+          [
+            -82.0560768,
+            26.6423867
+          ],
+          [
+            -82.0560982,
+            26.6423117
+          ],
+          [
+            -82.056114,
+            26.6422354
+          ],
+          [
+            -82.0562691,
+            26.6420997
+          ],
+          [
+            -82.0562873,
+            26.6420397
+          ],
+          [
+            -82.0563073,
+            26.6419712
+          ],
+          [
+            -82.0563251,
+            26.6418957
+          ],
+          [
+            -82.056344,
+            26.641818
+          ],
+          [
+            -82.0563604,
+            26.6417392
+          ],
+          [
+            -82.0563751,
+            26.6416598
+          ],
+          [
+            -82.0563827,
+            26.6415802
+          ],
+          [
+            -82.0563823,
+            26.6415002
+          ],
+          [
+            -82.0563778,
+            26.6413996
+          ],
+          [
+            -82.0563736,
+            26.6413176
+          ],
+          [
+            -82.0563712,
+            26.6412347
+          ],
+          [
+            -82.0563758,
+            26.6411555
+          ],
+          [
+            -82.0563947,
+            26.6410767
+          ],
+          [
+            -82.0564316,
+            26.6409828
+          ],
+          [
+            -82.0564664,
+            26.6409037
+          ],
+          [
+            -82.0565067,
+            26.6408313
+          ],
+          [
+            -82.0565488,
+            26.6407601
+          ],
+          [
+            -82.0565935,
+            26.6406889
+          ],
+          [
+            -82.0566405,
+            26.6406201
+          ],
+          [
+            -82.0567,
+            26.6405614
+          ],
+          [
+            -82.0567731,
+            26.64052
+          ],
+          [
+            -82.0568567,
+            26.6404976
+          ],
+          [
+            -82.0569435,
+            26.6404841
+          ],
+          [
+            -82.0569504,
+            26.640483
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "North Spreader Waterway",
+        "polygonSource": "county",
+        "polygonOID": 14929,
+        "polygonPart": 0,
+        "cityBasin": null,
+        "cityNavigationSystem": null,
+        "cityWaterType": null,
+        "sourceLineOIDs": [
+          31117642,
+          31117648,
+          31117655,
+          31117660,
+          31117664,
+          31117670,
+          31117672,
+          31117677,
+          31117681,
+          31117686,
+          31117690,
+          31117697,
+          31117701,
+          31117709,
+          31117713,
+          31117714,
+          31117723,
+          31117727,
+          31117740,
+          31117753,
+          31117762,
+          31117772,
+          31117783
+        ],
+        "fromM": 22020.42,
+        "toM": 22228.42,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0569504,
+            26.640483
+          ],
+          [
+            -82.0570295,
+            26.6404698
+          ],
+          [
+            -82.0571159,
+            26.6404533
+          ],
+          [
+            -82.0572011,
+            26.6404354
+          ],
+          [
+            -82.0573078,
+            26.6404126
+          ],
+          [
+            -82.0573931,
+            26.640393
+          ],
+          [
+            -82.0575016,
+            26.6403691
+          ],
+          [
+            -82.0575869,
+            26.6403486
+          ],
+          [
+            -82.0576709,
+            26.6403269
+          ],
+          [
+            -82.0577538,
+            26.6403019
+          ],
+          [
+            -82.0578355,
+            26.640274
+          ],
+          [
+            -82.0579166,
+            26.6402453
+          ],
+          [
+            -82.0579963,
+            26.6402151
+          ],
+          [
+            -82.0580736,
+            26.6401833
+          ],
+          [
+            -82.0581515,
+            26.640153
+          ],
+          [
+            -82.0582299,
+            26.6401236
+          ],
+          [
+            -82.058308,
+            26.6400926
+          ],
+          [
+            -82.0584055,
+            26.6400518
+          ],
+          [
+            -82.0584803,
+            26.6400143
+          ],
+          [
+            -82.0586062,
+            26.6399384
+          ],
+          [
+            -82.0586917,
+            26.6398761
+          ],
+          [
+            -82.0587573,
+            26.6398223
+          ],
+          [
+            -82.0588219,
+            26.6397676
+          ],
+          [
+            -82.0588431,
+            26.6397536
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Unnamed tidal south-opening channel",
+        "polygonSource": "county",
+        "polygonOID": 13208,
+        "polygonPart": 0,
+        "cityBasin": null,
+        "cityNavigationSystem": null,
+        "cityWaterType": null,
+        "sourceLineOIDs": [
+          31117783,
+          31117791,
+          31117805,
+          31117822,
+          31117837,
+          31117842,
+          31117861,
+          31117868,
+          31117882,
+          31117906,
+          31117924,
+          31117931,
+          31117940,
+          31117951,
+          31117960,
+          31117966,
+          31117969,
+          31117973,
+          31117978,
+          31117982,
+          31117999,
+          31118008,
+          31118011,
+          31118015,
+          31118022,
+          31118027,
+          31118034
+        ],
+        "fromM": 22228.42,
+        "toM": 22463.41,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0588431,
+            26.6397536
+          ],
+          [
+            -82.0588747,
+            26.6397326
+          ],
+          [
+            -82.0589528,
+            26.6396927
+          ],
+          [
+            -82.0590314,
+            26.6396538
+          ],
+          [
+            -82.0591291,
+            26.6396062
+          ],
+          [
+            -82.059282,
+            26.6395323
+          ],
+          [
+            -82.05936,
+            26.6395007
+          ],
+          [
+            -82.0594937,
+            26.6394019
+          ],
+          [
+            -82.059571,
+            26.6393692
+          ],
+          [
+            -82.0596502,
+            26.6393406
+          ],
+          [
+            -82.0597286,
+            26.6393122
+          ],
+          [
+            -82.0598042,
+            26.6392799
+          ],
+          [
+            -82.0599115,
+            26.6392576
+          ],
+          [
+            -82.0599584,
+            26.639237
+          ],
+          [
+            -82.060007,
+            26.6392196
+          ],
+          [
+            -82.0600563,
+            26.6392043
+          ],
+          [
+            -82.0601196,
+            26.639184
+          ],
+          [
+            -82.0601701,
+            26.6391686
+          ],
+          [
+            -82.0602203,
+            26.6391511
+          ],
+          [
+            -82.0602696,
+            26.6391335
+          ],
+          [
+            -82.0603195,
+            26.6391165
+          ],
+          [
+            -82.0604335,
+            26.639006
+          ],
+          [
+            -82.060514,
+            26.6389371
+          ],
+          [
+            -82.060595,
+            26.6389087
+          ],
+          [
+            -82.0606784,
+            26.6388847
+          ],
+          [
+            -82.0607581,
+            26.6388551
+          ],
+          [
+            -82.0608551,
+            26.6388131
+          ],
+          [
+            -82.0609126,
+            26.6387879
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Matlacha Pass",
+        "polygonSource": "county",
+        "polygonOID": 16998,
+        "polygonPart": 0,
+        "cityBasin": null,
+        "cityNavigationSystem": null,
+        "cityWaterType": null,
+        "sourceLineOIDs": [
+          31115868,
+          31115871,
+          31115873,
+          31115874,
+          31115875,
+          31115877,
+          31115879,
+          31115880,
+          31115882,
+          31115883,
+          31115884,
+          31115885,
+          31115889,
+          31115890,
+          31115891,
+          31115892,
+          31115893,
+          31115894,
+          31115896,
+          31115897,
+          31115898,
+          31115899,
+          31115900,
+          31118016,
+          31118028,
+          31118033,
+          31118034,
+          31118037,
+          31118038,
+          31118041,
+          31118042
+        ],
+        "fromM": 22463.41,
+        "toM": 22751.4,
+        "basis": "1 m mapped-footprint classification, city first, county water second; road survey independent"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -82.0609126,
+            26.6387879
+          ],
+          [
+            -82.0609521,
+            26.6387706
+          ],
+          [
+            -82.0610307,
+            26.6387362
+          ],
+          [
+            -82.0611118,
+            26.6387064
+          ],
+          [
+            -82.0611964,
+            26.638688
+          ],
+          [
+            -82.061284,
+            26.6386802
+          ],
+          [
+            -82.061394,
+            26.6386817
+          ],
+          [
+            -82.0614826,
+            26.6386815
+          ],
+          [
+            -82.0615695,
+            26.6386771
+          ],
+          [
+            -82.0616558,
+            26.6386733
+          ],
+          [
+            -82.0617426,
+            26.6386719
+          ],
+          [
+            -82.0618293,
+            26.6386734
+          ],
+          [
+            -82.0619162,
+            26.6386761
+          ],
+          [
+            -82.0620023,
+            26.6386787
+          ],
+          [
+            -82.0620876,
+            26.638685
+          ],
+          [
+            -82.0621957,
+            26.6386944
+          ],
+          [
+            -82.0622817,
+            26.638703
+          ],
+          [
+            -82.0623898,
+            26.6387134
+          ],
+          [
+            -82.0624965,
+            26.6387194
+          ],
+          [
+            -82.0625828,
+            26.6387192
+          ],
+          [
+            -82.0626695,
+            26.6387171
+          ],
+          [
+            -82.0627552,
+            26.6387093
+          ],
+          [
+            -82.0628403,
+            26.6386969
+          ],
+          [
+            -82.0629255,
+            26.6386855
+          ],
+          [
+            -82.0630112,
+            26.6386748
+          ],
+          [
+            -82.0630981,
+            26.6386679
+          ],
+          [
+            -82.0631843,
+            26.6386649
+          ],
+          [
+            -82.063293,
+            26.6386698
+          ],
+          [
+            -82.0634077,
+            26.6388096
+          ],
+          [
+            -82.0634787,
+            26.6388486
+          ],
+          [
+            -82.0635467,
+            26.6389184
+          ],
+          [
+            -82.0635898,
+            26.6390026
+          ]
+        ]
+      }
+    }
+  ]
+}

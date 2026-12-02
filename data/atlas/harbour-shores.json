@@ -1,0 +1,619 @@
+{
+  "routeId": "harbour-spreader",
+  "routeName": "Cape Harbour to the South Spreader",
+  "featureFile": "data/atlas/alternatives.geojson",
+  "featureIndex": 0,
+  "startLonLat": [
+    -82.008422,
+    26.5455137
+  ],
+  "endLonLat": [
+    -82.0378262,
+    26.5803881
+  ],
+  "lengthM": 7100.72,
+  "stationing": "Cumulative 2D length of the 49 WGS84 vertices in the local east/north metre frame from scripts/atlas_grid.py. Zero is the first coordinate in Cape Harbour. Left and right face increasing station. Intervals share endpoints and are half-open except at the finish. Breaks describe approximate changes in frontage, typically within one 25 m sample.",
+  "surveyDate": "2026-11-18",
+  "overview": "route-overview.jpg",
+  "bankOrientation": "Beyond the marina mouth the seaward wetland is on the travel-left side. It is south of the westbound reaches and west of the northbound reaches. Follow the local heading through the doglegs.",
+  "receiptDirectory": "cook/captures/r28/harbour-survey/",
+  "sourceManifest": "manifest.json",
+  "waterPolygons": [
+    {
+      "cityWaterId": 2431,
+      "label": "PROPOSED MARINA",
+      "fromM": 0,
+      "toM": 377
+    },
+    {
+      "cityWaterId": 4025,
+      "label": "SOUTH SPREADER WATERWAY",
+      "fromM": 377,
+      "toM": 7101
+    }
+  ],
+  "reachIntervals": [
+    {
+      "fromM": 0,
+      "toM": 120,
+      "name": "Cape Harbour marina basin",
+      "leftBank": "Marina and shopping frontage. The promenade, tall waterfront buildings and finger piers face the basin. The start is beside the slips.",
+      "rightBank": "Open berth water across to a more distant opposite shore. The 2023 aerial shows a partly cleared basin edge and a building at its eastern end. County probes on the closer part of this edge classify vacant commercial land.",
+      "aerialReceipts": [
+        "aerial-0000-0445.jpg"
+      ],
+      "probeCounts": {
+        "left": {
+          "transects": 5,
+          "classifiedParcelProbes": 5,
+          "positiveDockProbes": 1,
+          "preserveProbes": 0
+        },
+        "right": {
+          "transects": 5,
+          "classifiedParcelProbes": 3,
+          "positiveDockProbes": 0,
+          "preserveProbes": 0
+        }
+      }
+    },
+    {
+      "fromM": 120,
+      "toM": 320,
+      "name": "Marina outlet and Shell Cove Drive",
+      "leftBank": "The village waterfront curves into the Funky Fish Houses frontage. Closely spaced waterfront buildings, individual docks and slips occupy the inside of the bend. Several sites on the 2023 image were under construction.",
+      "rightBank": "The bare or graded edge gives way to closely spaced houses and docks. County probes change from vacant commercial to land condo. A residential strip separates this channel from the basin behind it.",
+      "aerialReceipts": [
+        "aerial-0000-0445.jpg"
+      ],
+      "probeCounts": {
+        "left": {
+          "transects": 8,
+          "classifiedParcelProbes": 8,
+          "positiveDockProbes": 8,
+          "preserveProbes": 0
+        },
+        "right": {
+          "transects": 8,
+          "classifiedParcelProbes": 8,
+          "positiveDockProbes": 5,
+          "preserveProbes": 0
+        }
+      }
+    },
+    {
+      "fromM": 320,
+      "toM": 445,
+      "name": "Opening onto the South Spreader",
+      "leftBank": "At the end of the marina peninsula the view opens across the east arm of the Spreader to the vegetated preserve bank. The opposite bank is over 100 m away on some entrance transects and draws closer as the line turns west.",
+      "rightBank": "Waterfront homes wrap around the inside corner, with lawns, seawalls and private berths. The nearest shore remains developed through the turn.",
+      "aerialReceipts": [
+        "aerial-0000-0445.jpg"
+      ],
+      "probeCounts": {
+        "left": {
+          "transects": 5,
+          "classifiedParcelProbes": 4,
+          "positiveDockProbes": 0,
+          "preserveProbes": 4
+        },
+        "right": {
+          "transects": 5,
+          "classifiedParcelProbes": 5,
+          "positiveDockProbes": 0,
+          "preserveProbes": 0
+        }
+      }
+    },
+    {
+      "fromM": 445,
+      "toM": 1210,
+      "name": "Guenever, Lady Anne and Ozanna openings",
+      "leftBank": "Continuous natural edge of the state preserve. A low vegetated fringe borders the water, with open wetland patches inland.",
+      "rightBank": "Detached homes, pools and individual docks on short peninsulas. Openings into the residential canals repeatedly break the north frontage. A few probes hit vacant lots.",
+      "aerialReceipts": [
+        "aerial-0445-1181.jpg",
+        "aerial-1181-1610.jpg"
+      ],
+      "probeCounts": {
+        "left": {
+          "transects": 31,
+          "classifiedParcelProbes": 31,
+          "positiveDockProbes": 0,
+          "preserveProbes": 31
+        },
+        "right": {
+          "transects": 31,
+          "classifiedParcelProbes": 30,
+          "positiveDockProbes": 21,
+          "preserveProbes": 0
+        }
+      }
+    },
+    {
+      "fromM": 1210,
+      "toM": 2060,
+      "name": "Dap Canal to the Castle Basin and Mordred bends",
+      "leftBank": "The preserve follows the outside turns. The aerial shows a fringe of woody vegetation backed by a patchwork of lower wetland and shallow pools.",
+      "rightBank": "Developed points, small boat docks and seawalled backyards alternate with side water at Dap, Nimue and Guenever. The line skirts the edge of Castle Basin and turns past the Mordred opening.",
+      "aerialReceipts": [
+        "aerial-1181-1610.jpg",
+        "aerial-1610-2061.jpg"
+      ],
+      "probeCounts": {
+        "left": {
+          "transects": 34,
+          "classifiedParcelProbes": 34,
+          "positiveDockProbes": 0,
+          "preserveProbes": 34
+        },
+        "right": {
+          "transects": 34,
+          "classifiedParcelProbes": 31,
+          "positiveDockProbes": 21,
+          "preserveProbes": 0
+        }
+      }
+    },
+    {
+      "fromM": 2060,
+      "toM": 2990,
+      "name": "West straight and turn north",
+      "leftBank": "Preserve frontage. The straight shore has a vegetated margin with marsh openings farther back. The bank wraps the west turn.",
+      "rightBank": "A long row of canal houses and projecting docks, interspersed with unbuilt residential lots. El Dorado Parkway W approaches the inside of the turn behind the shore.",
+      "aerialReceipts": [
+        "aerial-1610-2061.jpg",
+        "aerial-2061-2823.jpg",
+        "aerial-2823-3000.jpg"
+      ],
+      "probeCounts": {
+        "left": {
+          "transects": 37,
+          "classifiedParcelProbes": 37,
+          "positiveDockProbes": 0,
+          "preserveProbes": 37
+        },
+        "right": {
+          "transects": 37,
+          "classifiedParcelProbes": 37,
+          "positiveDockProbes": 17,
+          "preserveProbes": 0
+        }
+      }
+    },
+    {
+      "fromM": 2990,
+      "toM": 3665,
+      "name": "First north straight",
+      "leftBank": "Vegetated west bank in the preserve. The straight bankline continues past small inland pools and changes in canopy density.",
+      "rightBank": "Single-family homes, private docks, pools and a few vacant waterfront parcels on the east bank.",
+      "aerialReceipts": [
+        "aerial-2823-3000.jpg",
+        "aerial-3000-3663.jpg",
+        "aerial-3663-3924.jpg"
+      ],
+      "probeCounts": {
+        "left": {
+          "transects": 27,
+          "classifiedParcelProbes": 27,
+          "positiveDockProbes": 0,
+          "preserveProbes": 27
+        },
+        "right": {
+          "transects": 27,
+          "classifiedParcelProbes": 27,
+          "positiveDockProbes": 18,
+          "preserveProbes": 0
+        }
+      }
+    },
+    {
+      "fromM": 3665,
+      "toM": 3925,
+      "name": "Eternity Canal dogleg",
+      "leftBank": "The vegetated state-park margin turns twice, with an inland wetland pool close to the corner.",
+      "rightBank": "A side channel opens east at Eternity Canal. Houses and docks wrap the points. The Sands Boulevard bridge decks lie down the side channel.",
+      "aerialReceipts": [
+        "aerial-3663-3924.jpg",
+        "aerial-3924-4692.jpg"
+      ],
+      "probeCounts": {
+        "left": {
+          "transects": 10,
+          "classifiedParcelProbes": 9,
+          "positiveDockProbes": 0,
+          "preserveProbes": 10
+        },
+        "right": {
+          "transects": 10,
+          "classifiedParcelProbes": 8,
+          "positiveDockProbes": 4,
+          "preserveProbes": 0
+        }
+      }
+    },
+    {
+      "fromM": 3925,
+      "toM": 4950,
+      "name": "Nogales Canal and Messina dogleg",
+      "leftBank": "The preserve has a largely continuous woody edge. Wetland pools and patches of lower vegetation lie behind it.",
+      "rightBank": "Rows of waterfront homes and docks break at Nogales Canal and the Messina junction. Parcel probes also find small multifamily and vacant lots among the single-family frontage.",
+      "aerialReceipts": [
+        "aerial-3924-4692.jpg",
+        "aerial-4692-4950.jpg"
+      ],
+      "probeCounts": {
+        "left": {
+          "transects": 41,
+          "classifiedParcelProbes": 41,
+          "positiveDockProbes": 0,
+          "preserveProbes": 41
+        },
+        "right": {
+          "transects": 41,
+          "classifiedParcelProbes": 37,
+          "positiveDockProbes": 26,
+          "preserveProbes": 0
+        }
+      }
+    },
+    {
+      "fromM": 4950,
+      "toM": 5820,
+      "name": "Maxwell and Mariana openings",
+      "leftBank": "Persistent preserve bank, with dense woody sections and open marsh behind the fringe.",
+      "rightBank": "Detached waterfront housing with individual docks. Maxwell and Mariana form two distinct eastward water openings. The Sands Boulevard bridges can be picked out along Maxwell in the aerial.",
+      "aerialReceipts": [
+        "aerial-4950-5766.jpg",
+        "aerial-5766-6248.jpg"
+      ],
+      "probeCounts": {
+        "left": {
+          "transects": 35,
+          "classifiedParcelProbes": 35,
+          "positiveDockProbes": 0,
+          "preserveProbes": 35
+        },
+        "right": {
+          "transects": 35,
+          "classifiedParcelProbes": 26,
+          "positiveDockProbes": 23,
+          "preserveProbes": 0
+        }
+      }
+    },
+    {
+      "fromM": 5820,
+      "toM": 6230,
+      "name": "Beach Parkway W roadside",
+      "leftBank": "The preserve continues along the south side of the westbound leg.",
+      "rightBank": "A narrow vegetated roadside strip fronts the canal. Beach Parkway W runs parallel behind it. Homes and another canal lie beyond the road. Residential parcel hits in this reach do not establish private dock frontage.",
+      "aerialReceipts": [
+        "aerial-5766-6248.jpg"
+      ],
+      "probeCounts": {
+        "left": {
+          "transects": 17,
+          "classifiedParcelProbes": 17,
+          "positiveDockProbes": 0,
+          "preserveProbes": 17
+        },
+        "right": {
+          "transects": 17,
+          "classifiedParcelProbes": 7,
+          "positiveDockProbes": 4,
+          "preserveProbes": 0
+        }
+      }
+    },
+    {
+      "fromM": 6230,
+      "toM": 6460,
+      "name": "Surfside Boulevard roadside",
+      "leftBank": "Continuous west-bank vegetation in the state preserve.",
+      "rightBank": "The road turns north as Surfside Boulevard. A narrow verge separates pavement and water. Houses are across the road. The verge broadens into the wooded inside of the next bend.",
+      "aerialReceipts": [
+        "aerial-5766-6248.jpg",
+        "aerial-6248-6650.jpg"
+      ],
+      "probeCounts": {
+        "left": {
+          "transects": 9,
+          "classifiedParcelProbes": 9,
+          "positiveDockProbes": 0,
+          "preserveProbes": 9
+        },
+        "right": {
+          "transects": 9,
+          "classifiedParcelProbes": 5,
+          "positiveDockProbes": 1,
+          "preserveProbes": 0
+        }
+      }
+    },
+    {
+      "fromM": 6460,
+      "toM": 6880,
+      "name": "Two wooded banks at the Surfside bend",
+      "leftBank": "State-park wetland follows the sinuous west bank.",
+      "rightBank": "A substantial wooded tract separates the canal from Surfside Boulevard. County parcels progress through resource protection, mangrove and conservation land. An inland pond shows in the aerial. This tract falls outside the sampled state-park polygon.",
+      "aerialReceipts": [
+        "aerial-6248-6650.jpg",
+        "aerial-6650-7101.jpg"
+      ],
+      "probeCounts": {
+        "left": {
+          "transects": 17,
+          "classifiedParcelProbes": 17,
+          "positiveDockProbes": 0,
+          "preserveProbes": 17
+        },
+        "right": {
+          "transects": 17,
+          "classifiedParcelProbes": 17,
+          "positiveDockProbes": 0,
+          "preserveProbes": 0
+        }
+      }
+    },
+    {
+      "fromM": 6880,
+      "toM": 7101,
+      "name": "Residential frontage resumes",
+      "leftBank": "The state-park wetland continues along the outside of the bend to the endpoint.",
+      "rightBank": "The wooded tract ends. A short line of canal homes, seawalls and private docks returns on the east side and continues past the finish.",
+      "aerialReceipts": [
+        "aerial-6650-7101.jpg"
+      ],
+      "probeCounts": {
+        "left": {
+          "transects": 10,
+          "classifiedParcelProbes": 10,
+          "positiveDockProbes": 0,
+          "preserveProbes": 10
+        },
+        "right": {
+          "transects": 10,
+          "classifiedParcelProbes": 10,
+          "positiveDockProbes": 7,
+          "preserveProbes": 0
+        }
+      }
+    }
+  ],
+  "landmarks": [
+    {
+      "name": "Safe Harbor Cape Harbour and the marina village",
+      "stationsM": [
+        0,
+        120
+      ],
+      "relation": "start basin",
+      "basis": "City saltwater polygon 2431, county marina record 480692, marina parcels, operator site plan and NAIP.",
+      "view": "Finger piers, moored boats and the village buildings stand directly beside the line. The two prominent waterfront buildings are on the left at departure.",
+      "representativeRoofPoints": [
+        {
+          "lonLat": [
+            -82.0081293,
+            26.5454219
+          ],
+          "nearestStationM": 0,
+          "offsetM": 31
+        },
+        {
+          "lonLat": [
+            -82.0090852,
+            26.5449529
+          ],
+          "nearestStationM": 112,
+          "offsetM": 52
+        }
+      ],
+      "receipt": "marina-stations.jpg"
+    },
+    {
+      "name": "Funky Fish Houses",
+      "stationsM": [
+        120,
+        320
+      ],
+      "relation": "left bank, inside outlet bend",
+      "basis": "Operator site plan places the named row on the curved waterfront. Aerial and parcel probes place the small dockside buildings on the inside bank.",
+      "exampleRoof": {
+        "lonLat": [
+          -82.0102709,
+          26.5444261
+        ],
+        "nearestStationM": 259,
+        "offsetM": 31
+      },
+      "receipt": "marina-stations.jpg"
+    },
+    {
+      "name": "Charlotte Harbor Preserve State Park",
+      "stationsM": [
+        320,
+        7101
+      ],
+      "relation": "left bank across the opening, then adjacent throughout the Spreader",
+      "basis": "FNAI managed land 8353, Lee County protection parcels and the aerial agree. The first bounded land probe inside the park is at station 350 m. The NWI classes vary along the fringe.",
+      "view": "The recognizable feature is the undeveloped vegetated shoreline itself. No visitor building identified.",
+      "receipt": "bank-transects.csv"
+    },
+    {
+      "name": "Rumrunners waterfront",
+      "relation": "off-route east of marina mouth",
+      "dockApproachPoint": [
+        -82.00717,
+        26.543674
+      ],
+      "nearestStationM": 0,
+      "nearestOffsetM": 239,
+      "exampleView": {
+        "stationM": 400,
+        "rangeToDockM": 423,
+        "direction": "east, back along the Spreader"
+      },
+      "basis": "Operator dock coordinate, Lee County tourism building location and aerial. A ray from station 400 to the dock runs over mapped water until the final few metres. From station zero the peninsula intervenes.",
+      "view": "Plausible distant view of the waterfront from the mouth. Individual signs or restaurant identity at water level are unverified.",
+      "receipt": "aerial-0000-0445.jpg"
+    },
+    {
+      "name": "Camelot Park",
+      "relation": "inland to the right",
+      "cityParkId": 51,
+      "nearestBoundaryPoint": [
+        -82.0094309,
+        26.5522138
+      ],
+      "nearestStationM": 78,
+      "nearestOffsetM": 743,
+      "view": "The nearest park edge is beyond other canals, streets and houses. No direct view of park facilities is supported.",
+      "receipt": "sightline-camelot.jpg"
+    },
+    {
+      "name": "Sands Park",
+      "relation": "inland to the right",
+      "cityParkId": 7,
+      "nearestBoundaryPoint": [
+        -82.0311505,
+        26.5710877
+      ],
+      "nearestStationM": 5620,
+      "nearestOffsetM": 312,
+      "view": "Looking east along the Mariana Canal opening reaches waterfront lots and a road before the park. No recognizable park facility is established from the route.",
+      "receipt": "sightline-sands.jpg"
+    }
+  ],
+  "bridges": {
+    "onRoute": [],
+    "onRouteCount": 0,
+    "basis": "No candidate segment intersects a county road centerline. No FDOT bridge point lies on the candidate. All route aerial windows were checked for decks. The nearest road centerline is parallel Surfside Boulevard, 23 m to the right at station 6275.",
+    "offRoute": [
+      {
+        "name": "Sands Boulevard over Eternity Canal",
+        "side": "right",
+        "nearestStationM": 3663,
+        "deckOffsetsM": [
+          246,
+          258
+        ],
+        "fdotIds": [
+          2279,
+          2278
+        ],
+        "viewStationM": 3713,
+        "rangeToNearDeckFromViewM": 273,
+        "view": "Look east, back along the dogleg. An open-water axis toward the nearer deck makes it a plausible distant landmark.",
+        "receipt": "sightline-eternity.jpg"
+      },
+      {
+        "name": "Sands Boulevard over Maxwell Canal",
+        "side": "right",
+        "nearestStationM": 5146,
+        "deckOffsetsM": [
+          257,
+          271
+        ],
+        "fdotIds": [
+          2280,
+          2281
+        ],
+        "viewStationM": 5145,
+        "rangeToNearDeckFromViewM": 257,
+        "view": "Broadside view east across the side-canal mouth, along open water to the bridge pair.",
+        "receipt": "sightline-maxwell.jpg"
+      }
+    ],
+    "receipt": "bridge-check.json",
+    "historicalContext": "The city reported the Chiquita Lock removal complete on June 17, 2025. The former lock is on the seaward approach and is not a crossing of this westbound candidate."
+  },
+  "rightBankNamedWaterSamples": [
+    {
+      "cityWaterId": 2166,
+      "name": "GUENEVER CANAL",
+      "firstSampleM": 625,
+      "lastSampleM": 750
+    },
+    {
+      "cityWaterId": 2224,
+      "name": "LADY ANNE CANAL",
+      "firstSampleM": 850,
+      "lastSampleM": 925
+    },
+    {
+      "cityWaterId": 2381,
+      "name": "OZANNA CANAL",
+      "firstSampleM": 1050,
+      "lastSampleM": 1200
+    },
+    {
+      "cityWaterId": 2060,
+      "name": "DAP CANAL",
+      "firstSampleM": 1300,
+      "lastSampleM": 1350
+    },
+    {
+      "cityWaterId": 2348,
+      "name": "NIMUE CANAL",
+      "firstSampleM": 1450,
+      "lastSampleM": 1475
+    },
+    {
+      "cityWaterId": 2166,
+      "name": "GUENEVER CANAL",
+      "firstSampleM": 1575,
+      "lastSampleM": 1625
+    },
+    {
+      "cityWaterId": 1988,
+      "name": "CASTLE BASIN",
+      "firstSampleM": 1700,
+      "lastSampleM": 1875
+    },
+    {
+      "cityWaterId": 2331,
+      "name": "MORDRED CANAL",
+      "firstSampleM": 2000,
+      "lastSampleM": 2000
+    },
+    {
+      "cityWaterId": 2111,
+      "name": "ETERNITY CANAL",
+      "firstSampleM": 3675,
+      "lastSampleM": 3700
+    },
+    {
+      "cityWaterId": 2350,
+      "name": "NOGALES CANAL",
+      "firstSampleM": 4125,
+      "lastSampleM": 4175
+    },
+    {
+      "cityWaterId": 2309,
+      "name": "MESSINA CANAL",
+      "firstSampleM": 4925,
+      "lastSampleM": 4925
+    },
+    {
+      "cityWaterId": 2301,
+      "name": "MAXWELL CANAL",
+      "firstSampleM": 5125,
+      "lastSampleM": 5175
+    },
+    {
+      "cityWaterId": 2287,
+      "name": "MARIANA CANAL",
+      "firstSampleM": 5575,
+      "lastSampleM": 5625
+    }
+  ],
+  "junctionMethod": "First and last 25 m right-hand transects entering the named city water polygon. These mark a side-water encounter or basin margin. Values do not measure the physical width of an opening.",
+  "evidenceLimits": [
+    "The public NAIP evidence at both route ends was flown January 16, 2023. Parcel and managed-land records are the November 2026 query snapshot. Shore construction and boats can change.",
+    "The starting line passes through occupied marina slip rows at approximately stations 20–60 m and 90–120 m in the aerial. The city marina polygon includes piers and berths. See marina-stations.jpg.",
+    "Parcel dock and seawall Y flags apply to the sampled parcel. Blank flags leave that feature unresolved. At road edges and side canals a probe can land behind the immediate frontage. The reach text uses the aerial to resolve these cases.",
+    "The NWI polygons generalize across developed land in this corridor. Wetland bank assignments use aerial cover, county parcel use and managed-land boundaries together.",
+    "Views use planimetric range and intervening land or water visible in the orthophoto. Water-level visibility, sign legibility, structure heights and navigation clearance were not measured."
+  ]
+}

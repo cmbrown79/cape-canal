@@ -1,0 +1,38 @@
+{
+  "records": 960,
+  "uniqueIds": 960,
+  "nonemptyParts": 1135,
+  "emptyGeometry": [
+    2717
+  ],
+  "waterTypes": {
+    "SALT": 631,
+    "FRESH": 328,
+    "UNCLASSIFIED": 1
+  },
+  "basins": {
+    "SW-Unspecified": 635,
+    "FW-4": 43,
+    "FW-6": 14,
+    "FW-9": 11,
+    "FW-14": 49,
+    "FW-1": 38,
+    "FW-10": 15,
+    "FW-12": 10,
+    "FW-5": 11,
+    "FW-8": 5,
+    "FW-15": 17,
+    "FW-7": 6,
+    "FW-19": 8,
+    "FW-16": 16,
+    "FW-13": 14,
+    "FW-17": 10,
+    "FW-18": 16,
+    "FW-11": 11,
+    "FW-3": 29,
+    "FW-2": 1,
+    "UNCLASSIFIED": 1
+  },
+  "gridMeters": 6,
+  "screeningComponents": 201
+}

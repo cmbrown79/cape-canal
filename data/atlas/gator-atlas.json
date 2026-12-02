@@ -1,0 +1,121 @@
+{
+  "cityGatorFootprintM": 12206.7,
+  "additionalCountyGatorFootprintM": 608.0,
+  "namedGatorFootprintTotalM": 12814.7,
+  "routeId": "gator-endurance",
+  "lengthM": 22751.4,
+  "gatorJunctionM": 14910.44,
+  "junctionWGS84": [
+    -82.0564399,
+    26.6880161
+  ],
+  "northSpreaderAndPassM": 7840.96,
+  "target12_8kmWGS84": [
+    -82.0372874,
+    26.6942258
+  ],
+  "target12_8kmLocation": "fresh FW-6, east of Weir 11",
+  "freshToTidalAtM": 12959.2,
+  "freshApproxPct": 57.0,
+  "tidalApproxPct": 43.0,
+  "cityNamedGatorOIDs": [
+    5612,
+    2756,
+    2683,
+    2682
+  ],
+  "linkWaterOIDs": [
+    2685,
+    2587,
+    2637,
+    2419
+  ],
+  "spreaderOID": 2747,
+  "countyExitWaterOIDs": [
+    14929,
+    13208,
+    16998
+  ],
+  "inheritedSaltPreview": {
+    "cityOID": 2682,
+    "axialLengthM": 1592.12573,
+    "measure": "previous game axis station; distinct from this curving route distance"
+  },
+  "start": [
+    -81.9249497,
+    26.7403427
+  ],
+  "finish": [
+    -82.0635898,
+    26.6390026
+  ],
+  "lastChannelOID": 31118016,
+  "nextChannelOID": 31118004,
+  "mappedFootprintGapsM": [
+    [
+      1181.0,
+      1211.0
+    ],
+    [
+      2843.9,
+      2867.9
+    ]
+  ],
+  "mappedFootprintGapTotalM": 54.0,
+  "approximateContinuousWaterClassification": "Archived 1 m cross-check excludes county HIDDEN polygons. Road surfaces and weirs are checked independently even where GIS depicts continuous water.",
+  "fullThrottleReferenceMinutes": 10.49,
+  "estimatedMinutesAt55to70mph": [
+    12.1,
+    15.4
+  ],
+  "fullThrottleBasis": "Fresh/salt unboosted 78/85 mph base caps in app/race.js. Elapsed race time remains untested.",
+  "requiredWeirBypasses": 4,
+  "positionedWeirBypasses": 4,
+  "conditionalCoveredRoads": 3,
+  "bridgeOnlySites": 2,
+  "designerAssessment": {
+    "recognition": "High. Gator Slough, the Burnt Store weir, North Spreader and Matlacha Pass.",
+    "dressingCost": "High. Long freshwater flood-control corridor, residential bends, salt transition, mangrove outer edge and tidal opening.",
+    "rhythm": "Straight freshwater opening, two orthogonal interior turns, late southbound technical run. Most measured turns occur after North Spreader.",
+    "overtaking": "Broad tidewater supports passing. Narrow freshwater reaches, protected structures and shoreline pinch points constrain safe race lines.",
+    "shortcut": "No surveyed full-loop shortcut. Shallow mangrove breaches have no demonstrated continuous racing corridor.",
+    "buildDisposition": "Advance to level-design review. At the two fixed-bridge-only sites survey headroom. Validate all selected landings and the long Burnt Store and Weir 9 bypass envelopes in the motor before construction."
+  },
+  "currentBoatLocksVerified": 0,
+  "formerLift": "Former Ceitus lift site on the tidal leg; 2025 image shows an open cut.",
+  "shorelineMetrics": {
+    "turns30deg": 22,
+    "turnsPerKm": 0.97,
+    "turnStationsM": [
+      10362.5,
+      10712.5,
+      11637.5,
+      12187.5,
+      14912.5,
+      15037.5,
+      15762.5,
+      16312.5,
+      16662.5,
+      17187.5,
+      17437.5,
+      18087.5,
+      18412.5,
+      18837.5,
+      18962.5,
+      20812.5,
+      20937.5,
+      21412.5,
+      21537.5,
+      21762.5,
+      21987.5,
+      22687.5
+    ],
+    "crossSectionSamples": 452,
+    "polygonWidthP10P50P90M": [
+      22.4,
+      47.1,
+      76.3
+    ],
+    "method": "25 m course sampling. A 30-degree heading change over 50 m counts once within 100 m. Widths cut the containing mapped footprint every 50 m, including named polygon seams. They measure shore-to-shore water, not unobstructed racing width."
+  }
+}
