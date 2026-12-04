@@ -12,4 +12,11 @@
 <div id="podium-stage" role="img" aria-label="Sheriff Moretti presents the shell on his awards dock"></div>
 <div class="podium-actions"><p id="podium-status" role="status"></p><button id="lift-shell" type="button" disabled>Lift the shell</button><button id="podium-return" type="button">Back to cup book</button></div>
 </dialog>
+<script>
+  // DEMO GATE (Dec 4, 2026): cup entry is closed while the courses are
+  // tuned. Remove with the matching gates when the demo opens.
+  document.addEventListener('submit', function (e) {
+    if (e.target && e.target.id === 'enter') { e.preventDefault(); location.href = 'demo-soon.html'; }
+  }, true);
+</script>
 <script type="module" src="app/cup-book.js"></script></body></html>

@@ -47,7 +47,7 @@
         <div class="dock-launch">
           <a data-dock-destination class="course-map" href="cook/course-atlas.html?course=bikini">Course map</a>
           <select id="dock-course" aria-label="Choose a race course"><option value="bikini">Bikini Basin Bridge Circuit</option></select>
-          <a class="play" href="ride.html?course=bikini">PLAY <b aria-hidden="true">↗</b></a>
+          <a class="play" href="demo-soon.html">DEMO SOON <b aria-hidden="true">↗</b></a>
         </div>
       </div>
       <div id="render-status" role="status">Opening the dock…</div>
@@ -78,6 +78,18 @@
     </div>
   </dialog>
   <script type="module" src="app/dock-ride-entry.js"></script>
+  <script>
+    // DEMO GATE (Dec 4, 2026): the courses are closed while one course is
+    // tuned properly. Ride entries land on the demo page instead. Remove
+    // this script (and the matching gates in cups.html and ride.html) when
+    // the demo opens.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a.play, a.ride-as, a.course-map');
+      if (a) { e.preventDefault(); e.stopPropagation(); location.href = 'demo-soon.html'; }
+    }, true);
+    var picker = document.getElementById('dock-course');
+    if (picker) { picker.disabled = true; }
+  </script>
   <script type="module" src="app/dock-start.js"></script>
 </body>
 </html>
