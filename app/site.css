@@ -19,6 +19,18 @@ a { text-decoration: none; }
 .beta-chip .beta-words { font-weight: 650; font-size: 10.5px; opacity: .92; }
 .hero-beta { font-size: .34em; font-weight: 800; font-style: italic; margin-left: .08em; background: linear-gradient(120deg, #7df8ff, #ff4fd8, #ffc54e); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (max-width: 560px) { .beta-chip .beta-words { display: none; } .beta-chip { font-size: 14px; padding: 3px 8px 4px; } }
+@property --a { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.social-row { display: flex; gap: 8px; align-items: center; }
+.social-row:empty { display: none; }
+.social-btn { position: relative; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: #c9d4d1; opacity: .45; transition: opacity .25s ease, color .25s ease; }
+.social-btn svg { width: 19px; height: 19px; display: block; }
+.social-btn::after { content: ""; position: absolute; inset: 0; border-radius: 50%; padding: 1.5px; background: conic-gradient(from var(--a), #7df8ff, #4ca7ff, #ff4fd8, #ffc54e, #7df8ff); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+.social-btn:hover, .social-btn:focus-visible { opacity: 1; color: #eef3f1; }
+.social-btn:hover::after, .social-btn:focus-visible::after { opacity: 1; animation: chase 1.6s linear infinite; }
+@keyframes chase { to { --a: 360deg; } }
+@media (hover: none) { .social-btn { opacity: .65; } }
+@media (max-width: 560px) { .social-btn { width: 34px; height: 34px; } .social-btn svg { width: 17px; height: 17px; } }
+@media (prefers-reduced-motion: reduce) { .social-btn:hover::after, .social-btn:focus-visible::after { animation: none; } }
 .mast time { font-variant-numeric: tabular-nums; font-size: 12px; color: #dadfce; }
 .mast time::before, .station i { content: ""; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; display: inline-block; background: #b7de78; }
 
