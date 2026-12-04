@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102622">
+  <link rel="icon" href="data:,">
+  <title>Developer's Notes · Cape Canal</title>
+  <link rel="stylesheet" href="app/site.css">
+  <style>
+    .notes { max-width: 760px; margin: 0 auto; padding: 48px 4vw 72px; }
+    .notes .kicker { font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #7df8ff; margin: 0 0 10px; }
+    .notes h1 { font-size: clamp(34px, 6vw, 54px); font-style: italic; font-weight: 950; letter-spacing: -1.5px; line-height: 1.02; margin: 0 0 18px; }
+    .notes h1 .beta-inline { font-size: .38em; vertical-align: super; letter-spacing: 0; background: linear-gradient(120deg, #7df8ff, #ff4fd8, #ffc54e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .notes p.lede { font-size: 19px; line-height: 1.55; color: #f0edda; margin: 0 0 8px; }
+    .notes h2 { font-size: 13px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #ffc54e; margin: 40px 0 12px; padding-top: 22px; border-top: 1px solid #ffffff24; }
+    .notes ul { margin: 0; padding-left: 20px; }
+    .notes li { line-height: 1.6; margin-bottom: 10px; color: #e8e5d2; }
+    .notes li strong { color: #fff; }
+    .notes p { line-height: 1.65; color: #e8e5d2; }
+    .notes .sign { margin-top: 44px; font-style: italic; color: #dadfce; }
+    .notes .back { display: inline-block; margin-top: 28px; font-weight: 700; color: #7df8ff; }
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="./" aria-label="Cape Canal home"><i class="wake-mark" aria-hidden="true"></i>Cape Canal<span class="beta-chip" title="Public beta — a working build, still being designed">β<span class="beta-words"> Public Beta</span></span></a>
+    <nav><a href="./#dock">The dock</a><a data-dock-destination href="cups.html">Cups</a><a href="./#history">Dig the canal</a><a href="dev-notes.html" aria-current="page">Developer's Notes</a></nav>
+    <time id="clock" aria-label="Cape Coral local time"></time>
+  </header>
+  <main class="notes">
+    <p class="kicker">Cape Canal: splashNbash</p>
+    <h1>Developer's Notes <span class="beta-inline">β</span></h1>
+    <p class="lede">This game is in public beta. What you're riding is a working build, not the finished product — we're designing it in the open, on the real water: 400 miles of Cape Coral canals, drawn from the city's actual canal grid.</p>
+
+    <h2>What's live right now</h2>
+    <ul>
+      <li>The dock: pick your rider, read their story, launch onto the water.</li>
+      <li>The canals themselves — ride the grid, find the bridges, learn the city by jet ski.</li>
+      <li>The roster, power-ups, and the splashNbash attitude, exactly as built so far.</li>
+    </ul>
+
+    <h2>What we're working on (actively, this month)</h2>
+    <ul>
+      <li>The follow row is being rebuilt — the social buttons are moving to the corner as proper icons with the house light treatment, because the first version wasn't good enough to ship as-is.</li>
+      <li>Dock depth: more to wander — rider backstories, canal and local history — so a visit can hold you a while, not just a race.</li>
+      <li>Frame polish on the Eureka approach: the water costs too much there right now and we know it.</li>
+      <li>Counting what matters: QR arrivals and time on the dock, so we can see what the launch actually does.</li>
+      <li>The physical controller sign-off: phone tilt works (try it), keyboard works, and we're still putting a real gamepad through its paces before we call it done.</li>
+      <li>Cups and the King: the old-water finals — narrow, hand-dug mangrove water where the King extracts YOU — are still being tuned.</li>
+    </ul>
+
+    <h2>What's not in this beta yet</h2>
+    <ul>
+      <li>The Living Canal — the shared 960-canal world with on-the-spot challenges — is a later phase. The grid is already in the data; the world isn't switched on.</li>
+      <li>Local sponsor billboards on the water are designed in and switched off until the sponsors are real.</li>
+    </ul>
+
+    <h2>Why beta, why now</h2>
+    <p>The whole gaming world is counting down to GTA VI, and Vice City's real-life neighbourhood is right here. We'd rather have you on our water while we build — riding, splashing, telling us what's broken — than wait until it's "done" to let anyone touch it. This is our hometown. We're turning it into a racetrack in public.</p>
+
+    <p class="sign">— theCR8Fconclave, Cape Coral, Florida</p>
+    <a class="back" href="./">← Back to the dock</a>
+  </main>
+  <script type="module">
+    import { localClock } from './app/cape-time.js';
+    const el = document.querySelector('#clock');
+    const tick = () => { el.textContent = 'Cape Coral · ' + localClock().clock; };
+    tick(); setInterval(tick, 30000);
+  </script>
+</body>
+</html>
