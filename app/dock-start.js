@@ -2,6 +2,7 @@ import site from '../data/site.json' with {type:'json'};
 import {localClock,resolveLightState} from './cape-time.js';
 import {riderPageURL} from './commercial-courses.js';
 import {makeDockLineup} from './dock-lineup.js';
+import {renderDockSocials} from './dock-socials.js';
 
 function openDesk() {
   const play = riderPageURL(site.play, location.href);
@@ -18,6 +19,8 @@ function openDesk() {
     link.href = riderPageURL(link.href, location.href);
   }
   document.querySelector('#clock').textContent = 'Cape Coral · ' + localClock().clock;
+  const socials = document.querySelector('.dock-socials');
+  if (socials) renderDockSocials(socials, site.socialLinks);
   const stops = document.querySelector('#stops'), layer = document.querySelector('#layer');
   for (const [label,title,body] of site.strata) {
     const button = document.createElement('button');

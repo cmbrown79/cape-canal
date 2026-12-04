@@ -34,6 +34,35 @@ a { text-decoration: none; }
 .hero h1 { font-family: "Arial Black","Helvetica Neue",Arial,sans-serif; font-weight: 1000; text-transform: uppercase; letter-spacing: -.091em; line-height: .95; font-style: italic; font-size: clamp(48px,5.6vw,91px); margin: .12em 0 .1em -.05em; color: #ffdc82; text-shadow: 0 .045em #993e2b,0 .085em #182926; }
 .hero h1 span { font-size: .72em; color: #fff4d6; }
 .hero p { margin: .5em 0; color: #fff7e2; font-size: clamp(15px,1.35vw,21px); font-style: italic; font-weight: 650; text-shadow: 0 1px 8px #0c1d23; }
+/* Premium Fluid 03 at rest, 01 on the active edge. (R151, ported from the build repo.) */
+.mast .dock-socials { display: flex; flex: none; align-items: center; gap: 2px; }
+.dock-socials a {
+  position: relative; isolation: isolate; display: grid; place-items: center;
+  width: 44px; height: 44px; overflow: hidden; border-radius: 14px;
+  border: 1px solid rgb(255 255 255 / 12%); background: rgb(255 255 255 / 2%);
+  color: #e0e0e0; opacity: .4; transition: opacity .35s, color .35s, background .35s;
+}
+.dock-socials svg { width: 26px; height: 26px; fill: currentColor; pointer-events: none; }
+.dock-socials a::before, .dock-socials a::after {
+  content: ""; position: absolute; pointer-events: none; opacity: var(--lit, 0);
+}
+.dock-socials a::before {
+  z-index: -2; inset: -2px;
+  background: conic-gradient(from var(--social-angle, 0deg), transparent 0 28%, #5ee8f2, #c492ff, #db52bb, transparent 72%);
+  animation: var(--chase, none);
+}
+.dock-socials a::after { z-index: -1; inset: 2px; background: #080a0f; border-radius: 12px; }
+@property --social-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes social-edge { to { --social-angle: 360deg; } }
+.dock-socials a:focus-visible { --lit: 1; --chase: social-edge 2.5s linear infinite; opacity: 1; color: #f3f3f3; }
+@media (hover: hover) {
+  .dock-socials a:hover { --lit: 1; --chase: social-edge 2.5s linear infinite; opacity: 1; color: #f3f3f3; }
+}
+@media (pointer: coarse), (max-width: 480px) { .dock-socials a { opacity: .6; } }
+@media (prefers-reduced-motion: reduce) {
+  .dock-socials a { transition: none; }
+  .dock-socials a::before { animation: none; }
+}
 
 .dockbar { position: absolute; left: 4vw; right: 4vw; bottom: max(3.5%, env(safe-area-inset-bottom)); display: flex; gap: 18px; align-items: end; justify-content: space-between; }
 .crew { min-width: 0; padding: 8px 10px 10px; border: 1px solid #809c8d80; border-radius: 4px; background: #10292bf5; color: #fff6e4; box-shadow: 0 3px 12px #07181b40; }
@@ -172,4 +201,17 @@ a { text-decoration: none; }
 
 @media (max-width: 720px) and (orientation: portrait) {
   #card[data-rider="euro"] .portrait { height: clamp(155px, 26svh, 215px); }
+}
+/* R151 phone mast layout when the social corner is populated. */
+@media (max-width: 720px) {
+  .mast:has(.dock-socials a:nth-child(2)) {
+    height: 88px; display: grid; column-gap: 8px; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: 56px 1fr;
+  }
+  .mast:has(.dock-socials a:nth-child(2)) .brand { justify-self: start; }
+  .mast:has(.dock-socials a:nth-child(2)) .dock-socials { grid-area: 1 / 2; justify-self: end; }
+  .mast:has(.dock-socials a:nth-child(2)) time { grid-area: 2 / 2; }
+  body:has(.mast .dock-socials a:nth-child(2)) #dock { height: calc(100svh - 88px); }
+}
+@media (max-width: 360px) {
+  .mast:has(.dock-socials a:nth-child(4)) .wake-mark { display: none; }
 }

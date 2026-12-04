@@ -1,6 +1,12 @@
 {
   "play": "ride.html?course=bikini",
   "demoSoon": true,
+  "socialLinks": {
+    "Facebook": "https://www.facebook.com/profile.php?id=100094226148552",
+    "Substack": "https://cr8fl0g1c.substack.com",
+    "Instagram": "https://www.instagram.com/thecr8fconclave",
+    "TikTok": "https://www.tiktok.com/@the.cr8f.conclave"
+  },
   "billboard": {
     "legacyFace": "empty",
     "slots": {
