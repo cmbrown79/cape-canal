@@ -283,7 +283,7 @@ export async function openDock(prepared, lineup){
     }
   }
   if (!reception) cast.projectPins(phone);
-  if(ms-clockAt>1000||!frameCount){const live=localClock();$('#clock').textContent='Cape Coral · '+live.clock;clockAt=ms;
+  if(ms-clockAt>1000||!frameCount){const live=localClock();($('#clock-value') || $('#clock')).textContent=live.clock;clockAt=ms;
     if(full&&!pinnedState&&live.state!==state){state=live.state;world.dispose?.();world=buildDockWorld(state);platform.userData.setNight(state==='night');lightPier(state)}
   }
   if(!frameCount)$('#render-status').textContent='';

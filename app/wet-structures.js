@@ -1,3 +1,4 @@
+import {boardingDeckY,seawallCapY} from './canal-levels.js';
 import {sweepHull} from './solid-contact.js';
 
 // Static fixtures in metres. Frames use draw-space X/Z and Three's Y rotation.
@@ -32,6 +33,8 @@ export function commercialBerths(course) {
 // outline. Individual planks share the continuous top of their supporting bed.
 export function commercialBerthParts({frame:f,len,depth,style},draw,rect) {
   const deck=style==='lift'?1.12:depth;
+  const deckTop=boardingDeckY-commercialGrade;
+  const boardHeight=.115,boardY=deckTop-boardHeight/2;
   const box=(label,kind,x,y,z,w,h,d,color,top=y+h/2)=>{
     draw?.box(f,x,y,z,w,h,d,color);
     if(label) rect?.(label,kind,x,z,w,d,commercialGrade+top);
@@ -40,13 +43,13 @@ export function commercialBerthParts({frame:f,len,depth,style},draw,rect) {
     draw?.pipe(f,[x,bottom,z],[x,top,z],r,color);
     if(label) rect?.(label,kind,x,z,2*outlineRadius,2*outlineRadius,commercialGrade+top);
   };
-  box('deck','dock',0,-.67,deck*.46,len,.26,deck+.32,0x7b7664,-.49+.115/2);
+  box('deck','dock',0,deckTop-boardHeight-.13,deck*.46,len,.26,deck+.32,0x7b7664,deckTop);
   if(draw) {
     const boards=Math.ceil(len/.34);
-    for(let i=0;i<boards;i++) draw.box(f,(i+.5)*len/boards-len/2,-.49,deck*.46,
-      len/boards-.019,.115,deck+.31,[0xb4a68a,0xa79c84,0xb9ad90,0xafa38b][i%4]);
+    for(let i=0;i<boards;i++) draw.box(f,(i+.5)*len/boards-len/2,boardY,deck*.46,
+      len/boards-.019,boardHeight,deck+.31,[0xb4a68a,0xa79c84,0xb9ad90,0xafa38b][i%4]);
   }
-  box('fascia','dock',0,-.67,deck+.03,len+.13,.21,.14,0x918774);
+  box('fascia','dock',0,deckTop-.15,deck+.03,len+.13,.21,.14,0x918774);
   for(const a of [-1,1]) {
     const x=a*(len/2-.24),collarRadius=.151;
     for(const [i,z] of [deck-.11,style==='lift'?depth-.18:.04].entries()) {
@@ -56,7 +59,7 @@ export function commercialBerthParts({frame:f,len,depth,style},draw,rect) {
     }
   }
   if(style!=='lift') {
-    box('cleat','dock',len*.29,-.37,deck*.62,.35,.11,.09,0x676f6c);
+    box('cleat','dock',len*.29,deckTop+.055,deck*.62,.35,.11,.09,0x676f6c);
     return;
   }
   const mid=(deck+depth)*.5,w=Math.max(.95,Math.min(1.92,depth-deck-.26)),l=Math.min(6.1,len-.85);
@@ -93,12 +96,12 @@ export function eurekaLandings(course) {
   function add(id,kind,x,s,y,width,height,length,color) {
     parts.push({id:'eureka-'+id,fixtureId:'eureka-'+id.split('-')[0],kind,x,s,width,length,topY:y+height/2,y,height,color});
   }
-  add('east-deck','dock',eastX+.63,eastS,1.04,4.4,.24,4.72,0x907754);
+  add('east-deck','dock',eastX+.63,eastS,seawallCapY-.12,4.4,.24,4.72,0x907754);
   for(const dx of [-1.32,2.42]) for(const dz of [-2.12,2.12]) {
     add('east-pile-'+dx+'-'+dz,'piling',eastX+dx,eastS-dz,1.29,.135,3.95,.135,0x8b7a62);
     add('east-cap-'+dx+'-'+dz,'piling',eastX+dx,eastS-dz,3.06,.18,.10,.18,0xc5b79d);
   }
-  add('west-deck','dock',westX,westS,1.04,1.7,.2,4.4,0x79634c);
+  add('west-deck','dock',westX,westS,boardingDeckY-.10,1.7,.2,4.4,0x79634c);
   for(const dz of [-1.8,1.8]) {
     add('west-pile-'+dz,'piling',westX+.6,westS-dz,1.34,.19,3.2,.19,0x655b4d);
     add('west-lamp-'+dz,'housing',westX+.6,westS-dz,3.02,.28,.36,.28,0xffc07f);

@@ -1,18 +1,18 @@
 // Physical bindings are stored separately from race actions. Axis halves are
 // independently bindable so nonstandard pads can put either pedal on a stick.
 export const SPACE_HOLD_MS = 180;
-export const BINDINGS_KEY = 'cape-canal.controls.v1';
+export const BINDINGS_KEY = 'cape-canal.controls.v2';
 export const actions = {
   throttle:'Gas', brake:'Brake / reverse', left:'Steer left', right:'Steer right',
-  carve:'Carve / hop', bash:'Punch', kick:'Kick', item:'Use item', super:'Burn SUPER',
+  jump:'Jump', carve:'Hop-carve / trim', bash:'Punch', kick:'Kick', item:'Use item', super:'Burn SUPER',
   dual:'Hold carve / tap SUPER', pause:'Pit / resume', upMenu:'Menu up', downMenu:'Menu down',
   leftMenu:'Menu left', rightMenu:'Menu right', accept:'Menu select', back:'Menu back'
 };
 const defaults = {
   KEYS:{throttle:['KeyW','ArrowUp'],brake:['KeyS','ArrowDown'],left:['KeyA','ArrowLeft'],right:['KeyD','ArrowRight'],
-    carve:['ShiftLeft','ShiftRight'],bash:['Mouse0','KeyZ'],kick:['Mouse2','KeyX'],item:['KeyE','KeyC'],super:['KeyF'],dual:['Space'],pause:['Escape']},
-  PAD:{throttle:['B7'],brake:['B6'],left:['A0-'],right:['A0+'],carve:['B0'],bash:['B4'],kick:['B5'],
-    item:['B1'],super:['B3'],dual:[],pause:['B9'],upMenu:['B12'],downMenu:['B13'],leftMenu:['B14'],rightMenu:['B15'],accept:['B0'],back:['B1']}
+    jump:['KeyJ'],carve:['ShiftLeft','ShiftRight'],bash:['Mouse0','KeyZ'],kick:['Mouse2','KeyX'],item:['KeyE','KeyC'],super:['KeyF'],dual:['Space'],pause:['Escape']},
+  PAD:{throttle:['B7'],brake:['B6'],left:['A0-','B14'],right:['A0+','B15'],jump:['B3'],carve:['B4','B5'],bash:['B2'],kick:['B1'],
+    item:['B0'],super:['B11'],dual:[],pause:['B9'],upMenu:['B12'],downMenu:['B13'],leftMenu:['B14'],rightMenu:['B15'],accept:['B0'],back:['B1']}
 };
 const menu = a => /Menu$/.test(a) || ['accept','back'].includes(a);
 export const bindingActions = scheme => Object.keys(defaults[scheme]);
@@ -28,7 +28,7 @@ export function tokenLabel(code) {
   }
   return keyNames[code] || code.replace(/^(Key|Digit)/,'').replace(/^Mouse/,'Mouse ');
 }
-const touchNames={throttle:'Gas',brake:'Brake / reverse',left:'◀',right:'▶',carve:'Carve',bash:'Strike',kick:'Kick',item:'Item',super:'SUPER',pause:'Pit'};
+const touchNames={throttle:'Stick up',brake:'Stick down',left:'Stick ←',right:'Stick →',jump:'Double chevron',carve:'Full turn',bash:'Tap fist',kick:'Swipe fist up',item:'Item',super:'SUPER',pause:'Pit'};
 export const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
 function validToken(s, t) {
   return typeof t==='string' && (s==='PAD' ? /^(B\d{1,2}|A\d{1,2}[+-])$/ : /^[A-Za-z][A-Za-z0-9]{0,30}$/).test(t);
@@ -56,7 +56,7 @@ export function createBindings(storage) {
   }
   function label(s,a,all=false) {
     if(s==='TILT') {
-      const motion={throttle:'Pitch forward',left:'Lean left',right:'Lean right'};
+      const motion={throttle:'Pitch forward',brake:'Pitch back',left:'Lean left',right:'Lean right'};
       return motion[a] || touchNames[a];
     }
     if(s==='TOUCH') return touchNames[a];
@@ -74,6 +74,7 @@ export function deadzone(value,center=0,margin=.12) {
   const span=delta<0 ? 1+center : 1-center;
   return Math.sign(delta)*clamp((Math.abs(delta)-margin)/Math.max(.01,span-margin),0,1);
 }
+const response=value=>Math.sign(value)*Math.abs(value)**1.7;
 export function padValues(pad,calibration={}) {
   const values={};
   pad.buttons.forEach((b,i)=>{
@@ -82,13 +83,16 @@ export function padValues(pad,calibration={}) {
     if(v>0) values['B'+i]=v;
   });
   pad.axes.forEach((v,i)=>{
-    const n=deadzone(v,calibration.axes?.[i]||0);
-    if(n) values['A'+i+(n<0?'-':'+')]=Math.abs(n);
+    const n=deadzone(v,calibration.axes?.[i]||0,.18);
+    if(n) values['A'+i+(n<0?'-':'+')]=response(Math.abs(n));
   });
   return values;
 }
 export function posture(beta,gamma,angle) {
   if(!Number.isFinite(beta) || !Number.isFinite(gamma)) return null;
+  // In portrait the sensor already reports the two axes we need. Projecting
+  // gravity shortens a lean by cos(beta), losing steering in upright grips.
+  if(angle===0) return {roll:gamma,pitch:beta};
   const r=Math.PI/180, b=beta*r, g=gamma*r, a=angle*r;
   // Project gravity onto the rider's screen, including landscape rotation.
   const x=Math.cos(b)*Math.sin(g), y=Math.sin(b), z=Math.cos(b)*Math.cos(g);
@@ -98,8 +102,9 @@ export function posture(beta,gamma,angle) {
 export function tiltValues(p,center) {
   if(!p || !center) return {steer:0,throttle:0};
   const pitch=(center.pitch-p.pitch+540)%360-180;
-  return {steer:deadzone(clamp((p.roll-center.roll)/28,-1,1),0,.08),
-    throttle:Math.max(0,deadzone(clamp(pitch/20,-1,1),0,.09))};
+  const drive=deadzone(clamp(pitch/15,-1,1),0,2/15);
+  return {steer:deadzone(clamp((p.roll-center.roll)/15,-1,1),0,2/15),
+    throttle:Math.max(0,drive),brake:Math.max(0,-drive)};
 }
 
 export function createRaceInput(bindings, initial='KEYS') {
@@ -121,6 +126,7 @@ export function createRaceInput(bindings, initial='KEYS') {
     if(s===scheme) return;
     for(const [id,p] of held) if(!isMotion(s) || p.device!=='TOUCH') held.delete(id);
     driveEdges.length=0;
+    tilt={steer:0,throttle:0};
     scheme=s;
   }
   function press(id,device,action,value,now) {
@@ -145,12 +151,14 @@ export function createRaceInput(bindings, initial='KEYS') {
       }
       v[a]=Math.max(v[a]||0,p.value);
     }
-    const motion=scheme==='TILT';
-    const brake=v.brake||0;
+    const motion=isMotion(scheme);
+    const brake=v.brake || (motion && tilt.brake) || 0;
     // A held touch brake overrides pitch gas until the rider lifts their finger.
     return {throttle:Math.max(v.throttle||0,motion && !brake?tilt.throttle:0),brake,reverse:brake,
-      steer:clamp((v.right||0)-(v.left||0)+(motion?tilt.steer:0),-1,1),
-      carve:!!v.carve,bash:!!v.bash,kick:!!v.kick,item:!!v.item,super:!!v.super};
+      steer:clamp((v.right||0)-(v.left||0)+(motion?response(tilt.steer):0),-1,1),
+      keySteer:scheme==='KEYS',
+      strikeSide:scheme==='TILT'?Math.sign(tilt.steer):0,
+      jump:!!v.jump,carve:!!v.carve || !!(motion && (tilt.carve || Math.abs(tilt.steer)>.91 || v.jump && Math.abs(tilt.steer)>.18)),bash:!!v.bash,kick:!!v.kick,item:!!v.item,super:!!v.super};
   }
   function stepRace(race,from,to,budget=to-from) {
     if(budget<=0) return;

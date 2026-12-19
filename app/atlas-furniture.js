@@ -1,3 +1,4 @@
+import {boardingDeckY,seawallCapY,drawSeawall} from './canal-levels.js';
 import * as T from '../vendor/three.module.js';
 import {Model,palmModel,thicketModel,oakModel} from './world.js';
 import {gatePins,markBoxes,municipalGates} from './atlas-marks.js';
@@ -279,7 +280,11 @@ function waterfrontBuilding(kind,variant,night,fresh=false) {
 function launchDock() {
   const m=new Model();
   m.box(0,.54,2.8,1.55,.3,6.4,0x70563d);
-  for(let k=0;k<14;k++)m.box(0,.72,k*.45,1.85,.16,.428,k%3?0xae8a68:0x98764f);
+  for(let k=0;k<14;k++)m.box(0,boardingDeckY-.08,k*.45,1.85,.16,.428,k%3?0xae8a68:0x98764f);
+  for(let j=0;j<3;j++){
+    const y=boardingDeckY+(seawallCapY-boardingDeckY)*(j+1)/3;
+    m.box(0,y-.08,.86-j*.27,1.22,.16,.27,0xb49d80);
+  }
   for(const x of [-.83,.83])for(const z of [.1,5.9]) {
     m.box(x,.54,z,.25,2.12,.26,0x826448);m.box(x,1.58,z,.28,.16,.29,0xcbbba0);
   }
@@ -852,7 +857,7 @@ export function createAtlasFurniture(course,shore,night,tileSize,groundPaint) {
         const style=styleOf(side<0?run.left:run.right);
         if(style==='open' || style==='cleared' || (style==='marina' && surveyedBuildings.length) || (style==='fish' && hasFish))continue;
         const along=next-station;
-        add(x+along*nx,s+along*ns,{kind:'frontage',style,side,nx,ns,freshRoof:next<atlas.freshUntilM,dock:run.dock?.[side<0?0:1],index:Math.floor(next/19)});
+        add(x+along*nx,s+along*ns,{kind:'frontage',style,side,nx,ns,seawall:/seawall/i.test(side<0?run.left:run.right),freshRoof:next<atlas.freshUntilM,dock:run.dock?.[side<0?0:1],index:Math.floor(next/19)});
       }
     }
     station+=length;
@@ -900,7 +905,7 @@ export function createAtlasFurniture(course,shore,night,tileSize,groundPaint) {
     return brushRadius;
   }
   function* assemble(ix,iz,group,include,ramps,owned,instances) {
-    addPalacoSeawalls(course.id,ix,iz,tileSize,group,include,paint,owned);
+    addPalacoSeawalls(course.id,ix,iz,tileSize,group,include,paint,owned,shore.dryHeight);
     const batches=new Map(),roads=new Map(),pavement=new Model();
     let matlacha,basinYards,gatorLawn,surveyedHouses;
     const transform=new T.Object3D();
@@ -1013,15 +1018,9 @@ export function createAtlasFurniture(course,shore,night,tileSize,groundPaint) {
         }
         // The right bankRun records seawalls. Three shoreline samples keep
         // the cap on the wet/dry boundary even as the canal mouth bends.
-        if(side>0){
-          const edge=(b,d,y)=>[b.x+vx*d,y,-b.s-vs*d];
-          for(const [a,b] of [[left,bank],[bank,right]]){
-            const quad=(lo,hi,c,tip)=>yard.face([edge(a,.07,lo),edge(b,.07,lo),edge(b,.07,hi),edge(a,.07,hi)],c,tip);
-            quad(-.24,.23,0x586656,0x827f66);quad(.23,.65,0xaaa28f,0xc7bba0);
-            quad(.65,.76,0xb0a993,0xe0d7bb);
-            yard.face([edge(a,.07,.76),edge(b,.07,.76),edge(b,.62,.76),edge(a,.62,.76)],0xd7ccb2);
-            yard.face([edge(a,.62,.75),edge(b,.62,.75),edge(b,2.85,ground+.012),edge(a,2.85,ground+.012)],0x89905b,0x7a814e);
-          }
+        if(side>0 || (bank.distance>14 && index%3!==0 && shore.wetAt(...offset(-6,.1)))){
+          drawSeawall(yard,[left,bank,right].map(b=>({x:b.x,z:-b.s,nx:vx,nz:-vs,
+            grade:shore.dryHeight(b.x+2.1*vx,b.s+2.1*vs)})));
         }
         if(variant!==1){
           const size=.69+seed*.31,d=3.8+2.4*seed,l=variant===2?-6.5:6.3;
@@ -1045,13 +1044,24 @@ export function createAtlasFurniture(course,shore,night,tileSize,groundPaint) {
       }
       const inland=type==='marina'?15:9;
       if(shore.wetAt(...offset(inland,0)) || [-1,1].some(k=>shore.wetAt(...offset(inland-4,k*(type==='marina'?11:5)))))return;
+      const hasDock=spot.dock!==false && bank.distance>14 && shore.wetAt(...offset(-6,.1)) && (style==='marina'||index%3!==0);
+      if(spot.seawall || hasDock){
+        const sides=[-8,8].map(along=>shore.bankRay(spot.x+along*nx,spot.s+along*ns,dx,ds,140));
+        // At a junction either lateral ray may see the opposite bank. Leave
+        // that mouth open instead of joining unrelated shore segments.
+        if(sides.every(end=>end && Math.abs(end.distance-bank.distance)<4)){
+          basinYards??=new Model();
+          drawSeawall(basinYards,[sides[0],bank,sides[1]].map(b=>({x:b.x,z:-b.s,nx:dx,nz:-ds,
+            grade:shore.dryHeight(b.x+2.1*dx,b.s+2.1*ds)})));
+        }
+      }
       if(!atlas.shoreHomes || type!=='house'){
         const key=type+variant+(type==='house'&&spot.freshRoof?':fresh':'');
         makeGeometry(key,()=>waterfrontBuilding(type,variant,night,spot.freshRoof));
         place(key,inland,0,ground);
       }
       place('palm',3.6,6.8,ground,.68+seed*.36,seed*tau);
-      if(spot.dock!==false && bank.distance>14 && shore.wetAt(...offset(-6,.1)) && (style==='marina'||index%3!==0)) {
+      if(hasDock) {
         place('dock',.25,-3,0);
         if((type==='marina'||index%6===1) && shore.wetAt(...offset(-4,1)))place('boat',-3.7,.4,0,.94,heading+Math.PI/2);
       }
@@ -1118,13 +1128,13 @@ export function createAtlasFurniture(course,shore,night,tileSize,groundPaint) {
       };
       for(let l=-st.length*.5+2;l<st.length*.5-2;l+=4){
         const [x,s]=at(l,0);
-        if(inside(at(l-2,0))&&inside(at(l+2,0)))put('box',x,.63,s,st.heading,2.1,.39,4.03,0xae977b);
+        if(inside(at(l-2,0))&&inside(at(l+2,0)))put('box',x,boardingDeckY-.195,s,st.heading,2.1,.39,4.03,0xae977b);
       }
       for(let l=-st.length*.5+6;l<st.length*.5-6;l+=9)for(const side of [-1,1]){
         const r=side*st.width*.18;
         if(!inside(at(l,side*st.width*.38)))continue;
         const [x,s]=at(l,r);
-        put('box',x,.64,s,st.heading,2*Math.abs(r),.3,1.38,0xb09a7a);
+        put('box',x,boardingDeckY-.15,s,st.heading,2*Math.abs(r),.3,1.38,0xb09a7a);
         const [px,ps]=at(l,2*r);
         put('box',px,.63,ps,st.heading,.32,2.45,.32,0x77684e);
         const [bx,bs]=at(l+3.05,r*1.06);
@@ -1520,7 +1530,7 @@ export function createAtlasFurniture(course,shore,night,tileSize,groundPaint) {
     }
     if(basinYards){
       const geo=basinYards.geometry(),mesh=new T.Mesh(geo,paint);
-      mesh.name='Bikini residential seawalls and patios';group.add(mesh);include(mesh);owned.push(geo);
+      mesh.name=course.id==='bikini'?'Bikini residential seawalls and patios':'Charted residential seawalls';group.add(mesh);include(mesh);owned.push(geo);
     }
     if(matlacha){
       const geo=matlacha.geometry(),mesh=new T.Mesh(geo,paint);

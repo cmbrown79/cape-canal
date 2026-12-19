@@ -1,11 +1,11 @@
 import * as T from '../vendor/three.module.js';
 export const query = new URLSearchParams(location.search);
 export const readData = name => fetch('data/'+name+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(name+' unavailable');return r.json()});
-export function view(canvas) {
+export function view(canvas,maxRatio=1.65) {
  const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
  // Shader diagnostics force a synchronous GPU readback on a program’s first draw.
  renderer.debug.checkShaderErrors=query.has('shader-check');
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.outputColorSpace=T.SRGBColorSpace;
+ renderer.setPixelRatio(Math.min(devicePixelRatio,maxRatio));renderer.outputColorSpace=T.SRGBColorSpace;
  const camera=new T.PerspectiveCamera(55,1,.08,1250),scene=new T.Scene();
  function size(){const w=canvas.clientWidth,h=canvas.clientHeight;if(w&&h){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}}
  new ResizeObserver(size).observe(canvas);size();return {renderer,camera,scene};

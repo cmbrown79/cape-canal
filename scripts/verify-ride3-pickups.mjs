@@ -62,7 +62,8 @@ function contact(actor,hold) {
   park(r,0,104,88);park(other,10,108);race.idle(3*H);step(race);
   const scene=new T.Scene(),visual=createRaceVisuals(scene,flume,race);
   const rig=scene.getObjectByName(actor==='player'?'Player':'Rival');
-  const startCount=shown(scene,'cafecito',obj);assert.equal(startCount,1);
+  const name=before?'cafecito':'Display case';
+  const startCount=shown(scene,name,obj);assert.equal(startCount,1);
   let hit,poseFrozen=false,burst=0,rings=0,mounted=false;
   for(let i=0;i<32;i++) {
     const old=rig.position.clone();step(race);
@@ -71,14 +72,14 @@ function contact(actor,hold) {
     else visual.update(s,s.waveTime);
     if(hit){
       poseFrozen=old.equals(rig.position);
-      burst=scene.getObjectByName('Pickup square splash')?.count??0;
+      burst=scene.getObjectByName(before?'Pickup square splash':'Case shards')?.count??0;
       rings=scene.getObjectByName('Pickup spray rings')?.count??0;
       mounted=rig.getObjectByName('Mounted pickup')?.visible??false;
       break;
     }
   }
-  const remaining=shown(scene,'cafecito',obj);
-  check(hit && !remaining && burst>0 && rings && mounted && (!hold||poseFrozen),'contact '+actor+' hold='+hold);
+  const remaining=shown(scene,name,obj);
+  check(hit && !remaining && burst>=8 && rings && mounted && (!hold||poseFrozen),'contact '+actor+' hold='+hold);
   const approach=s.events.find(e=>e.kind==='pickup-approach' && e.actor===actor);
   check(approach?.distance<=5 && approach.time<hit.time,'approach missing');
   const result={actor,hitStop:hold,contactS:hit?.s??null,remaining,burst,rings,mounted,poseFrozen,
@@ -93,8 +94,8 @@ function contact(actor,hold) {
     if(!before){
       assert.equal(pre,false);assert.equal(result.respawnSeconds,3);
       visual.update(s,s.waveTime);
-      const model=scene.getObjectByName('cafecito'),mat=new T.Matrix4();
-      assert.equal(shown(scene,'cafecito',obj),1);
+      const model=scene.getObjectByName(name),mat=new T.Matrix4();
+      assert.equal(shown(scene,name,obj),1);
       model.getMatrixAt(0,mat);const startSize=new T.Vector3().setFromMatrixScale(mat).x;
       step(race,60,{});visual.update(s,s.waveTime);model.getMatrixAt(0,mat);
       result.growth=rounded(new T.Vector3().setFromMatrixScale(mat).x/startSize);
@@ -253,11 +254,11 @@ function weighting() {
     counts[gap]={trailerWing:recovery.filter(o=>o.kind==='cafecito').length,totalWings:recovery.length,
       otherCoffee:remaining.filter(o=>o.kind==='cafecito').length,totalOther:remaining.length};
     const revealed=items.map(o=>o.kind);
+    assert.deepEqual(revealed,items.map(o=>o.baseKind),'case contents depend on the gap');
     park(s,3,430);park(s.rival,2,480);step(race);
     assert.deepEqual(items.map(o=>o.kind),revealed,'known model changed while visible');
   }
-  check(counts[75].trailerWing>counts[30].trailerWing && counts[30].trailerWing>counts[0].trailerWing &&
-    counts[75].otherCoffee<counts[0].otherCoffee && counts[-75].trailerWing>counts[0].trailerWing,'weighting');
+  for(const gap of [-75,30,75])assert.deepEqual(counts[gap],counts[0]);
   return counts;
 }
 

@@ -1,24 +1,11 @@
+import atlasCourses from './ride-index.js';
 // Keys are stable for local records and shareable offline ride URLs.
 export const rideCourses = [
   {id:'eureka',short:true, data:'eureka', label:'Eureka Canal'},
   {id:'eureka-loop',short:true, data:'eureka', layout:'authoring/eureka-loop', label:'Eureka Buoy Circuit'},
   {id:'mast',short:true, data:'commercial-mast', label:'Mast Wash Sprint'},
   {id:'highlander',short:true, data:'commercial-highlander', label:'Highlander Storage Slalom'},
-  {id:'bikini',data:'rides/bikini',label:'Bikini Basin Bridge Circuit',atlas:true,format:'2 × 5.37 km'},
-  {id:'harbour',data:'rides/harbour',label:'Cape Harbour to the South Spreader',atlas:true,format:'7.15 km'},
-  {id:'weir-run',data:'rides/weir-run',label:'Weir Run · Fresh to Tide',atlas:true,format:'6.20 km'},
-  {id:'gator-endurance',data:'rides/gator-endurance',label:'Gator Slough to Matlacha Pass',atlas:true,format:'22.76 km'},
-  {id:'gator-gulf',data:'rides/gator-gulf',label:'Gator Slough to the Gulf',atlas:true,format:'55.50 km'},
-  {id:'shamrock-chain',short:true,data:'rides/shamrock-chain',label:'Shamrock to Killarney',atlas:true,format:'1.99 km'},
-  {id:'north-spreader',data:'rides/north-spreader',label:'North Spreader · Laguna to Meadowview',atlas:true,format:'3.78 km'},
-  {id:'tarpon-approach',short:true,data:'rides/tarpon-approach',label:'Cape Harbour toward Tarpon Point',atlas:true,format:'1.32 km'},
-  {id:'four-mile-edge',short:true,data:'rides/four-mile-edge',label:"Four Mile Cove Approach",atlas:true,format:'1.49 km'},
-  {id:'bimini-block',data:'rides/bimini-block',label:"Bimini–Malibu Street Circuit",atlas:true,format:'2 × 3.77 km'},
-  {id:'yacht-club',short:true,data:'rides/yacht-club',label:"Anchorage to Flamingo",atlas:true,format:'0.39 km'},
-  {id:'east-cape-reaches',data:'rides/east-cape-reaches',label:'East Cape · Two River Mouths',atlas:true,format:'1 × 5.95 km'},
-  {id:'kings-approach',data:'rides/kings-approach',label:'Mound Key Approach',atlas:true,oldWater:true,format:'1.70 km'},
-  {id:'kings-tide',data:'rides/kings-tide',label:'The King’s Tide',atlas:true,oldWater:true,format:'4.52 km'},
-  {id:'kings-watercourt',data:'rides/kings-watercourt',label:'Mound Key Watercourts',atlas:true,oldWater:true,format:'2.45 km'}
+  ...atlasCourses
 ];
 export function selectCourse(key) {
   return rideCourses.find(course=>course.id===key) ?? rideCourses[0];
@@ -58,12 +45,13 @@ export function courseGroup(course) {
   return course.short ? 'Short stack' : 'Distance races';
 }
 
-export function fillCoursePicker(select, selectedId, allowed=()=>true) {
+export function fillCoursePicker(select, selectedId="eureka-demo", allowed=()=>true) {
   const groups = new Map(courseGroups.map(label => {
     const node = document.createElement('optgroup');
     node.label = label;
     return [label,node];
   }));
+  let demo;
   for (const course of rideCourses) {
     const label = course.format ? course.label+' · '+course.format : course.label;
     const option=new Option(label,course.id,false,course.id===selectedId);
@@ -71,8 +59,11 @@ export function fillCoursePicker(select, selectedId, allowed=()=>true) {
       option.disabled=true;
       option.textContent=label+' · Win the Gulf Cup';
     }
-    groups.get(courseGroup(course)).append(option);
+    if(course.id==='eureka-demo'){
+      option.textContent=course.label+' · Demo';
+      demo=option;
+    }else groups.get(courseGroup(course)).append(option);
   }
-  select.replaceChildren(...groups.values());
+  select.replaceChildren(demo,...groups.values());
   select.value = selectedId;
 }

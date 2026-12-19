@@ -1,10 +1,10 @@
+import {markIcon} from './icon-badge.js';
 import {resolveLightState} from './cape-time.js';
 import {riderPageURL} from './commercial-courses.js';
-import {resolveRider, roster, rosterPageURL, selectedRiderPortrait, turnRateLabel} from './roster.js';
+import {portraitUrl, resolveRider, roster, rosterPageURL, selectedRiderPortrait, turnRateLabel} from './roster.js';
 
 import {canSelectRider,progressStorage,onCupProgressChanged} from './cups.js';
 
-const portraitUrl = modelId => 'data/portraits/' + modelId + '.jpg';
 const slipName = index => 'Slip ' + String.fromCharCode(65 + index);
 
 // Keep the original four together and distribute later arrivals evenly so the
@@ -73,6 +73,7 @@ export function makeDockLineup() {
     const portrait = selectedRiderPortrait(choice);
     photo.src = portrait.src;
     photo.alt = portrait.alt;
+    markIcon(photo.parentElement, person);
     const sheet=dialog.querySelector('#sheet-card');
     const course=document.querySelector('#dock-course').value;
     sheet.href=rosterPageURL('sheet',choice,location.href,activeSlip+1,course).href;
@@ -190,7 +191,11 @@ export function makeDockLineup() {
       label.append(role);
       button.setAttribute('aria-label', person.name + ', canal official');
     }
-    button.append(photo, label);
+    const frame = document.createElement('span');
+    frame.className = 'tile-photo';
+    frame.append(photo);
+    markIcon(frame, person);
+    button.append(frame, label);
     button.addEventListener('click', () => openCard(person.id, button));
     riders.append(button);
     buttons.set(person.id, {person, button, photo});

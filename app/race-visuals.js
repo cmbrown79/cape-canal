@@ -1,8 +1,11 @@
+import {effectSpeed} from './race-pace.js';
+import {boardingDeckY} from './canal-levels.js';
 import {fitRaceMount,mountRegistration} from './race-mount.js';
 import {applyFinish,readFinish} from './tattoo-finish.js';
 import {tideContact} from './old-water-race.js';
 import {raceSpecialVisuals} from './race-special-visuals.js';
 import {pickupModel,pickupPose,createPickupVisuals} from './pickup-visuals.js';
+import {displayCase} from './display-case.js';
 import {isPickup} from './race-pickups.js';
 import {finishProfile,finishSpan} from './wet-structures.js';
 import * as THREE from '../vendor/three.module.js';
@@ -17,6 +20,8 @@ import {makeRampModels,lifeRingPaint} from './ramp-models.js';
 import {mountedTrickPose,trickEnvelope} from './trick-pose.js';
 import {waveHeight} from './waves.js';
 import {attachSignature,signatureContactAge} from './signature.js';
+import {strikePhase,strikeDuration} from './race-combat.js';
+import {windUp,overshoot,followThrough,rebound} from './strike-motion.js';
 import {resolveRider} from './roster.js';
 import {FIXED_STEP,raceChannelAt} from './race.js';
 
@@ -128,6 +133,90 @@ function buoy(m,side) {
     m.beam(ivory,[dir*.22,1.76,z],[dir*.56,1.57,z+.013],.092);
     m.beam(ivory,[dir*.22,1.38,z],[dir*.56,1.57,z+.013],.092);
   }
+}
+
+// Local -Z follows the route. Every fender, hull and deck uses the same
+// footprint and heading as its swept obstacle in the race motor.
+function eurekaFixture(m,o) {
+  const w=o.width,l=o.length, tip=-o.side*(w/2-.13);
+  if(o.feature==='gator'){gator(m);return;}
+  if(o.feature==='manatee'){
+    m.pebble(0x7d867c,0,-.09,0,1.25,.65,2.9);
+    m.pebble(0x92998a,0,.04,-1.17,.85,.52,.72);
+    m.pebble(0xa0a697,0,-.06,-1.48,.71,.35,.4);
+    m.pebble(0x667965,0,-.13,1.45,.92,.13,.68);
+    for(const side of [-1,1]){
+      m.pebble(0x454c46,side*.37,.16,-1.32,.05,.05,.06);
+      m.pebble(0x748071,side*.53,-.17,-.58,.45,.18,.60,0,side*.43);
+    }
+    // Orange-banded idle-speed float marks the habitat from saddle height.
+    m.round(0xf3ead3,o.side*.95,.65,.5,.53,1.45,.53);
+    for(const y of [.35,.92])m.round(0xe68736,o.side*.95,y,.5,.55,.12,.55);
+    return;
+  }
+  if(o.feature==='marker'){
+    // A racing inflatable. No shore connections or fictitious boat lifts.
+    m.box(0x073a49,0,.18,0,w,.54,l);
+    m.box(0xe86a27,0,.54,0,w*.98,.28,l*.98);
+    for(const z of [-1,1]){
+      m.round(0xf0912e,0,1.02,z*(l*.5-.69),1.13,1.45,1.13);
+      m.round(0xf8eac9,0,1.33,z*(l*.5-.69),1.16,.35,1.16);
+    }
+    for(const z of [-.32,0,.32])m.box(0x79e5e1,0,.37,z*l,w+.03,.63,.23);
+    return;
+  }
+  if(o.feature==='skiff'){
+    const hull=[[0,.52,-l*.5],[w*.46,.45,-l*.24],[w*.49,.43,l*.36],
+      [w*.42,.4,l*.46],[-w*.42,.4,l*.46],[-w*.49,.43,l*.36],[-w*.46,.45,-l*.24]];
+    for(let i=0;i<hull.length;i++){
+      const a=hull[i],b=hull[(i+1)%hull.length];
+      const keel=v=>[v[0]*.7,-.15,v[2]*.94];
+      m.face([a,b,keel(b),keel(a)],i===1||i===5?0x427b84:0x376673);
+      m.beam(0xf3e8c8,a,b,.13);
+    }
+    m.box(0xc5bc9f,0,.17,.2,w*.78,.18,l*.74);
+    for(const z of [-1,.85])m.box(0xf4dfa6,0,.43,z,w*.83,.18,.41);
+    m.box(0xd8e2d8,0,.74,.13,.78,.9,.78);
+    m.box(0x345c69,0,1.27,-.12,.86,.34,.12,-.23);
+    m.box(0x303b3f,0,.36,l*.46,.46,.70,.52);
+    m.beam(0xd0b785,[0,.53,-l*.5],[o.side*.35,.18,-l*.5-.83],.05);
+    m.round(0xe9a650,o.side*.35,.16,-l*.5-.83,.32,.36,.32);return;
+  }
+  if(o.feature==='lift'){
+    for(const x of [-1,1])for(const z of [-1,1]){
+      m.box(0x86705c,x*(w/2-.12),1.12,z*(l/2-.13),.24,2.9,.26);
+      m.box(0xf1c96d,x*(w/2-.12),2.45,z*(l/2-.13),.29,.24,.31);
+    }
+    for(const side of [-1,1]){
+      m.box(0xb2b6a8,side*(w/2-.12),2.13,0,.19,.25,l);
+      m.box(0x494b42,side*.62,.24,0,.25,.21,l*.85);
+      for(const z of [-1,1])m.box(0xafb7af,side*(w/2-.32),1.15,z*(l/2-.58),.045,1.95,.045);
+    }
+    for(const z of [-1,1])m.box(0xabb3a7,0,.16,z*(l/2-.55),w-.4,.18,.22);
+    return;
+  }
+  if(o.lowDock){
+    // Floating race pontoon. Mirror the hop glyph in the face paint.
+    const y=.35;
+    m.box(0x124453,0,y-.2,0,w,.32,l);
+    for(let j=0;j<w-.25;j+=.31)m.box(timber[Math.floor(j/.31)%timber.length],j-w/2+.15,y-.04,0,.29,.08,l);
+    for(let j=1.2;j<w-.6;j+=2.4){
+      const cx=tip+o.side*j;
+      for(const s of [-1,1])for(const z of [-.36,.28])
+        m.beam(0xb7ffef,[cx+s*.52,y+.035,z+.23],[cx,y+.035,z-.15],.14);
+      m.box(0xffba40,cx,.19,l/2,1.32,.24,.1);
+    }
+    return;
+  }
+  const y=boardingDeckY;
+  m.box(0x704e37,0,y-.21,0,w,.32,l);
+  const boards=Math.ceil(w/.32);
+  for(let i=0;i<boards;i++)m.box(timber[i%timber.length],(i+.5)*w/boards-w/2,y-.047,0,w/boards-.015,.094,l);
+  for(const x of [tip,o.side*(w/2-.28)])for(const z of [-1,1]){
+    m.round(0x70543e,x,.5,z*(l/2-.12),.22,2,.23);
+    m.round(0xf2cc83,x,1.38,z*(l/2-.12),.24,.20,.25);
+  }
+  m.box(0xe9e0bd,tip,y-.18,0,.26,.16,l);
 }
 
 function post(m) {
@@ -579,7 +668,7 @@ function wakeTrail(parent,seed,course) {
         const arm=Math.max(0,1-Math.abs(Math.abs(u)-.76)/.23);
         const y=(swell?waveHeight(wx,wz,waveTime)+(parent.parent?.userData.raceWakeSurface?.sample(wx,wz)??0):0)+.026+.034*arm*(1-age);
         position.setXYZ(n,wx,y,wz);
-        const intensity=(p.steinFoam?1.8:1)*(s.wakeScale??1)*clamp(.23+p.speed/75,0,1)*(1+.32*p.heat-.22*u*p.lean);
+        const intensity=(p.steinFoam?1.8:1)*(s.wakeScale??1)*clamp(.23+effectSpeed(p.speed)/75,0,1)*(1+.32*p.heat-.22*u*p.lean);
         coords.setXYZW(n,u,age,p.s+seed,intensity);
         if(col && joined && legal[n] && legal[n-1] && legal[n-columns] && legal[n-columns-1]){
           const a=n-columns-1,b=n-1;
@@ -802,20 +891,27 @@ function chineSheets(parent) {
     begin(light){sheets=0;takeoffSkin.value.fill(0);material.color.setScalar(light);},
     // The pump discharges above the surface on a heeled ski. Carry the jet
     // from the physical nozzle to its impact patch, then let it spread flat.
-    jet(nozzle,cs,sn,power,heat,dig,t,surfaceAt){
+    jet(nozzle,cs,sn,power,heat,dig,t,surfaceAt,rooster,green,gold){
       const start=sheets++*rows*cols;
       for(let i=0;i<rows;i++){
         const u=i/(rows-1), impact=THREE.MathUtils.smoothstep(u,0,.43);
-        const aft=u*(.68+.72*power+.37*heat+.28*dig);
-        const width=.088+(.10+.26*power+.12*dig)*u;
+        // Stretch the existing discharge sheet along the boat's axis.
+        // Narrow the tail so the two jets stay distinct in a broadside.
+        const aft=u*(.68+.72*power+.37*heat+.28*dig+rooster*1.48);
+        const split=rooster*u;
+        const width=.088+(.10+.26*power+.12*dig)*u*(1+rooster*(.95+.42*Math.sin(u*29-t*14)));
         for(let j=0;j<cols;j++){
           const v=2*j/(cols-1)-1, edge=Math.abs(v),x=nozzle.x+cs*v*width-sn*aft,z=nozzle.z+sn*v*width+cs*aft;
           const water=surfaceAt(x,z);
-          const crown=(1-v*v)*(.022+.054*power)*Math.sin(u*Math.PI);
+          const crown=(1-v*v)*(.022+.054*power+rooster*.30)*Math.sin(u*Math.PI);
           const y=mix(nozzle.y,water+.032,impact)+crown+.021*Math.sin(u*27-t*12+v*3)*u;
           const alpha=(1-THREE.MathUtils.smoothstep(edge,.49,1))*(.78+.16*Math.sin(u*19-t*11)**2)*
-            Math.min(1,power*3.4+.8*dig)*(1-THREE.MathUtils.smoothstep(u,.55,1));
-          const n=start+i*cols+j;pos.setXYZ(n,x,y,z);tint.setXYZW(n,.93,.98,1,alpha);
+            Math.min(1,power*3.4+.8*dig)*(1-THREE.MathUtils.smoothstep(u,.55,1))*
+            (1-split*(.55+.4*Math.sin(u*34-t*15+v*4)));
+          const n=start+i*cols+j;pos.setXYZ(n,x,y,z);
+          if(green)tint.setXYZW(n,.05,1.7,.12,alpha);
+          else if(gold)tint.setXYZW(n,1.8,.83,.04,alpha);
+          else tint.setXYZW(n,.93,.98,1,alpha);
         }
       }
     },
@@ -947,7 +1043,10 @@ function effects(parent,parts,mat,swell,sunColor) {
     dummy.position.set(x,y,z); dummy.rotation.set(angle*.6,angle,angle*.38); dummy.scale.set(w,h,d);
     dummy.updateMatrix(); cubes.setMatrixAt(used,dummy.matrix); cubes.setColorAt(used,color.setHex(c)); used++;
   }
-  function spray(s,t,speed,lean,seed,waveTime,hull) {
+  function spray(s,t,speed,lean,seed,waveTime,hull,arcade) {
+    // Pressurize the pump on the grid. This gives the launch throttle
+    // visible feedback and draws the real spray batch before GO.
+    if(s.stagingJet)speed=10+27*s.slipstream.rev;
     const heat=clamp(s.cafeHeat??0,0,1);
     const power=clamp((speed-2)/72,0,1.24);
     if(power<=0 || s.finished || s.airborne || s.surface==='recovery' || s.surface==='tow') return;
@@ -969,16 +1068,18 @@ function effects(parent,parts,mat,swell,sunColor) {
     const wake=parent.parent?.userData.raceWakeSurface;
     const surfaceAt=(x,z)=>(swell?waveHeight(x,z,waveTime):0)+(wake?.sample(x,z)??0);
     nozzle.copy(hull.nozzle).applyQuaternion(hull.group.quaternion).add(hull.group.position);
-    sheets.jet(nozzle,cs,sn,power,heat,dig,t,surfaceAt);
-    const startPlume=s.launchPlume??0;
+    const rooster=arcade?THREE.MathUtils.smoothstep(speed,32,82):0;
+    sheets.jet(nozzle,cs,sn,power,heat,dig,t,surfaceAt,rooster,
+      s.demoDuel?.green || (s.stagingJet && s.slipstream.stagedLaunch==='clean'),s.demoDuel && s.charge>=1);
+    const startPlume=(s.launchPlume??0)+(s.demoDuel?.chop??0)*.65;
     const jet=clamp(power+.70*dig+heat*.35+startPlume,0,2.2);
     for(let j=0;j<Math.floor(25*jet);j++){
       const k=seed+j*3,r=noise(k),u=(noise(k+9)+t*(1.65+.76*r))%1;
       const across=(r-.5)*(.17+u*(.50+dig*.98));
-      const aft=u*(.86+power*1.16+.52*heat+.81*startPlume);
+      const aft=u*(.86+power*1.16+.52*heat+.81*startPlume+rooster*2.6);
       const wx=nozzle.x+cs*across-sn*aft,wz=nozzle.z+sn*across+cs*aft;
       const y=mix(nozzle.y,surfaceAt(wx,wz)+.03,Math.min(1,u*4))+
-        4*u*(1-u)*(.08+.24*power+dig*.24+startPlume)*(.32+.68*noise(k+2));
+        4*u*(1-u)*(.08+.24*power+dig*.24+startPlume+rooster*.42)*(.32+.68*noise(k+2));
       mist.add(wx,y,wz,.020+.034*r+.04*startPlume,(1-u)*(.48+.26*jet),1,.46);
     }
     for(const side of [-1,1]){
@@ -1002,7 +1103,7 @@ function effects(parent,parts,mat,swell,sunColor) {
       for(let j=0;j<count;j++) {
         const k=j+seed+(side+1)*619, r=noise(k+4), spread=noise(k+63);
         const u=(t*(1.04+r*1.86)+noise(k+1))%1;
-        const height=(.16+.48*power+.80*load+heat*.88)*(.18+.82*r*r);
+        const height=(.16+.48*power+.80*load+heat*.88+rooster*(.28+.32*outside))*(.18+.82*r*r);
         const across=side*u*(.33+spread*.85+load*1.55+outside*.62+heat*.82)*power;
         const aft=u*(1.28+power*(2.28+1.18*noise(k+6)+heat*2.40));
         const x=mount.x+cs*across-flowX*aft, z=mount.z+sn*across-flowZ*aft;
@@ -1012,8 +1113,8 @@ function effects(parent,parts,mat,swell,sunColor) {
           const w=(.021+.029*r)*scale;
           fleck(x,y,z,w,w*(.7+.45*r),w*1.05,u*4+k*.78,foamColors[j%4]);
         }
-        if(j%4===0) mist.add(x,y,z,(.082+.145*spread)*scale,(.25+.27*power)*life,0,.22+.34*r);
-        else mist.add(x,y,z,(.015+.037*spread*spread)*scale,(.55+.39*r)*life,1,.28+.44*spread);
+        if(j%4===0) mist.add(x,y,z,(.082+.145*spread)*scale*(1-.37*rooster),(.25+.27*power)*life,0,.22+.34*r);
+        else mist.add(x,y,z,(.015+.037*spread*spread)*scale*(1+.38*rooster),(.55+.39*r)*life,1,.28+.44*spread);
       }
     }
   }
@@ -1292,6 +1393,11 @@ function* bindWeedBed(geometry,placement,scene,paint) {
 function createProps(parent,course,parts,material,owned,fx,hasGator) {
   const rampModels=makeRampModels(parent,course);
   const batches=new Map(), animals=new Map(), visible=[], dummy=new THREE.Object3D();
+  const display=displayCase();
+  owned.add(display.geometry);
+  const caseKey='Display case';
+  const cases={key:caseKey,kind:caseKey,geo:display.geometry,mesh:null,items:[]};
+  batches.set(caseKey,cases);
   const pickupPaint=material.clone();
   pickupPaint.onBeforeCompile=shader=>{
     shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',
@@ -1370,7 +1476,7 @@ function createProps(parent,course,parts,material,owned,fx,hasGator) {
         if(obj.deployed) stinkCloud(m,w,l); else pickupModel(m,obj.kind);
         break;
       case 'cafecito': case 'doble': case 'citrus': case 'doubloon': pickupModel(m,obj.kind);break;
-      case 'obstacle': log(m,w,l);break;
+      case 'obstacle': if(obj.feature)eurekaFixture(m,obj);else log(m,w,l);break;
       case 'finish': finish(m,w);break;
       default: return null;
     }
@@ -1379,6 +1485,7 @@ function createProps(parent,course,parts,material,owned,fx,hasGator) {
     batches.set(key,batch);return batch;
   }
   function update(state,t,leadHull,rivalHull,pickupsOnly=false) {
+    display.material.uniforms.clock.value=t;
     if(!pickupsOnly)rampModels.update(state,t);
     for(const b of batches.values()) b.items.length=0;
     visible.length=0;
@@ -1417,36 +1524,42 @@ function createProps(parent,course,parts,material,owned,fx,hasGator) {
         w=finishSpan(course,o);key+=':'+w;
       } else if(o.kind==='weeds' || o.kind==='slick' || o.kind==='obstacle' || o.deployed){
         w=w??3.4;l=l??5.2;key+=':'+w+':'+l;
+        if(o.feature)key+=':'+o.feature+':'+o.side;
       } else if(o.kind==='buoy') key+=':'+o.side;
-      const b=model(key,o,w,l,h);
+      const b=isPickup(o.kind) && !o.deployed ? cases : model(key,o,w,l,h);
       if(b) {
         if(!b.items.length) visible.push(b);
         b.items.push(o);
       }
     }
-    for(const b of batches.values()) if(b.mesh && (!pickupsOnly || isPickup(b.key) || b.key==='doubloon')){
+    for(const b of batches.values()) if(b.mesh && (!pickupsOnly || b===cases || b.key==='doubloon')){
       b.mesh.visible=false;b.mesh.count=0;
     }
     for(const b of visible) {
       if(!b.mesh || b.mesh.instanceMatrix.count<b.items.length) {
         if(b.mesh){parent.remove(b.mesh);b.mesh.dispose();}
-        const paint=b.bed?.material ?? ((isPickup(b.kind) || b.kind==='doubloon') && !b.items[0].deployed?pickupPaint:material);
+        const paint=b===cases?display.material:b.bed?.material ?? (b.kind==='doubloon'?pickupPaint:material);
         b.mesh=new THREE.InstancedMesh(b.geo,paint,Math.max(4,b.items.length*2));
         b.mesh.name=b.kind;b.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
         b.mesh.frustumCulled=false; parent.add(b.mesh);
-        if(isPickup(b.kind) && !b.items[0].deployed) parent.parent?.userData.reflectRaceObject?.(b.mesh);
+        if(b===cases)parent.parent?.userData.reflectRaceObject?.(b.mesh);
       }
       for(const [i,o] of b.items.entries()) {
         const phase=t*1.7+o.s*.43, bob=Math.sin(phase), kind=o.kind;
         dummy.position.set(o.x,0,-o.s);dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);
         if((isPickup(kind) || kind==='doubloon') && !o.deployed){
           pickupPose(dummy,o,state,t,course);
+          if(o.hopHeight)dummy.position.y+=o.hopHeight;
         } else if(kind==='buoy'){
           dummy.position.y=.055*bob;dummy.rotation.z=.046*Math.sin(phase*.78);
         } else if(kind==='obstacle'){
-          dummy.rotation.x=.026*bob;dummy.position.y=.035*bob;
+          dummy.rotation.y=-(o.yaw??0)+(o.feature==='gator' && o.side>0?Math.PI:0);
+          if(o.feature!=='lift' && o.feature!=='dock'){
+            dummy.rotation.x=.026*bob;dummy.position.y=.035*bob-(o.feature==='gator'?.25:0)-.65*(o.dive??0);
+          }
         } else if(o.deployed) {
-          dummy.position.y=.043*bob;
+          dummy.position.y=.043*bob+(o.heightAboveWater??0);
+          if(o.throw)dummy.scale.setScalar(.26);
         }
         dummy.updateMatrix(); b.mesh.setMatrixAt(i,dummy.matrix);
       }
@@ -1460,12 +1573,12 @@ function createProps(parent,course,parts,material,owned,fx,hasGator) {
   function prepareReflection(renderer,camera) {
     rampModels.prepareAtlasPrograms(renderer,camera,parts.box,true);
     // Compile with the reflector's actual target, lights and instancing flags.
-    const sample=new THREE.InstancedMesh(pickupGeometry('cafecito'),pickupPaint,0);
+    const sample=new THREE.InstancedMesh(display.geometry,display.material,0);
     renderer.compile(sample,camera,parent.parent);
     sample.dispose();
     prepareGatorProgram(renderer,camera);
   }
-  return {update,prepareAhead,pickupGeometry,prepareReflection,prepareGatorProgram,prepareMarkPrograms:rampModels.preparePrograms,dispose(){preparedBody?.material.dispose();rampModels.dispose();preparing.clear();pickupPaint.dispose();for(const b of batches.values()) {b.bed?.material.dispose();b.mesh?.dispose();}for(const a of animals.values())a.dispose();}};
+  return {update,prepareAhead,pickupGeometry,prepareReflection,prepareGatorProgram,prepareMarkPrograms:rampModels.preparePrograms,dispose(){preparedBody?.material.dispose();rampModels.dispose();preparing.clear();display.material.dispose();pickupPaint.dispose();for(const b of batches.values()) {b.bed?.material.dispose();b.mesh?.dispose();}for(const a of animals.values())a.dispose();}};
 }
 
 // Read the frozen scene pose once. Dimensions include actual plated hull and
@@ -1694,6 +1807,31 @@ export function onWaveClock(event,offset) {
   return visual;
 }
 
+// Two tapered spray strokes. The heel sweeps up from the water and the
+// hand sweeps down from above the shoulder. Leave the scoring point clear.
+function strokeGeometry(){
+  const positions=[],colors=[],indices=[];
+  for(const size of [1,.63]){
+    const first=positions.length/3;
+    for(let i=0;i<=14;i++){
+      const t=i/14,angle=t*1.43;
+      const width=.069*size*Math.sin(Math.PI*t)**.65;
+      for(const edge of [-1,1]){
+        const radius=(size===1?.94:1.11)+edge*width;
+        positions.push(radius*Math.cos(angle),radius*Math.sin(angle),0);
+        colors.push(1,1,1,(1-t*t)*size);
+      }
+      const j=first+i*2;
+      if(i)indices.push(j-2,j-1,j,j-1,j+1,j);
+    }
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  g.setAttribute('color',new THREE.Float32BufferAttribute(colors,4));
+  g.setIndex(indices);
+  return g;
+}
+
 function selectedModel(state,fallback) {
   const slot=state?.id??fallback;
   if(slot!=='euro')return slot;
@@ -1740,18 +1878,35 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
   const specials=raceSpecialVisuals(root,initial,course);
   const castId=selectedModel(initial,playerId??'mick'), rivalDefault=castId==='gasparilla'?'chains':'gasparilla';
   const raceHulls=new Map(),mounts=new Map();
+  const stroke=strokeGeometry();
+  owned.add(stroke);
   const lost=[],contactPoint=new THREE.Vector3();
   let contactBeat=null;
   function actor(name,id,seed) {
     const group=new THREE.Group();
     group.name=name;group.rotation.order='YXZ';group.scale.setScalar(actorScale);root.add(group);
-    const a={group,id:null,wake:wakeTrail(root,seed,course),rings:[],count:3,hitAt:-100,strikeAt:-100};
+    // Demo water owns both wakes for the life of the scene. Avoid compiling
+    // the unused fallback foam program and uploading two empty ribbons.
+    const wake=course.demoLots && scene.userData.raceWakeSurface?.uniforms ? null : wakeTrail(root,seed,course);
+    const a={group,id:null,wake,rings:[],count:3,hitAt:-100,strikeAt:-100};
+    const arc=a.arc=new THREE.Mesh(stroke,new THREE.MeshBasicMaterial({
+      vertexColors:true,side:THREE.DoubleSide,transparent:true,depthWrite:false,forceSinglePass:true
+    }));
+    arc.name='Strike sweep';
+    arc.visible=false;
+    root.add(arc);
+    owned.add(arc.material);
+    if(course.id==='eureka-demo'){
+      const shade=new THREE.Mesh(new THREE.CircleGeometry(1,12),
+        new THREE.MeshBasicMaterial({color:0x041821,transparent:true,opacity:.52,depthWrite:false}));
+      shade.scale.set(.79,1.65,1);shade.visible=false;root.add(shade);a.waterShade=shade;
+    }
     mount(a,id);
     return a;
   }
   function mount(a,id) {
     specials?.releaseMount(a.rider);
-    a.removeFinish?.();a.signature?.dispose();a.wake.reset();a.group.clear();
+    a.removeFinish?.();a.signature?.dispose();a.wake?.reset();a.group.clear();
     const ski=makeSki(id), rider=makeRider(id,{riding:true});
     rider.position.y=ski.userData.riderFeetY??.32;
     const signature=attachSignature(rider,id,{riding:true});
@@ -1790,6 +1945,16 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
     a.flashMaterial=a.dryHullMaterial?.clone();
     if(craft)craft.material=a.flashMaterial;
     const body=id==='couple'?rider.getObjectByName('Driver'):rider;
+    // A brief reflected aqua edge lets dark leather separate from the
+    // canal. Only the swinging leg changes, never the shared cast paint.
+    const striker=id==='couple'?rider.getObjectByName('Passenger'):rider;
+    a.bootLights?.flat().forEach(m=>{owned.delete(m);m.dispose();});
+    a.bootLights=[-1,1].map(side=>['Knee ','Foot '].map(name=>{
+      const mesh=striker.getObjectByName(name+side).children[0];
+      mesh.material=mesh.material.clone();
+      owned.add(mesh.material);
+      return mesh.material;
+    }));
     a.flailArms=[-1,1].map(side=>({shoulder:body.getObjectByName('Shoulder '+side),elbow:body.getObjectByName('Elbow '+side)}));
     if(craft&&!craft.geometry.boundingBox)craft.geometry.computeBoundingBox();
     const bounds=craft?.geometry.boundingBox;
@@ -1862,6 +2027,10 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
     group.position.set(s.x,s.y??0,-s.s);
     // Cast models face +Z. A positive simulation heading sends the bow to world +X.
     group.rotation.set(-(s.pitch??0),Math.PI-heading,s.hullLean === undefined ? lean*.49 : s.hullLean*.245,'YXZ');
+    if(course.id==='eureka-demo' && !air && !lowEffects){
+      // Lean into the loaded chine as the pump pushes through the corner.
+      group.rotation.z+=lean*.26*THREE.MathUtils.smoothstep(speed,22,58);
+    }
     if(s.trick?.kind==='whip'){
       const swing=s.trick.side*trickEnvelope(s.trick);
       group.rotation.y-=.99*swing;group.rotation.z+=.29*swing;
@@ -1869,6 +2038,11 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
     if(s.wobbleTime>0)group.rotation.z+=.31*(s.wobbleTime/.55)*Math.cos((.55-s.wobbleTime)*24);
     const action=a.poseState;
     const fitContact=a.signature?.contactFits?.[action.kind];
+    a.arc.visible=false;
+    if(a.litBoot){
+      for(const m of a.litBoot)m.emissive.setHex(0);
+      a.litBoot=null;
+    }
     const elapsed=t-a.reactionAt;
     const phase=elapsed/(a.reactionDuration||1);
     const recovering=phase>=0 && phase<1;
@@ -1891,16 +2065,42 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
     group.rotation.z+=scale*recoil*.13;
     group.rotation.y+=scale*recoil*.11;
     if(action.kind){
-      const beat=signatureContactAge(a.id,action.kind),phase=(t-a.strikeAt)/beat;
+      const phase=2*strikePhase(t-a.strikeAt,a.id,action.kind);
       if(phase>=0&&phase<2){
         const coil=Math.sin(Math.PI*clamp(phase/.92,0,1));
         const release=THREE.MathUtils.smoothstep(phase,.72,1.02)*(1-THREE.MathUtils.smoothstep(phase,1.20,2));
         // Keep the weight-bearing stance on a confirmed reach. Reduced effects
         // damp the victim's recoil and leave the camera level.
         const stance=action.connected&&fitContact?1:scale;
-        group.rotation.y+=stance*action.side*(.105*coil-.16*release);
+        const f=phase*.5,wind=windUp(f),past=overshoot(f),through=followThrough(f),check=rebound(f);
+        // Transfer weight onto the outside rail, then let the bow chase
+        // the swing. The rider and both footboards share the same pivot.
+        group.rotation.y+=stance*action.side*(.17*coil-.16*release+.27*wind-.12*past-.29*through+.14*check);
         const bank=action.kind==='kick'&&fitContact ? .22 : .115;
-        group.rotation.z+=stance*action.side*(.075*coil-bank*release);
+        group.rotation.z+=stance*action.side*(.125*coil-bank*release+.22*wind-.18*past-.19*through+.12*check);
+        group.rotation.x+=stance*(-.085*wind+.095*through-.04*check);
+        if(!lowEffects&&f>.365&&f<.765){
+          const arc=a.arc,kick=action.kind==='kick';
+          const sweep=THREE.MathUtils.smoothstep(f,.365,.5);
+          const finish=THREE.MathUtils.smoothstep(f,.50,.765);
+          if(kick){
+            a.litBoot=a.bootLights[action.side<0?0:1];
+            a.litBoot[0].emissive.setHex(0x4cbfc0).multiplyScalar(sweep*(1-finish));
+            a.litBoot[1].emissive.setHex(0xc6fff9).multiplyScalar(sweep*(1-finish));
+          }
+          arc.visible=true;
+          arc.position.set(s.x,(s.y??0)+(kick?1.05:1.23),-s.s);
+          const backhand=!kick&&a.id==='euro-hans'&&action.side>0;
+          if(backhand){
+            arc.position.x-=.39*Math.cos(heading);
+            arc.position.z-=.39*Math.sin(heading);
+          }
+          const angle=(kick?-.56:.56)*(1-sweep)-.58*finish;
+          arc.rotation.set(0,-heading,-action.side*angle,'YXZ');
+          arc.scale.set(-action.side*(kick?1.1:backhand?.72:1.35),kick?-.85:backhand?.75:1.02,1);
+          arc.material.color.setHex(kick?0x74fff2:0xffdc78);
+          arc.material.opacity=.93*sweep*(1-finish);
+        }
       }
     }
     action.tauntTime=s.tauntTime??0;
@@ -1913,7 +2113,7 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
       const pulseReady=s.actionReady?.super && s.rival && Math.hypot(s.x-s.rival.x,s.s-s.rival.s)<27;
       const brace=pulseReady || approachingRoots(initial) || s.trick || s.airborne || recovering || rescue || s.waterPulse || s.superTime>0 ||
         s.wobbleTime>0 || s.tauntTime>0 || s.carveSide || s.finished || (s.surface && s.surface!=='water') ||
-        (action.kind && t-a.strikeAt<2*signatureContactAge(a.id,action.kind)) || t-(a.lastLanding??-Infinity)<.36;
+        (action.kind && t-a.strikeAt<strikeDuration(a.id,action.kind)) || t-(a.lastLanding??-Infinity)<.36;
       const target=brace?0:1-THREE.MathUtils.smoothstep(Math.abs(lean),.40,.82);
       // Advance once per displayed wave time, including interrupted transfers.
       // First draws and seeks take the current pose directly.
@@ -1956,8 +2156,8 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
         if(across*action.side>=0)return;
         approach=1-THREE.MathUtils.smoothstep(Math.hypot(dx,ds),3.2,4.3);
       }
-      const start=action.kind==='bash' && (a.id==='euro-hans'||a.id==='euro-greta') ? .38 : .68;
-      const weight=approach*THREE.MathUtils.smoothstep(action.age,beat*start,beat)*
+      // Let the lifted stein or tray finish winding up before aiming it.
+      const weight=approach*THREE.MathUtils.smoothstep(action.age,beat*.68,beat)*
         (1-THREE.MathUtils.smoothstep(action.age,beat+.012,beat+.105));
       if(!weight)return;
       a.signature.contactPoint(action.kind,action.side,contactPoint);
@@ -2003,8 +2203,16 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
     const dt=t-a.hitAt;
     const wobble=count>0 && dt>=0 && dt<.72 ? .16*Math.exp(-5*dt)*Math.cos(17*dt) : 0;
     a.stack.scale.set(1+wobble,1-wobble,1+wobble);
-    a.wake.update(s,t,speed,heading,lean,air,light,scene.userData.raceWaveTime,a.hull);
-    if(!air && s.surface!=='ramp') fx.spray(s,t,speed*(s.wakeScale??1)*(s.surface==='slick'?.64:1),lean,a===lead?13:243,scene.userData.raceWaveTime,a.hull);
+    const flying=course.id==='eureka-demo' && s.carveHopHeight>.16;
+    if(a.waterShade){
+      a.waterShade.visible=flying;
+      if(flying){
+        a.waterShade.position.set(s.x+.34*s.carveHopHeight,.105,-s.s+.4*s.carveHopHeight);
+        a.waterShade.rotation.set(-Math.PI/2,-heading,0,'YXZ');
+      }
+    }
+    a.wake?.update(s,t,speed,heading,lean,air||flying,light,scene.userData.raceWaveTime,a.hull);
+    if(!flying && !air && s.surface!=='ramp') fx.spray(s,t,effectSpeed(speed)*(course.id==='eureka-demo' && !lowEffects?1.36+.25*Math.abs(lean):1)*(s.wakeScale??1)*(s.surface==='slick'?.64:1),lean,a===lead?13:243,scene.userData.raceWaveTime,a.hull,course.id==='eureka-demo' && !lowEffects);
   }
 
   let lastTime=-Infinity,lastStation=NaN,eventTime=-Infinity,lastEventCount=0,lastEvents,disposed=false;
@@ -2090,7 +2298,7 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
       const e=events[cargoEventIndex],age=state.time-e.time;
       if((e.kind==='pickup'||e.kind==='doubloon') && age<.95)inventory.collect(e,state,t-Math.min(age,.07));
     }
-    lead.cargo(state);
+    lead.cargo(state,options?.lowEffects);
     if(state.rival)other.cargo(state.rival);
     inventory.update(state,t,options?.lowEffects);
   }
@@ -2109,7 +2317,7 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
     const playerModel=selectedModel(state,playerId??castId), rivalModel=selectedModel(rival,rivalDefault);
     const rewound=t<lastTime || Math.abs(state.s-lastStation)>40 || (state.events?.length??0)<lastEventCount;
     if(rewound || playerModel!==lead.id) {
-      cargoEventIndex=0;inventory.clear();fx.clear();lead.wake.reset();other.wake.reset();
+      cargoEventIndex=0;inventory.clear();fx.clear();lead.wake?.reset();other.wake?.reset();
       if(rewound || state.events!==lastEvents){handled.clear();eventTime=-Infinity;}
       for(const drop of lost) drop.mesh.visible=false;
       for(const a of [lead,other]) {a.restAt=a.restAmount=undefined;a.lastLanding=-Infinity;a.strikeAt=a.hitAt=a.filmAt=-100;a.impactAt=Infinity;a.reactionAt=-Infinity;a.poseState.kind=null;a.poseState.connected=false;}
@@ -2143,12 +2351,12 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
     if(rival) {
       const h=rivalPose.heading??heading, lean=rivalPose.lean??clamp(Math.sin(h)*.65,-1,1);
       pose(other,rivalPose,displayT,rival.speed??state.speed??0,h,lean,!!rival.airborne || rival.surface==='ramp',light,options?.lowEffects);
-    } else other.wake.reset();
+    } else other.wake?.reset();
     if(fitLead)poseLead();
     if(lead.id==='coach-beard'){
       // The rack, kicking foot and projectile depict the same match ball.
       const action=lead.poseState, ball=lead.signature.prop;
-      const striking=action.kind && action.age>=0 && action.age<(action.kind==='kick'?.47:2*signatureContactAge(lead.id));
+      const striking=action.kind && action.age>=0 && action.age<strikeDuration(lead.id,action.kind);
       ball.visible=!state.balls?.length && !(lead.ballReleased && striking);
       if(striking && ball.visible && lead.ballFoot){
         lead.ballFoot.add(ball);
@@ -2175,7 +2383,7 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
     disposed=true;lead.removeFinish?.();root.removeFromParent();
     delete scene.userData.raceWaveTime;
     lead.signature?.dispose();other.signature?.dispose();lead.flashMaterial?.dispose();other.flashMaterial?.dispose();
-    lead.wake.dispose();other.wake.dispose();playerWind.dispose();rivalWind.dispose();fx.dispose();props.dispose();
+    lead.wake?.dispose();other.wake?.dispose();playerWind.dispose();rivalWind.dispose();fx.dispose();props.dispose();
     for(const g of owned) g.dispose();
     inventory.dispose();paint.dispose();waterDrops.dispose();ringPaint.dispose();stale.dispose();
   }
@@ -2183,7 +2391,7 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
   function potWindup(){
     const action=lead.poseState;
     if(lead.id!=='cafecito'||action.kind!=='bash')return null;
-    const f=action.age/(2*signatureContactAge(lead.id));
+    const f=strikePhase(action.age,lead.id,action.kind);
     if(f<.23||f>.40)return null;
     const shoulder=lead.rider.getObjectByName('Shoulder '+action.side);
     const rim=lead.signature.contactPoint('bash',action.side,new THREE.Vector3());
@@ -2196,6 +2404,13 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
       inventory.preparePrograms(renderer,camera,lead.group);
       props.prepareMarkPrograms(renderer,camera,state.objects,parts.box);
       props.prepareGatorProgram(renderer,camera);
+      if(course.demoLots){
+        renderer.compile(playerWind.mesh,camera,scene);
+        const inside=scene.getObjectByName('Montezuma inside wager');
+        if(inside)renderer.compile(inside,camera,scene);
+        // The last broken ring changes from illuminated paint to dull metal.
+        renderer.compile(new THREE.Mesh(rings[0],stale),camera,scene);
+      }
       preparedRenderer=renderer;
     }
     props.prepareAhead(state,camera,renderer);

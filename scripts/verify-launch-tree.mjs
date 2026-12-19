@@ -29,10 +29,8 @@ for(const gap of [-130,-55,0,55,130])for(const visible of [true,false]){
     const prev=opponent.s;
     r.step(FIXED_STEP,{throttle:true});
     assert.ok(Math.abs(opponent.s-prev)<.6);
-    assert.ok(Math.abs(opponent.assist)<=.05);
-    if(visible)assert.equal(opponent.assist,0);
+    assert.equal(opponent.assist,0);
   }
-  if(!visible && Math.abs(gap)>=95)assert.equal(opponent.assist,.05*Math.sign(gap));
   report.assist.push({startingGapM:gap,rivalVisible:visible,after100ms:opponent.assist});
 }
 console.log(JSON.stringify(report,null,2));

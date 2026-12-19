@@ -1,3 +1,4 @@
+import {fieldClasses,standardClass} from './race-field.js';
 import catalog from '../data/cups.json' with {type:'json'};
 import {resolveRider} from './roster.js';
 
@@ -19,6 +20,23 @@ const cupById=id=>cups.find(c=>c.id===id);
 const validRun=id=>typeof id==='string' && /^[a-zA-Z0-9-]{1,80}$/.test(id);
 const entryKey=(cup,run,leg)=>prefix+cup.id+'.'+run+'.'+leg;
 function get(store,key,onError=null){try{return store?.getItem(key)??null;}catch{return onError;}}
+// Bank a class result alongside the existing .won records. Neither a
+// personal best nor an older cup result records which field the rider beat.
+const fieldKey=cc=>prefix+'field-'+cc+'.won';
+export function resolveFieldClass(value,store){
+  const cc=fieldClasses.find(n=>String(n)===String(value));
+  if(cc===200 && get(store,fieldKey(150))!=='1')return standardClass;
+  return cc??standardClass;
+}
+export function recordFieldWin(result,store){
+  const cc=result.fieldClass;
+  if(!store || !result.finished || result.place!==1 || !fieldClasses.includes(cc) ||
+      resolveFieldClass(cc,store)!==cc)return false;
+  try{
+    store.setItem(fieldKey(cc),'1');
+    return get(store,fieldKey(cc))==='1';
+  }catch{return false;}
+}
 function racingChoice(id,variant){
   const choice=resolveRider(id,variant);
   return choice.person.id===id && choice.person.role==='racer' && choice.variant===variant ? choice : null;
@@ -202,7 +220,7 @@ export function cupEntry(query,courseId,store,{allowPractice=false}={}){
 export function cupRaceURL(base,entry,choice,store){
   const cup=cupById(entry.cup),heat=cupItinerary(cup,entry.run,store)[entry.leg],url=new URL('ride.html',base);
   for(const [key,val] of Object.entries({course:heat.course,state:heat.light,cup:cup.id,run:entry.run,leg:entry.leg+1,
-    rider:choice?.person?.id,variant:choice?.variant,mix:new URL(base).searchParams.get('mix')})){
+    rider:choice?.person?.id,variant:choice?.variant,cc:new URL(base).searchParams.get('cc'),mix:new URL(base).searchParams.get('mix')})){
     if(val!=null)url.searchParams.set(key,val);
   }
   return url;

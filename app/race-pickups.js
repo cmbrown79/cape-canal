@@ -1,5 +1,4 @@
 import {sweepHull} from './solid-contact.js';
-import {raceMeters} from './loop.js';
 
 const kinds = ['cafecito', 'citrus', 'stink'];
 const labels = {cafecito:'Cafecito', doble:'Cafecito doble', citrus:'Citrus Cell', stink:'Skunk Ape Stink Bomb'};
@@ -39,55 +38,22 @@ export function expandPickupLines(objects, waterAt) {
   return out;
 }
 
-function roll(id,cycle) {
-  let hash=2166136261;
-  for (const c of id+'/'+cycle) hash=Math.imul(hash^c.charCodeAt(0),16777619);
-  hash=Math.imul(hash^(hash>>>16),0x45d9f3b);
-  return ((hash^(hash>>>16))>>>0)/4294967296;
-}
-
-function recoveryWing(ctx,group,trailer,leader) {
-  const pair=ctx.wings.get(group);
-  if(!pair?.port || !pair.starboard)return Math.sign(trailer.x-leader.x)||-1;
-  const nx=Math.cos(trailer.heading),ns=-Math.sin(trailer.heading);
-  const port=Math.abs((pair.port.x-trailer.x)*nx+(pair.port.s-trailer.s)*ns);
-  const starboard=Math.abs((pair.starboard.x-trailer.x)*nx+(pair.starboard.s-trailer.s)*ns);
-  return port<=starboard+.001?-1:1;
-}
-
-function reveal(state,o,ctx) {
+function reveal(state,o) {
   const a=state,b=state.rival;
   const da=Math.hypot(a.s-o.s,a.x-o.x), db=Math.hypot(b.s-o.s,b.x-o.x);
   if (Math.min(da,db)>revealM) return;
   o.revealed=true;
-  if (!o.group) return; // Fixed placements in test or older course data.
-  const gap=raceMeters(a,ctx.course.circuit)-raceMeters(b,ctx.course.circuit);
-  const weight=Math.min(1,Math.max(0,(Math.abs(gap)-7)/55));
-  // The centre favours the racer approaching it. One wing offers the chaser
-  // a recovery choice even when both racers use exactly the same line.
-  const trailer=gap<0?a:b;
-  const leader=trailer===a?b:a;
-  const target=o.wing && o.wing===recoveryWing(ctx,o.group,trailer,leader)?trailer:da<db?a:b;
-  const n=roll(o.id,o.cycle||0);
-  o.kind=o.baseKind;
-  if(n<weight*.85) o.kind=target===trailer?'cafecito':roll(o.id+'front',o.cycle||0)<.5?'stink':'citrus';
+  // The same physical case always carries its authored item.
+  if(o.group)o.kind=o.baseKind;
 }
 
 export function resetPickups(state,course,waterAt,wetAt) {
-  const ctx={course,waterAt,wetAt,serial:0,wings:new Map(),objects:state.objects.filter(o=>isPickup(o.kind)||o.kind==='doubloon')};
-  // Atlas groups turn with their canal. Their authored port and starboard
-  // positions survive respawns and identify which line the chaser can reach.
-  if(course.atlas)for(const o of ctx.objects){
-    if(!o.group || Math.abs(o.wing)!==1)continue;
-    const pair=ctx.wings.get(o.group)??{};
-    pair[o.wing<0?'port':'starboard']=o;
-    ctx.wings.set(o.group,pair);
-  }
+  const ctx={course,waterAt,wetAt,serial:0,objects:state.objects.filter(o=>isPickup(o.kind)||o.kind==='doubloon')};
   contexts.set(state,ctx);
   for(const r of [state,state.rival]) Object.assign(r,{held:null,doubloons:0,pickupTarget:null,hasPickedUp:false,heldAt:0});
   for(const o of ctx.objects) if(isPickup(o.kind)) {
     o.revealed=false;
-    reveal(state,o,ctx);
+    reveal(state,o);
   }
 }
 
@@ -156,15 +122,16 @@ export function stepPickups(state,playerFrom,rivalFrom,event) {
     if(!o.active && o.respawnAt<=state.time+1e-9) {
       o.active=true;o.cycle=(o.cycle||0)+1;o.respawnTime=state.time;delete o.respawnAt;
       if(!gold) {
-        o.revealed=false;reveal(state,o,ctx);
+        o.revealed=false;reveal(state,o);
         event('pickup-respawn',racers[o.lastCollector],{item:o.kind,objectId:o.id,x:o.x,s:o.s});
       }
     }
     if(!o.active || o.readyAt>state.time) continue;
-    if(!gold && !o.revealed) reveal(state,o,ctx);
+    if(!gold && !o.revealed) reveal(state,o);
     for(let i=0;i<2;i++) {
       const r=racers[i];
       if(r.id==='king-carlos' || r.airborne || r.finished || r.surface==='tow' || (gold && r.doubloons>=10)) continue;
+      if(o.hopHeight && !(r.carveHopHeight>=o.hopHeight*.5))continue;
       const ds=o.s-r.s, dx=o.x-r.x;
       if(Math.abs(ds)>6+Math.abs(r.s-from[i].s) || Math.abs(dx)>6+Math.abs(r.x-from[i].x)) continue;
       const d=Math.hypot(dx,ds);

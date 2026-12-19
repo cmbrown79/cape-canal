@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createBindings,createRaceInput,SPACE_HOLD_MS,posture,tiltValues} from '../app/ride-controls.js';
 import {installRideDevices} from '../app/ride-devices.js';
-import {requestRideTilt,dockRideTap} from '../app/tilt-entry.js';
+import {requestRideTilt} from '../app/tilt-entry.js';
 import {createRideHUD} from '../app/ride-hud.js';
 import {createRace} from '../app/race.js';
 import {circuitCourse} from '../app/loop.js';
@@ -29,12 +29,18 @@ class Target extends EventTarget {
   closest(selector){return selector==='button'?this.parentButton:selector==='[data-input]' && this.dataset.input?this:null;}
   querySelector(q){return this[q]??=new Target(q);}
   querySelectorAll(){return this.children;}
-  toggleAttribute(){}
-  setAttribute(k,v){this[k]=v;}
+  attrs=new Set();
+  hasAttribute(k){return this.attrs.has(k);}
+  removeAttribute(k){if(this.attrs.delete(k))delete this[k];}
+  toggleAttribute(k,on=!this.hasAttribute(k)){
+    if(on)this.setAttribute(k,'');else this.removeAttribute(k);
+    return on;
+  }
+  setAttribute(k,v){this.attrs.add(k);this[k]=v;}
   focus(){document.activeElement=this;}
   click(){this.onclick?.();}
   setPointerCapture(id){this.capture=id;}
-  animate(){return {};}
+  animate(){return {cancel(){}};}
 }
 const event=(target,type,data={})=>{
   const e=Object.assign(new Event(type,{cancelable:true}),data);target.dispatchEvent(e);return e;
@@ -50,6 +56,7 @@ const bound=Array.from(page.matchAll(/data-bind="([^"]+)"/g),m=>{const n=new Tar
 const actionButtons=byInput.filter(n=>['item','super','bash','kick'].includes(n.dataset.input));
 for(const n of actionButtons)n.dataset.action=n.dataset.input==='bash'?'strike':n.dataset.input;
 el('item').parentButton=actionButtons.find(n=>n.dataset.input==='item');
+el('touch').firstElementChild=new Target();
 const win=new Target(),canvas=el('water'),doc={getElementById:el,body:new Target(),querySelectorAll:s=>
   s==='[data-bind]'?bound:s==='[data-action]'?actionButtons:s==='#touch [data-input]'?byInput.slice(4):byInput};
 const pad={id:'simulated Xbox',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],
@@ -69,7 +76,7 @@ const paused=()=>{root=el('pit');device.reset();first.focus();};
 const resumed=()=>{root=null;device.reset();canvas.focus();};
 device=installRideDevices({canvas,storage,bindings,phase:()=>p,enabled:()=>true,menuRoot:()=>root,
   advance:()=>{},latch:edge=>{if(edge)superEdges++;},full:()=>full,begin:()=>{p='countdown';},pause:paused,resume:resumed,
-  refresh:()=>refreshes++,entry:'granted'});
+  refresh:()=>refreshes++,entry:null});
 const key=(type,code,data)=>event(win,type,{code,...data});
 const read=()=>device.current();
 const poll=(dt=16)=>{time+=dt;device.samplePads(time);};
@@ -101,7 +108,7 @@ state.press('dual','KEYS','dual',1,0);
 const intervals=[];state.stepRace({step:(dt,v)=>intervals.push([Math.round(dt*1000),v.carve])},0,230);
 assert.deepEqual(intervals,[[180,false],[50,true]]);
 const hops=[];
-for(const [scheme,code] of [['KEYS','Space'],['KEYS','ShiftLeft'],['PAD','B0']]) {
+for(const [scheme,code] of [['KEYS','Space'],['KEYS','ShiftLeft'],['PAD','B4'],['PAD','B5']]) {
   const turn=createRace(course,'mick');
   turn.state.speed=40;turn.state.charge=1;
   const ctl=createRaceInput(bindings,scheme);
@@ -114,7 +121,7 @@ for(const [scheme,code] of [['KEYS','Space'],['KEYS','ShiftLeft'],['PAD','B0']])
   assert(code==='Space'?hop.time>=.18:hop.time<=1/120);
   hops.push({scheme,code,hopMs:Math.round(hop.time*1000)});
 }
-checks.push('40 MPH full-gauge steering: tap yields only SUPER; Space hold, Shift and pad A each hop once with charge retained');
+checks.push('40 MPH full-gauge steering: tap yields only SUPER; Space hold, Shift and either bumper each hop once with charge retained');
 
 const lipRace=createRace(course,'cafecito'), lipState=lipRace.state;
 const ramp=course.raceDressing.objects.find(o=>o.required && o.kind==='ramp');
@@ -140,14 +147,14 @@ assert(!lipState.events.some(e=>e.actor==='player' && ['super','strike-windup'].
 full=true;
 checks.push('60% SUPER, Space and both strikes before the lip: a short tap completes one aerial and lands a 0.96 s boost');
 
-pads=[pad];poll();assert.equal(device.input.scheme,'KEYS');
+pads=[pad];poll();assert.equal(device.input.scheme,'PAD');
 button(7,.5);assert.equal(device.input.scheme,'PAD');assert(Math.abs(read().throttle-.487)<.001);
-pad.axes[0]=-.5;poll();assert(Math.abs(read().steer+.432)<.001);
-button(0,1);assert(read().carve);button(0,0);assert(!read().carve);
+pad.axes[0]=-.5;poll();assert(Math.abs(read().steer+.202)<.001);
+button(4,1);assert(read().carve);button(4,0);assert(!read().carve);
 key('keydown','KeyD');assert.equal(device.input.scheme,'KEYS');assert.equal(read().steer,1);
-poll();assert.equal(device.input.scheme,'KEYS');pad.axes[0]=-.82;poll();assert.equal(device.input.scheme,'PAD');assert(read().steer<-.79);
+poll();assert.equal(device.input.scheme,'KEYS');pad.axes[0]=-.82;poll();assert.equal(device.input.scheme,'PAD');assert(read().steer<-.65);
 button(6,.55);assert(read().brake>0 && read().brake===read().reverse);button(6,0);
-for(const [i,a] of [[4,'bash'],[5,'kick'],[1,'item'],[3,'super']]) {button(i,1);assert(read()[a]);button(i,0);assert(!read()[a]);}
+for(const [i,a] of [[2,'bash'],[1,'kick'],[0,'item'],[11,'super'],[3,'jump']]) {button(i,1);assert(read()[a]);button(i,0);assert(!read()[a]);}
 for(const e of [{kind:'bash',hit:true},{kind:'kick',actor:'rival',target:'player',hit:true},{kind:'go'},{kind:'item',item:'doble'},{kind:'glide'},{kind:'doubloon-spill'}])
   device.feedback({actor:'player',...e});
 for(let i=0;i<6;i++){await new Promise(r=>setImmediate(r));poll(40);}
@@ -194,33 +201,48 @@ el('mapping-bind').onclick();pad.buttons.forEach(b=>b.value=0);pads=[pad];poll()
 assert.equal(createBindings(storage).label('PAD','item'),'X');assert(root);
 resumed();key('keydown','KeyQ');assert(read().item);key('keyup','KeyQ');
 checks.push('menu key and pad capture, persistent bindings, immediate action and prompt updates');
-device.stageCalibration();orient(45,0);time+=400;orient(30,21);assert.equal(device.input.scheme,'TILT');
-assert(read().steer>.4 && read().throttle>.5);
+win.DeviceOrientationEvent={requestPermission:()=>Promise.resolve('granted')};
+await device.requestMotion();orient(45,0);time+=1400;orient(30,21);
+assert.equal(device.input.scheme,'TILT');
+assert(read().steer>.4 && read().throttle>.5 && read().strikeSide===1);
 const touch=a=>byInput.find(n=>n.dataset.input===a);
-event(el('track'),'touchstart',{changedTouches:[{identifier:4,target:touch('kick')}]});assert(read().kick && device.input.scheme==='TILT');
-event(win,'touchend',{changedTouches:[{identifier:4}]});
-event(el('track'),'touchstart',{changedTouches:[{identifier:1,target:touch('left')}]});
-event(el('track'),'touchstart',{changedTouches:[{identifier:2,target:touch('throttle')}]});
-assert.equal(device.input.scheme,'TOUCH');assert(read().steer===-1 && read().throttle===1);
-event(win,'touchcancel',{changedTouches:[{identifier:1}]});event(win,'touchend',{changedTouches:[{identifier:2}]});assert(!read().steer && !read().throttle);
+event(touch('jump'),'pointerdown',{pointerId:4,button:0});
+assert(read().jump && device.input.scheme==='TILT');
+event(touch('jump'),'pointercancel',{pointerId:4});assert(!read().jump);
 el('recenter-tilt').onclick();assert.equal(device.input.scheme,'TILT');assert(!read().steer && !read().throttle);
+el('pit-touch').click();orient(25,15);
+assert.equal(device.input.scheme,'TOUCH');assert(!read().throttle);
+event(el('touch'),'pointerdown',{pointerId:3,clientX:90,clientY:700,button:0});
+event(el('touch'),'pointermove',{pointerId:3,clientX:90,clientY:620});
+assert.equal(read().throttle,1);
+event(el('touch'),'pointercancel',{pointerId:3});assert(!read().throttle);
 for(const angle of [-90,90]) {
   const neutral=posture(0,0,angle),v=tiltValues(posture(20,0,angle),neutral);
   assert(Math.abs(v.steer)>.6 && Math.sign(v.steer)===Math.sign(angle));
 }
 checks.push('posture calibration, landscape axes, pitch gas, touch strikes with tilt, multi-touch cancellation and re-center');
 assert(index.includes('app/dock-ride-entry.js'));assert(!/<kbd>[^<]+</.test(page));
-let req=0,dest;
+let req=0;
 win.DeviceOrientationEvent={requestPermission(){req++;return Promise.resolve('granted');}};
-win.location.assign=url=>dest=url;
-const link={href:'https://example.invalid/ride.html?rider=euro&variant=greta'};
-let prevented=false;dockRideTap({button:0,target:{closest:()=>link},preventDefault(){prevented=true;}},win);
-assert.equal(req,1);assert(prevented && !dest);await new Promise(r=>setImmediate(r));
-assert(new URL(dest).searchParams.get('tilt')==='granted' && new URL(dest).searchParams.get('variant')==='greta');
-win.DeviceOrientationEvent.requestPermission=()=>Promise.reject(new Error('denied'));
-assert.equal(await requestRideTilt(win),'denied');win.navigator.userAgent='Instagram';
+const request=device.requestMotion();
+assert.equal(req,1);
+await request;
+win.DeviceOrientationEvent.requestPermission=()=>Promise.resolve('denied');
+assert.equal(await requestRideTilt(win),'denied');
+win.DeviceOrientationEvent.requestPermission=()=>Promise.reject(new DOMException('Gesture missing','NotAllowedError'));
+assert.equal(await requestRideTilt(win),'blocked');
+win.DeviceOrientationEvent.requestPermission=()=>{throw Error('No response')};
+assert.equal(await requestRideTilt(win),'error');
+win.isSecureContext=false;
+assert.equal(await requestRideTilt(win),'insecure');
+win.isSecureContext=true;
+delete win.DeviceOrientationEvent;
+assert.equal(await requestRideTilt(win),'unavailable');
+win.DeviceOrientationEvent={};
+assert.equal(await requestRideTilt(win),'listen');
+win.navigator.userAgent='Instagram';
 assert.equal(await requestRideTilt(win),'webview');
-checks.push('synchronous PLAY/RIDE permission, retained rider URL, denial and in-app browser fallback');
+checks.push('synchronous opt-in permission, denial and in-app browser fallback');
 key('keydown','KeyW');key('keyup','KeyW');
 const hud=createRideHUD((a,all)=>bindings.label(device.input.scheme,a,all));hud.reset(resolveRider('mick'));
 const st=race.state;st.inReach=true;Object.assign(st.actionReady,{strike:true,kick:true,super:false,item:false});
@@ -375,7 +397,7 @@ Object.assign(airRide,{s:deck.lipS-55,speed:75});
 trickHUD.update(airRide,'racing',true);
 assert.match(el('reach-prompt').textContent,/J at the lip · LMB \+ RMB/);
 trickScheme='PAD';trickHUD.bindingsChanged();trickHUD.update(airRide,'racing',true);
-assert.match(el('reach-prompt').textContent,/A at the lip · LB \+ RB/);
+assert.match(el('reach-prompt').textContent,/LB at the lip · X \+ B/);
 Object.assign(airRide,{airborne:true,trick:{armed:true,tier:'big',kind:null}});
 trickHUD.update(airRide,'racing',true);
 for(const [action,label] of [['strike','One-hander'],['kick','Can-can']]){
@@ -387,5 +409,69 @@ trickHUD.update(airRide,'racing',true);
 assert.equal(el('notice').textContent,'One-hander');
 assert.equal(actionButtons.find(b=>b.dataset.action==='kick').querySelector('small').textContent,'Superman');
 checks.push('mapped lip lesson changes with the active scheme and airborne actions show the available tricks');
+const cargo=el('item').parentButton;
+const award=createRace(course,'mick').state;
+Object.assign(award,{time:3,heldAt:3,held:'cafecito'});
+award.actionReady.item=true;
+trickHUD.update(award,'racing');
+assert.equal(cargo.dataset.ready,'true');
+assert(cargo.hasAttribute('data-spinning') && !cargo.hasAttribute('data-won'));
+Object.assign(award,{time:3.4,heldAt:3.4,held:'doble'});
+trickHUD.update(award,'racing');
+award.time=3.92;trickHUD.update(award,'racing');
+assert(cargo.hasAttribute('data-spinning'));
+award.time=4.11;trickHUD.update(award,'racing');
+assert(cargo.hasAttribute('data-won') && cargo.dataset.item==='doble');
+Object.assign(award,{time:5,heldAt:5,held:'citrus'});
+trickHUD.update(award,'racing');
+award.held=null;trickHUD.update(award,'racing');
+assert.equal(cargo.dataset.item,'empty');
+assert(!cargo.hasAttribute('data-spinning') && !cargo.hasAttribute('data-won'));
+checks.push('immediate use, replacement and lock during the item reel');
+// Exercise the same buttons as the rider. A prior denial must never suppress
+// a new request, or pretend the stick was the rider's preference.
+win.navigator.userAgent='iPhone Safari';
+const grid=el('tilt-choice');
+grid.showModal=()=>grid.open=true;
+grid.close=()=>grid.open=false;
+p='idle';root=null;
+let attempts=0,answer='denied';
+win.DeviceOrientationEvent={requestPermission(){attempts++;return Promise.resolve(answer);}};
+device.launch();assert(grid.open);el('tilt-yes').click();
+assert.equal(attempts,1);
+await device.permissionRequest;
+const status=()=>el('tilt-state').textContent;
+assert.match(status(),/Tilt denied.*Stick/i);
+assert(!el('tilt-state').hidden && !el('retry-tilt').hidden);
+assert.match(el('motion-status').textContent,/denied/i);
+assert.match(el('tilt-detail').textContent,/denied.*stick/i);
+assert.equal(device.input.scheme,'TOUCH');
+paused();el('retry-tilt').click();assert.equal(attempts,2);await device.permissionRequest;
+assert.match(status(),/denied/i);
+answer='granted';el('pit-tilt').click();assert.equal(attempts,3);await device.permissionRequest;
+assert.match(status(),/granted.*waiting/i);
+orient(null,5);orient(32,NaN);assert(!device.telemetry().tilt.calibrated);
+resumed();poll(2600);
+assert.match(status(),/granted.*no signal.*stick/i);
+assert.equal(device.telemetry().tilt.permission,'granted');
+assert.equal(device.input.scheme,'TOUCH');
+assert(!read().throttle && !read().steer);
+el('retry-tilt').click();await device.permissionRequest;
+poll(1800);orient(85,4);
+assert.match(status(),/hold steady/i);
+poll(800);orient(85,19);
+assert.equal(read().steer,1);assert.equal(read().throttle,0);
+assert.match(status(),/tilt on/i);
+p='racing';orient(70,-11);
+assert.equal(read().steer,-1);assert.equal(read().throttle,1);
+paused();orient(50,-6);el('recenter-tilt').click();resumed();orient(50,-6);
+assert(!read().throttle && !read().steer && !read().brake);
+orient(35,9);assert.equal(read().throttle,1);
+poll(2600);assert(!read().steer && !read().throttle);
+assert.match(status(),/signal lost.*stick/i);
+el('pit-touch').click();orient(20,5);
+assert.match(status(),/tilt off.*stick/i);
+assert.equal(device.input.scheme,'TOUCH');
+checks.push('grid denial, pit and settings retry, invalid and late samples, live lean, pitch, recenter, signal loss and manual stick');
 console.log(JSON.stringify({source:'Node, synthetic devices and DOM; shipped input, HUD and fixed-step race',checks,spaceHoldMs:SPACE_HOLD_MS,intervals,hops,
   vibrationCalls:pulses.length,schemeAndBindingRefreshes:refreshes},null,2));

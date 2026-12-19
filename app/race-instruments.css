@@ -50,3 +50,141 @@ button[data-item=doble] g[data-item=cafecito] {display:inline}
   .atlas-ride #control-scheme {flex:none}
   .atlas-ride #guide {top:max(8.5vh,calc(max(7px,env(safe-area-inset-top)) + 56px))}
 }
+
+#demo-guidance, #demo-wind {pointer-events:none;position:absolute}
+#demo-guidance:not([hidden]) {
+  left:var(--left,14px);top:max(73px,calc(env(safe-area-inset-top) + 68px));
+  display:grid;grid-template-columns:2.15em auto;grid-template-rows:auto auto auto;
+  column-gap:.6em;align-items:center;max-width:min(280px,58vw);
+  padding:8px 13px 8px 8px;background:#112c30ed;border-inline-start:3px solid #b7ffd6;
+  border-radius:3px;color:#fff6da;font:700 clamp(13px,1.5vw,20px)/1.1 system-ui;
+}
+#demo-guidance b {grid-row:1 / 3;text-align:center;font-size:2.1em;color:#acffd7}
+#demo-guidance b[data-offset] {position:relative;color:transparent}
+#demo-guidance b[data-offset]::after {
+  content:"";position:absolute;inset:3% 4%;background:#acffd7;
+  clip-path:polygon(17% 96%,17% 62%,53% 40%,53% 29%,35% 29%,63% 3%,91% 29%,72% 29%,72% 51%,36% 73%,36% 96%);
+}
+#demo-guidance b[data-offset=left]::after {scale:-1 1}
+#demo-guidance span {color:#b2e0d5;font-size:.83em;font-variant-numeric:tabular-nums}
+#demo-guidance small {grid-column:1 / -1;color:#ffd8a1;font-size:.72em;line-height:1.2}
+#demo-guidance small:not(:empty) {border-top:1px solid #798f8269;margin-top:6px;padding-top:5px}
+.eureka-demo #gate-bearing,.eureka-demo #gate-name,.eureka-demo .atlas-route-status {display:none}
+#demo-wind {inset:0;overflow:hidden}
+#demo-wind i {
+  position:absolute;top:55%;left:-2%;width:12%;height:2px;
+  background:linear-gradient(90deg,transparent,#d9ffff,transparent);
+  transform:rotate(-29deg);animation:eureka-wind .43s linear infinite;
+}
+#demo-wind i:nth-child(2){top:72%;left:2%;rotate:-13deg;animation-delay:-.22s}
+#demo-wind i:nth-child(3){left:auto;right:-2%;scale:-1 1;animation-delay:-.11s}
+#demo-wind i:nth-child(4){top:73%;left:auto;right:2%;scale:-1 1;rotate:13deg;animation-delay:-.34s}
+@keyframes eureka-wind {from {transform:rotate(-29deg) translateX(45%) scaleX(.45);opacity:0} 38% {opacity:.9} to {transform:rotate(-29deg) translateX(-55%) scaleX(1.3);opacity:0}}
+@media(prefers-reduced-motion:reduce){#demo-wind i{animation:none;opacity:0}}
+@media(max-height:530px) and (orientation:landscape){#demo-guidance:not([hidden]){left:50%;transform:translateX(-50%);top:54px}}
+.eureka-demo #race-gap {font-size:clamp(11px,1.35vw,17px);line-height:1.2;font-weight:750}
+.eureka-demo #race-gap[data-bearing]::before {
+  content:attr(data-bearing);display:inline-grid;place-items:center;width:1.4em;height:1.4em;
+  margin-right:.35em;border-radius:50%;background:#483450;color:#f5dbff;font:800 1em/1 system-ui;
+}
+@media(max-width:600px) and (orientation:portrait) {
+  .eureka-demo .canal-navigation {top:max(73px,calc(env(safe-area-inset-top) + 68px))}
+  .eureka-demo .race-messages {top:max(151px,calc(env(safe-area-inset-top) + 146px));max-width:92%}
+  .eureka-demo #reach-prompt[data-combat] {position:static;transform:none;order:1}
+}
+#demo-player-pin:not([hidden]) {
+  pointer-events:none;position:absolute;transform:translate(-50%,-115%);white-space:nowrap;
+  padding:2px 7px;background:#18393cef;border:1px solid #a9fcd0;border-radius:4px;
+  color:#edfff4;font:800 clamp(10px,1.2vw,14px)/1.1 system-ui;
+}
+#demo-player-pin::after {
+  content:"";position:absolute;bottom:-5px;left:calc(50% - 4px);
+  border:4px solid transparent;border-bottom:0;border-top-color:#a9fcd0;
+}
+#demo-player-pin[data-rider=rival]{background:#412c4cee;border-color:#f0cbff;color:#ffedff}
+#demo-player-pin[data-rider=rival]::after{border-top-color:#f0cbff}
+.eureka-demo #actions button[data-prompted] {
+  border-color:#adffd6;box-shadow:inset 0 0 0 2px #b4ffd4;background:#254b40;
+}
+.eureka-demo #actions button[data-prompted] .binding {color:#efffef;font-weight:850}
+.eureka-demo #notice {font-size:clamp(12px,1.25vw,19px);color:#e6ece3}
+@media(max-width:600px) and (orientation:portrait) {
+  .eureka-demo #lap-count {display:none}
+  .eureka-demo #instrument {background:linear-gradient(105deg,#102c30e8,#10282bbb)}
+  .eureka-demo #actions button[data-prompted] .binding {font-size:11px}
+}
+
+/* Eureka keeps the viewport clear. Only the distance changes continuously.
+   The touch buttons are controls, so their hit areas stay put even when empty. */
+.eureka-demo[data-phase=racing] :is(.race-readouts,.canal-navigation,.race-messages,.tracktop > :not(#pause),#actions small) {display:none}
+.eureka-demo[data-phase=racing] .tracktop {
+  inset:max(10px,env(safe-area-inset-top)) var(--right) auto auto;
+  padding:0;background:none;
+}
+.eureka-demo[data-phase=racing] #pause {min-width:44px;min-height:44px}
+.eureka-demo[data-phase=racing] .pause-label {display:none}
+.eureka-demo #demo-guidance:not([hidden]) {
+  top:max(10px,env(safe-area-inset-top));left:var(--left);transform:none;
+  font-size:clamp(15px,1.55vw,21px);grid-template-columns:2em auto;
+  column-gap:.3em;max-width:calc(100vw - 152px);
+  contain:layout paint;will-change:transform;
+}
+#demo-rank {
+  position:absolute;top:max(10px,env(safe-area-inset-top));right:calc(var(--right) + 51px);
+  background:#102e32ed;color:#ffdf89;padding:0 .38em;border-radius:4px;
+  font:italic 900 clamp(20px,2vw,28px)/44px system-ui;pointer-events:none;
+}
+.eureka-demo[data-phase=racing] #demo-damage[data-state]:not([data-state=""]) {
+  position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 4vmin #fcac484d;
+}
+.eureka-demo[data-phase=racing] #demo-damage[data-state=critical] {
+  box-shadow:inset 0 0 8vmin #fa553c96;
+}
+.eureka-demo[data-phase=racing] #actions .action-icon {filter:none}
+@media (min-width:781px) and (pointer:fine) {
+  .eureka-demo[data-phase=racing]:is([data-scheme=KEYS],[data-scheme=PAD]) #actions {display:flex;width:auto;margin-left:auto}
+  .eureka-demo[data-phase=racing]:is([data-scheme=KEYS],[data-scheme=PAD]) #actions button:not([data-action=item]),
+  .eureka-demo[data-phase=racing]:is([data-scheme=KEYS],[data-scheme=PAD]) #actions button[data-item=empty] {display:none}
+}
+#demo-line, #demo-player-pin {
+  position:absolute;top:0;left:0;pointer-events:none;will-change:transform;
+}
+/* A single ripple crest on the current at the steering lookahead. */
+#demo-line {
+  width:clamp(21px,2.5vw,33px);aspect-ratio:2.4;
+  background:linear-gradient(90deg,transparent,#e4fff9ed 40% 60%,transparent);
+  clip-path:polygon(0 91%,50% 0,100% 91%,100% 100%,50% 36%,0 100%);
+}
+#demo-player-pin[data-rider=rival] {
+  font-size:clamp(12px,1.15vw,16px);background:#33233a;
+}
+#demo-wind i {
+  width:23%;height:3px;animation-duration:.255s;will-change:transform,opacity;
+  box-shadow:3vw 5vh 1px #ccfaff6b,-5vw 12vh 0 #e4fffe85;
+}
+
+@media(max-width:780px),(pointer:coarse){
+  .eureka-demo[data-phase=racing] #actions .binding {font-size:11px;letter-spacing:0}
+  .eureka-demo[data-phase=racing] #actions strong {font-size:12px}
+  .eureka-demo[data-phase=racing] #actions [data-action=super] strong {display:none}
+  .eureka-demo[data-phase=racing] [data-action=super]::after {
+    content:"Charging";font-size:12px;font-weight:700;color:#d3e6eb
+  }
+  .eureka-demo[data-phase=racing] [data-action=super][data-ready=true]::after {
+    content:"Ready";color:#ffe280
+  }
+  .eureka-demo #demo-guidance span {font-size:14px}
+}
+
+/* The same glass slot is both the reel and the usable button. */
+.ride #actions [data-action=item][data-spinning] {overflow:hidden;border-color:#79efe9}
+.ride:is([data-scheme=KEYS],[data-scheme=PAD]) #actions [data-action=item] {min-width:min(148px,100%)}
+.ride:is([data-scheme=KEYS],[data-scheme=PAD]) #actions [data-action=item] .action-icon {width:27px;height:27px}
+.ride #actions button[data-action=item][data-won] {
+  border-color:#ffe196;
+  box-shadow:inset 0 0 0 2px #ffce64,0 0 10px #ffc64d70;
+}
+.ride #actions button[data-action=item][data-won] strong {color:#ffe49b}
+.ride #actions button[data-action=item][data-won] .action-icon {color:#ffe090}
+.ride:is([data-scheme=KEYS],[data-scheme=PAD]) #actions button[data-action=item] {width:146px}

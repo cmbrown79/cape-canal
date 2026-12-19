@@ -1,4 +1,5 @@
 import {ShapeUtils,Vector2} from '../vendor/three.module.js';
+import {seawallCapY, boardingDeckY} from './canal-levels.js';
 import {Model} from './world.js';
 import {liftMembers} from './atlas-docks.js';
 
@@ -21,7 +22,7 @@ function addLiftRail(model,dock,{outline,bottom,top,tint}) {
 function quayGeometry(dock) {
   const edge=dock.quayPavingEdge,ring=dock.outline,model=new Model();
   const at=(p,y)=>[p[0]-dock.x,y,dock.s-p[1]];
-  const top=.77;
+  const top=seawallCapY;
   function triangle(a,b,c,tint) {
     const cross=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
     if(Math.abs(cross)>1e-7)model.face((cross>0?[a,b,c]:[a,c,b]).map(p=>at(p,top)),tint);
@@ -39,8 +40,8 @@ function quayGeometry(dock) {
     const a=ring[i],b=ring[(i+1)%ring.length];
     const side=(lo,hi,tint)=>model.face([at(b,lo),at(a,lo),at(a,hi),at(b,hi)],tint);
     side(-.16,.22,0x637367);
-    side(.22,.69,0xa39e8e);
-    side(.69,top,0xd3c9b4);
+    side(.22,top-.12,0xa39e8e);
+    side(top-.12,top,0xd3c9b4);
   }
   return model.geometry();
 }
@@ -51,7 +52,7 @@ export function surveyedDockGeometry(dock) {
   if(dock.quayPavingEdge)return quayGeometry(dock);
   const ring=dock.outline.map(([x,s])=>new Vector2(x-dock.x,s-dock.s));
   if(ShapeUtils.isClockWise(ring))ring.reverse();
-  const model=new Model(),top=.80,under=.55;
+  const model=new Model(),top=boardingDeckY,under=top-.25;
   const xyz=(p,y)=>[p.x,y,-p.y];
   let longest=0,along;
   for(let i=0;i<ring.length;i++){

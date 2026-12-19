@@ -1,5 +1,6 @@
 // Folk dress and tableware in cast centimetres. Positive Z is the front.
-import {LOD} from '../vendor/three.module.js';
+import {LOD,Euler,Quaternion} from '../vendor/three.module.js';
+import {windUp,overshoot,followThrough} from './strike-motion.js';
 import {drapeTo} from './dirndl-seat.js';
 import {Batch,motif,v} from './cast-mesh.js';
 
@@ -297,8 +298,10 @@ function mountedTableware(prop,far){
 
 // The tray and stein stay in the gripping hand throughout the stroke.
 // A backhand across the bow turns the working edge toward the opposite ski.
-export function euroCarry(_rider,id,riding,prop,right,left,pair,far){
+export function euroCarry(rider,id,riding,prop,right,left,pair,far){
   const hans=id==='euro-hans', point=v();
+  const waist=rider.getObjectByName('Waist'),grip=v();
+  const across=new Quaternion().setFromEuler(new Euler(.62,1.39,.01,'ZXY'));
   const loaded=riding&&!hans;
   const carry=riding&&!loaded?mountedTableware(prop,far):prop;
   right.palm.add(carry);
@@ -310,6 +313,7 @@ export function euroCarry(_rider,id,riding,prop,right,left,pair,far){
     const sweep=curve((phase-.27)/.23)*(1-curve((phase-.58)/.42));
     const follow=curve((phase-.50)/.13)*(1-curve((phase-.64)/.36));
     if(riding){
+      const load=windUp(phase),past=overshoot(phase),through=followThrough(phase);
       if(loaded){
         // The outboard presentation is also the start and end of the bash.
         // Swing the handle around the bow, keeping the cup bases down.
@@ -317,6 +321,9 @@ export function euroCarry(_rider,id,riding,prop,right,left,pair,far){
         const gather=curve(phase/.12)*(1-curve((phase-.12)/.38));
         point.set(-.75-.05*gather+(side<0?-.16:1.10)*reach,
           1.13+.06*gather+.035*reach,.30+.28*gather+.39*reach+.035*follow);
+        point.x+=side*(.48*past+.82*through);
+        point.y+=.24*load-.21*through;
+        point.z+=.23*through;
         right.reach(point);
         prop.rotation.set(.06+.018*breath,-.10+(side>0?3.0:-.25)*reach,-.035+side*.045*reach);
         return;
@@ -336,12 +343,31 @@ export function euroCarry(_rider,id,riding,prop,right,left,pair,far){
       point.set(-.48-.04*wind+(side<0?-.19:.80)*sweep,
         .98+.02*breath+.15*wind+.18*sweep,
         .36+.12*wind+.24*sweep+.08*follow);
+      if(side>0){
+        // Turn across the bow on the backhand. Keep the idle palm braced
+        // on the throttle and swing the stein outside the lifted elbow.
+        const coil=curve((phase-.32)/.17)*(1-curve((phase-.69)/.17));
+        if(coil){
+          rider.worldToLocal(left.palm.getWorldPosition(grip));
+          waist.quaternion.slerp(across,coil);
+          left.reach(grip);
+        }
+        point.x+=1.20*coil-.55*load;
+        const cross=curve((phase-.33)/.08)*(1-curve((phase-.45)/.05));
+        point.y+=.63*load-.22*through-.29*cross+.36*curve((phase-.695)/.055)*(1-curve((phase-.77)/.095));
+        point.z+=.66*load-.21*coil+.42*cross-.93*load*(1-curve((phase-.31)/.075));
+      }else{
+        point.x-=.85*past+1.32*through+.61*load;
+        point.y+=.80*load-.19*through;
+        point.z-=.21*through+.37*load;
+      }
       right.reach(point);
       // A strike always uses the detailed piece whose edge scores contact.
       carry.levels[1].distance=phase?Infinity:34;
       carry.levels[2].distance=phase?Infinity:58;
       carry.rotation.set(hans?-.08-.25*wind+.18*sweep:1.18-.32*wind,
         .35+(side>0?2.25:-.26)*sweep,hans?.09+side*.48*sweep:-.27+side*.35*sweep);
+      if(side<0)carry.rotation.z+=.64*load+.97*past+1.22*through;
       return;
     }
     point.set(hans?-.39:-.43,(hans?1.11:1.23)+.016*breath,hans?.36:.38);

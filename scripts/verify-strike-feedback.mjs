@@ -6,6 +6,7 @@ import {createRace,FIXED_STEP} from '../app/race.js';
 import {createRaceVisuals} from '../app/race-visuals.js';
 import {makeRider,makeSki} from '../app/cast.js';
 import {attachSignature,signatureContactAge} from '../app/signature.js';
+import {strikeDuration} from '../app/race-combat.js';
 import {impactPlayback} from '../app/impact-playback.js';
 import {roster} from '../app/roster.js';
 
@@ -95,7 +96,7 @@ function outcome(kind,wantHit,low=false,side=1,diverging=false){
   let input=null,receipt=null,holds=0,clockDuringHold=0,positionDuringHold=0,priorPosition;
   let presentedTime=0,peakCameraKick=0;
   const poses=[],beat=signatureContactAge('cafecito',kind);
-  const phases=[['start',0],['wind-up',beat*.56],['contact',beat],['follow-through',beat+.105],['returned',Math.max(.68,beat*2+.03)]];
+  const phases=[['start',0],['wind-up',beat*.56],['contact',beat],['follow-through',beat+.22],['returned',strikeDuration('cafecito',kind)+.03]];
   try{
     // Start underway in a clear reach. Force only the initial lane geometry,
     // then leave movement, strike resolution, and both rigs on their normal clocks.

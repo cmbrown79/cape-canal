@@ -225,7 +225,7 @@ export function createAtlasNavigation(course) {
   function setDressing(objects) {
     decks.length=connectors.length;
     for(const o of objects) {
-      if(o.kind!=='ramp')continue;
+      if(o.kind!=='ramp' || o.atlasConnector)continue;
       // makeRampModels places the wet toe at (x,s) and the lip due north.
       decks.push({id:o.id,placement:o,from:[o.x,o.s+o.length],ux:0,us:1,heading:0,
         width:o.width,deckLength:o.length,profile:{x:0,s:-o.length,length:o.length,width:o.width,height:o.height}});

@@ -115,7 +115,9 @@ export function matrix() {
     const lift=course.residentialSolids.find(o=>o.fixtureId===dock.fixtureId && o.kind==='lift');
     const start=dock.s-dock.length/2-25;
     for(const target of [dock,lift]) {
-      const race=stage(course,start,target.x,start-5,target.x-side*1.9);
+      // Doble peaks earlier at R199 cruise. Meet the same >=123 mph
+      // impact threshold before the burst tails off, on the same solid.
+      const race=stage(course,start+5,target.x,start,target.x-side*1.9);
       rows.push(run(target.kind+' loaded bow '+side,race,course,180,(p,i)=>({
         steer:i<52?0:i<78?side:-side,carve:i>=52 && i<90,brake:i>=63 && i<72})));
     }
@@ -149,9 +151,11 @@ export function matrix() {
       const funnel=mode==='funnel carve';
       const race=stage(course,funnel?530:gate.s-29,side*(funnel?13:9.7),
         funnel?514:gate.s-32,side*(funnel?12:7));
+      // Unwind on the approach. Holding to 593 now leaves the side
+      // of the ramp at s=603, below the lip and into the road.
       rows.push(run(mode+' '+side,race,course,470,(p,i)=>({
-        steer:funnel && p.s>553 && p.s<593?side:mode==='lip pivot' && p.s>gate.s-4 && p.s<gate.s+4?-side:0,
-        carve:funnel && p.s>553 && p.s<593 || mode==='lip pivot' && p.s>gate.s-4 && p.s<gate.s+4,
+        steer:funnel && p.s>553 && p.s<575?side:mode==='lip pivot' && p.s>gate.s-4 && p.s<gate.s+4?-side:0,
+        carve:funnel && p.s>553 && p.s<575 || mode==='lip pivot' && p.s>gate.s-4 && p.s<gate.s+4,
         brake:mode==='lip pivot' && p.s>gate.s-2 && p.s<gate.s+2})));
     }
   }

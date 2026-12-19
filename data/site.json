@@ -1,7 +1,7 @@
 {
-  "play": "ride.html?course=bikini",
-  "demoSoon": true,
+  "play": "ride.html?course=eureka-demo",
   "socialLinks": {
+    "Sigil": "https://cr8fconclave.com",
     "Facebook": "https://www.facebook.com/profile.php?id=100094226148552",
     "Substack": "https://cr8fl0g1c.substack.com",
     "Instagram": "https://www.instagram.com/thecr8fconclave",
@@ -39,42 +39,112 @@
       }
     },
     "placements": [
-      {"slot": "boxing", "course": "mast", "x": 19.4, "s": 46, "yaw": -0.56, "width": 14.5},
-      {"slot": "builder", "course": "mast", "x": -20.5, "s": 107, "yaw": 0.52, "width": 12},
-      {"slot": "boxing", "course": "bikini", "x": 1373.8, "s": 1189.7, "yaw": 0.75, "width": 13},
-      {"slot": "interiors", "course": "mast", "x": 21, "s": 160, "yaw": -0.55, "width": 12}
+      {
+        "slot": "boxing",
+        "course": "mast",
+        "x": 19.4,
+        "s": 46,
+        "yaw": -0.56,
+        "width": 14.5
+      },
+      {
+        "slot": "builder",
+        "course": "mast",
+        "x": -20.5,
+        "s": 107,
+        "yaw": 0.52,
+        "width": 12
+      },
+      {
+        "slot": "boxing",
+        "course": "bikini",
+        "x": 1373.8,
+        "s": 1189.7,
+        "yaw": 0.75,
+        "width": 13
+      },
+      {
+        "slot": "interiors",
+        "course": "mast",
+        "x": 21,
+        "s": 160,
+        "yaw": -0.55,
+        "width": 12
+      }
     ]
   },
   "timezone": "America/New_York",
   "strata": [
     [
+      "The map",
+      "The map is an address",
+      "Cape Canal runs on the real canals of Cape Coral, Florida — some 400 miles of water dug into the swamp, more waterways than Venice. Nothing here is invented geography. The demo course is a real neighbourhood, and the first special effect is recognition: a local doesn’t admire this world, they point at it. Most games ask you to learn their world. This one asks whether you recognise yours.",
+      "the Why · The Pitch"
+    ],
+    [
       "Calusa",
-      "Water that kept fish alive",
-      "Before the sales boats, the Calusa engineered canals and shell watercourts. At Mound Key, those enclosures held live fish.",
+      "The catch could wait",
+      "Long before the lots, the Calusa engineered this water. They dug the Pine Island Canal by hand — two and a half miles long, thirty feet wide, six feet deep — and built watercourts, oyster-shell fish pens up to 36,000 square feet, where a good day’s catch could keep swimming until it was time to eat. Their capital, Mound Key, was a city raised entirely from shells, thirty feet above Estero Bay. Offshore, a freshwater burial pond seven thousand years old now lies beneath the Gulf. This layer is played straight: they engineered this water first. You’re just the latest tenant.",
       "source/03_perplexity.md · Calusa"
     ],
     [
-      "Invented pirate",
-      "A pirate with a print run",
-      "An early telling of José Gaspar’s legend appeared in a promotional brochure for the Gasparilla Inn. Our captain still carries the sales pitch.",
+      "Gasparilla",
+      "The pirate who sold hotel rooms",
+      "José Gaspar, legendary pirate king of the Gulf, never existed. The first account of him was an admitted fiction, printed in a promotional brochure for the Gasparilla Inn — a hotel needed a legend, so it commissioned one. The fiction named real water anyway: Captiva for captives he never held, Useppa for a princess who never was. Tampa has thrown him a festival since 1904. Our captain plays the legend as legend, a festival pirate who knows he’s branding. Never existed. Still faster than you.",
       "source/01_main.md · Gasparilla"
     ],
     [
-      "Manufactured paradise",
-      "Pick a lot from the air",
-      "Salesmen flew buyers over the dredged grid. A dropped flour sack marked the lot from the plane.",
+      "Koreshan",
+      "One easter egg deep",
+      "Down the road at Estero, the Koreshan Unity preached that the Earth is hollow and humanity lives on the inside of it. Not content to believe it, they built a surveying instrument — the rectilineator — and ran a survey along the Naples shore to prove it. To their complete satisfaction, it proved it. The game keeps the Koreshans exactly one easter egg deep, unexplained, on a shoreline. Some things you should trip over at speed and think about later.",
+      "source/03_perplexity.md · Koreshan"
+    ],
+    [
+      "Land rush",
+      "That flour sack marks your lot",
+      "In 1957 the Rosen brothers bought 103 square miles of Redfish Point swamp for $678,000 and dug some 400 miles of canals — not as infrastructure, as a sales showroom: water in front of a lot made it waterfront, and waterfront was the whole pitch. Buyers were flown over the grid in Cessnas and picked their lot from the air; a flour sack dropped to mark the purchase, frequently somewhere other than the lot. The motel rooms were bugged, so the salesman already knew what you’d said in private. Terms were $20 down and $20 a month. Cape Coral Parkway began life as the landing strip.",
       "source/01_main.md · Rosen era"
     ],
     [
-      "Civic farce",
-      "The sheriff takes receipts",
-      "In our canal fiction, Moretti has a clipboard, a posted price and a camera crew on call. The press conference starts before your ski dries.",
+      "The audit",
+      "He joined his own investigation",
+      "It ended the way these things end. In 1967, Gulf American pled guilty to five counts of fraud — and the governor’s response was to place Leonard Rosen on the board investigating the complaints. Asked to answer for the fraud, he joined the investigation of himself. The brothers sold the company in 1969 for $250 million. It remains the boldest act of self-assessment in Florida history.",
+      "the Why · Stratum 3"
+    ],
+    [
+      "Moretti",
+      "Smile for the sheriff",
+      "Sheriff Sal “The Law” Moretti is a composite parody of the theatrical modern Florida sheriff — never a real person, which is what keeps him a beloved local joke. He does every official job on this water. He starts your race, light tree in hand. Crash through a lanai into someone’s pool and he hauls you out with a tow line and a citation; the tow costs you your item and 30% of your SUPER. He also runs the book on the races he polices, odds posted in the open. In a town built on manufactured myth, the crooked sheriff is the most honest man in it: his price is posted, and he actually shows up.",
       "direction/LAYER_MAP_v1.md · fictional civic composite"
     ],
     [
-      "The game",
-      "Your turn on the water",
-      "Real canal outlines set the banks. You choose what happens between them.",
+      "The roster",
+      "A census, not a roster",
+      "Every rider is a Florida archetype a local recognises on sight: Big Chains and his certainty, Mullet Mick, El Cafecito, The Couple riding two-up and immovable, The Influencer livestreaming his own wipeouts, The iPad Kid drifting one-handed, The Pickleball Pro at league-final intensity, The Charter Captain, The Realtor — who will try to sell you a canal lot mid-race — and The Euro, Hans or Greta, because Cape Coral’s German second-home community is real and enormous. Nobody throws a generic punch. The Snowbird hits you with her cane, Mick swings a fishing gaff, and the Captain’s cutlass is plastic, gift-shop grade. The pirate is fake; so is his sword.",
+      "the Why · The Roster"
+    ],
+    [
+      "The King",
+      "The water is the mechanic",
+      "Win a cup and the final is on old water: the narrow, hand-dug canals of King Carlos Calusa, in thick mangrove where the modern grid gives out. The King races clean — no tricks, no items. His mechanic is the water itself, and on his water he extracts you: benevolent, unhurried, and it costs you time. Beat him on every cup, the finale included, and the King becomes playable. Until then he is the pressure under the whole map — the first engineer, still holding court at the end of it.",
+      "direction/LAYER_MAP_v1.md · Cups + King"
+    ],
+    [
+      "The economy",
+      "Even the money has a receipt",
+      "The speed currency on the racing line is Gasparilla doubloons — fool’s gold from a fake pirate, the same kind real Florida parades throw to the crowds. The boost item is a cafecito; the strong version is a doble. The item list is a coffee-window menu. And the billboards along the canals are real advertising slots, standing inside the fiction, waiting for local businesses to buy them. The game about manufactured paradise sells paradise-manufacturing space.",
+      "the Why · The Economy"
+    ],
+    [
+      "The feel",
+      "Losing should look like winning, only wetter",
+      "Collisions here tax your momentum but never kill it — a head-on crash costs speed, not the scene — because the comedy is in the chaos continuing. Getting struck is theatre: a windmill flail, a wobble, a burst of spray. The world clock runs on real Cape Coral time, with the real weather to match, so the lanai lights come on when the real ones do. And the endgame isn’t winning. It’s hanging out: the basins are plazas, and the sunset runs assemble because the clock says it’s time.",
+      "the Why · The Feel"
+    ],
+    [
+      "Eureka",
+      "Take the home turn",
+      "The demo course runs the Eureka canal, a real freshwater canal in northeast Cape Coral. Watch the glint on the water as you come up on a junction — the light line bends through the correct branch, and the bend is the turn signal. Follow it in, carve, then release at the exit to slingshot past the pirate. One course, ridden well, is the whole argument.",
       "gis/godseye_cape_coral_canals.geojson"
     ]
   ]

@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><title>Local dock test frame</title>
+<style>body{margin:0;background:#123}iframe{display:block;border:0}</style>
+<iframe id="game"></iframe>
+<script>
+const gameFrame=document.querySelector('#game');
+const w=()=>gameFrame.contentWindow;
+let pad,boot,run;
+function openDock(width,height,device){
+  gameFrame.width=width;gameFrame.height=height;
+  const mobile=device==='touch'||device==='tilt';
+  pad={id:'Standard simulated',mapping:'standard',index:0,connected:true,axes:[0,0,0,0],
+    buttons:Array.from({length:17},()=>({value:0,pressed:false}))};
+  let last;
+  clearInterval(boot);
+  boot=setInterval(()=>{
+    const win=w();
+    if(!win.document.documentElement||last===win.document)return;
+    last=win.document;
+    win.addEventListener("error",e=>window.issue=e.error?.stack||e.message);
+    const log=win.console.error.bind(win.console);win.console.error=(e,...rest)=>{window.issue=e?.stack||String(e);log(e,...rest)};
+    if(mobile && window.touchScale)Object.defineProperty(win,'devicePixelRatio',{value:window.touchScale,configurable:true});
+    if(mobile)Object.defineProperty(win.navigator,'maxTouchPoints',{value:5});
+    if(device==='tilt')Object.defineProperty(win.screen.orientation,'angle',{configurable:true,value:width>height?90:0});
+    // A connected physical pad may broadcast to every focused browser target.
+    Object.defineProperty(win.navigator,'getGamepads',{value:()=>device==='pad'?[pad]:[]});
+    if(win.location.pathname.endsWith('/ride.html')){
+      clearInterval(boot);
+      run=setInterval(()=>{
+        if(!win.rideTelemetry)return;
+        clearInterval(run);
+        window.onRide?.(win,device);
+      },10);
+    }
+  },1);
+  gameFrame.src='/';
+}
+function checkPicker(){
+  const d=w().document,p=d.querySelector('#dock-course');
+  if(p.value!=='eureka-demo'||p.options[0].value!==p.value||!p.options[0].text.includes('Demo'))throw Error('Wrong picker');
+  return [p.options.length,p.options[0].text,d.querySelector('a.play').href,d.documentElement.scrollWidth];
+}
+</script>

@@ -1,3 +1,4 @@
+import {reelFace} from './item-reel.js';
 import * as T from '../vendor/three.module.js';
 import {uploadPrefix} from './dynamic-buffer.js';
 import {waveHeight} from './waves.js';
@@ -158,16 +159,10 @@ export function pickupPose(dummy,o,state,t,course) {
   const range=target?Math.max(.01,Math.hypot(o.x-target.x,o.s-target.s)):1;
   // Lean in the world direction of the ski independently of the model's spin.
   const sightline=Math.atan2(state.x-o.x,o.s-state.s);
-  // Rock around a broadside view even if the rival occupies the racing line
-  // ahead. The loop handle, orange slice and side fuse keep facing the chase.
-  const yaw=sightline+(.86-.63*far)*Math.sin(phase*.49);
+  const yaw=sightline+.34*Math.sin(phase*.49);
   dummy.rotation.set(target?reach*.24*(o.s-target.s)/range:0,yaw,
     target?reach*.24*(o.x-target.x)/range:.035*bob,'ZXY');
-  if(o.kind==='citrus')dummy.rotateX(.12+.22*far);
-  // The broad opening arc has room to show the pot at its full profile.
-  const potScale=o.wingSpacing>=7?3.85:2.80;
-  const farScale=o.kind==='cafecito'?potScale:o.kind==='stink'?3.50:3.24;
-  dummy.scale.setScalar((1.52+far*(farScale-1.52))*(1+.19*reach)*grow);
+  dummy.scale.setScalar((1.14+.53*far)*(1+.13*reach)*grow);
 }
 
 export function createPickupVisuals(root,parts,owned,paint,course,newModel,geometry) {
@@ -200,30 +195,21 @@ export function createPickupVisuals(root,parts,owned,paint,course,newModel,geome
     }
     const bracket=new T.Mesh(rackGeometry,paint);bracket.name='Bolted deck trays';
     cargo.add(held,pile,bracket);
-    return rider=>{
+    return (rider,low)=>{
       heldMeshes.set(rider,held);
       held.position.y=.50;held.scale.setScalar(mountedScale);
       bracket.visible=!!(rider.held || rider.doubloons);
       held.visible=!!rider.held;
-      if(rider.held) held.geometry=geometry(rider.held);
+      if(rider.held){
+        const face=rider.hasPickedUp && rider.rival ? reelFace(rider.held,rider.time-rider.heldAt,low) : rider.held;
+        held.geometry=geometry(face);
+      }
       pile.count=rider.doubloons??0;pile.visible=pile.count>0;
     };
   }
-  // A single additive draw for the light shafts. The vertex ramp fades the
-  // tops into the sky and the foot into the moving water.
-  const shaft=new T.CylinderGeometry(.31,.72,5.8,10,5,true);
-  const tint=[],pos=shaft.attributes.position;
-  for(let i=0;i<pos.count;i++){
-    const h=pos.getY(i)/5.8+.5, v=(1-h)**1.5;
-    tint.push(v,v,v);
-  }
-  shaft.setAttribute('color',new T.Float32BufferAttribute(tint,3));
-  shaft.translate(0,2.9,0);
   const sprayRing=new T.TorusGeometry(1,.063,4,24);
   sprayRing.rotateX(-Math.PI/2);
-  owned.add(shaft);owned.add(sprayRing);
-  const lightPaint=new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.45,
-    blending:T.AdditiveBlending,depthWrite:false});
+  owned.add(sprayRing);
   const sprayPaint=new T.MeshBasicMaterial();
   const meshes=[];
   function batch(name,geo,material,n) {
@@ -231,9 +217,54 @@ export function createPickupVisuals(root,parts,owned,paint,course,newModel,geome
     mesh.name=name;mesh.frustumCulled=false;mesh.count=0;mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
     meshes.push(mesh);root.add(mesh);return mesh;
   }
-  const beams=batch('Pickup light pillars',shaft,lightPaint,96);
   const waves=batch('Pickup spray rings',sprayRing,sprayPaint,32);
   const flecks=batch('Pickup square splash',parts.box,sprayPaint,512);
+  // One triangular pane per instance. Its local axes span two adjacent
+  // perimeter points, so the panes tile a square at the instant of impact.
+  const splinter=new T.BufferGeometry(),vertices=[],rgba=[];
+  const corner=[[0,0],[1,0],[0,1]],inset=[[.04,.04],[.86,.04],[.04,.86]];
+  function facet(points,alpha){
+    for(const [x,y] of points){
+      vertices.push(x-1/3,y-1/3,0);
+      rgba.push(1-.65*y,1-.36*y,1,alpha);
+    }
+  }
+  facet(inset,.36);
+  for(let j=0;j<3;j++){
+    const k=(j+1)%3;
+    facet([corner[j],corner[k],inset[k],corner[j],inset[k],inset[j]],j===1?1:.78);
+  }
+  splinter.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+  splinter.setAttribute('color',new T.Float32BufferAttribute(rgba,4));
+  owned.add(splinter);
+  const cutPaint=new T.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:T.DoubleSide});
+  cutPaint.forceSinglePass=true;
+  const shards=batch('Case shards',splinter,cutPaint,96);
+  shards.renderOrder=2;
+  const rim=[[-1,-1],[-.31,-1],[1,-1],[1,.43],[1,1],[.24,1],[-.56,1],[-1,1],[-1,.15],[-1,-.41]];
+  const pane=new T.Matrix4();
+  function fracture(b,level,age,low){
+    const u=age/.39;
+    if(u>=1 || shards.count===shards.instanceMatrix.count)return;
+    const sn=Math.sin(b.heading),cs=Math.cos(b.heading);
+    for(let j=0;j<(low?rim.length:rim.length*2);j++){
+      const rear=j>=rim.length;
+      const [x,y]=rim[j%rim.length],[X,Y]=rim[(j+1)%rim.length];
+      const side=(x+X)/3,up=(y+Y)/3;
+      const across=side*(1.36+u*(3+j%5))+.29*u*Math.sin(17*j);
+      const forward=(rear?.63:-.63)+age*(2+j%9);
+      const rise=level+b.lift+2+up*(1.36+u*1.9)+age*(2+j%5)-18*age*age;
+      if(rise<level)continue;
+      dummy.position.set(b.x+sn*forward+cs*across,rise,-b.s-cs*forward+sn*across);
+      dummy.rotation.set(u*up*6,-b.heading+u*side*8,u*Math.sin(j*13)*3,'YXZ');
+      dummy.scale.setScalar(1.24*(rear?.84:1)*(1-u*u));
+      dummy.updateMatrix();
+      pane.set(x,X,0,0, y,Y,0,0, 0,0,1,0, 0,0,0,1);
+      shards.setMatrixAt(shards.count,dummy.matrix.multiply(pane));
+      shards.setColorAt(shards.count++,color.setHex(j%3?0xeaffff:0x8ffaff));
+      if(shards.count===shards.instanceMatrix.count)return;
+    }
+  }
   function instance(mesh,hex,intensity=1) {
     if(mesh.count===mesh.instanceMatrix.count)return;
     dummy.updateMatrix();mesh.setMatrixAt(mesh.count,dummy.matrix);
@@ -243,7 +274,7 @@ export function createPickupVisuals(root,parts,owned,paint,course,newModel,geome
   function collect(e,state,at) {
     const o=state.objects.find(p=>p.id===e.objectId);
     if(!o) return;
-    bursts.push({at,x:o.x,s:o.s,item:e.sourceItem??e.item,
+    bursts.push({at,x:o.x,s:o.s,lift:o.hopHeight??0,heading:(e.actor==='rival'?state.rival:state).heading,item:e.sourceItem??e.item,
       receiver:e.kind==='pickup'?(e.actor==='rival'?state.rival:state):null,held:e.item});
     if(e.discarded) {
       const rider=e.actor==='rival'?state.rival:state;
@@ -262,16 +293,6 @@ export function createPickupVisuals(root,parts,owned,paint,course,newModel,geome
   }
   function update(state,t,low) {
     for(const mesh of meshes)mesh.count=0;
-    for(const o of state.objects??[]) {
-      if(!o.active || o.deployed || o.revealed===false || !colors[o.kind] || o.kind==='doubloon' ||
-          Math.abs(o.s-state.s)>110) continue;
-      const age=(state.raceTime??state.time)-(o.respawnTime??-10);
-      const shimmer=age<.6?1.3+.6*Math.cos(age*39):1+.12*Math.sin(t*2+o.s);
-      const size=clamp(.16+age*2.8,.16,1);
-      dummy.position.set(o.x,surface(o.x,o.s,state,course)+.08,-o.s);
-      dummy.rotation.set(0,0,0);dummy.scale.set(size,size*shimmer,size);
-      instance(beams,colors[o.kind],shimmer);
-    }
     for(const toss of tosses) {
       if(!toss.mesh.visible)continue;
       const u=clamp((t-toss.at)/.42,0,1);
@@ -295,7 +316,11 @@ export function createPickupVisuals(root,parts,owned,paint,course,newModel,geome
       const level=surface(b.x,b.s,state,course),radius=.56+age*4;
       dummy.position.set(b.x,level+.085,-b.s);dummy.rotation.set(0,0,0);
       dummy.scale.set(radius,1-age,radius);
-      instance(waves,colors[b.item]);
+      instance(waves,b.receiver?0xc6fafa:colors[b.item]);
+      if(b.receiver){
+        fracture(b,level,age,low);
+        continue;
+      }
       for(let j=0;j<(low?10:24);j++) {
         const a=j*2.39996+b.s, speed=1.6+(j%7)*.53;
         const r=(.25+(j%4)*.09)+age*speed;
@@ -317,7 +342,7 @@ export function createPickupVisuals(root,parts,owned,paint,course,newModel,geome
   }
   function preparePrograms(renderer,camera,actor) {
     // The actual effects draw with instanceColor; Three allocates it lazily.
-    for(const mesh of [beams,flecks]){
+    for(const mesh of [flecks,shards]){
       if(!mesh.instanceColor)mesh.setColorAt(0,color.setHex(0xffffff));
       renderer.compile(mesh,camera,root.parent);
     }
@@ -328,6 +353,6 @@ export function createPickupVisuals(root,parts,owned,paint,course,newModel,geome
   return {mount,collect,clear,update,preparePrograms,dispose(){
     for(const mesh of meshes)mesh.dispose();
     root.traverse(o=>{if(o.name==='Ski doubloon pile')o.dispose();});
-    cargoPaint.dispose();sprayPaint.dispose();lightPaint.dispose();
+    cargoPaint.dispose();sprayPaint.dispose();cutPaint.dispose();
   }};
 }

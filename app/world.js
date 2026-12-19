@@ -1,4 +1,6 @@
+import {drawLots,frontageIndex,keepPlant,bankShelter} from './lot-fronts.js';
 import { installSponsorBoards, disposeSponsorBoards } from './sponsor-boards.js';
+import {stillWaterY,seawallCapY,boardingDeckY} from './canal-levels.js';
 import {eurekaLandings} from './wet-structures.js';
 import {createWakeSurface,wakeSurfaceGLSL} from './wake-surface.js';
 import { residentialFront, surveyHouse, timingLights } from './residential-front.js';
@@ -260,6 +262,10 @@ void main() {
 }`;
 
 const waterVertex = `
+#ifdef DEMO_FOAM
+attribute float bankLight;
+varying float vBankLight;
+#endif
 #ifdef ATLAS_BANKS
 attribute float bankDistance;
 varying float bankMargin;
@@ -275,6 +281,9 @@ ${wakeSurfaceGLSL}
 varying vec3 vWorld;
 void main() {
   vec4 world = modelMatrix*vec4(position,1.);
+  #ifdef DEMO_FOAM
+    vBankLight=bankLight;
+  #endif
   #ifdef ATLAS_BANKS
     bankMargin=bankDistance;
   #endif
@@ -291,6 +300,9 @@ void main() {
 }`;
 
 const waterFragment = `
+#ifdef DEMO_FOAM
+varying float vBankLight;
+#endif
 #ifdef ATLAS_BANKS
 varying float bankMargin;
 #endif
@@ -323,7 +335,9 @@ varying vec3 vWorld;
 ${dawnHorizonGLSL}
 #endif
 void main() {
-  vec3 view = normalize(cameraPosition-vWorld);
+  // Parallel rays in an orthographic survey. The race camera is perspective.
+  vec3 view = isOrthographic ? vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2])
+                             : normalize(cameraPosition-vWorld);
   vec2 p = vWorld.xz;
   #ifdef RACE_WAKE
     // The breaking crest can be narrower than a single 1.6 m water triangle.
@@ -337,6 +351,9 @@ void main() {
   float group=.64+.72*texture2D(field,p*.024+vec2(.002*time,.19)).r;
   float broad = texture2D(field,p*vec2(.018,.023)+vec2(time*.00042,.08)).r;
   #ifdef FRESH_WATER
+  #ifdef DEMO_FOAM
+  float exposed=vBankLight;
+  #else
   #ifdef ATLAS_BANKS
   float margin=bankMargin;
   #else
@@ -344,6 +361,7 @@ void main() {
   float margin=min(p.x-banks.x,banks.y-p.x);
   #endif
   float exposed=smoothstep(.4,7.5,margin);
+  #endif
   // Small wind shadows break up the surface even in the open channel.
   float gust=texture2D(field,p*vec2(.032,.046)+warp*.055+time*vec2(.001,-.003)).g;
   float packet=smoothstep(.34,.62,.48*broad+.52*gust);
@@ -409,6 +427,15 @@ void main() {
   #endif
   vec3 fallback=mix(body,reflectedHorizon,.14+.70*exposed);
   vec3 refl=mix(fallback,texture2D(mirrorMap,refUV).rgb,mirrorReady);
+  #ifdef DEMO_NIGHT
+  // This light has day == 0, so the blue correction, sun glitter and
+  // daylight Fresnel adjustments are exactly zero. Keep the moon glints,
+  // bent reflection, dark water body and aerated wake at full resolution.
+  float facing=clamp(dot(view,n),0.,1.);
+  float reflectance=.026+.94*pow(1.-facing,3.8);
+  vec3 under=body*(.60+.28*broad)*mix(.58,1.,exposed);
+  vec3 col=mix(under,refl,reflectance);
+  #else
   float day=smoothstep(.42,.68,sunDir.y);
   #ifndef FRESH_TWILIGHT
   if(night<.5 && hasDepth && travel<.96) {
@@ -463,6 +490,7 @@ void main() {
   glitterContrast*=1.-midView*mix(.32,.10,packet);
   silver=max(0.,silver+glitterContrast*facet);
   col+=mix(sunColor,vec3(.87,.94,1.),.72)*silver*day*sunward*opening;
+  #endif
   #else
   // Long wind crests, an oblique crossing train, and smoothed capillary roughness.
   float a = dot(q,vec2(.93,2.10)) + time*1.52 + .72*sin(q.x*.58);
@@ -511,10 +539,22 @@ void main() {
       float ridge=smoothstep(.008,.075,wake.x);
       float cap=ridge*packet*(.42+.58*grain.b)*min(1.,3.2*wake.a);
       float bubbles=min(1.,wake.a)*(.11+.44*packet)*(.59+.41*grain.g);
+      #ifdef DEMO_FOAM
+        // The hull shoulders carry a narrow broken cap. Keep air in the
+        // central jet, with dark water visible between individual bubbles.
+        vec2 speck=texture2D(field,p*.68+grain.gb*.038-time*vec2(.009,.014)).rg;
+        float froth=smoothstep(.38,.64,dot(speck,vec2(.64,.36)));
+        bubbles*=.20+.61*froth+.15*ridge;
+        cap=ridge*(.15+.74*packet)*(.26+.84*froth)*min(1.,3.2*wake.a);
+      #endif
       vec3 foamLight=mix(horizon,vec3(.77,.85,.82),.56)*(1.-night*.66);
+      #ifdef DEMO_FOAM
+        foamLight=mix(foamLight,vec3(.79,.90,.91)*(1.-night*.66),.76);
+      #endif
       col=mix(col,foamLight,min(.88,bubbles+.87*cap));
     }
   #endif
+  #ifndef DEMO_NIGHT
   if(night>.5) {
     // The visible light fittings and these facet highlights share coordinates.
     // Lower, smaller piling lights leave a shorter return than open lanais.
@@ -525,6 +565,7 @@ void main() {
       col+=berthColor[i]*lobe*mix(3.8,2.6,fresh)/(1.+dot(delta,delta)*mix(.013,.026,fresh));
     }
   }
+  #endif
   #ifndef ATLAS_BANKS
   if(night>.5 && fresh>.5) {
     vec3 delta=freshLamp-vWorld;
@@ -541,7 +582,7 @@ void main() {
 
 // Each Eureka ring intersects a cross section twice. Split at every surveyed
 // corner, including the oblique ends, then subdivide the intervening trapezoids.
-function appendSwellReach(ring, positions, indices, sideChannel) {
+function appendSwellReach(ring, positions, indices, sideChannel, light, shelter) {
   const spacing=sideChannel?3.6:1.6;
   if (ring.length < 3 || ring.length > 512) return false;
   const stations = ring.map(p=>p.y).sort((a,b)=>a-b);
@@ -573,7 +614,18 @@ function appendSwellReach(ring, positions, indices, sideChannel) {
     for (let j=previous<0?0:1; j<=steps; j++) {
       const s=lo+(hi-lo)*j/steps, x0=at(left,s), x1=at(right,s);
       const row=positions.length/3;
-      for (let k=0; k<=columns; k++) positions.push(x0+(x1-x0)*k/columns,0,-s);
+      const gap=light && !sideChannel ? shelter.opening(s) : 0;
+      for (let k=0; k<=columns; k++) {
+        const x=x0+(x1-x0)*k/columns;
+        positions.push(x,stillWaterY,-s);
+        if(light){
+          // Distances are local to this reach, including rotated canals.
+          // Bake the old shelter curve into the existing swell lattice.
+          const margin=Math.min(gap ? Math.hypot(x-x0,gap) : x-x0,x1-x);
+          const shade=sideChannel?shelter.shade(-s,-x):shelter.shade(x,-s);
+          light.push(Math.round(255*shade*THREE.MathUtils.smoothstep(margin,.4,7.5)));
+        }
+      }
       if (previous>=0) {
         for (let k=0; k<columns; k++) {
           const a=previous+k, b=row+k;
@@ -586,8 +638,8 @@ function appendSwellReach(ring, positions, indices, sideChannel) {
   return true;
 }
 
-function waterSurface(outlines,eureka,sideChannel=false) {
-  const positions=[], indices=[];
+function waterSurface(outlines,eureka,sideChannel=false,shelter=null) {
+  const positions=[], indices=[],light=shelter?[]:null;
   for (const outline of outlines) {
     const ring=[];
     for (const [x,z] of outline) {
@@ -595,14 +647,40 @@ function waterSurface(outlines,eureka,sideChannel=false) {
       if (!last || last.x!==x || last.y!==-z) ring.push(new THREE.Vector2(x,-z));
     }
     if (ring[0].equals(ring[ring.length-1])) ring.pop();
-    if (eureka && appendSwellReach(ring,positions,indices,sideChannel)) continue;
+    if (eureka && appendSwellReach(ring,positions,indices,sideChannel,light,shelter)) continue;
     const offset=positions.length/3;
     for(const tri of THREE.ShapeUtils.triangulateShape(ring,[])) indices.push(...tri.map(i=>i+offset));
-    for(const p of ring) positions.push(p.x,0,-p.y);
+    for(const p of ring) positions.push(p.x,stillWaterY,-p.y);
+    if(light)for(const p of ring)light.push(128);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  if(light)g.setAttribute('bankLight',new THREE.Uint8BufferAttribute(light,1,true));
   g.setIndex(indices); return g;
+}
+
+// The main reach is indexed in station order. Trim only whole blocks that
+// are off camera, retaining a single draw and the exact surveyed triangles.
+function trimWaterDraw(mesh) {
+  const geometry=mesh.geometry,index=geometry.index.array,position=geometry.attributes.position;
+  const blocks=[],size=3*768;
+  const point=new THREE.Vector3(),clip=new THREE.Matrix4(),frustum=new THREE.Frustum();
+  for(let start=0;start<index.length;start+=size){
+    const bounds=new THREE.Box3(),end=Math.min(index.length,start+size);
+    for(let i=start;i<end;i++)bounds.expandByPoint(point.fromBufferAttribute(position,index[i]));
+    // Include the complete vertical envelope of swell and both wake fields.
+    bounds.min.y=-2;bounds.max.y=2;
+    blocks.push(bounds);
+  }
+  mesh.onBeforeRender=(renderer,scene,camera)=>{
+    clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).multiply(mesh.matrixWorld);
+    frustum.setFromProjectionMatrix(clip);
+    let first=0,last=blocks.length;
+    while(first<last && !frustum.intersectsBox(blocks[first]))first++;
+    while(last>first && !frustum.intersectsBox(blocks[last-1]))last--;
+    const start=Math.min(index.length,first*size);
+    geometry.setDrawRange(start,Math.min(index.length,last*size)-start);
+  };
 }
 
 // One small planar reflection includes the actual banks, signs, lights and passing craft.
@@ -948,9 +1026,9 @@ function house(put, x, s, side, variant, r, night) {
 
 function dock(put, x, s, side, length, night) {
   const w=2.9, z=-s, outer=x-side*length;
-  put('block',x-side*length*.49,.64,z,length+.30,.25,w+.21,0,0x775335);
+  put('block',x-side*length*.49,boardingDeckY-.24,z,length+.30,.25,w+.21,0,0x775335);
   for(let j=0;j<Math.ceil(length/.43);j++) {
-    put('block',x-side*(j+.46)*.43,.819,z,.407,.115,w+.28,0,timber[j%4]);
+    put('block',x-side*(j+.46)*.43,boardingDeckY-.115/2,z,.407,.115,w+.28,0,timber[j%4]);
   }
   for(const dx of [.55,length-.24]) for(const k of [-1,1]) {
     const px=x-side*dx,pz=z+k*(w*.50);
@@ -1080,7 +1158,38 @@ function bankGrid(rows,side,s0,s1,mouths,styleAt,profileAt) {
   return {stations,edges,profiles,ground};
 }
 
-function wildBank(grids,sets,sunDir,styleAt,mouths,slideAt) {
+// Both demo banks use the soil atlas, which darkens the vertex colours.
+const yardTones={b:0x4b4e35,g:0x918665,t:0xa8977b,s:0xf0dfbf,lawn:0x89834b};
+const bankTones=Object.fromEntries(Object.entries(yardTones).map(([name,tint])=>
+  [name,new THREE.Color(tint).multiplyScalar(name==='s'?2.25:1.62)]));
+const dryBlend=new THREE.Color(),wetBlend=new THREE.Color();
+function yardColor(yards,x,z){
+  const lot=yards.at(x,z);
+  if(!lot)return;
+  // The survey points are centres, not rectangular plot edges. Blend
+  // samples on existing dry vertices, never in the water shader.
+  const [w,n,e,b]=lot.bounds,grid=lot.surface;
+  const u=clamp(6*(x-w)/(e-w)-.5,0,5),v=clamp(6*(z-n)/(b-n)-.5,0,5);
+  const ix=Math.floor(u),iz=Math.floor(v),a=iz*6+ix,c=iz<5?a+6:a;
+  const step=ix<5?1:0;
+  dryBlend.copy(bankTones[grid[a]]).lerp(bankTones[grid[a+step]],u-ix);
+  wetBlend.copy(bankTones[grid[c]]).lerp(bankTones[grid[c+step]],u-ix);
+  dryBlend.lerp(wetBlend,v-iz);
+  if(lot.state==='construction'){
+    const border=Math.min(u,v,5-u,5-v);
+    dryBlend.lerp(bankTones.s,.4+.41*Math.min(1,border));
+  }
+  if(lot.id===548473 || lot.id===548529)
+    dryBlend.lerp(bankTones.s,clamp(1-(u-1.5)**2*.21+.12*Math.sin(z*.71+x),0,.85));
+  if(lot.state==='built')dryBlend.lerp(bankTones.lawn,.68);
+  // Feather at the dry lot line instead of carrying the last sand
+  // sample four metres into a neighbouring parcel.
+  const border=Math.min(x-w,e-x,z-n,b-z)+.7*Math.sin(.86*x+.36*z);
+  if(border<4)dryBlend.lerp(bankTones.t,clamp((4-border)*.18,0,.94));
+  return dryBlend;
+}
+function* wildBank(grids,sets,sunDir,styleAt,mouths,slideAt,yards) {
+  const sliced=!!yards;
   const bands=new Map(), cellSize=8;
   for(const [kind,items] of sets) {
     if(!['oak','shrub0','shrub1','banana','palm0','palm1'].includes(kind)) continue;
@@ -1107,6 +1216,7 @@ function wildBank(grids,sets,sunDir,styleAt,mouths,slideAt) {
     const {stations,edges,profiles}=grids[side<0?0:1];
     const nearest=new Float64Array(profiles[0].length);
     for(const [j,s] of stations.entries()) {
+      if(sliced && !(j%16))yield 'bank rows';
       const style=styleAt(s,side), edge=edges[j], row=profiles[j];
       const open=mouths.some(m=>m.side===side && stations[j-1]<m.end && s>m.start);
       const exposure=clamp((.36-marshPatch(s,side,style))*4.5,0,1);
@@ -1131,11 +1241,20 @@ function wildBank(grids,sets,sunDir,styleAt,mouths,slideAt) {
         const mottling=.5+.28*Math.sin(z*1.51+x*1.2)+.22*Math.sin(z*3.27-x*2.42);
         const dist=nearest[k],shade=dist<1.65?Math.min(1,.29+.58*clamp(dist,0,1.22)+.13*mottling):1;
         color.copy(tones[k]).lerp(soil,exposure*(k<2?.32:k<7?.89:.18));
+        if(yards && d>=4){
+          const tint=yardColor(yards,x,z);
+          if(tint)color.lerp(tint,d<6?.45:.92);
+          else if(d>16)color.lerp(bankTones.t,.76);
+        }
         if (y>0 && slideAt && side<0) color.lerp(soil,.94*slideAt(x,z));
         color.multiplyScalar(shade*(.81+.29*mottling));
         p[3*index]=x; p[3*index+1]=y; p[3*index+2]=z;
         color.toArray(c,3*index);
         uv[2*index]=x*.43+y*.19;uv[2*index+1]=z*.43;
+        if(yards && d>=6){
+          uv[2*index]=x*.052+z*.015;
+          uv[2*index+1]=z*.047-x*.008;
+        }
         if(j && k && !open) {
           const prev=index-row.length;
           if(side===1) indices.push(prev-1,prev,index,prev-1,index,index-1);
@@ -1148,6 +1267,7 @@ function wildBank(grids,sets,sunDir,styleAt,mouths,slideAt) {
   g.setAttribute('position',new THREE.BufferAttribute(p,3));
   g.setAttribute('color',new THREE.BufferAttribute(c,3));
   g.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+  if(sliced)yield 'bank normals';
   g.setIndex(indices);g.computeVertexNormals();return g;
 }
 
@@ -1185,45 +1305,82 @@ function distantWildBank(rows,s0,s1,mouths,styleAt,profileAt) {
 
 // Side canals are scenery outside the race. The open path is the neighbouring
 // wet polygon with its shared mouth edge removed, in clockwise XZ order.
-function junctionBank(path,seed) {
+function junctionBank(path,seed,yards) {
+  const surveyed=!!yards;
   const model=new Model(), plants=[], r=random(seed), originX=path[0][0];
   const points=[];
   for(let i=1;i<path.length;i++) {
     const [a,b]=[path[i-1],path[i]], dx=b[0]-a[0], dz=b[1]-a[1];
-    const step=Math.abs(originX-a[0])>100?16:4;
+    const step=Math.abs(originX-a[0])>(surveyed?240:100)?16:(surveyed?1.8:4);
     const steps=Math.ceil(Math.hypot(dx,dz)/step);
     for(let j=0;j<steps;j++) points.push([a[0]+dx*j/steps,a[1]+dz*j/steps]);
   }
   points.push(path.at(-1));
   const soil=[0x4d4937,0x666340,0x798053,0x536742,0x4d633d,0x6b744d];
-  let previous, walked=0, nextPlant=1.7;
+  const uv=[];
+  // On a tight bend, the dry contours can fold back inside the
+  // neighbouring fan. Keep the visible face and shared normals aligned.
+  function bankTriangle(a,b,c){
+    const p=model.p,dx=p[3*b]-p[3*a],dz=p[3*b+2]-p[3*a+2];
+    const up=dz*(p[3*c]-p[3*a])-dx*(p[3*c+2]-p[3*a+2]);
+    if(up<0)model.i.push(a,c,b);
+    else model.i.push(a,b,c);
+  }
+  let previous,walked=0,nextPlant=1.7;
   for(let i=0;i<points.length;i++) {
     const [x,z]=points[i], a=points[Math.max(0,i-1)], b=points[Math.min(i+1,points.length-1)];
     const dx=b[0]-a[0], dz=b[1]-a[1], len=Math.hypot(dx,dz)||1, nx=-dz/len,nz=dx/len;
-    const far=THREE.MathUtils.smoothstep(Math.abs(x-originX),58,97);
+    const far=THREE.MathUtils.smoothstep(Math.abs(x-originX),surveyed?230:58,surveyed?280:97);
     const patch=.52+.30*Math.sin(x*.29+z*.15)+.16*Math.cos(x*.73-z*.39);
-    const row=[[0,-.36],[1.2,.48],[3.4,1.21],[6.4,1.68+patch*.50],
-      [11.2,2.17+far*(1.4+4.3*patch)],[20,2.41+far*patch],[64,2.48]]
-      .map(([d,y])=>[x+nx*d,y,z+nz*d]);
+    const section=[[0,-.36],[1.2,.48],[3.4,1.21],[6.4,1.68+patch*.50],
+      [11.2,2.17+far*(1.4+4.3*patch)],[20,2.41+far*patch]];
+    if(yards)section.push([30,2.43+.77*far*patch],[41,2.44+.52*far*patch]);
+    section.push([64,2.48]);
+    const row=section.map(([d,y])=>[x+nx*d,y,z+nz*d]);
+    // Share the entire survey row, including normals and colour. This
+    // replaces four independent vertices for every small patch of soil.
+    if(yards)for(let k=0;k<row.length;k++){
+      const [u,h,v]=row[k],j=model.p.length/3;
+      const tint=k>=3 && yardColor(yards,u,v);
+      const base=tint || (k>=5?bankTones.t:new THREE.Color(soil[k]).multiplyScalar(1.5));
+      const shade=(k<4 ? .65+.48*patch : .93+.10*Math.sin(.51*u+.4*v))*yards.shelter(u,v);
+      model.p.push(u,h,v);
+      model.c.push(base.r*shade,base.g*shade,base.b*shade);
+      uv.push(u*.052+v*.015,v*.047-u*.008);
+      if(i && k){
+        const a=j-row.length;
+        bankTriangle(a-1,j-1,j);
+        bankTriangle(a-1,j,a);
+      }
+    }
     if(previous) {
       walked+=Math.hypot(x-points[i-1][0],z-points[i-1][1]);
-      for(let k=1;k<row.length;k++)
+      if(!yards)for(let k=1;k<row.length;k++)
         model.face([previous[k-1],row[k-1],row[k],previous[k]],soil[k-1],soil[Math.min(k,soil.length-1)]);
       if(far<1 && walked>=nextPlant) {
         const d=1.3+r()*1.65, w=.93+r()*.70;
         plants.push(['reed1',x+nx*d,.43,z+nz*d,w*1.3,w*.89,w,r()*TAU]);
-        const bush=1.1+r()*.76;
-        plants.push(['shrub0',x+nx*5,1.5,z+nz*5,bush*1.3,bush,bush,r()*TAU]);
+        if(surveyed){
+          for(let j=0;j<1+Math.floor(4*patch);j++){
+            const offset=r()*2.5-1.25,depth=.85+r()*1.38,scale=.45+r()*.84;
+            plants.push(['reed'+(j%3),x+nx*depth+nz*offset,.14+.18*depth,
+              z+nz*depth-nx*offset,scale,scale*(.75+r()*.48),scale,r()*TAU]);
+          }
+        }
+        const bush=surveyed?.54+r()*.86:1.1+r()*.76;
+        if(!surveyed || patch>.35)plants.push([surveyed && r()<.5?'shrub1':'shrub0',x+nx*5,1.5,z+nz*5,bush*1.3,bush,bush,r()*TAU]);
         if(r()<.34) {
           const w=.82+r()*.48;
           plants.push(['oak',x+nx*10,2.2,z+nz*10,w,w*1.17,w,r()*TAU]);
         }
-        nextPlant=walked+4+r()*3.8;
+        nextPlant=walked+(surveyed?1.6+r()*3.5:4+r()*3.8);
       }
     }
     previous=row;
   }
-  return {geometry:model.geometry(),plants};
+  const geometry=model.geometry();
+  if(yards)geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  return {geometry,plants};
 }
 
 function mappedBuildings(course,rows) {
@@ -1249,7 +1406,7 @@ function builtBank(rows,s0,s1) {
     const section=s=>{
       const x=shoreAt(rows,s,side),z=-s;
       return [[-.06,-.8],[-.06,.23],[.14,.23],[.14,.67],[.38,.67],[.38,1.03],
-        [.22,1.03],[.22,1.20],[.99,1.20],[.99,1.32],[3.18,1.32],[3.18,1.38],[67,1.38]]
+        [.22,1.03],[.22,seawallCapY],[.99,seawallCapY],[.99,1.32],[3.18,1.32],[3.18,1.38],[67,1.38]]
         .map(([dx,y])=>[x+side*dx,y,z]);
     };
     const built=[0x727e70,0xa29f89,0xb4b4a5,0xd1d1be,0xd8d7c6,0xb4bcb0,
@@ -1672,7 +1829,7 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
   const start=rows[0].s,end=rows[rows.length-1].s;
   const outlines=course.polygons?.length?course.polygons:course.polygon?.length?[course.polygon]:
     reaches.map(({rows:r})=>[...r.map(p=>[p.left,-p.s]),...r.slice().reverse().map(p=>[p.right,-p.s])]);
-  const landings=eurekaLandings(course);
+  const landings=course.demoLots?null:eurekaLandings(course);
   const porchS=landings?.eastS??clamp((course.crossingS??start)+185,start,end);
   const porchRows=(reaches.find(r=>porchS>=r.start && porchS<=r.end)||reaches[0]).rows;
   const porchX=landings?.eastX??(shoreAt(porchRows,porchS,1)+.35);
@@ -1682,7 +1839,7 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
     capillaries.anisotropy=8;
     textures.add(capillaries);
   }
-  const sampleCount=512,profilePixels=new Uint8Array(sampleCount*4);
+  const sampleCount=course.demoLots?0:512,profilePixels=new Uint8Array(sampleCount*4);
   const wetRows=rows.filter(row=>Number.isFinite(row.left)&&Number.isFinite(row.right));
   const minX=Math.min(...wetRows.map(row=>row.left)),spanX=Math.max(...wetRows.map(row=>row.right))-minX;
   for(let i=0;i<sampleCount;i++){
@@ -1691,13 +1848,19 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
     profilePixels[4*i+1]=Math.round(255*(shoreAt(wetRows,station,1)-minX)/spanX);
     profilePixels[4*i+3]=255;
   }
-  const shoreProfile=new THREE.DataTexture(profilePixels,sampleCount,1);
-  shoreProfile.minFilter=shoreProfile.magFilter=THREE.LinearFilter;shoreProfile.needsUpdate=true;textures.add(shoreProfile);
+  const shoreProfile=sampleCount?new THREE.DataTexture(profilePixels,sampleCount,1):null;
+  if(shoreProfile){
+    shoreProfile.minFilter=shoreProfile.magFilter=THREE.LinearFilter;
+    shoreProfile.needsUpdate=true;textures.add(shoreProfile);
+  }
   const eureka=fresh && (course.source?.objectId===2113 || course.name==='Eureka Canal');
-  const raceWake=racing||eureka?createWakeSurface():null;
+  const raceWake=racing||eureka?createWakeSurface({interleave:!!course.demoLots}):null;
   if(raceWake) {scene.userData.raceWakeSurface=raceWake;textures.add(raceWake.texture);}
   const waterMat=new THREE.ShaderMaterial({vertexShader:waterVertex,fragmentShader:waterFragment,
     defines:{...(dawn&&{CAPE_DAWN:1}),...(fresh&&{FRESH_WATER:1}),...(fresh&&twilight&&{FRESH_TWILIGHT:1}),
+      // The demo has no marina fittings. Its four berth colours are zero.
+      ...(course.demoLots && {DEMO_FOAM:1}),
+      ...(course.demoLots && fresh && night && sunDir.y<=.42 && {DEMO_NIGHT:1}),
       ...(eureka&&{EUREKA_SWELL:1}),...(raceWake&&{RACE_WAKE:1})},
     uniforms:{...common,...raceWake?.uniforms,shoreProfile:u(shoreProfile),shoreScale:u(new THREE.Vector3(minX,spanX,course.length)),capillaries:u(capillaries),mirrorMatrix:u(new THREE.Matrix4()),mirrorReady:u(0),mirrorMap:u(null),
       ...(fresh && {mirrorDepth:u(null),depthReady:u(0),mirrorInvW:u(new THREE.Vector4())}),
@@ -1707,7 +1870,9 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
       freshLamp:u(new THREE.Vector3(porchX-1.46,2.94,-porchS-2.12)),
       berth:u([[55,-1],[84,1],[100,-1],[120,1]].map(([s,side])=>new THREE.Vector3(shoreAt(reaches[0].rows,s,side)-side*3.3,3.7,-s))),
       berthColor:u([0x07ffef,0xff179f,0xffba42,0xa250ff].map(c=>new THREE.Color(c)))}});
-  const water=new THREE.Mesh(waterSurface(outlines,!!raceWake),waterMat);
+  const shelter=course.demoLots?bankShelter(sunDir,course.landmarks):null;
+  const water=new THREE.Mesh(waterSurface(outlines,!!raceWake,false,shelter),waterMat);
+  if(course.demoLots)trimWaterDraw(water);
   if(landings) {
     const lights=landings.parts.filter(p=>p.kind==='housing');
     // These are the actual low housings on the two timber landings.
@@ -1768,7 +1933,15 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
   const mouths=[];
   const styleAt=shorePlan(course), accents=course.scenery?.accents||[];
   const measured=eureka?eurekaGrade(course):null;
-  const profileAt=measured?(s,side,style)=>measured(s,side,wildProfile(s,side,style)):wildProfile;
+  const profileAt=measured?(s,side,style)=>{
+    const row=measured(s,side,wildProfile(s,side,style));
+    // Keep the measured toe. At street depth grade to the same 2.4 m
+    // datum as the arm banks, so driveways don't dive into roof returns.
+    if(course.demoLots)for(const p of row){
+      if(p[0]>=26)p[1]=2.4;
+    }
+    return row;
+  }:wildProfile;
   // The crossing's secondary ground and tree batches overlap the main banks.
   function groundAt(x,z) {
     const s=-z, reach=reaches.find(r=>r.start<=s && s<=r.end);
@@ -1789,7 +1962,8 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
     const stations=mark.mouth.map(([,z])=>-z);
     mouths.push({side:mark.x<mid?-1:1,start:Math.min(...stations),end:Math.max(...stations)});
   }
-  const contextPlants=[];
+  const contextPlants=[],yards=course.demoLots && frontageIndex(course.demoLots.lots);
+  if(yards)yards.shelter=shelter.shade;
   if(eureka && course.scenery) {
     const {junctions=[],northEndBank}=course.scenery;
     for(const {sourceId,name,bankPath} of junctions) {
@@ -1797,9 +1971,10 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
       if(!mark) continue;
       // Build along the neighbour's axis; the shader samples in world space.
       const transverse=bankPath.map(([x,z])=>[-z,x]);
-      const sideWater=new THREE.Mesh(waterSurface([transverse],true,true),waterMat);
+      const sideWater=new THREE.Mesh(waterSurface([transverse],true,true,shelter),waterMat);
+      if(course.demoLots)trimWaterDraw(sideWater);
       sideWater.rotation.y=Math.PI/2;sideWater.name=name+' water';sideWater.renderOrder=1;root.add(sideWater);
-      const shape=junctionBank(bankPath,sourceId), bank=new THREE.Mesh(shape.geometry,landMat);
+      const shape=junctionBank(bankPath,sourceId,yards), bank=new THREE.Mesh(shape.geometry,yards?shore.bank:landMat);
       bank.name=name+' banks';root.add(bank);contextPlants.push({s:mark.s,items:shape.plants});
     }
     if(northEndBank?.length) {
@@ -1807,13 +1982,13 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
       bank.name='Eureka north end cap';root.add(bank);contextPlants.push({s:end,items:shape.plants});
     }
   }
-  const buildings=eureka?mappedBuildings(course,wetRows):[];
+  const buildings=course.demoLots?.buildings ?? (eureka?mappedBuildings(course,wetRows):[]);
   const buildingBounds=buildings.map(b=>{
     const xs=b.footprint.map(p=>p[0]), zs=b.footprint.map(p=>p[1]);
     return {west:Math.min(...xs),east:Math.max(...xs),north:Math.min(...zs),south:Math.max(...zs)};
   });
   for(const house of buildings) {
-    const fixture=residentialDockForHouse(house);
+    const fixture=course.demoLots?null:residentialDockForHouse(house);
     if(fixture) buildingBounds.push(residentialDockBounds(fixture));
   }
   // Keep rooted vegetation out of the structural footprint. Leaves over
@@ -1864,25 +2039,38 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
       group.userData.sceneryRegions=course.scenery.regions.filter((region,i,all)=>
         region.startS<s1 && (all[i+1]?.startS??Infinity)>s0).map(region=>region.id);
     }
-    const put=(key,x,y,z,w,h,d,yaw=0,tint=0xffffff,roll=0)=>{
+    const place=(key,x,y,z,w,h,d,yaw=0,tint=0xffffff,roll=0)=>{
       let list=sets.get(key);
       if(!list) {list=[];sets.set(key,list);}
       temp.position.set(x,y,z);temp.rotation.set(0,yaw,roll,'YXZ');temp.scale.set(w,h,d);temp.updateMatrix();
       list.push([temp.matrix.clone(),tint]);
     };
+    const put=yards?(key,x,y,z,w,h,d,yaw,tint,roll)=>{
+      if(/^(oak|shrub|banana|palm|reed|roots|crossing-)/.test(key)){
+        const lot=yards.at(x,z);
+        if(lot && !keepPlant(lot,key,x,z))return;
+      }
+      place(key,x,y,z,w,h,d,yaw,tint,roll);
+    }:place;
     const nearbyBuildings=buildingBounds.filter(b=>b.north<18-s0 && b.south>-s1-18);
     const plantClear=(x,z,padding)=>clearOfBuildings(x,z,padding,nearbyBuildings);
     const northLip=course.crossing?.gapS?.[1];
     if(coverAt && s0===northLip) layVergeStraw(put,scene,northLip,models.straw);
-    const grids=fresh?[-1,1].map(side=>bankGrid(wet,side,s0,s1,mouths,styleAt,profileAt)):null;
+    const grids=fresh?[]:null;
+    if(fresh)for(const side of [-1,1]){
+      grids.push(bankGrid(wet,side,s0,s1,mouths,styleAt,profileAt));
+      if(course.demoLots && side<0)yield 'left grid';
+    }
     chunk.grids=grids;
+    const contains=s=>(s0===start || s>=s0) && (s1===end || s<s1);
+    if(yards)drawLots(place,yards.first,contains,groundAt);
     yield;
     for(const side of [-1,1]) {
-      if(fresh) wildShore(put,wet,side,s0,s1,r,porchS,plants.footprint,mouths,styleAt,accents,plantClear,coverAt,raft,grids[side<0?0:1].ground,canopy,slideAt);
+      if(fresh) wildShore(put,wet,side,s0,s1,r,course.demoLots?Infinity:porchS,plants.footprint,mouths,styleAt,accents,plantClear,coverAt,raft,grids[side<0?0:1].ground,canopy,slideAt);
       else saltShore(put,wet,side,s0,s1,r,night,signS);
       yield;
     }
-    const geo=fresh?wildBank(grids,sets,sunDir,styleAt,mouths,slideAt):builtBank(wet,s0,s1);
+    const geo=fresh?(yield* wildBank(grids,sets,sunDir,styleAt,mouths,slideAt,yards)):builtBank(wet,s0,s1);
     group.add(new THREE.Mesh(geo,fresh?shore.bank:landMat));
     yield;
     if(!fresh) {
@@ -1938,18 +2126,19 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
         }
       }
     } else {
-      const localHouses=buildings.filter(b=>(s0===start || b.s>=s0) && (s1===end || b.s<s1));
+      const localHouses=buildings.filter(b=>contains(b.s));
       if(localHouses.length) {
         const model=new Model();
         for(const house of localHouses) {
           const centerX=(shoreAt(wet,house.s,-1)+shoreAt(wet,house.s,1))*.5;
-          const openings=residentialFront(put,house,centerX,night,groundAt,
-            root.children.filter(o=>o.isMesh && (o.name.endsWith(' banks') || o.name==='Eureka north end cap')));
+          const openings=house.front===false?null:residentialFront(put,house,centerX,night,groundAt,
+            root.children.filter(o=>o.isMesh && (o.name.endsWith(' banks') || o.name==='Eureka north end cap')),
+            yards?.byParcel.get(house.parcel));
           surveyHouse(model,house,eurekaRoofs.buildings[house.s],openings);
-          const fixture=residentialDockForHouse(house);
+          const fixture=course.demoLots?null:residentialDockForHouse(house);
           if(fixture) {
             const frame=new Model();
-            drawResidentialDock(frame,fixture,groundAt);
+            drawResidentialDock(frame,fixture,groundAt,(s,side)=>shoreAt(wet,s,side));
             const dock=new THREE.Mesh(frame.geometry(),landMat);
             dock.name=fixture.id;dock.userData.fixtureId=fixture.id;group.add(dock);
           }
@@ -1957,12 +2146,13 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
         }
         const mesh=new THREE.Mesh(model.geometry(),landMat);
         mesh.name='County residential footprints';mesh.userData.buildingCount=localHouses.length;group.add(mesh);
+        if(course.demoLots)yield 'house mesh';
       }
       for(const context of contextPlants) {
         if(context.s>=s0 && (context.s<s1 || s1===end))
           for(const args of context.items) if(clearOfBuildings(args[1],args[3],.75)) put(...args);
       }
-      for(const [s,side] of [[porchS-12,-1],[porchS+1,1]]) {
+      if(!course.demoLots)for(const [s,side] of [[porchS-12,-1],[porchS+1,1]]) {
         if(s>=s0 && s<s1) timingLights(put,at=>shoreAt(wet,at,side),s,side,night);
       }
       for(const part of landings?.parts??[]) {
@@ -1978,7 +2168,7 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
       if(night && landings && landings.westS>=s0 && landings.westS<s1){
         landingLight(group,landings.westX+.6,3.02,-landings.westS-1.8,1,0xffc089,96);
       }
-      if(porchS>=s0 && porchS<s1) {
+      if(!course.demoLots && porchS>=s0 && porchS<s1) {
         const cx=porchX,z=-porchS;
         // Fictional open race landing. The county samples both frontages as vacant.
         if(billboard!=='none'){
@@ -2001,7 +2191,7 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
         // existing pier surface and collider as one continuous landing.
         for(let j=0;j<16;j++){
           const dz=(j-7.5)*.291;
-          p(.63,1.164,dz,4.38,.010,.281,[0x9c8061,0x8e7559,0xa48a6c,0x978064][j%4]);
+          p(.63,seawallCapY+.004,dz,4.38,.010,.281,[0x9c8061,0x8e7559,0xa48a6c,0x978064][j%4]);
         }
         // A shallow metal lean-to shades the open counter. Its warm fascia
         // and narrow waterward eave separate the shelter from the treeline.
@@ -2040,18 +2230,23 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
     // of faces used to share a sphere spanning the empty centre of the canal.
     const batches=[];
     for(const [key,items] of sets) {
-      if(!fresh || !(key==='straw' || key==='pads' || key.startsWith('crossing-'))) {
+      // A single sphere spanning a transverse reach kept every oak and reed
+      // at full detail in both passes, even behind the chase camera.
+      const transverse=course.demoLots && items.some(([m])=>m.elements[12]<-58) &&
+        (reduced[key] || key==='block' || key.startsWith('reed'));
+      if(!fresh || !(transverse || key==='straw' || key==='pads' || key.startsWith('crossing-'))) {
         batches.push([key,items]);
         continue;
       }
       const cells=new Map();
       for(const item of items) {
-        const e=item[0].elements, size=key==='straw'?8:32;
+        const e=item[0].elements, size=key==='straw'?8:transverse?48:32;
         const id=Math.floor(e[12]/size)+','+Math.floor(e[14]/size);
         if(!cells.has(id)) cells.set(id,[]);
         cells.get(id).push(item);
       }
       for(const cell of cells.values()) batches.push([key,cell]);
+      if(course.demoLots)yield 'bank cells';
     }
     for(const [key,items] of batches) {
       const cutout=fresh && !!plants.models[key];
@@ -2091,6 +2286,10 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
     }
     group.traverse(registerObject);
     root.add(group);chunk.group=group;
+    if(course.demoLots){
+      group.updateWorldMatrix(true,true);
+      group.traverse(object=>{object.matrixAutoUpdate=false;object.matrixWorldAutoUpdate=false;});
+    }
     bankRevision++;
   }
   function advanceChunk(chunk,deadline) {
@@ -2117,8 +2316,48 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
   root.traverse(registerObject);
   const sponsorBoards=installSponsorBoards(root,course,billboard);
   let foliageRenderer=null;
+  // Prepare actual instancing, light and output variants after the first
+  // grid draw. A narrow viewport can miss the entire crossing until racing.
+  function* prepareTurn(renderer,camera) {
+    const pads=new THREE.InstancedMesh(models.pads,padMat,1);
+    pads.setColorAt(0,new THREE.Color());
+    try {renderer.compile(pads,camera,scene);} finally {pads.dispose();}
+    yield;
+    if(rampGuide)renderer.compile(rampGuide,camera,scene);
+    yield;
+    for(const name of ['Galvanized crossing pipework','Roadside brush (distant)',
+      'Broomed concrete and aggregate repairs','Asphalt wearing course']){
+      const mesh=scene.getObjectByName(name);
+      if(mesh){renderer.compile(mesh,camera,scene);yield;}
+    }
+    if(!renderer.getRenderTarget()){
+      const gameplay=scene.getObjectByName('Course gameplay');
+      for(const mesh of gameplay?.children??[]){
+        if(mesh.isMesh && !mesh.name && !mesh.visible)renderer.compile(mesh,camera,scene);
+      }
+    }
+  }
+  let screenPrograms,reflectionPrograms,pickupPrograms;
   const viewDirection=new THREE.Vector3();
   function update(t,camera,renderer,preparePickupReflection) {
+    if(course.demoLots && preparePickupReflection){
+      if(pickupPrograms!==preparePickupReflection){
+        pickupPrograms=preparePickupReflection;
+        screenPrograms=prepareTurn(renderer,camera);
+        let queue;
+        reflectionPrograms=function nextPass(gl,eye){
+          if(!queue){
+            pickupPrograms(gl,eye);
+            queue=prepareTurn(gl,eye);
+          }
+          // The mirror memoizes the callback. Request one more pass only
+          // while work remains, so we never link the entire road at once.
+          if(!queue.next().done)reflectionPrograms=nextPass.bind(null);
+        };
+      }
+      if(screenPrograms?.next().done)screenPrograms=null;
+      preparePickupReflection=reflectionPrograms;
+    }
     commercialUpdate?.(t);
     common.time.value=t;
     const front=.5+.5*Math.sin(t*.031+.83*Math.sin(t*.013)-1.08);
@@ -2133,7 +2372,9 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
     for(const chunk of chunks) {
       if(chunk.group) continue;
       const d=range(chunk);
-      if(d<131) {
+      // For the demo, stream the outer ring behind the
+      // skyline. A jump during play still gets its full foreground.
+      if(d<(course.demoLots?70:131)) {
         advanceChunk(chunk,Infinity);
         foregroundBuilt=true;
       }
@@ -2144,7 +2385,7 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
         if(score<priority) {next=chunk;priority=score;}
       }
     }
-    if(next && (!fresh || !foregroundBuilt)) advanceChunk(next,fresh?performance.now()+3:Infinity);
+    if(next && (!fresh || !foregroundBuilt)) advanceChunk(next,fresh?performance.now()+(course.demoLots ? .7 : 3):Infinity);
     for(const {group,foliage,s0,s1,skyline} of chunks) {
       const distance=Math.max(0,s0-s,s-s1);
       if(skyline) skyline.visible=!group || distance>=detailRange;
@@ -2160,7 +2401,8 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
           camera.position.z-bounds.center.z)-bounds.radius):distance;
         if(reduced[key]) {
           const shoreline=key==='pads' || key.startsWith('reed');
-          const near=shoreline?32:key==='banana'?27:68;
+          const shrub=course.demoLots && (key==='shrub0'||key==='shrub1');
+          const near=shoreline?32:key==='banana'?27:shrub?38:68;
           mesh.geometry=reach>near?reduced[key]:models[key];
           if(shoreline) mesh.visible=reach<130;
         }

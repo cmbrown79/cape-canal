@@ -1,10 +1,12 @@
+import {fillFieldPicker} from './field-picker.js';
+import {firstRide} from "./first-ride.js";
 import {shellAward} from './shell-award.js';
 import {customShop} from './haji-shop.js';
 import * as T from '../vendor/three.module.js';
-import { view, readData, query, fail, resolveLightState } from './common.js';
+import { view, readData, query, resolveLightState } from './common.js';
 import { fillCoursePicker, selectCourse, courseURL, riderPageURL, bestTimeKey } from './commercial-courses.js';
 import { dressCrossing } from './crossing.js';
-import {cups,progressStorage,cupItinerary,cupEntry,recordedCupPlace,cupRaceURL,withCupLock,classifyCup,canSelectRider,canFreeRideCourse,onCupProgressChanged} from './cups.js';
+import {cups,resolveFieldClass,recordFieldWin,progressStorage,cupItinerary,cupEntry,recordedCupPlace,cupRaceURL,withCupLock,classifyCup,canSelectRider,canFreeRideCourse,onCupProgressChanged} from './cups.js';
 import { rideResolution } from './ride-resolution.js';
 import { setCrossingCamera, createCrestCamera, eurekaChaseRoom } from './crossing-camera.js';
 import {royalRescueCamera} from './royal-rescue-camera.js';
@@ -28,14 +30,16 @@ import { byId, createRideHUD, createRiderPicker, riderName, stamp } from './ride
 
 import { createBindings } from './ride-controls.js';
 import { installRideDevices } from './ride-devices.js';
-import { inAppBrowser } from './tilt-entry.js';
 
 const store=progressStorage();
-const requestedCourse=selectCourse(query.get('course'));
+const fieldClass=resolveFieldClass(query.get('cc'),store);
+const originalEureka=['start','shot','action','festival','cup','atlas-review'].some(key=>query.has(key));
+const requestedCourse=selectCourse(query.get('course') ?? (originalEureka?'eureka':'eureka-demo'));
 const entry=cupEntry(query,query.get('course'),store,{allowPractice:true});
 const finalCup=cups.at(-1);
 const privateFinal=!entry && !canFreeRideCourse(requestedCourse.id,store);
 const selected=privateFinal?selectCourse(null):requestedCourse;
+const demo=selected.id==='eureka-demo';
 const countdownLength = selected.layout ? 2 : 3;
 const requestedShot = query.get('shot');
 const shot = selected.id === 'eureka' ? requestedShot : !selected.atlas && !selected.layout && requestedShot === 'site' ? 'site' : null;
@@ -69,16 +73,40 @@ function seekAction(race, action, age) {
   throw new Error('Replay missed the cafecito pickup on the chosen reach');
 }
 
+const boot=window.rideBoot;
+// A single long construction task can collapse all five updates into one
+// paint. Yield the main thread at real work boundaries, with no frame wait.
+async function showStage(name,message){
+  boot.step(name,message);
+  if(!demo || !document.getElementById('studio-mark'))return;
+  if(globalThis.scheduler?.yield)await scheduler.yield();
+  else if(typeof MessageChannel==='function')await new Promise(resolve=>{
+    const {port1,port2}=new MessageChannel();
+    port1.onmessage=()=>{port1.close();port2.close();resolve()};
+    port2.postMessage(null);
+  });
+}
 async function start() {
+  if(boot.failed)return;
   if(privateFinal){location.replace(riderPageURL('cups.html?cup='+finalCup.id,location.href));return;}
-  byId('render-status').textContent = 'Opening ' + selected.label + '…';
-  const [gis, config, layout] = await Promise.all([readData(selected.data), readData('site'),
-    selected.layout ? readData(selected.layout) : null]);
-  const loaded = layout ? circuitCourse(gis,layout) : gis;
+  boot.step('course data','Opening ' + selected.label + '…');
+  const pending=demo ? boot.demoData : null;
+  const data=name=>pending?.get(name) ?? readData(name);
+  const [gis, config, layout, demoScenery, encounterKit, demoGuidance] = await Promise.all([data(selected.data), data('site'),
+    selected.layout ? data(selected.layout) : null, demo ? data('eureka') : null,
+    demo ? pending?.get('encounters') ?? import('./eureka-encounters.js') : null,
+    demo ? pending?.get('guidance') ?? import('./eureka-guidance.js') : null]);
+  pending?.clear();
+  if(boot.failed)return;
+  if(demo){
+    await showStage('lots','Placing the shoreline…');
+    if(boot.failed)return;
+  }
+  const loaded = demo ? encounterKit.decorateEurekaDemo(gis) : layout ? circuitCourse(gis,layout) : gis;
   const oldWater=oldWaterRules(loaded);
   const reviewTake=loaded.atlas && query.get('atlas-review');
   // Reproduce each filed ride on the actual course its inputs were signed against.
-  const archive=reviewTake && !oldWater ? await import('./atlas-replay.js') : null;
+  const archive=reviewTake && !oldWater && !demo ? await import('./atlas-replay.js') : null;
   const recordedCourse=archive ? await archive.loadAtlasRecording(loaded.id,reviewTake) : null;
   const course=recordedCourse?.geometry ?? (oldWater && oldWater!==loaded.oldWater?{...loaded,oldWater}:loaded);
   const dragFinish=markedSprintFinish(course);
@@ -91,7 +119,16 @@ async function start() {
   let choice = resolveRider(query.get('rider'), query.get('variant'));
   if (!canSelectRider(choice.person,store)) choice = resolveRider(roster.find(p => p.role === 'racer').id);
   const crossing = !layout && !!course.crossing && (shot === 'E4' || (!pinned && query.get('start') === 'crossing'));
-  const canvas = byId('water'), { camera, renderer, scene } = view(canvas);
+  boot.step('graphics','Starting graphics…');
+  const canvas = byId('water');
+  let surface;
+  const phone=matchMedia('(any-pointer: coarse)').matches || navigator.maxTouchPoints>0;
+  try {surface=view(canvas,demo && phone?1.25:undefined);}
+  catch(error){
+    boot.fail('Graphics could not start. Close other tabs and retry in a browser with WebGL.',error);
+    return;
+  }
+  const { camera, renderer, scene }=surface;
   const cup=cups.find(c=>c.id===entry?.cup);
   function refreshCupHeat(updateGridLabel=true){
     if(!entry)return;
@@ -108,10 +145,36 @@ async function start() {
   }
   updateFrontRoomLinks();
   const light = resolveLightState(cup?cupItinerary(cup,entry.run,store)[entry.leg].light:query.get('state')??oldWater?.light, shot);
-  const worldBuilder = course.atlas ? (await import('./atlas-world.js')).createAtlasWorld : createWorld;
-  const world = worldBuilder(scene, course, { racing: true, state: light, billboard: oldWater ? null : query.get('board') || config.billboard });
+  await showStage('water and banks','Building the canal…');
+  const worldBuilder = course.atlas && !demo ? (await import('./atlas-world.js')).createAtlasWorld : createWorld;
+  if(boot.failed)return;
+  if(demo)demoScenery.demoLots=loaded.demoLots;
+  const world = worldBuilder(scene, demoScenery ?? course, { racing: true, state: light, billboard: oldWater ? null : query.get('board') || config.billboard });
+  const updateDemoMarks=demo && demoGuidance.placeEurekaGuidance(scene,course);
+  const pointLane=demo && demoGuidance.lanePointer(course,byId('demo-line'));
+  const frameDemoDuel=demo && demoGuidance.eurekaDuelCamera(byId('demo-player-pin'),course);
+  const demoCue=byId('demo-guidance'),wind=byId('demo-wind');
+  // The first ↰ forced a cold layout. Replacing only that glyph moved
+  // the pause to ⚑. Keep the navigation marks out of font fallback.
+  function cueMark(path){
+    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    icon.setAttribute('viewBox','0 0 32 32');
+    icon.style.cssText='display:block;width:100%;height:1em';
+    const shape=document.createElementNS(icon.namespaceURI,'path');
+    shape.setAttribute('fill','currentColor');
+    shape.setAttribute('d',path);
+    icon.append(shape);
+    return icon;
+  }
+  const marks=demo && {
+    '↰':cueMark('M2 10 13 1v7h12a4 4 0 0 1 4 4v18h-5V13H13v6Z'),
+    '⚑':cueMark('M5 30V3h4v1c7-6 12 5 20 0v15c-8 5-13-6-20 0v11Z'),
+    '↗':cueMark('M6 29 3 26 20 9H8V4h20v20h-5V12Z'),
+    '↶':cueMark('M1 12 12 2v6h6a12 12 0 0 1 0 24v-5a7 7 0 0 0 0-14h-6v7Z')
+  };
+  if(demo)document.body.classList.add('eureka-demo');
   const updateMarks = layout ? placeCircuitMarks(scene,layout) : course.circuit?.opposedLanes && markActiveOpening(scene);
-  const instruments=raceInstruments(course);
+  const instruments=!demo && raceInstruments(course);
   const showKingAtRescue=oldWater && royalRescueCamera(renderer,scene);
   const quietMix=query.get('mix')==='quiet';
   let storage;
@@ -119,6 +182,7 @@ async function start() {
   const bindings=createBindings(storage);
   let devices;
   const label=(a,all=false)=>bindings.label(devices?.input.scheme || 'KEYS',a,all);
+  const teach=firstRide(course,storage,label);
   const destination=course.id===customShop.courseId && query.get('berth')===customShop.id?customShop:null;
   const sound = motor({quiet:quietMix}), hud = createRideHUD(label,course,destination);
   if (pinned) document.body.classList.add('shot');
@@ -132,23 +196,31 @@ async function start() {
     return viewFrustum.intersectsSphere(racerBounds);
   }
   const resolutionToggle=byId('adaptive-resolution'),fullRatio=renderer.getPixelRatio();
-  let adaptResolution=rideResolution(canvas,renderer);
+  let adaptResolution=rideResolution(canvas,renderer,demo);
   try {resolutionToggle.checked=storage.getItem('cape-canal.adaptive-resolution')!=='off';} catch {}
   resolutionToggle.onchange=()=>{
     try {storage.setItem('cape-canal.adaptive-resolution',resolutionToggle.checked?'on':'off');} catch {}
     if(renderer.getPixelRatio()!==fullRatio)renderer.setPixelRatio(fullRatio);
-    adaptResolution=rideResolution(canvas,renderer);
+    adaptResolution=rideResolution(canvas,renderer,demo);
   };
   // Each archived input tape was verified with this motor. Current races always
   // use the live physics, even when tuned rivals take a different line.
-  const recording=reviewTake && !oldWater && await import('./atlas-recorded-motor.mjs');
+  const recording=reviewTake && !oldWater && !demo && await import('./atlas-recorded-motor.mjs');
   const rideMotor=recording ? recording.createRace : createRace;
   const openGrid=selected.id==='eureka' && !query.has('cup') && !query.has('shot') && !query.has('action') && !query.has('atlas-review') && !crossing;
   const guest=openGrid && festivalGuest(query.get('festival'));
   if(guest)byId('track-name').textContent=course.name+' · Race '+guest.name;
-  const makeRace = () => rideMotor(course, choice.person.id, { start: crossing ? 'crossing' : null, variant: choice.variant, rivalOnCamera, festivalRival:guest?.id });
-  let race = makeRace(), visual = createRaceVisuals(scene, course, race, choice.modelId, store);
-  if(!oldWater)dressCrossing(scene,course,light,world.roadsidePlants);
+  const makeRace = () => rideMotor(course, choice.person.id, { start: crossing ? 'crossing' : null, variant: choice.variant, fieldClass, rivalOnCamera, festivalRival:guest?.id });
+  const lightRider=demo && light==='night' && demoGuidance.moonlitRiders();
+  function makeVisuals(race){
+    const actors=createRaceVisuals(scene,course,race,choice.modelId,store);
+    if(lightRider){lightRider(actors.player);lightRider(actors.rival);}
+    return actors;
+  }
+  await showStage('riders','Getting the skis ready…');
+  if(boot.failed)return;
+  let race = makeRace(), visual = makeVisuals(race);
+  if(!oldWater)dressCrossing(scene,demoScenery ?? course,light,world.roadsidePlants);
   // Wakes and events share the wave clock. The results and HUD use race time.
   function visualTimeline() {
     return Object.assign(Object.create(race.state), { events: [] });
@@ -158,6 +230,7 @@ async function start() {
   function drawRiders(st, options) {
     if (updateMarks) updateMarks(st.loop);
     scene.userData.raceWakeSurface?.update(st,options.lowEffects);
+    if(demo)visualState.stagingJet=phase==='countdown' && !options.lowEffects;
     visualState.time = st.waveTime;
     visualState.raceTime = st.time;
     for (let i = visualState.events.length; i < st.events.length; i++) {
@@ -188,9 +261,7 @@ async function start() {
   const lowEffects = () => reducedMotion() || lowToggle.checked;
   const visualOptions = {sampleContact:false, lowEffects:false};
 
-  const tiltEntry=query.get('tilt');
-  const needsRideTap=!tiltEntry && (matchMedia('(any-pointer: coarse)').matches || navigator.maxTouchPoints>0 || inAppBrowser(navigator.userAgent));
-  const opening=()=>crossing || layout || course.atlas || needsRideTap ? 'idle' : 'countdown';
+  const opening=()=> 'idle';
   let phase = pinned ? 'pinned' : opening();
   let remaining = phase === 'countdown' ? countdownLength : 0;
   let finishPhoto;
@@ -264,7 +335,7 @@ async function start() {
   const clearInputs=()=>devices.reset();
   let hapticIndex=0;
   devices=installRideDevices({
-    canvas,bindings,storage,entry:tiltEntry,phase:()=>phase,enabled:()=>!pinned && !preview,
+    canvas,bindings,storage,phase:()=>phase,enabled:()=>!pinned && !preview && !byId('tilt-choice').open,
     menuRoot:()=>presser.open ? presser : byId('tattoo-dialog').open ? byId('tattoo-dialog') : selectDialog.open ? selectDialog : pit.open ? pit : null,
     advance,latch:latchInputs,full:()=>race.state.charge>=1 && !race.state.superTime,
     begin:beginCountdown,pause,resume,
@@ -280,9 +351,14 @@ async function start() {
     lastCue = beat;
   }
 
-  // A blocked render can otherwise carry both skis several metres before the
-  // rider sees a new frame. Input edges split the same six fixed ticks.
+  // Eureka's motor consumes all foreground time in 1/120 s ticks, splitting
+  // at input edges. Only legacy races limit simulation work per frame.
+  // Pause/resume resets last, so time spent in the pit is never owed.
   function advanceRaceSlice(now,seconds) {
+    if(demo){
+      devices.input.stepRace(race,now-seconds*1000,now);
+      return;
+    }
     const elapsed=Math.min(seconds,frameBudget);
     frameBudget=Math.max(0,frameBudget-elapsed);
     devices.input.stepRace(race,now-seconds*1000,now,elapsed*1000);
@@ -296,7 +372,7 @@ async function start() {
     } else if (phase === 'countdown') {
       // Split the GO frame at the starting gun, even on a slow render.
       const waiting = Math.min(remaining, dt);
-      if (race.state.drag) race.prepareLaunch(waiting, controls(), remaining);
+      if (race.state.drag || demo) race.prepareLaunch(waiting, controls(), remaining);
       race.idle(waiting);
       remaining = Math.max(0, remaining - waiting);
       if (remaining < 1e-9) {
@@ -324,7 +400,6 @@ async function start() {
     remaining = countdownLength;
     updateGrid();
   }
-  byId('start-race').onclick = () => {devices.requestMotion(); beginCountdown();};
 
   function latchInputs(pulse) {
     if(phase!=='racing' || paused || preview) return;
@@ -341,9 +416,10 @@ async function start() {
     pressButton.hidden=!finish || !st.finished || !!oldWater || !!reviewTake || !!preview || pinned || ![1,2].includes(st.place);
     byId('shop-visit').hidden=finish || !atShop(st);
     const officialTime=st.finishTime??st.time;
-    byId('pit-title').textContent = finish ? course.name + ' complete' : 'Pit stop';
+    byId('pit-title').textContent = finish ? course.name + ' complete' : 'Menu';
     byId('pit-summary').textContent = finish ? stamp(officialTime) + ' · ' + st.score + ' points · ' + choice.person.ski :
       riderName(choice) + ' · ' + choice.person.ski;
+    byId('pit-summary').textContent+=' · '+fieldClass+'cc field';
     const ledger = byId('result');
     ledger.replaceChildren();
     byId('reminder').hidden = finish;
@@ -363,6 +439,17 @@ async function start() {
       const hits = st.events.filter(e => e.actor === 'player' && e.hit && (e.kind === 'bash' || e.kind === 'kick' || e.kind==='ball-hit')).length;
       const clean = st.events.filter(e => e.actor === 'player' && e.kind === 'landing' && e.clean).length;
       const stats = [['Place', st.place + ' / 2']];
+      // Only a real full-course P1 can bank a new class. Replays, partial
+      // starts and already classified championship practice never grant it.
+      if(st.finished && st.place===1 && !reviewTake && !pinned && !preview && !crossing &&
+          (!entry || !recordedCupPlace(cup,entry.run,entry.leg,store))){
+        const locked=resolveFieldClass(200,store)!==200;
+        const saved=recordFieldWin(st,store);
+        if(locked && fieldClass===150){
+          stats.push(['200cc',saved?'Unlocked':'Win could not be saved']);
+          fillFieldPicker(fields,fields.value,store);
+        }
+      }
       const margin=flagGap(st,course.circuit);
       if(margin)stats.push(['Finish gap',margin]);
       stats.push(['Best on this ski', stamp(best)]);
@@ -478,7 +565,7 @@ async function start() {
       choice = next;
       updateFrontRoomLinks();
       race = makeRace();
-      visual = createRaceVisuals(scene, course, race, choice.modelId, store);
+      visual = makeVisuals(race);
     } else {
       race.reset();
     }
@@ -503,6 +590,7 @@ async function start() {
     hud.update(race.state, phase,false,race.wakeFootprint);
     lastHUD = -Infinity;
     last = performance.now();
+    beginCountdown();
     canvas.focus({preventScroll:true});
   }
   let pickerFromPit = false;
@@ -547,8 +635,10 @@ async function start() {
   };
   shopDialog.addEventListener('close',()=>{closeCounter?.();closeCounter=null;if(!pit.open)pit.showModal();});
   byId('shop-close').onclick=()=>shopDialog.close();
-  const courses = byId('course-picker');
+  const courses = byId('course-picker'),fields=byId('ride-class');
+  fillFieldPicker(fields,fieldClass,store);
   function refreshCupChoices(){
+    fillFieldPicker(fields,fields.value,store);
     refreshCupHeat(phase!=='finished');
     const current=courses.value||selected.id;
     fillCoursePicker(courses,canFreeRideCourse(current,store)?current:'eureka',id=>canFreeRideCourse(id,store));
@@ -556,7 +646,11 @@ async function start() {
   }
   fillCoursePicker(courses, selected.id, id=>canFreeRideCourse(id,store));
   onCupProgressChanged(refreshCupChoices);
-  byId('enter-course').onclick = () => location.assign(courseURL(location.href, courses.value, choice));
+  byId('enter-course').onclick = () => {
+    const url=courseURL(location.href,courses.value,choice);
+    url.searchParams.set('cc',resolveFieldClass(fields.value,store));
+    location.assign(url);
+  };
   pit.addEventListener('cancel', e => { e.preventDefault(); resume(); });
   byId('pause').onclick = pause;
   byId('resume').onclick = resume;
@@ -569,7 +663,7 @@ async function start() {
   };
   addEventListener('pagehide',pause);
   function lostFocus() {
-    if(devices.permissionRequest) clearInputs();else pause();
+    if(devices.permissionRequest || byId('tilt-choice').open) clearInputs();else pause();
   }
   addEventListener('blur',lostFocus);
   document.addEventListener('visibilitychange',()=>{if(document.hidden) lostFocus();});
@@ -657,6 +751,25 @@ async function start() {
 
   const harbourBerths=course.id==='harbour' && course.atlas?.structures.filter(s=>s.kind==='berth');
   const gridLook=new T.PerspectiveCamera(),gridEye=gridLook.position;
+  const tiltChoice=byId('tilt-choice');
+  let framedChoice=false;
+  function frameTiltGrid(reduce) {
+    // Move the eye only. The modal still owns the centre and both skis
+    // stay on their starting marks. Return to the chase during the first beep.
+    if(phase==='idle')framedChoice=tiltChoice.open;
+    if(!framedChoice)return;
+    const weight=phase==='idle'?1:reduce?0:1-T.MathUtils.smoothstep(countdownLength-remaining,0,.8);
+    if(!weight){framedChoice=false;return;}
+    if(camera.aspect>=2 && innerWidth>=740){
+      camera.translateX(7.25*weight);
+      camera.translateZ(.7*weight);
+    }else{
+      const portrait=camera.aspect<1;
+      camera.translateX((portrait?-.38:1.45)*weight);
+      camera.translateZ((portrait?1.35:5.4)*weight);
+      camera.translateY((portrait?3.05:3.95)*weight);
+    }
+  }
   function frameMarinaGrid(st,weight){
     const berth=harbourBerths[0];
     if(!berth)return;
@@ -671,7 +784,7 @@ async function start() {
   let pursuitEyeLift = 0;
 
   function frameAtlasPursuit(st, dt, reduced) {
-    if (!st.atlasCursor || course.oldWater || reviewTake || pinned || preview || reduced ||
+    if (!st.atlasCursor || course.oldWater || (reviewTake && !demo) || pinned || preview || reduced ||
         phase !== 'racing' || st.extraction || st.finished) {
       pursuitEyeLift = 0;
       return;
@@ -713,7 +826,7 @@ async function start() {
     const ev = st.events.at(-1);
     if (ev && ev !== lastEvent) {
       lastEvent = ev;
-      if (['ram','head-on','landing','post'].includes(ev.kind)) shake = .13;
+      if (['ram','head-on','landing','post','demo-near-miss'].includes(ev.kind)) shake = .13;
     }
     shake = Math.max(0, shake - dt * .65);
     const smooth = 1 - Math.exp(-dt * 9);
@@ -732,8 +845,8 @@ async function start() {
       const cafe = st.cafeHeat;
       const otherBoost = st.superTime > 0 || st.boostTime > st.cafeTime + .001;
       const kick = Math.max(otherBoost ? 3 : 0, st.carveBoostTime > 0 ? 5 : 0, st.glideTime > 0 ? 3 : 0);
-      const fov = 61 + 5 * rolling + 7 * topEnd + kick + 12 * cafe;
-      const distance = 6.6 + .62 * topEnd + (otherBoost ? .46 : 0) + 1.18 * cafe;
+      const fov = 61 + (demo?10:5) * rolling + (demo?13:7) * topEnd + kick + 12 * cafe;
+      const distance = 6.6 + (demo?1.62:.62) * topEnd + (otherBoost ? .46 : 0) + 1.18 * cafe;
       const response = preview ? 1 : 1 - Math.exp(-dt * (cafe > .6 ? 17 : 7));
       camera.fov = T.MathUtils.lerp(camera.fov, fov, response);
       chaseDistance = T.MathUtils.lerp(chaseDistance, distance, response);
@@ -744,7 +857,7 @@ async function start() {
     const atlasLift=st.atlasCursor?T.MathUtils.smoothstep(st.y,.5,3):0;
     // Pull back as the Eureka grid releases so the rival's hull and the
     // approach past the rider's shoulders stay in the chase frame.
-    const eurekaChase = selected.id === 'eureka' && (!pinned || shot === 'E6');
+    const eurekaChase = demo || (selected.id === 'eureka' && (!pinned || shot === 'E6'));
     const chaseRoom = eurekaChase ? eurekaChaseRoom(st.speed) : 0;
     const boom = chaseDistance + 2.1 * atlasLift;
     // Portrait already carries extra clearance. Use the greater clearance
@@ -782,7 +895,7 @@ async function start() {
     camera.userData.legView=dip;
     const orbit = cameraHeading + .60 * sideView;
     const shoulder = Math.sin(orbit) * cameraDistance;
-    const truck=lag*(pinned || preview ? .95 : .32);
+    const truck=lag*(pinned || preview ? .95 : demo ? .61 : .32);
     camera.position.set(st.x - shoulder - truck*Math.cos(orbit), 2.55 + st.y * (.62+.38*atlasLift) - dip*.96 + cameraShake * Math.sin(t * 93), -st.s + Math.cos(orbit) * cameraDistance - truck*Math.sin(orbit));
     camera.position.x += impulse * Math.cos(st.heading);
     camera.position.z += impulse * Math.sin(st.heading);
@@ -795,11 +908,34 @@ async function start() {
       const gateAngle=angleDifference(bearing,cameraHeading);
       const inFront=1-T.MathUtils.smoothstep(Math.abs(gateAngle),1.0,1.7);
       const approaching=T.MathUtils.smoothstep(Math.hypot(dx,ds),4,20);
-      const targetLead=T.MathUtils.clamp(gateAngle,-.84,.84)*(reduce?.25:.55)*inFront*approaching;
+      const portraitDemo=demo && camera.aspect<1;
+      const previewAngle=portraitDemo?.42:.84;
+      const targetLead=T.MathUtils.clamp(gateAngle,-previewAngle,previewAngle)*(reduce?.25:portraitDemo?.32:.55)*inFront*approaching;
       camera.userData.gateLead=T.MathUtils.lerp(camera.userData.gateLead??targetLead,targetLead,-Math.expm1(-dt*6));
-      const lead=cameraHeading+camera.userData.gateLead;
-      camera.position.y+=.72;
-      camera.lookAt(st.x+Math.sin(lead)*6,st.y*(.45+.55*atlasLift)+.63+.65*atlasLift,-st.s-Math.cos(lead)*6);
+      let lead=cameraHeading+camera.userData.gateLead;
+      // Open up the water ahead of both skis while the current bends.
+      // The narrow chase view needs more height to see over the leading hat.
+      const junction=demo && !reduce && course.atlas.turns.find(t=>Math.abs(t.m-st.atlasCursor.routeM)<65);
+      const view=junction?1-T.MathUtils.smoothstep(Math.abs(junction.m-st.atlasCursor.routeM),16,65):0;
+      if(junction){
+        const bend=(junction.direction==='left'?-1:1)*view*
+          T.MathUtils.smoothstep(junction.m-st.atlasCursor.routeM,-15,14);
+        lead+=bend*(portraitDemo?.41:.17);
+        if(portraitDemo){
+          // Swing behind the outside shoulder to keep the exit in view
+          // without panning the player's craft out of the portrait crop.
+          const dx=camera.position.x-st.x,dz=camera.position.z+st.s;
+          const sin=Math.sin(bend*.34),cos=Math.cos(bend*.34);
+          camera.position.x=st.x+dx*cos-dz*sin;
+          camera.position.z=-st.s+dx*sin+dz*cos;
+        }
+      }
+      camera.position.y+=.72+view*(portraitDemo?5.4:2.35);
+      // Keep the waterline steady on a free hop. Riding the same arc with
+      // the camera hid the daylight below the hull at the peak.
+      const liftOff=demo && !st.carveSide && !reduce?Math.max(0,st.carveHopHeight):0;
+      camera.position.y-=liftOff*(.62+.38*atlasLift);
+      camera.lookAt(st.x+Math.sin(lead)*6,(st.y-liftOff)*(.45+.55*atlasLift)+.63+.65*atlasLift,-st.s-Math.cos(lead)*6);
     } else {
       // The tall cast can hide the next cup and the rival's bow behind a hat.
       // Raise the eye and aim together so the playable horizon stays high.
@@ -847,15 +983,18 @@ async function start() {
     }
     frameCrest?.(st,camera,dt,phase==='racing' && !pinned && !preview && !reviewTake && !st.finished && !reduce);
     frameAtlasPursuit(st, dt, reduce);
+    if(demo && (phase==='idle' || phase==='countdown'))frameTiltGrid(reduce);
     camera.updateProjectionMatrix();
+    if(frameDemoDuel)frameDemoDuel(camera,st,dt,phase==='racing' && !paused && !st.finished,reduce);
   }
 
   function render(ms) {
+    if(boot.failed)return;
     // Start the first countdown after the initial GPU draw and asset setup.
     const frameDt = frames ? Math.max(0, (ms - frameTime) / 1000) : 0;
     frameTime = ms;
     if (resolutionToggle.checked && !pinned && !preview && !reviewTake && !paused) adaptResolution(frameDt);
-    if (frames) advance(ms);
+    if (frames) advance(demo ? performance.now() : ms);
     if (!pinned && !preview) devices.samplePads(ms);
     const st = race.state;
     while(hapticIndex<st.events.length) {
@@ -863,6 +1002,7 @@ async function start() {
       if(!paused && !preview && !pinned) devices.feedback(e);
     }
     const liveCombat = phase === 'racing' && !paused && !pinned && !preview;
+    if(updateDemoMarks)updateDemoMarks(st.waveTime,st.atlasCursor.routeM);
     official.update(st, phase, remaining, preview, camera.aspect);
     visualOptions.lowEffects = lowEffects();
     visualOptions.royalChase=!!oldWater && st.id==='king-carlos' && !pinned && !preview && !reviewTake;
@@ -879,6 +1019,7 @@ async function start() {
       visual.syncPickupProps(st,st.waveTime,visualOptions);
     }
     renderer.render(scene, finishPhoto?.cameraForFrame() ?? camera);
+    if(pointLane)pointLane(camera,st,liveCombat);
     if(showKingAtRescue && !paused && !pinned && !preview)showKingAtRescue(st,visual,camera);
     viewFrustum.setFromProjectionMatrix(clipMatrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
     cameraReady=true;
@@ -892,15 +1033,49 @@ async function start() {
     sound.update(st, paused || pinned || phase === 'idle' || !!preview, phase === 'countdown', visualOptions.lowEffects);
     updateGrid();
     const activeScheme=devices.input.scheme;
+    if(!pinned && !preview)teach(st,phase,remaining,activeScheme,paused,devices.sensor);
     if (!pinned && (ms - lastHUD > 65 || st.events.length!==hudEventCount || activeScheme!==hudScheme || !frames || phase !== hudPhase)) {
       berth.hidden=paused || !!preview || !!pinned || phase!=='racing' || !atShop(st);
       hud.update(st, phase,lowEffects() || paused || !!preview,race.wakeFootprint);
+      if(demo){
+        const hidden=phase!=='racing' || paused;
+        if(demoCue.hidden!==hidden){
+          demoCue.hidden=hidden;
+          byId('demo-rank').hidden=hidden;
+        }
+        const still=hidden || reducedMotion() || st.speed<34;
+        if(wind.hidden!==still)wind.hidden=still;
+        if(!still){
+          const opacity=((light==='night'?1:.9)*T.MathUtils.smoothstep(st.speed,34,light==='night'?54:62)).toFixed(2);
+          if(Number(wind.style.opacity)!==Number(opacity))wind.style.opacity=opacity;
+        }
+        if(!demoCue.hidden){
+          const cue=demoGuidance.demoInstruction(course,st);
+          const symbol=demoCue.children[0];
+          if(cue.offset){
+            if(symbol.dataset.offset!==cue.offset)symbol.dataset.offset=cue.offset;
+          }else if(symbol.dataset.offset)delete symbol.dataset.offset;
+          const carve=activeScheme==='TOUCH'?'Full turn':activeScheme==='TILT'?'Lean':label('carve',activeScheme==='PAD');
+          const detail=cue.detail==='Hold gas'?label('throttle'):cue.title==='Release carve'?
+            (['TOUCH','TILT'].includes(activeScheme)?'Centre steering':carve):cue.title==='Carve left'?
+            carve+' · '+cue.detail.split(' · ').at(-1):cue.title.startsWith('Hop or pass')?
+            (['TOUCH','TILT'].includes(activeScheme)?'⌃⌃':label('jump'))+' · '+cue.detail:cue.detail;
+          const words=[cue.icon,cue.title,detail,''];
+          for(let i=0;i<words.length;i++){
+            const node=demoCue.children[i];
+            const mark=i===0 && marks[words[i]];
+            if(mark){
+              if(node.firstChild!==mark)node.replaceChildren(mark);
+            }else if(node.textContent!==words[i])node.textContent=words[i];
+          }
+        }
+      }
       lastHUD = ms;
       hudPhase = phase;
       hudEventCount=st.events.length;
       hudScheme=activeScheme;
     }
-    if(!pinned && !preview)instruments(st,phase,paused,reducedMotion());
+    if(instruments && !pinned && !preview)instruments(st,phase,paused,reducedMotion());
     if (!frames && pinned) {
       const actor = visual.player.children.find(o => o.name === choice.modelId && o.getObjectByName('Waist'));
       if (actor) {
@@ -910,8 +1085,10 @@ async function start() {
       }
     }
     if (!frames) {
-      byId('render-status').textContent = '';
-      document.documentElement.dataset.ready = 'ride';
+      if(renderer.getContext().isContextLost() || !renderer.info.render.calls){
+        boot.fail('No picture came through. Close other tabs and retry.');
+        return;
+      }
       document.documentElement.dataset.firstFrame = performance.now().toFixed(1);
       last = frameTime = performance.now();
     }
@@ -922,6 +1099,8 @@ async function start() {
   // Read-only snapshot for the normal route and the deterministic action replays.
   window.rideTelemetry = detail => {
     const s = race.state;
+    if(demo && detail==='saddle')return {light,eyeDistance:Math.hypot(camera.position.x-s.x,camera.position.z+s.s),view:camera.matrixWorldInverse.toArray(),projection:camera.projectionMatrix.toArray()};
+    if(demo && detail==='demo')return {cue:demoGuidance.demoInstruction(course,s),fov:camera.fov,chaseDistance,cameraDistance,duel:s.demoDuel,routeM:s.atlasCursor.routeM};
     if(detail==='stream' && world.streamStatus)return world.streamStatus();
     if(detail==='atlas' && course.atlas) return {kind:course.atlas.kind,distanceM:course.atlas.distanceM,player:s.atlasCursor,rival:s.rival.atlasCursor,gate:s.loop?.next?.name,time:s.time};
     if(detail==='controls') return devices.telemetry();
@@ -945,7 +1124,7 @@ async function start() {
       });
     }
     return {
-      course: selected.id, courseName: course.name, waterType: course.waterType, id: s.id, variant: choice.variant, modelId: choice.modelId, rivalModelId:s.rival.modelId??s.rival.id, phase, paused, countdown: remaining,
+      course: selected.id, fieldClass, courseName: course.name, waterType: course.waterType, id: s.id, variant: choice.variant, modelId: choice.modelId, rivalModelId:s.rival.modelId??s.rival.id, phase, paused, countdown: remaining,
       beat: byId('countdown').textContent, throttle: !!controls().throttle, actionShot: preview, shotEvent: previewEvent && {...previewEvent},
       ...(s.loop ? {mode:'loop',lap:s.loop.lap,laps:s.loop.laps,nextGate:s.loop.next.name,
         gatesPassed:s.loop.passed,rivalGates:s.rival.loop.passed,heading:s.heading,lapSplit:s.loop.lastLap,
@@ -967,7 +1146,10 @@ async function start() {
   if(reviewTake){
     const seconds=query.has('at')?Number(query.get('at')):null;
     let receipt;
-    if(oldWater){
+    if(demo){
+      const {seekEurekaLine}=await import('./eureka-replay.js');
+      receipt=seekEurekaLine(race,course,reviewTake,seconds??0);
+    }else if(oldWater){
       const {seekOldWaterReplay}=await import('./old-water-replay.js');
       receipt=await seekOldWaterReplay(race,course,reviewTake,seconds);
     }else{
@@ -979,7 +1161,29 @@ async function start() {
     phase=race.state.finished?'finished':'racing';
     if(race.state.finished)showPit(true);
   }
+  await showStage('first frame','Drawing the starting grid…');
+  if(boot.failed)return;
   render(performance.now());
+  const live=!pinned && !preview && !reviewTake;
+  if(live)boot.grid();
+  // Give the first draw a paint opportunity before dismissing the watchdog.
+  requestAnimationFrame(()=>{
+    if(boot.failed || renderer.getContext().isContextLost())return;
+    const launch=()=>{
+      if(boot.failed)return;
+      if(live)devices.launch();
+      boot.ready();
+      document.documentElement.dataset.ready='ride';
+    };
+    if(live && devices.input.scheme!=='TOUCH' && devices.input.scheme!=='TILT')setTimeout(launch,650);
+    else launch();
+  });
 }
 
-start().catch(fail);
+if(boot)start().catch(error=>boot.fail('The game could not open. Retry to load the race again.',error));
+else {
+  // An earlier cached document may have requested this newer entry module.
+  const next=new URL(location.href);
+  next.searchParams.set('build',Date.now());
+  location.replace(next);
+}

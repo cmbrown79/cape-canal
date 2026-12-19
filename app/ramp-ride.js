@@ -1,6 +1,7 @@
+import {power} from './power-rules.js';
 // Distances in metres, input windows and remaining boost times in simulation seconds.
 const unit = n => Math.min(1, Math.max(0, n));
-const lipWindow = .15, releaseWindow = .30;
+const lipWindow = .15, releaseWindow = power.release;
 export const glidePower = .12;
 const moveTime = {whip:.38, 'can-can':.44, 'one-hander':.36, superman:.82};
 
@@ -126,14 +127,14 @@ export function advanceAerial(rider, now) {
 }
 export function scoreLanding(rider, ctl, clean, now) {
   const tr=rider.trick, partial=tr?.kind??null, completed=tr?.completed??0;
-  const bonus=clean && !partial ? .60+.36*completed : 0;
+  const bonus=clean && !partial ? power.landing+power.trick*completed : 0;
   if(partial){rider.wobbleTime=.55;ctl.wobbleEnd=now+.55;}
   rider.trick=null;
   return {partial,completed,bonus};
 }
 export function passGlide(rider, ctl, panel, now, event) {
   const glass=now-ctl.released<=releaseWindow+1e-9;
-  const duration=glass?1.10:.55;
+  const duration=glass?power.glass:power.glide;
   ctl.released=-Infinity;
   ctl.glideEnd=now+duration;
   rider.glideTime=duration;

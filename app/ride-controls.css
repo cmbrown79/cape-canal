@@ -4,15 +4,46 @@
   padding:4px 7px; background:#173638; border:1px solid var(--stroke);
   font-size:11px; color:var(--ink); pointer-events:none;
 }
-#control-settings { margin:12px 0; border-block:1px solid var(--stroke); padding:10px 0 }
-#control-settings summary { cursor:pointer; font-weight:750 }
-.binding-form { display:grid; gap:8px; padding-top:12px }
-.binding-form label { display:grid; grid-template-columns:5em minmax(0,1fr); align-items:center }
-.binding-form select { min-width:0; padding:6px; font:inherit; background:#132d30; color:var(--ink) }
-.binding-tools { display:flex; gap:8px }
-.binding-form p { margin:0; color:var(--muted); font-size:.82rem }
-.binding-form p:empty { display:none }
-.binding-form [aria-pressed=true] { outline:2px solid var(--gold) }
+#pit #pit-summary { margin:6px 0 10px }
+#pit #settings > summary { width:fit-content; padding:10px 0; min-height:42px }
+#settings[open] > #audio { float:right; margin-top:-42px }
+#control-settings { border-block:1px solid var(--stroke); padding-bottom:12px }
+#pit #control-settings > summary { padding-left:0 }
+#mobile-controls { clear:both }
+#pad-status { margin:6px 0 0; font-size:14px; color:var(--muted) }
+.controls-layout { display:grid; align-items:start; gap:6px; clear:both }
+#binding-editor {
+  order:-1; min-width:0; border:1px solid #62908c; border-radius:8px;
+  background:#0c2429; color:var(--ink)
+}
+#pit #binding-editor > summary {
+  cursor:pointer; font:800 17px/1.2 system-ui,sans-serif;
+  padding:13px 15px; min-height:46px; color:#adfff3
+}
+#binding-editor summary::marker { font-size:14px }
+.binding-form { display:grid; gap:10px; padding:2px 15px 12px }
+.binding-form label {
+  display:grid; grid-template-columns:4.8em minmax(0,1fr); align-items:center;
+  font:650 14px/1.3 system-ui,sans-serif
+}
+.binding-form select {
+  min-width:0; padding:8px; border:1px solid #618887; border-radius:5px;
+  font:inherit; background:#1c393e; color:#f4fffb; min-height:40px
+}
+.binding-tools { display:grid; grid-template-columns:1fr auto; gap:8px; margin-top:4px }
+.binding-tools button { min-height:44px }
+#pit #mapping-bind { background:#a6f5e6; color:#103337; font-weight:800 }
+#pit #mapping-bind[aria-pressed=true] { background:var(--gold) }
+#pit #mapping-remove:disabled { opacity:.55; cursor:default }
+#pit #mapping-reset { border:0; background:none; text-decoration:underline; text-underline-offset:3px;
+  justify-self:center; color:#bcd4ce; font-size:13px; padding:8px 4px }
+.binding-form p { margin:0; min-height:2.7em; color:#c4e1dc; font:550 14px/1.35 system-ui,sans-serif }
+.binding-form:has([aria-pressed=true]) p { color:var(--gold); font-weight:700 }
+#pit .controls-layout :focus-visible { outline:2px solid var(--gold); outline-offset:2px }
+@media (max-width:759px) {
+  .binding-form select { min-height:44px; font-size:16px }
+  .binding-form label { grid-template-columns:minmax(0,1fr); gap:3px }
+}
 .ride[data-scheme=TOUCH] #actions kbd, .ride[data-scheme=TILT] #actions kbd { display:none }
 @media (any-pointer:coarse) {
   #touch { display:flex; justify-content:space-between; gap:4px; pointer-events:none }
@@ -35,4 +66,114 @@
   #touch > div { gap:2px }
   #touch button { padding-inline:4px }
   #touch .gas { min-width:44px }
+}
+
+/* A single visible reference, in the menu or in expanded Game Controls. */
+#settings[open] ~ #pause-controls, #pause-controls:has(#reminder[hidden]),
+#pit.no-combat .control-guide .combat, #pit.no-super .control-guide .power { display:none }
+.control-guide { margin:8px 0 12px; min-width:0; color:#eff9f5 }
+.control-guide:not([hidden]) { display:grid; gap:10px }
+/* Keep the active layout beside the editor when only one guide fits there. */
+@media (max-width:1099px) {
+  [data-scheme=TOUCH] [data-method=TOUCH],
+  [data-scheme=TILT] [data-method=TILT],
+  [data-scheme=KEYS] .race-bindings,
+  [data-scheme=PAD] [data-method=PAD] { order:-1 }
+  .controls-layout:has(#binding-editor[open][data-device=PAD]) .race-bindings[data-method=PAD] { order:-2 }
+}
+#settings-guide { margin-block:0 4px }
+#settings-guide dl { gap:2px }
+#settings-guide dd { padding-block:1px 2px }
+.control-guide h2 {
+  display:flex; align-items:center; gap:9px; margin:0 0 5px;
+  font:800 13px/1.25 system-ui,sans-serif; text-transform:uppercase; letter-spacing:.09em; color:#ffda7d
+}
+.control-guide h2::after { content:""; height:1px; flex:1; background:#a2d5cd4d }
+.control-guide dl { margin:0; display:grid; gap:2px }
+.control-guide dl div { display:flex; align-items:center; justify-content:space-between; gap:6px }
+.control-guide dt { font:600 13px/1.2 system-ui,sans-serif; flex-shrink:0 }
+.control-guide dd {
+  margin:0; padding:2px 8px 3px; border-radius:5px; background:#294a4f;
+  box-shadow:inset 0 -1px #7eb9b5; color:#d6fff8; text-align:right;
+  font:700 13px/1.2 system-ui,sans-serif; overflow-wrap:anywhere
+}
+#pit > #resume { float:right; min-height:44px; min-width:92px }
+.controls-layout:has(#binding-editor[open]) dd[data-selected] {
+  color:#09292b; background:#a6f5e6; box-shadow:inset 0 -2px #5cb4a7
+}
+@media (min-width:760px) {
+  .ride:not(.ride-photograph) #pit:has(#resume:not([hidden]), #settings[open]) {
+    width:min(816px,94vw); padding:clamp(16px, 10vh - 48px, 24px) 28px
+  }
+  .controls-layout {
+    grid-template-columns:minmax(0,1fr) minmax(325px,1fr);
+    gap:18px 26px; margin:6px 0 16px
+  }
+  .control-guide:not([hidden]) { display:contents }
+  #binding-editor { grid-area:1 / 2; order:0 }
+  .control-guide section { min-width:0 }
+  .control-guide h2 { margin:4px 0 10px; font-size:14px }
+  #pit .control-guide dl { gap:5px }
+  #pit .control-guide dd { padding:4px 9px; font-size:14px }
+  .control-guide dt { font-size:14px }
+  #pit .race-bindings dl { gap:8px }
+  #pit .race-bindings dd { padding-block:5px }
+}
+@media (min-width:1100px) {
+  .ride:not(.ride-photograph) #pit:has(#resume:not([hidden]), #settings[open]) {
+    width:min(1170px,94vw)
+  }
+  .controls-layout { grid-template-columns:repeat(2,minmax(0,1fr)) minmax(325px,1fr); column-gap:32px }
+  .race-bindings { order:-1 }
+  #binding-editor { grid-column:3 }
+}
+@media (min-width:760px) and (max-height:680px) {
+  #pit #pit-summary { margin-bottom:4px }
+  #pit #control-settings > summary { min-height:36px; padding-block:6px }
+  .binding-form { gap:7px }
+  #pit .race-bindings dl { gap:6px }
+  #pit #settings-guide dl { gap:5px }
+  #pit #settings-guide dd { padding-block:4px }
+  #pit #settings #binding-editor > summary { padding-block:10px; min-height:40px }
+  #settings .binding-form { gap:5px; padding-bottom:8px }
+  #settings .binding-form select { min-height:36px; padding-block:6px }
+  .controls-layout { row-gap:12px }
+}
+
+/* Keep both disclosures on the existing Settings line at normal sizes. */
+#pit #power-ups {clear:both}
+#pit #power-ups > summary {
+  position:relative;z-index:1;width:fit-content;margin-left:105px;min-height:42px;
+  padding:10px 0;cursor:pointer;color:#ffda7d;font-weight:800
+}
+#pit #power-ups:not([open]) {margin-bottom:-42px}
+#pit:has(#resume[hidden]) #power-ups {display:none}
+#pit .power-deck {
+  margin:2px 0 10px;padding:13px 16px;border-radius:8px;
+  border:1px solid #598787;background:#0c2429;
+  font:500 15px/1.38 system-ui,sans-serif;color:#e5f1ec
+}
+#pit .power-deck p {margin:0}
+.power-deck b,.power-deck summary {color:#adfff3;font-weight:800}
+.power-keys {display:flex;flex-wrap:wrap;gap:6px 22px;margin:10px 0}
+.power-keys span {display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px}
+.power-keys kbd {
+  font:700 14px/1.3 system-ui,sans-serif;padding:4px 9px;border-radius:5px;
+  background:#294a4f;box-shadow:inset 0 -1px #7eb9b5;color:#d6fff8
+}
+.power-list {display:grid;column-gap:24px}
+.power-list > div {border-top:1px solid #416267;padding:10px 0}
+#pit .power-list h3 {
+  margin:0 0 4px;display:flex;justify-content:space-between;align-items:baseline;
+  gap:5px 14px;flex-wrap:wrap;font:800 16px/1.3 system-ui,sans-serif;color:#fff8e1
+}
+.power-list h3 span {color:#ffda7d;font-size:14px}
+.power-deck summary {cursor:pointer;min-height:44px;padding:11px 0}
+@media (min-width:760px) {
+  .power-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .power-list [data-power=super] {grid-column:1/-1}
+}
+@media (max-width:759px) {
+  #pit .power-deck {padding:10px 12px;font-size:14px}
+  #pit #settings[open] > #audio {float:none;margin:0 0 6px}
 }

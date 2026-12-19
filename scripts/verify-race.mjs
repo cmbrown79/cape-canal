@@ -83,9 +83,9 @@ function straight(rate,stagger=0){
   race.step(1/rate,{throttle:true});
   if(first70===null && s.speed>=70)first70=s.time;
   peak=Math.max(peak,s.speed);
-  if(s.s<=1000 && s.speed>=75){offset=Math.max(offset,Math.abs(s.x-launchX));samplesAtSpeed++}
+  if(s.s<=1000 && s.speed>=70){offset=Math.max(offset,Math.abs(s.x-launchX));samplesAtSpeed++}
  }
- assert.ok(s.finished && first70!==null && peak>=75 && samplesAtSpeed>100);
+ assert.ok(s.finished && first70!==null && peak>=70 && samplesAtSpeed>100);
  const struck=s.events.some(e=>e.hit && e.target==='player' && e.s<1000);
  // Keep the launch-line limit on the staggered run and any unstruck run.
  // A landed attack on the ordinary grid deliberately deflects the victim.
@@ -141,11 +141,16 @@ function launchSample(id) {
   assert.equal(s.id,id);
   runTicks(race,120,{throttle:true});
   const firstSecond = s.speed;
-  while (s.time<12 && s.speed<70) race.step(H,{throttle:true});
-  const first70 = s.time;
+  // The rental now tops out below 70 mph. Compare launch times at 60
+  // for the entire roster, keeping Mick's original 70 mph timing check.
+  while(s.time<12 && s.speed<60) race.step(H,{throttle:true});
+  assert.ok(s.speed>=60);
+  const first60=s.time;
+  while(s.time<12 && s.topSpeed>=70 && s.speed<70) race.step(H,{throttle:true});
+  const first70=s.speed>=70?s.time:null;
   runTicks(race,720,{throttle:true});
   near(s.speed,s.topSpeed);
-  return { firstSecond, first70, cruise:s.speed };
+  return { firstSecond, first60, first70, cruise:s.speed };
 }
 function cannon(id) {
   const race = solo(id), s = race.state;
@@ -203,7 +208,7 @@ for (const {id} of racers) {
 }
 for (const {id} of racers) {
   if (id!=='couple') {
-    assert.ok(launch.couple.firstSecond<launch[id].firstSecond && launch.couple.first70>launch[id].first70);
+    assert.ok(launch.couple.firstSecond<launch[id].firstSecond && launch.couple.first60>launch[id].first60);
     if(id!=='coach-beard')assert.ok(slip.couple<slip[id]);
   }
   if (id!=='cafecito' && id!=='king-carlos') {
@@ -214,7 +219,7 @@ const release=Object.fromEntries(['mick','ipadkid','euro'].map(id=>[id,lateralRe
 assert.ok(release.ipadkid>release.mick*1.3 && release.euro<release.mick*0.7);
 near(launch.mick.first70,4.641666666666667);
 for (const waterType of ['FRESH','SALT']) {
-  const base=waterType==='FRESH'?78:85, layout={...flume,waterType};
+  const base=waterType==='FRESH'?70.2:76.5, layout={...flume,waterType};
   assert.equal(solo('chains',layout).state.topSpeed,base);
   assert.equal(solo('mick',layout).state.topSpeed,base+2.5);
   const rental=solo('springbreaker',layout);

@@ -2,7 +2,7 @@
 // forward sight cone once, at release; steering after release can evade it.
 const MPH=.44704;
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
-export function launchBall(actor,target,kind,time,serial) {
+export function launchBall(actor,target,kind,time,serial,side=0) {
   const kick=kind==='kick',speed=kick?32:25,h=actor.heading;
   const vx=actor.speed*MPH*Math.sin(h),vs=actor.speed*MPH*Math.cos(h);
   const x=actor.x+1.2*Math.sin(h),s=actor.s+1.2*Math.cos(h);
@@ -10,7 +10,7 @@ export function launchBall(actor,target,kind,time,serial) {
   const aim=Math.atan2(target.x-x+(target.speed*MPH*Math.sin(target.heading)-vx)*flight,
     target.s-s+(target.speed*MPH*Math.cos(target.heading)-vs)*flight);
   const delta=Math.atan2(Math.sin(aim-h),Math.cos(aim-h));
-  const bearing=h+clamp(delta,-.75,.75);
+  const bearing=h+(side?side*clamp(Math.abs(delta),.1,.75):clamp(delta,-.75,.75));
   return {id:serial,kind,x,s,y:actor.y+(kick?.55:1.36),vx:vx+speed*Math.sin(bearing),
     vs:vs+speed*Math.cos(bearing),vy:kick?2.9:3.6,started:time};
 }

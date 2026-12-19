@@ -1,5 +1,7 @@
 import survey from '../data/authoring/eureka-residential-docks.json' with {type:'json'};
 
+import {boardingDeckY, seawallCapY, drawSeawall} from './canal-levels.js';
+
 export const residentialDockFixtures=survey.fixtures;
 export const residentialDockSolids=residentialDockFixtures.flatMap(fixture=>
   fixture.solids.map(solid=>({...solid,fixtureId:fixture.id})));
@@ -62,9 +64,9 @@ function joinery(model,rect) {
   return {point,face,box,post,pile};
 }
 
-function boardingDeck(model,rect,fixture,groundAt) {
+function boardingDeck(model,rect,fixture,groundAt,bankAt) {
   const {box,pile,point,face}=joinery(model,rect),w=rect.width,l=rect.length,side=fixture.bankSide;
-  const composite=fixture.finish==='composite',level=composite?1.05:.92;
+  const composite=fixture.finish==='composite',level=boardingDeckY;
   const boards=composite?[0xa59d90,0xb6ac98,0xb0a797,0xbcb1a1]:[0xa28b68,0x988361,0xb09a75,0xa89472];
   const fascia=composite?0x8a8273:0x816c51;
   // Planks span the longitudinal stringers. Behind the fascia the actual
@@ -93,17 +95,30 @@ function boardingDeck(model,rect,fixture,groundAt) {
     for(const dz of [-.10,.10]) box(u,level+.073,v+dz,.09,.09,.072,0x646f6a);
     box(u,level+.133,v,.09,.065,.44,0xb8bfb5);
   }
-  const land=point(side*(w/2+accessRun),0,0);
-  const top=groundAt(land[0],land[2])??level,steps=Math.ceil(accessRun/.27);
-  for(const v of [-accessWidth*.40,accessWidth*.40]) {
-    const a=side*w/2,b=side*(w/2+accessRun);
-    for(const k of [-.045,.045]) face([[a,level-.27,v+k],[b,top-.235,v+k],
-      [b,top-.042,v+k],[a,level-.077,v+k]],0x78694e);
-    face([[a,level-.27,v-.045],[b,top-.235,v-.045],[b,top-.235,v+.045],[a,level-.27,v+.045]],0x665b49);
+  const length=l+9.6;
+  const stations=[];
+  for(let j=0;j<=6;j++){
+    const s=rect.s+length*(j/6-.5),x=bankAt(s,side);
+    stations.push({x,z:-s,nx:side,nz:0,grade:groundAt(x+side*2.1,-s)??seawallCapY});
   }
-  for(let j=0;j<steps;j++) {
-    const t=(j+.5)/steps, dx=accessRun/steps, y=level+(top+.035-level)*t;
-    box(side*(w/2+accessRun*t),y-.065,0,dx-.009,.13,accessWidth,boards[j%4]);
+  drawSeawall(model,stations);
+  // The dock boards end just behind the GIS toe. Three treads bring the
+  // boarding deck up to the cap, then the walkway follows the dry apron.
+  const edge=(bankAt(rect.s,side)-rect.x)*side;
+  const run=.78,steps=3;
+  for(let j=0;j<steps;j++){
+    const y=level+(seawallCapY-level)*(j+1)/steps;
+    box(side*(edge-run+run*(j+.5)/steps),y-.085,0,run/steps,.17,accessWidth,boards[j%4]);
+  }
+  const end=w/2+accessRun, span=end-edge;
+  const land=point(side*end,0,0);
+  const top=groundAt(land[0],land[2])??seawallCapY,boardsCount=Math.ceil(span/.24);
+  const apronGrade=stations[3].grade;
+  for(let j=0;j<boardsCount;j++){
+    const d=span*(j+.5)/boardsCount;
+    const y=d<=.52?seawallCapY:d<=2.1?seawallCapY+(apronGrade-seawallCapY)*(d-.52)/1.58:
+      apronGrade+(top-apronGrade)*(d-2.1)/Math.max(.01,span-2.1);
+    box(side*(edge+d),y+.025,0,span/boardsCount-.006,.05,accessWidth,boards[j%4]);
   }
 }
 
@@ -168,9 +183,9 @@ function cableLift(model,rect,fixture) {
   liftedBoat(fit,rect,fixture.boat==='skiff');
 }
 
-export function drawResidentialDock(model,fixture,groundAt) {
+export function drawResidentialDock(model,fixture,groundAt,bankAt) {
   for(const part of fixture.solids) {
-    if(part.kind==='dock') boardingDeck(model,part,fixture,groundAt);
+    if(part.kind==='dock') boardingDeck(model,part,fixture,groundAt,bankAt);
     else if(part.kind==='lift') cableLift(model,part,fixture);
   }
 }

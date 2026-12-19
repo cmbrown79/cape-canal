@@ -1,6 +1,7 @@
 import {alpineHat,silverHair} from './euro-riders.js';
 // Widths and profiles in centimetres. Colour order is skin/light/shadow and hair/shade/highlight.
 import {icons,iconFaces,iconHead} from './icon-riders.js';
+import {v} from './cast-mesh.js';
 export const newCast = {
   ...icons,
   cafecito:     {skin:['#bb7750','#db9666','#925333'],hair:['#52423c','#342d2a','#b0a297'],cloth:'#eee2bd',pants:'#435e59',shoulder:24,phase:.4},
@@ -203,8 +204,13 @@ export function portrait(b,id,c,hardware=b) {
   const [w,jaw,chin,eye,nose,brow,smile]=faces[id], [skin,lit,shadow]=c.skin;
   const child=id==='ipadkid',burn=id==='springbreaker';
   const cheek=burn?'#e88c80':skin;
+  // Use the scalp as the top of the skull instead of nesting two solids.
+  const fitted=id==='mr-o'||id==='haji';
+  const top=id==='mr-o'
+    ? [[43,w-.35,18.4,-.5],[50,w-2,17,-1],[54,w-6,13,-1],[56,w-13,7,-1.5]]
+    : id==='haji' ? [[42,w-.6,18,-1]] : [[44,w-.6,18.3,-.5],[50,w-3,16.4,-1],[53,w-7,12.3,-1.5]];
   b.loft([[0,chin*.78,9.7,2.3],[3,chin,14.7,2],[10,jaw,16.8,1.3],[20,w-.8,18.4,.5],
-    [33,w,19,0],[44,w-.6,18.3,-.5],[50,w-3,16.4,-1],[53,w-7,12.3,-1.5]],skin,.33);
+    [33,w,19,0],...top],skin,.33);
   for(const s of [-1,1]){
     lock(b,s*(w+.5),19,-.6,3.6,5.3,14,skin);
     b.box(s*(w+3.3),26,.4,1.5,5.4,3.6,shadow);
@@ -215,11 +221,22 @@ export function portrait(b,id,c,hardware=b) {
     b.box(ex,ey,19.1,ew+1.9,eh+1.4,1.5,shadow,0,0,s*brow*.3);
     b.box(ex,ey,20,ew,eh,1.3,ivory);
     const pupil=ex+(child?-.5:({'realtor':-1.1,influencer:-1.45,springbreaker:1.45,'euro-hans':1.05,'euro-greta':-1.05}[id]??.2));
-    b.box(pupil,ey-.1,20.9,4.6,eh,.9,id.startsWith('euro')?'#566b68':c.hair[1]);
-    b.box(pupil,ey-.3,21.45,2.6,eh-.75,.65,'#29282b');
-    b.box(pupil-.7,ey+1.1,21.9,1.45,1.5,.5,'#fff9e8');
+    if(id==='haji'){
+      // Two pigmented planes on the eye block replace nested closed boxes.
+      const iris=(y,z,halfWidth,h,color)=>b.face(
+        [[-halfWidth,-h],[halfWidth,-h],[halfWidth,h],[-halfWidth,h]].map(([x,dy])=>v(pupil+x,y+dy,z)),color);
+      iris(ey-.1,21.35,2.3,eh/2,c.hair[1]);
+      iris(ey-.3,21.775,1.3,(eh-.75)/2,'#29282b');
+    }else{
+      b.box(pupil,ey-.1,20.9,4.6,eh,.9,id.startsWith('euro')?'#566b68':c.hair[1]);
+      b.box(pupil,ey-.3,21.45,2.6,eh-.75,.65,'#29282b');
+    }
+    if(fitted){
+      b.face([[-1.425,.35],[.025,.35],[.025,1.85],[-1.425,1.85]].map(([x,y])=>v(pupil+x,ey+y,22.15)),'#fff9e8');
+    }else b.box(pupil-.7,ey+1.1,21.9,1.45,1.5,.5,'#fff9e8');
     b.box(ex,ey+eh*.52,20.85,ew+.9,1.15,1.2,c.hair[1],0,0,s*.045);
-    b.rod([ex-s*ew*.53,ey+5.65,19.8],[ex+s*ew*.51,ey+5.65+brow*ew,19.2],child?2.1:2.7,2.9,c.hair[0]);
+    if(fitted)b.box(ex,ey+(id==='haji'?5.95:6.7),19.5,ew*1.04,2.7,2.9,c.hair[0],0,s*.066,s*brow);
+    else b.rod([ex-s*ew*.53,ey+5.65,19.8],[ex+s*ew*.51,ey+5.65+brow*ew,19.2],child?2.1:2.7,2.9,c.hair[0]);
     if(child||burn||id==='charter') for(let i=0;i<3;i++) b.box(x+s*(i-1)*2,21.1+(i%2)*.9,20,1.25,1.1,1.1,shadow);
   }
   b.loft([[18.8,nose*.8,2.2,22],[20.4,nose,3.2,23.3],[23.7,nose*.8,3.5,22.8],

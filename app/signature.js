@@ -1,5 +1,6 @@
 import {hansStein,servingTray,carriedSteins,loadedServiceTray,distantStein,euroCarry} from './euro-riders.js';
-import {signatureContactAge} from './race-combat.js';
+import {strikeDuration,strikePhase} from './race-combat.js';
+import {windUp,overshoot,followThrough,rebound} from './strike-motion.js';
 export {signatureContactAge} from './race-combat.js';
 import {fitCafecitoContact,fitTablewareContact} from './cast-contact.js';
 import * as T from '../vendor/three.module.js';
@@ -477,10 +478,13 @@ function drawFromClip(spine,rack,prop,id) {
     const sweep=pot?eased((f-.40)/.10):eased((f-.37)/.13);
     const follow=eased((f-.50)/.13),recover=eased((f-.63)/(release-.63));
     const travel=wind*(1-recover);
-    const angle=travel*(pot?1.22+.91*sweep-.40*follow:Math.PI*.49+.28*sweep-.48*follow);
+    const load=windUp(f),past=overshoot(f),through=followThrough(f);
+    const angle=travel*((pot?1.22+.91*sweep-.40*follow:Math.PI*.49+.28*sweep-.48*follow)
+      -.16*load-.12*past+.16*through);
     const sin=Math.sin(angle),cos=Math.cos(angle);
     radial.set(side*sin,0,-cos);
-    const tilt=.46+travel*(pot?-.68+.66*sweep+.24*follow:-.20+(lid?.59:.86)*sweep+.12*follow);
+    const tilt=.46+travel*((pot?-.68+.66*sweep+.24*follow:-.20+(lid?.59:.86)*sweep+.12*follow)
+      -.47*load+.32*past+.36*through);
     out.copy(radial).multiplyScalar(Math.cos(tilt)).addScaledVector(up,-Math.sin(tilt));
     shaft.copy(up).multiplyScalar(Math.cos(tilt)).addScaledVector(radial,Math.sin(tilt));
     edge.crossVectors(out,shaft);
@@ -501,6 +505,9 @@ function drawFromClip(spine,rack,prop,id) {
     point.y+=travel*(pot?.35-.15*sweep-.14*follow:-.04+.19*sweep-.12*follow);
     point.z=point.z*cos-.12*Math.sin(2*angle)+.035*travel;
     if(pot)point.z-=.23*travel*(1-sweep);
+    point.x+=side*travel*(.39*load+.37*past+.55*through);
+    point.y+=travel*((pot?.25:.50)*load-.22*through);
+    point.z-=travel*(.18*past+.29*through);
     point.addScaledVector(approach,-inset).applyQuaternion(spine.quaternion).add(spine.position);
     tool.premultiply(spine.quaternion);wrist.premultiply(spine.quaternion);
     const weight=eased(f/pickup)*(1-eased((f-release)/(1-release)));
@@ -601,22 +608,22 @@ export function attachSignature(rider,modelId,{riding=false}={}) {
       b.box(0,-2,2.7,4.2,1.8,5,ink);
     }));
   }
-  const duration=2*signatureContactAge(modelId);
+  const duration=strikeDuration(modelId,'bash'), kickDuration=strikeDuration(modelId,'kick');
   const [windY,contactY,contactZ,windPitch,contactPitch,contactRoll]=swingFor(modelId);
   const carryPitch=tabletMode?-.38:modelId==='chains'?-.12:-.23;
   const carryRoll=tabletMode?-.14:modelId==='chains'?2.93:modelId==='cafecito'?.08:tandem?-.74:-.62;
-  const target=v(),wind=v(),contact=v(),follow=v(),rotation=v(),restRot=v(carryPitch,0,carryRoll);
+  const target=v(),wind=v(),contact=v(),followPoint=v(),rotation=v(),restRot=v(carryPitch,0,carryRoll);
   function hold(parent) {if(prop.parent!==parent)parent.add(prop);}
   function ridePose(t,state){
     if(euro){
       const age=state?.age??Infinity;
-      euro(t,state?.kind==='bash'&&age>=0&&age<duration?age/duration:0,state?.side<0?-1:1,
+      euro(t,state?.kind==='bash'&&age>=0&&age<duration?strikePhase(age,modelId,'bash'):0,state?.side<0?-1:1,
         !!state?.euroCruising && !(state.kind && age>=0 && age<=duration));
       return;
     }
     if(draw){
       const age=state?.age??Infinity;
-      const f=state?.kind==='bash'&&age>=0&&age<duration?age/duration:0;
+      const f=state?.kind==='bash'&&age>=0&&age<duration?strikePhase(age,modelId,'bash'):0;
       const side=state?.side<0?-1:1;
       draw(f,side,arm(side));
       bendNoodle?.(eased((f-.27)/.17)*(1-eased((f-.48)/.13)),
@@ -629,7 +636,7 @@ export function attachSignature(rider,modelId,{riding=false}={}) {
     }
     const age=state?.age??Infinity;
     const active=state?.kind==='bash'&&age>=0&&age<duration;
-    const f=active?age/duration:0, side=state?.side<0?-1:1;
+    const f=active?strikePhase(age,modelId,'bash'):0, side=state?.side<0?-1:1;
     const hand=arm(side),held=active&&f>=.13&&f<.87;
     if(tabletMode&&(!active||side<0)){
       const readWeight=!active?1:1-eased((f-.14)/.16)+eased((f-.71)/.15);
@@ -639,16 +646,20 @@ export function attachSignature(rider,modelId,{riding=false}={}) {
     }
     if(active){
       const lift=eased((f-.13)/.15),sweep=eased((f-.36)/.14);
-      const followThrough=eased((f-.50)/.13),recover=eased((f-.63)/.24);
-      wind.set(side*.20,windY,.18);
+      const follow=eased((f-.50)/.18),recover=eased((f-.73)/.14);
+      wind.set(side*1.04,windY+.65,-.12);
       contact.set(side*.65,contactY,contactZ);
-      follow.set(side*(tandem?.64:.48),contactY-(tandem?.14:.09),contactZ-(tandem?.28:.16));
-      target.copy(home).lerp(wind,lift).lerp(contact,sweep).lerp(follow,followThrough).lerp(home,recover);
+      target.copy(home).lerp(wind,lift).lerp(contact,sweep)
+        .lerp(followPoint.set(side*.90,contactY-.36,-.31),follow).lerp(home,recover);
+      const past=overshoot(f);
+      target.x+=side*.31*past;
+      target.y+=.12*past;
       const reachWeight=tabletMode&&side===1?1:eased(f/.13)*(1-eased((f-.87)/.13));
       hand.reach(target,reachWeight);
-      rotation.set(mix(mix(mix(carryPitch,windPitch,lift),contactPitch,sweep),contactPitch-.35,followThrough),
-        side*(.39*lift-.62*sweep-.46*followThrough),
-        mix(mix(mix(carryRoll,side*.29,lift),-side*contactRoll,sweep),-side*(contactRoll+.42),followThrough)).lerp(restRot,recover);
+      rotation.set(mix(mix(mix(carryPitch,windPitch,lift),contactPitch,sweep),contactPitch+.24,follow),
+        side*(.39*lift-.62*sweep+.32*follow),
+        mix(mix(mix(carryRoll,-side*.36,lift),-side*contactRoll,sweep),-side*(contactRoll+.25),follow)).lerp(restRot,recover);
+      rotation.z-=side*.25*past;
       prop.rotation.set(rotation.x,rotation.y,rotation.z);
       const extension=eased((f-.25)/.22)*(1-eased((f-.62)/.24));
       // Roll the working face out past the knuckles as the arm extends.
@@ -693,11 +704,25 @@ export function attachSignature(rider,modelId,{riding=false}={}) {
     flex?.update(t,0,false);
     boom?.update(.42+.07*breath,prop.rotation.z);bendNoodle?.(0,.08+.07*breath);
   }
+  // Rotate existing bones toward a high chamber and a long heel sweep.
+  // Work in pelvis space so the camera can see the knee and the boot
+  // separately, even with the outside rail down.
+  const direction=v(),goal=v(),turn=new T.Quaternion(),inverse=new T.Quaternion();
+  function pointBone(bone,child,weight,x,y,z,parent){
+    if(!weight)return;
+    direction.copy(child.position).applyQuaternion(bone.quaternion).normalize();
+    goal.set(x,y,z).normalize();
+    if(parent)goal.applyQuaternion(inverse.copy(parent.quaternion).invert());
+    turn.setFromUnitVectors(direction,goal);
+    bone.quaternion.premultiply(turn.slerp(identity,1-weight));
+  }
+  const identity=new T.Quaternion();
   const animate=rider.userData.animate;
   rider.userData.animate=(t,lean=0,kick=0,state)=>{
     const age=state?.age??Infinity;
-    const kicking=state?.kind==='kick'&&age>=0&&age<.47;
-    const phase=kicking?(age<=.19?eased(age/.19):1-eased((age-.19)/.28)):0;
+    const kicking=state?.kind==='kick'&&age>=0&&age<kickDuration;
+    const f=kicking?strikePhase(age,modelId,'kick'):0;
+    const phase=eased(f/.5)*(1-eased((f-.5)/.5));
     const signedKick=kicking?state.side*phase:kick;
     if(extendedLeg){
       const l=extendedLeg;
@@ -708,11 +733,23 @@ export function attachSignature(rider,modelId,{riding=false}={}) {
     if(kickLegs&&kicking){
       const side=state.side<0?-1:1, l=kickLegs[side<0?0:1];
       l.hipRest.copy(l.hip.quaternion);l.kneeRest.copy(l.knee.quaternion);l.ankleRest.copy(l.ankle.quaternion);
-      const chamber=eased(age/.085)*(1-eased((age-.11)/.08));
-      const snap=eased((age-.11)/.08)*(1-eased((age-.23)/.24));
-      l.hip.rotateX(-.48*chamber-.24*snap);l.hip.rotateZ(side*(.37*chamber+1.11*snap));
-      l.knee.rotateX(.54*chamber);l.knee.rotateY(-side*1.19*snap);
-      l.ankle.rotateX(.32*snap-.18*chamber);
+      const chamber=eased(f/.22)*(1-eased((f-.27)/.23));
+      const snap=eased((f-.27)/.23)*(1-eased((f-.53)/.47));
+      const sweep=eased((f-.50)/.17)*(1-eased((f-.67)/.33));
+      const load=windUp(f),past=overshoot(f),through=followThrough(f),check=rebound(f);
+      l.hip.rotateX(-.58*chamber-.24*snap+.34*sweep-.65*load+.54*through-.18*check);
+      l.hip.rotateZ(side*(.48*chamber+1.11*snap+.39*load+.48*past+.21*through));
+      l.knee.rotateX(.67*chamber+.18*sweep+.56*load+.33*through);
+      l.knee.rotateY(-side*(1.19*snap+.36*past));
+      l.ankle.rotateX(.32*snap-.18*chamber+.23*past-.19*through);
+      // Finish unfolding on the hit. Cafecito's fitted sandal keeps
+      // the authored ankle pose used by the thigh contact solver.
+      const impact=modelId==='cafecito'?0:eased((f-.35)/.15)*(1-eased((f-.5)/.08));
+      const extend=Math.min(1,impact+past+through);
+      pointBone(l.hip,l.knee,load,side*.30,.27,.04);
+      pointBone(l.knee,l.ankle,load,side*.025,-.19,-.34,l.hip);
+      pointBone(l.hip,l.knee,extend,side*.37,.10+.08*impact-.13*through,.12);
+      pointBone(l.knee,l.ankle,extend,side*.37,.04+.12*impact-.31*through,-.13,l.hip);
       extendedLeg=l;
     }
     shoes?.forEach((foot,i)=>{

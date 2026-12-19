@@ -1,3 +1,4 @@
+import {effectSpeed} from './race-pace.js';
 // One two-cylinder exhaust, intake, and broadband water jet. The continuous
 // voices share a gain envelope so pause and sound-off never leave a motor running.
 const strikes = {
@@ -87,6 +88,10 @@ export function motor({quiet=false}={}) {
     };
   }
   function collect(item,volume){
+    // Dry fracture, then two short inharmonic slivers over the cargo cue.
+    hiss(6400,2100,.061,.48*volume);
+    accent(3750,3120,.083,.19*volume,'sine',.012);
+    accent(5180,4840,.105,.12*volume,'sine',.036);
     if(item==='cafecito' || item==='doble'){
       accent(1770,1620,.115,.56*volume,'sine');
       accent(2570,2360,.10,.28*volume,'sine',item==='doble'?.09:.023);
@@ -159,7 +164,7 @@ export function motor({quiet=false}={}) {
       heardArm=true;
     }
     if(!enabled)return;
-    const heat=state.cafeHeat||0,spin=Math.min(1.2,state.speed/80);
+    const heat=state.cafeHeat||0,spin=Math.min(1.2,effectSpeed(state.speed)/(state.demoDuel?65:80));
     const rev=staging&&!paused?Math.max(0,Math.min(1,state.drag?.rev??0)):0;
     set(staged.frequency,38+105*rev+40*rev*rev,.032);
     set(stageFilter.frequency,160+1550*rev,.034);
@@ -198,10 +203,17 @@ export function motor({quiet=false}={}) {
       const v=ev.actor==='rival'?.34:1;
       if(ev.kind==='pickup')collect(ev.held ?? ev.item,v);
       else if(ev.kind==='pickup-approach' && ev.actor!=='rival')accent(620,1130,.072,.29,'sine');
+      else if(ev.kind==='demo-turn-sling'){
+        accent(185,755,.31,.55*v);
+        hiss(890,4100,.42,lowEffects?.20:.52);
+      }
+      else if(ev.kind==='demo-near-miss' && ev.actor==='player')hiss(3600,520,.22,lowEffects?.38:.91);
       else if(ev.kind==='doubloon')accent(1560,1190,.12,.39*v,'triangle');
       else if(ev.kind==='doubloon-spill'){
         accent(1040,610,.12,.48*v,'triangle');accent(820,410,.14,.35*v,'triangle',.075);
       }
+      else if(ev.kind==="jump")hiss(580,2950,.19,.38*v);
+      else if(ev.kind==="landing" && ev.showboat){accent(132,44,.13,.69);hiss(2800,ev.bonus?5200:340,ev.bonus?.24:.43,.62*v);}
       else if(ev.kind==='carve-hop')accent(140,48,.115,.88*v,'sine');
       else if(ev.kind==='carve-tier'){
         if(ev.tier===1)hiss(1000,1800,.23,.90*v);

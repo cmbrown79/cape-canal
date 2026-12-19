@@ -88,16 +88,15 @@ for(const direction of [1,-1])for(const leading of ['player','rival']) {
   follow.heading=lead.heading;station(lead,lead.loop.passed+gates.length);
   stream.currentWake(s);assert.equal(d.wake.zone,'clear');
   assert.ok(Math.abs(Math.abs(d.gapM)-lapMeters-expected)<1e-8);
-  // Compare the live assist tick to the directed metric gap. Deliberately
-  // use unequal legs and cross the thirty-metre dead zone on the water.
+  // Cross the former thirty-metre dead zone on unequal legs. The
+  // physical wake still has a leader, with no off-camera pace assist.
   station(lead,follow.loop.passed);
   lead.s=direction===1?1190:1120;
   follow.s=lead.s-40*direction;
   const before=raceMeters(s,circuit)-raceMeters(s.rival,circuit);
   race.step(dt,{});
-  const expectedAssist=Math.sign(before)*.05*Math.max(0,(Math.abs(before)-30)/65);
-  assert.ok(Math.abs(expectedAssist)>.006);
-  assert.ok(Math.abs(s.rival.assist-expectedAssist)<.0002);
+  assert.ok(Math.abs(before)>30);
+  assert.equal(s.rival.assist,0);
   assert.ok(s.events.every(e=>e.kind!=='drag-launch'));
   assert.equal(s.slipstream.wake.leader,leading);
   rows.push({direction:direction===1?'north':'south',leading,gapM,charge,slingshot:release.slingPower,

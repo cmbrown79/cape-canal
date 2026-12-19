@@ -80,18 +80,18 @@ function face(b,id,c) {
     b.box(0,6,18.8,10,2.5,1,lit);
     return;
   }
+  // Every Moretti uniform uses the same clean jaw and two mustache wings.
+  if(stern) {
+    for(const s of [-1,1]) b.rod([s*.35,17.1,21.8],[s*9.6,15.9,20.9],4,3.2,'#4c4847');
+    return;
+  }
   // Beard wraps the jaw; the mouth stays open between the lip and moustache.
   b.loft([[.1,10,10,2],[2.4,15.4,14.4,2],[6,18.6,16.4,2],[9,19.4,16.7,1.8]],hair,.29);
   for (const s of [-1,1]) {
     b.line([[s*21,26,8],[s*21,18,12],[s*17.6,10,16],[s*10,6,18]],5.2,4,hair);
-    const grey=stern?'#4c4847':dark;
-    b.rod([s*.35,17.1,21.8],[s*9.6,15.9,20.9],stern?4.0:3.85,3.2,grey);
-    if(!stern) {
-      b.line([[s*18,16,17],[s*13.2,12,19],[s*10.2,8.5,19.6],[s*5,7,20.1]],4.1,2.7,hair);
-      b.box(s*7.3,7.5,20.15,3.2,2,.9,glint,0,0,s*.17);
-    } else {
-      b.box(s*5.9,7.8,19.2,4.9,3.3,1.5,glint,0,0,s*.17);
-    }
+    b.rod([s*.35,17.1,21.8],[s*9.6,15.9,20.9],3.85,3.2,dark);
+    b.line([[s*18,16,17],[s*13.2,12,19],[s*10.2,8.5,19.6],[s*5,7,20.1]],4.1,2.7,hair);
+    b.box(s*7.3,7.5,20.15,3.2,2,.9,glint,0,0,s*.17);
     b.box(s*10.6,15,20,2.9,3.8,1.8,hair,0,0,-s*.4);
   }
   if(id==='chains') {

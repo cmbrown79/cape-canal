@@ -1,16 +1,21 @@
+import {renderDockSocials} from './dock-socials.js';
 import site from '../data/site.json' with {type:'json'};
 import {localClock,resolveLightState} from './cape-time.js';
 import {riderPageURL} from './commercial-courses.js';
 import {makeDockLineup} from './dock-lineup.js';
-import {renderDockSocials} from './dock-socials.js';
 
 function openDesk() {
+  const socials = document.querySelector('.dock-socials');
+  renderDockSocials(socials, site.socialLinks);
   const play = riderPageURL(site.play, location.href);
   const requested = new URL(location.href).searchParams.get('state');
   if (play.origin === location.origin && play.pathname.endsWith('/ride.html')) {
+    play.searchParams.set('build',document.documentElement.dataset.build);
     if (requested && resolveLightState(requested) === requested && !play.searchParams.has('state')) {
       play.searchParams.set('state', requested);
     }
+    const cc=document.querySelector('#dock-class').value;
+    if(cc)play.searchParams.set('cc',cc);
     const course = document.querySelector('#dock-course').value;
     if (course) play.searchParams.set('course', course);
   }
@@ -18,9 +23,7 @@ function openDesk() {
   for (const link of document.querySelectorAll('[data-dock-destination]')) {
     link.href = riderPageURL(link.href, location.href);
   }
-  document.querySelector('#clock').textContent = 'Cape Coral · ' + localClock().clock;
-  const socials = document.querySelector('.dock-socials');
-  if (socials) renderDockSocials(socials, site.socialLinks);
+  (document.querySelector('#clock-value') || document.querySelector('#clock')).textContent = localClock().clock;
   const stops = document.querySelector('#stops'), layer = document.querySelector('#layer');
   for (const [label,title,body] of site.strata) {
     const button = document.createElement('button');

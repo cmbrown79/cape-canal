@@ -1,11 +1,23 @@
 // Shared by the fixed-step simulation and the mounted signature animator.
-const strokeSeconds = {
-  mick:.46, chains:.62, snowbird:.31, gasparilla:.46, cafecito:.76,
-  couple:.46, influencer:.55, ipadkid:.44, pickleball:.31, realtor:.62,
-  charter:.56, euro:.55, springbreaker:.46
+const contactSeconds = {
+  mick:.32, chains:.36, snowbird:.30, gasparilla:.32, cafecito:.38,
+  couple:.32, influencer:.34, ipadkid:.31, pickleball:.30, realtor:.36,
+  charter:.35, euro:.34, springbreaker:.32
 };
 export function signatureContactAge(model,kind='bash') {
-  return kind==='kick' ? .19 : (strokeSeconds[model] ?? strokeSeconds.euro)*.5;
+  return kind==='kick' ? (model==='cafecito'?.19:.30) : (contactSeconds[model] ?? contactSeconds.euro);
+}
+
+// All mounted rigs meet at phase 0.5. Leave the limb extended for two
+// frames at 30 Hz without stopping water, the chase camera or the race.
+const extension=.08, recovery=.44;
+export function strikeDuration(model,kind) {
+  return signatureContactAge(model,kind)+extension+recovery;
+}
+export function strikePhase(age,model,kind) {
+  const contact=signatureContactAge(model,kind);
+  if(age<=contact)return Math.max(0,.5*age/contact);
+  return .5+.5*Math.min(1,Math.max(0,(age-contact-extension)/recovery));
 }
 
 export function strikeRange(attacker,target) {
@@ -21,11 +33,11 @@ export function resetCombat(rider) {
   Object.assign(rider,{strikeImmuneUntil:0,wobbleUntil:0,wobbleDuration:0,wobbleSide:0,shoulderBoostUntil:0});
 }
 
-export function takeCombatHit(actor,victim,side,time,stink) {
-  const duration=stink?1.5:1;
+export function takeCombatHit(actor,victim,side,time,stink,arcade=false) {
+  const duration=arcade?.48:stink?1.5:1;
   const actorEntryMPH=actor.speed, targetEntryMPH=victim.speed;
   if(!stink)actor.speed*=.92;
-  victim.speed*=.35;
+  victim.speed*=arcade?.77:.35;
   victim.wobbleUntil=time+duration;
   victim.wobbleDuration=duration;
   victim.wobbleSide=side;

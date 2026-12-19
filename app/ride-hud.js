@@ -1,3 +1,7 @@
+import {renderPowerGuide} from './power-guide.js';
+import {power} from './power-rules.js';
+import {reelFace,reelLock} from './item-reel.js';
+import {markIcon} from './icon-badge.js';
 import { roster, resolveRider, selectedRiderPortrait, turnRateLabel } from './roster.js';
 import {oldWaterRules,tideReadout} from './old-water-race.js';
 import { atlasGuide } from './atlas-instruments.js';
@@ -31,7 +35,7 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
   const nodes = Object.fromEntries([
     'grid-rider', 'grid-ski', 'grid-title', 'guide', 'start-race', 'signal', 'countdown',
     'mph', 'speed-unit', 'elapsed', 'progress', 'hull', 'heat', 'percent', 'carve-status', 'trait-status',
-    'reach-prompt', 'notice', 'strike-name', 'kick-name', 'item', 'super-label', 'reminder',
+    'reach-prompt', 'notice', 'strike-name', 'kick-name', 'item', 'super-label',
     'grid-tip', 'rev-panel', 'rev-target', 'launch-revs', 'rev-tip', 'drag-readout',
     'race-gap', 'wake-cue', 'draft-charge', 'starter-flag', 'lap-readout', 'lap-count', 'gate-name', 'gate-bearing'
   ].map(id => [id, byId(id)]));
@@ -58,6 +62,30 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
   }));
   const attackButtons = Object.fromEntries(buttons.map(({action, button}) => [action, button]));
   const itemControl=nodes.item.closest('button');
+  const icon=itemControl.querySelector('.action-icon');
+  let spin;
+  function showCargo(st,rolling,empty,cue) {
+    const age=st.time-st.heldAt;
+    const face=reelFace(st.held,age,!rolling);
+    const cycling=rolling && !!st.held && age>=0 && age<reelLock;
+    const landed=!cycling && itemControl.hasAttribute('data-spinning');
+    if(itemControl.dataset.item!==face || cycling!==itemControl.hasAttribute('data-spinning') || itemControl.dataset.cargo!==(st.held || 'empty')) {
+      itemControl.dataset.cargo=st.held || 'empty';
+      itemControl.dataset.item=face;
+      itemControl.toggleAttribute('data-spinning',cycling);
+      itemControl.toggleAttribute('data-won',!!st.held && !cycling);
+      spin?.cancel();
+      if(cycling){
+        spin=icon.animate([{transform:'translateY(-80%)',opacity:.32},{transform:'translateY(0)',opacity:1}],
+          {duration:Math.min(125,45+age*170),easing:'ease-out'});
+      }else if(landed && rolling && st.held){
+        spin=icon.animate([{transform:'translateY(-45%)'},{transform:'translateY(8%) scale(1.24)',offset:.38},
+          {transform:'none'}],{duration:205,easing:'ease-out'});
+      }
+      itemControl.setAttribute('aria-label',st.held?'Use '+itemNames[st.held]:'Use item');
+    }
+    write(nodes.item,cycling?'Rolling…':cue || itemNames[st.held] || empty);
+  }
   const tree = nodes.signal.querySelector('.start-tree');
   const driveButtons = Array.from(document.querySelectorAll('#touch [data-input]'));
   let lastCoach, roughSide, roughSince;
@@ -153,6 +181,7 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
         return ['closing', 'Closing · Prepare ' + key];
       }
       const verb = action === 'strike' ? 'Strike' : 'Kick';
+      if(st.demoDuel)return ['live',tap?'Tap '+key+' · '+st.demoDuel.name:verb+' '+st.demoDuel.name+' · '+key,action];
       return ['live', tap ? 'Tap ' + key + ' now' : verb + ' now · ' + key];
     }
     return null;
@@ -182,7 +211,13 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
     write(nodes['kick-name'], person.kick);
     bindingsChanged();
   }
+  const powerPanel=byId('power-ups');
+  function updatePowers(){
+    if(powerPanel.open && person)renderPowerGuide(powerPanel,person.id,course,!!duel,binding);
+  }
+  powerPanel.addEventListener('toggle',updatePowers);
   function bindingsChanged() {
+    updatePowers();
     gridDirty=true;
     for(const node of boundNodes) {
       write(node,binding(node.dataset.bind));
@@ -193,19 +228,10 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
       }
     }
     const dual=binding('dual',true);
-    badge(byId('dual-help'),!duel && dual && dual!=='Unbound' && 'Hold '+dual+' to carve. Tap with a full gauge for SUPER.');
+    badge(byId('dual-help'),!duel && dual && dual!=='Unbound' && (course?.id==='eureka-demo'?'Gold spray means SUPER is ready.':'Hold '+dual+' to carve. Tap with a full gauge for SUPER.'));
     if(!person) return;
-    const scheme=document.body.dataset.scheme;
-    const steering=scheme==='TILT'?'Pitch forward for gas and lean to steer.':
-      'Hold '+binding('throttle',true)+' for gas. Steer with '+binding('left',true)+' and '+binding('right',true)+'.';
-    if(duel){write(nodes.reminder,steering+' Keep between the exposed roots.');return;}
-    if(person.id==='king-carlos'){
-      write(nodes.reminder,steering+' Carve with '+binding('carve',true)+'. Release a full water pulse with '+binding('super',true)+'.');
-      return;
-    }
-    write(nodes.reminder, steering+' Hold '+binding('brake',true)+' to brake, then keep holding to reverse. Carve with '+binding('carve',true)+
-      ' and release for boost. Use '+binding('bash',true)+' for '+strikeName+', '+binding('kick',true)+' for '+person.kick+
-      ', '+binding('item',true)+' for a pickup and '+binding('super',true)+' for a full gauge.');
+    byId('pit').classList.toggle('no-combat',!!duel || person.id==='king-carlos');
+    byId('pit').classList.toggle('no-super',!!duel);
   }
   function driveInstruction(action,verb) {
     const control=binding(action);
@@ -237,7 +263,7 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
         idle && crossing ? 'Crossing start' : 'Starting grid');
       const gas=binding('throttle');
       nodes['grid-tip'].hidden=!!drag && staging;
-      write(nodes['grid-tip'], destination?'The H on the chart marks Haji’s berth. Start down the fairway and approach on the left.':duel ? (course.atlas?.shortcut?.kind==='wet'?'Forked posts mark '+course.atlas.shortcut.name+'. Follow the dashes to rejoin the fairway.':'Read the tide and cross the marked gates. Exposed roots cost time.') : atlas ? atlas.startTip+' Pass between the red and green marks. Gold on the map shows the next gate.'+
+      write(nodes['grid-tip'], course?.id==='eureka-demo'?'Gas on green Ready. Tap Carve on green spray. Hold through turns, release to launch.':destination?'The H on the chart marks Haji’s berth. Start down the fairway and approach on the left.':duel ? (course.atlas?.shortcut?.kind==='wet'?'Forked posts mark '+course.atlas.shortcut.name+'. Follow the dashes to rejoin the fairway.':'Read the tide and cross the marked gates. Exposed roots cost time.') : atlas ? atlas.startTip+' Pass between the red and green marks. Gold on the map shows the next gate.'+
         (course.atlas.shortcut?' The dashed line marks the ramp shortcut.':'') : lap ? (idle ? lap.laps+' laps · Keep the north mark to port (left), the south mark to starboard (right). Select RIDE to start.' : 'Brake with '+binding('brake')+' into the turns. Cross the yellow flags in order.') : drag
         ? (idle ? 'Select RIDE to start the tree. '+launchCue()+'.' : '')
         : 'Hold '+gas+' for GO. Release '+binding('carve')+' after a turn for boost.');
@@ -251,11 +277,20 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
     const beat = staging ? String(Math.max(1, Math.ceil(remaining))) :
       phase === 'racing' && raceTime < .9 && !frozenShot ? 'GO' : '';
     const staged = idle && (drag || lap);
-    nodes.signal.hidden = !beat && !staged;
+    const hideSignal = !beat && !staged;
+    if(nodes.signal.hidden !== hideSignal)nodes.signal.hidden = hideSignal;
     if (nodes.signal.dataset.beat !== beat || staged) {
       nodes.signal.dataset.beat = beat;
       const flag = beat === '2' ? 'Ready' : beat === '1' ? 'Set' : beat;
       write(nodes.countdown, staged ? (duel?'Old water':lap ? 'Grid open' : 'Staged') : lap ? flag : beat);
+    }
+    if(course?.id==='eureka-demo' && staging){
+      const open=remaining<=2 && remaining>=1.47;
+      const color=open?'#49ff84':'';
+      if(nodes.countdown.dataset.launch!==String(open)){
+        nodes.countdown.dataset.launch=String(open);
+        nodes.countdown.style.color=color;
+      }
     }
     return beat;
   }
@@ -371,6 +406,25 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
     coach(input);
   }
   function update(st, phase,quiet=false,wetSurface) {
+    // Eureka carries the actual cargo on the stern. Keep its binding and
+    // name legible even when the rider, spray or a passing ski occludes it.
+    if(course?.id==='eureka-demo' && phase==='racing'){
+      const rank=st.rival.finished || raceLead(st,course.circuit)<0?'2nd':'1st';
+      write(byId('demo-rank'),rank);
+      const damage=byId('demo-damage');
+      const severity=quiet?'':st.rings<=1?'critical':st.rings===2?'worn':'';
+      if(damage.dataset.state!==severity)damage.dataset.state=severity;
+      showCargo(st,!quiet,'Empty',st.demoDuel.itemCue);
+      for(const {button,action} of buttons){
+        const ready=String(!!st.actionReady[action]);
+        if(button.dataset.ready!==ready)button.dataset.ready=ready;
+        if(action==='strike' || action==='kick'){
+          const hide=person.id==='king-carlos' && !st.trick;
+          if(button.hidden!==hide)button.hidden=hide;
+        }
+      }
+      return;
+    }
     lensSpray(st,phase,quiet);
     raceInstruments(st,phase,wetSurface);
     if (phase === 'racing' && st.slipstream) {
@@ -414,7 +468,7 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
         direction+' · '+Math.round(lap.distance)+' m');
     }
     const racing = phase === 'racing';
-    const heat = st.superTime > 0 ? st.superTime / 7 : st.charge;
+    const heat = st.superTime > 0 ? st.superTime / power.super : st.charge;
     write(nodes.mph, Math.round(st.reverseSpeed || st.speed));
     const reversing=st.reverseSpeed>.05;
     nodes['speed-unit'].toggleAttribute('data-astern',reversing);
@@ -424,15 +478,7 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
     nodes.heat.value = heat;
     nodes.heat.style.setProperty('--heat', st.superTime > 0 || heat >= .99 ? '#ff678b' : heat > .55 ? '#ffa54f' : heat > .2 ? '#25dbc1' : '#66b7ff');
     write(nodes.percent, st.superTime > 0 ? st.superTime.toFixed(1) + ' s' : Math.round(heat * 100) + '%');
-    const item=st.held || 'empty';
-    if(itemControl.dataset.item!==item){
-      itemControl.dataset.item=item;
-      if(st.held && racing && !quiet){
-        itemControl.animate([{outline:'2px solid #ffedb0',outlineOffset:'4px'},{outline:'0 solid transparent',outlineOffset:'0'}],
-          {duration:430,easing:'ease-out'});
-      }
-    }
-    write(nodes.item, itemNames[st.held] || 'Empty hold');
+    showCargo(st,racing && !quiet,'Empty hold');
     write(nodes['super-label'], person.id==='king-carlos'?'Water pulse':st.superTime > 0 ? 'Firing' : st.charge >= 1 ? 'Full charge' : 'Charge');
     const colors = ['#fc644f', '#ffca4f', '#7bc459'];
     for (const [i, ring] of ['inner', 'mid', 'outer'].entries()) {
@@ -490,14 +536,15 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
     const hints={
       combat:lessonControls.length ? 'Rival alongside · '+(tap?'Tap ':'')+lessonControls.join(tap?' or ':' / ') : '',
       item:st.held && itemNames[st.held]+' · '+verb+binding('item')+' to '+itemUses[st.held],
-      super:'Full gauge · '+verb+binding('super')+' for SUPER',
+      super:st.demoDuel && tap?'Tap SUPER':'Full gauge · '+verb+binding('super')+' for SUPER',
       lip:'Ride up to jump · '+binding('carve')+' at the lip · '+binding('bash')+' + '+binding('kick')+' in big air'
     };
     const cue = combatCue(st, canFight && lesson !== 'lip' && lesson !== 'item', tap);
     const prompt = nodes['reach-prompt'];
     if (cue) prompt.dataset.combat = cue[0];
     else delete prompt.dataset.combat;
-    badge(prompt, aerial?.armed ? null : cue?.[1] || hints[lesson]);
+    const itemCue=st.demoDuel?.itemCue && (tap?'Tap Item':binding('item',true))+' · '+st.demoDuel.itemCue;
+    badge(prompt, aerial?.armed ? null : cue?.[1] || itemCue || hints[lesson]);
     write(nodes.notice, aerial?.kind ? trickNames[aerial.kind] : !nodes['wake-cue'].hidden && st.message === nodes['wake-cue'].textContent ? '' : st.message || '');
     for (const {button, action, status} of buttons) {
       if(action==='strike' || action==='kick')button.hidden=person.id==='king-carlos' && !aerial;
@@ -507,6 +554,10 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
       const canTrick=!!aerial?.armed && (!aerial.kind || canCompleteChord);
       const ready = racing && (airborneAction ? canTrick : st.actionReady[action]);
       button.dataset.ready = String(ready);
+      if(st.demoDuel){
+        const prompted=cue?.[2] || (itemCue?'item':lesson);
+        button.toggleAttribute('data-prompted',racing && !aerial && action===prompted);
+      }
       let label = 'On the grid';
       if (racing) {
         if (airborneAction) label=canCompleteChord ? 'Superman' : aerial.armed ? (action==='strike'?'One-hander':'Can-can') : 'Hop at lip';
@@ -537,6 +588,7 @@ export function createRiderPicker(onConfirm, onCancel, allowed=()=>true) {
     const ski = document.createElement('small');
     ski.textContent = person.ski;
     button.append(ski);
+    markIcon(button, person);
     button.onclick = () => select(resolveRider(person.id, choice.variant));
     rosterList.append(button);
     return button;
@@ -550,6 +602,7 @@ export function createRiderPicker(onConfirm, onCancel, allowed=()=>true) {
       photo.src = portrait.src;
       photo.alt = portrait.alt;
     }
+    markIcon(photo.parentElement, person);
     details.style.setProperty('--swatch', person.color);
     for (const slot of slots) slot.setAttribute('aria-pressed', String(slot.dataset.rider === person.id));
     for (const field of ['name','ski','story','strike','kick','perk']) write(byId('pick-' + field), field==='strike'?next.strike:person[field]);

@@ -12,7 +12,7 @@ export const hopDuration = .32;
 export const hopSnap = 12 * rad;
 
 export function newSteering(heading, dt) {
-  return {velocity: heading, travelYaw: 0, yaw: 0, pivotSpeed: null, scrubMPH: 0, hopAt: -Infinity,
+  return {velocity: heading, travelYaw: 0, yaw: 0, keyHold: 0, pivotSpeed: null, scrubMPH: 0, hopAt: -Infinity,
     rollQueue: new Float64Array(Math.round(.08 / dt)), rollIndex: 0};
 }
 
@@ -20,8 +20,15 @@ function carveArc(side, steer) {
   return side * (.80 + .40 * side * steer);
 }
 
-export function updateSteering(st, helm, {steer, snap, pivot, grip}, axis, fresh, circuit, dt) {
+export function updateSteering(st, helm, {steer, keySteer, snap, pivot, grip}, axis, fresh, circuit, dt) {
   const side = st.carveSide;
+  // Keys have no travel. Build lock on the fixed clock, including across
+  // delayed DOM edges. A release or reversal has no tail in the old direction.
+  if (!keySteer || !steer || steer * helm.keyHold < 0) helm.keyHold = 0;
+  if (keySteer && steer) {
+    helm.keyHold = limit(helm.keyHold + steer * dt / .125, -1, 1);
+    if (!side && !pivot) steer *= .24 + .76 * Math.abs(helm.keyHold) ** 1.7;
+  }
   const astern=st.reverseSpeed || 0;
   const way = limit((astern || st.speed) / (astern ? 6 : 18), 0, 1);
   const authority = way * grip * (st.airborne ? .40 : 1);

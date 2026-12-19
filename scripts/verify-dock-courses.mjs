@@ -1,0 +1,18 @@
+import {readdirSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {rideCourses,fillCoursePicker} from '../app/commercial-courses.js';
+const files=readdirSync('data/rides').filter(f=>f.endsWith('.json')).map(f=>'rides/'+f.slice(0,-5));
+assert.deepEqual(rideCourses.filter(c=>c.atlas).map(c=>c.data).sort(),files.sort());
+globalThis.document={createElement:()=>({options:[],append(o){this.options.push(o)}})};
+globalThis.Option=class {constructor(text,value){Object.assign(this,{textContent:text,value})}};
+let options;
+const picker={replaceChildren(...groups){options=groups.flatMap(g=>g.options||g)}};
+fillCoursePicker(picker);
+assert.equal(options[0].value,'eureka-demo');
+assert.match(options[0].textContent,/Eureka Run.*demo/i);
+assert.equal(picker.value,'eureka-demo');
+assert.equal(new Set(options.map(o=>o.value)).size,rideCourses.length);
+fillCoursePicker(picker,'bikini',id=>id!=='kings-tide');
+assert.equal(picker.value,'bikini');
+assert.ok(options.find(o=>o.value==='kings-tide').disabled);
+console.log('OK',options.length,'courses');

@@ -11,11 +11,19 @@ export function raceLead(state,circuit){
 }
 
 export function writeRaceGap(node,state,lead){
-  let text,place;
+  let text,place,bearing='';
   if(state.rival.finished && Number.isFinite(state.rival.finishTime)){
     const seconds=Math.max(0,state.time-state.rival.finishTime);
-    text='Rival finished · +'+seconds.toFixed(1)+' s';
+    text=(state.demoDuel?.name??'Rival')+' finished · +'+seconds.toFixed(1)+' s';
     place='behind';
+  }else if(state.demoDuel){
+    const d=state.demoDuel;
+    const dx=state.rival.x-state.x,ds=state.rival.s-state.s;
+    const angle=Math.atan2(dx,ds)-state.heading;
+    bearing=['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(angle/(Math.PI/4))%8+8)%8];
+    const relative=Math.abs(lead)<2?'alongside':lead>0?'behind':'ahead';
+    text=d.name+' '+relative+' · '+d.side+' · '+Math.round(d.rangeM)+' m';
+    place=lead>0?'ahead':lead<0?'behind':'even';
   }else if(Math.abs(lead)<.05){
     text='Even';
     place='even';
@@ -26,6 +34,8 @@ export function writeRaceGap(node,state,lead){
   }
   if(node.textContent!==text)node.textContent=text;
   if(node.dataset.place!==place)node.dataset.place=place;
+  if(bearing && node.dataset.bearing!==bearing)node.dataset.bearing=bearing;
+  else if(!bearing && node.dataset.bearing)delete node.dataset.bearing;
 }
 
 // Once both hulls have passed the same finish gate, their route metres

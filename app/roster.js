@@ -1,4 +1,5 @@
 import entries from '../data/roster.json' with { type: 'json' };
+import portraitHashes from './portrait-hashes.js';
 
 export const roster = entries;
 
@@ -17,10 +18,20 @@ export function resolveRider(id, variant) {
   return { person, variant: style?.id ?? null, modelId: style?.modelId ?? person.id, strike: style?.strike ?? person.strike };
 }
 
+function stampedPortrait(path) {
+  const hash = portraitHashes[path];
+  if (!hash) throw Error('Missing portrait stamp for ' + path);
+  return path + '?v=' + hash;
+}
+
+export const portraitUrl = modelId => stampedPortrait('data/portraits/' + modelId + '.jpg');
+
 export function selectedRiderPortrait({person, variant, modelId}) {
   const style = person.variants?.find(option => option.id === variant);
-  return style?.selectedPortrait ?? person.selectedPortrait ?? {
-    src: 'data/portraits/' + modelId + '.jpg',
+  const selected = style?.selectedPortrait ?? person.selectedPortrait;
+  if (selected) return {...selected, src: stampedPortrait(selected.src)};
+  return {
+    src: portraitUrl(modelId),
     alt: (style?.name ?? person.name) + ' character portrait'
   };
 }

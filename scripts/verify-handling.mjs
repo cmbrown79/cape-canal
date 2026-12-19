@@ -28,7 +28,7 @@ function cameraProbe(root, state) {
   const pursuitStart=source.lastIndexOf('  const pursuitDirection =',positionStart);
   const body=source.slice(pursuitStart<0?positionStart:pursuitStart,source.indexOf('\n  function render(',positionStart));
   const camera=new T.PerspectiveCamera(66,16/9,.1,1200);
-  const scene={T, eurekaChaseRoom, angleDifference, camera, selected:{id:"flume"}, frameCrest:createCrestCamera(flume,'flume'), reviewTake:false, reducedMotion:()=>false, pinned:false, preview:false,
+  const scene={T, demo:false, frameDemoDuel:null, eurekaChaseRoom, angleDifference, camera, selected:{id:"flume"}, frameCrest:createCrestCamera(flume,'flume'), reviewTake:false, reducedMotion:()=>false, pinned:false, preview:false,
     lag:0,lastEvent:null,shake:0,chaseDistance:6.6,cameraDistance:6.6,
     phase:"racing",frameOfficialGrid,official:{frameTow(){}},siteShot:false,shot:null,wildChase:false,frameNight:false,frameJump:false};
   const position=runInNewContext(body+'\npositionCamera',scene);

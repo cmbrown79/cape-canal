@@ -443,6 +443,8 @@ button[data-item=citrus] g[data-item=citrus], button[data-item=stink] g[data-ite
   #touch button { min-width: 40px }
 }
 .course-setting { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px; margin: 12px 0 }
+.course-setting #course-picker, .course-setting small { grid-column:1 / -1; }
+.course-setting small { color:var(--muted); }
 .course-setting label { grid-column: 1 / -1; color: var(--muted); font-size: .83rem }
 .course-setting select { min-width: 0; color: var(--ink); background: #142e32; border: 1px solid var(--stroke); border-radius: 3px; padding: 8px; font: inherit }
 .dialog-menu #cup-next:not([hidden]) {grid-column:1/-1;background:#ffd06a;color:#102a28}

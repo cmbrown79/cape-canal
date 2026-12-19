@@ -1,3 +1,4 @@
+import {seawallCapY} from './canal-levels.js';
 import * as T from '../vendor/three.module.js';
 
 import {commercialBerths, commercialBerthParts, commercialGrade as grade} from './wet-structures.js';
@@ -258,9 +259,10 @@ function banks(root,model,course,rand,mat) {
             facePoint(.52,.66,-.012),facePoint(.48,.66,-.012)],0x909178,0x737768);
         }
         strip(0,.38,0,1.12,tint,0xc9c2ac);
-        strip(0,1.12,-.10,1.19,0x67695c);
-        strip(-.10,1.19,-.10,grade,0xdad2ba);
-        strip(-.10,grade,1,grade,0xe1d8c2,0xbabb99);
+        strip(0,1.12,-.10,1.12,0x67695c);
+        strip(-.10,1.12,-.10,seawallCapY,0xdad2ba);
+        strip(-.10,seawallCapY,.54,seawallCapY,0xe1d8c2);
+        strip(.54,seawallCapY,1,grade,0xc4b9a2,0xbabb99);
         if (!natural && a[1]<-235 && b[1]<-235) {
           // Form ties and mineral runoff beneath the coping of the terminal wall.
           const t=.27+.08*Math.sin(k*2.9), stop=.54+.17*Math.sin(k*3.8+j);

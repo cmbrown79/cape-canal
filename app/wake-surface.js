@@ -45,7 +45,7 @@ vec4 raceDisturbance(vec2 p) {
 }
 `;
 
-export function createWakeSurface() {
+export function createWakeSurface({interleave=false}={}) {
   const buffer=new Uint8Array(pixels*8).fill(128);
   for(let i=3;i<buffer.length;i+=4) buffer[i]=0;
   const texture=new T.DataTexture(buffer,width*2,height,T.RGBAFormat,T.UnsignedByteType);
@@ -64,7 +64,7 @@ export function createWakeSurface() {
   const pitchCos=new Float64Array(width),pitchSin=new Float64Array(width);
   const pulse=new T.Vector4(0,0,0,0);
   const uniforms={wakeSurface:{value:texture},wakeDomain:{value:domains},wakeAcross:{value:across},royalPulse:{value:pulse}};
-  let last=-Infinity,previous;
+  let last=-Infinity,previous,nextLayer=0;
   function paint(rider,layer,t) {
     const domain=domains[layer],field=fields[layer],track=hullWake(rider);
     const aeration=bubbles[layer];
@@ -276,7 +276,22 @@ export function createWakeSurface() {
       pulse.set(cast.x,-cast.s,r,rising*dying*(.39-.004*r)*(lowEffects?.56:1));
     }else pulse.w=0;
     const t=state.waveTime;
-    if(previous===state && t>=last && t-last<1/32)return;
+    // Through one missed 60 Hz refresh, keep the hulls on opposite frames.
+    // The simulation uses 120 Hz steps, so four steps still fit 30 Hz.
+    // Each layer holds
+    // its own origin, slopes and samples until it is repainted. Refresh
+    // both after a jump, a rewind, a slow frame or a rider reset.
+    const elapsed=t-last;
+    if(previous===state && elapsed>=0){
+      if(elapsed<(interleave?1/64:1/32))return;
+      if(interleave && elapsed<=4/120+1e-6){
+        last=t;
+        const layer=nextLayer;
+        nextLayer=1-layer;
+        if(paint(layer?state.rival:state,layer,t))texture.needsUpdate=true;
+        return;
+      }
+    }
     previous=state;last=t;
     const player=paint(state,0,t),rival=paint(state.rival,1,t);
     if(player || rival) texture.needsUpdate=true;

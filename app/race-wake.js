@@ -28,7 +28,9 @@ function record(rider, state, slingTime) {
   }
   track.now = time;
   const last = track.points[track.head];
-  const wet = !rider.finished && !rider.airborne && rider.surface !== 'air' &&
+  // Drag and circuit pilots use this same track for draft and collision
+  // positioning. Only the demo has the new airborne hop arc.
+  const wet = !(state.demoDuel && rider.carveHopHeight>.16) && !rider.finished && !rider.airborne && rider.surface !== 'air' &&
     rider.surface !== 'tow' && rider.surface !== 'ramp' && rider.surface !== 'recovery' && rider.speed > 1;
   if (last && wet === last.wet && !!rider.glassGlide === last.glass && time - last.t < .066 &&
       Math.hypot(rider.x-last.x, rider.s-last.s) < 1.60) return;

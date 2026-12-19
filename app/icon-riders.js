@@ -1,7 +1,7 @@
 // Design studies from the owner's descriptions. Face shapes, pigments, wardrobe and
 // fictional graphics are art direction pending the owners' likeness review.
 import {royalHead,royalGarment,royalHull} from './king-regalia.js';
-import {motif} from './cast-mesh.js';
+import {motif,v} from './cast-mesh.js';
 
 export const icons={
   'king-carlos':{skin:['#a46c48','#c68e62','#784b36'],hair:['#332d24','#26241e','#605342'],cloth:'#a46c48',pants:'#745139',shoulder:36,phase:.9},
@@ -26,11 +26,130 @@ const rose=['...rrr...','..rccrr..','.rrcrcrr.','..rrrrr..','....g..g.','.gg.g.g
 // Original sponsor emblem: a snail delivering an envelope, in citron and plum.
 const snail=['..ppp......p.p.','.pcccp.....p.p.','pcpppcp....ppp.','pcpcpcp...pppp.','pcccccp..ppppp.','.pppppppppppp..','..pppppppppp...'];
 const stamp=(b,art,inks,x,y,z,size)=>motif(b,art,inks,x,y,z,size);
+// Mirror the cut from the centre of the chin to just under each ear.
+// The lip opening and the ridge below the nose follow the existing smile.
+function mrOBeard(b){
+  const brown='#2b1c15',root='#170e0a',edge='#37241a',shade='#21140e';
+  function strip(top,bottom,colors){
+    for(let i=0;i<colors.length;i++){
+      const panel=[top[i],bottom[i],bottom[i+1],top[i+1]];
+      b.face(panel.map(p=>v(...p)),colors[i]);
+      b.face(panel.reverse().map(([x,y,z])=>v(-x,y,z)),colors[i]);
+    }
+  }
+  const cheek=[[0,9.6,17],[6.6,8.8,17],[9,13,17],[17,15.5,16],[24,18,11],[24,24.7,5.8]];
+  const rim=[[0,9.4,20.4],[6.8,8,20.8],[9.3,13.2,21],[17,15.6,20],[25.6,18.6,13.6],[25.8,24.7,5.8]];
+  const jaw=[[0,4.5,22],[6.5,4.8,21.5],[12.8,6.4,20],[18.8,9,18.6],[25.3,11.7,13],[25.1,12,1]];
+  const chin=[[0,-2,18],[7,-.6,17.5],[13,.4,17],[18.2,2.5,16],[21.8,5.5,12.5],[21.8,6,1]];
+  const under=[[0,-.7,6],[7,0,6],[13,.9,5],[17.5,3.3,4],[19.6,5.3,2],[20,7,-3]];
+  strip(cheek,rim,[root,root,shade,brown,shade]);
+  strip(rim,jaw,[brown,shade,brown,edge,brown]);
+  strip(jaw,chin,[shade,root,shade,root,shade]);
+  strip(chin,under,[root,root,root,shade,root]);
+  const ridge=[[0,17.2,23],[6.2,16.4,22.4],[10.4,12.8,21.9]];
+  strip([[0,18.8,19],[6.4,17.8,18],[12,13.9,21]],ridge,[brown,brown]);
+  strip(ridge,[[0,14.7,21],[5.7,14.4,21],[6.8,8,20.8]],[root,shade]);
+}
+// Open acetate rims. The rear of each temple bends around the cheekbone.
+// Keep every surface in the existing head batch, including the bridge.
+function mrOFrames(b){
+  const black='#100e10', edge='#201d1e';
+  b.box(0,31,24.1,7.4,2.7,2,black);
+  for(const s of [-1,1]){
+    const panel=(points,color=black)=>{
+      const face=points.map(([x,y,z])=>v(s*x,y,z));
+      b.face(s<0?face.reverse():face,color);
+    };
+    const outer=[[4.5,22.8,24.6],[19.2,23.3,22.5],[21,34,22.5],[2.3,33.5,24.6]];
+    const inner=[[5.9,24.6,24.5],[17.6,25,22.8],[18.8,32.1,22.8],[4.6,31.8,24.5]];
+    const back=([x,y,z])=>[x,y,z-1.6];
+    for(let i=0;i<4;i++){
+      const j=(i+1)%4;
+      panel([outer[i],outer[j],inner[j],inner[i]]);
+      panel([outer[i],back(outer[i]),back(outer[j]),outer[j]],edge);
+      panel([inner[i],inner[j],back(inner[j]),back(inner[i])],edge);
+    }
+    const arm=[[19.6,33.2,22.3],[26.9,32.4,14],[27.5,30.4,-1]];
+    for(let i=0;i<2;i++){
+      const a=arm[i],d=arm[i+1];
+      const low=([x,y,z])=>[x,y-2.6,z],inset=([x,y,z])=>[x-1.6,y,z-.5];
+      panel([a,low(a),low(d),d]);
+      panel([a,d,inset(d),inset(a)],edge);
+      panel([low(a),low(inset(a)),low(inset(d)),low(d)]);
+    }
+  }
+}
+// Eight close-set braids, each with two alternating shoulders. Keep
+// the partings dark, with a crease on the outer edge of each strand.
+function hajiCornrows(b){
+  const arch=[[45.6,17.3],[52.7,14],[55.85,4],[55.3,-7.4],[52,-15.3],[45.4,-19.2]];
+  const dark='#0d090b',warm='#59443b',brown='#392923';
+  function vertex(p,color){
+    const index=b.positions.length/3;
+    b.face([p],color);
+    return index;
+  }
+  for(let n=-3.5;n<=3.5;n++){
+    let prev,previousTop;
+    for(const [i,[height,depth]] of arch.entries()){
+      const end=i===0 || i===arch.length-1;
+      function strand(offset,rise){
+        const x=n*4.9+offset,side=(Math.abs(x)/19.6)**2.3;
+        const drop=end ? 0 : Math.min(8.1*side,height-46.3);
+        const y=Math.abs(x)>19.5 ? 46 : height-drop+rise*(1+.48*side);
+        const z=depth*(1-.27*side)+rise*(i===1 ? .5 : i===4 ? -.5 : 0);
+        return v(x,y,z);
+      }
+      const weave=(i+Math.floor(n))%2===0;
+      const a=strand(end ? 0 : -1.09,end ? .35 : (weave?1.6:1.29));
+      const d=end ? a : strand(1.09,weave?1.29:1.6);
+      const top=end ? [a] : [a,d];
+      const left=vertex(a,weave?brown:'#201414');
+      const right=end ? left : vertex(d,weave?'#201414':brown);
+      const row=[vertex(strand(-2.45,0),dark),left,right,vertex(strand(2.45,0),dark)];
+      if(prev){
+        for(const k of [0,2])b.indices.push(prev[k],prev[k+1],row[k+1],prev[k],row[k+1],row[k]);
+        // The diagonal switches at each crossing. Keep a bright ridge
+        // and a dark shoulder even on the shaded side of the grid.
+        if(previousTop.length===2 && top.length===2){
+          const [l,r]=previousTop;
+          if(weave){
+            b.face([l,r,d],warm);
+            b.face([l,d,a],'#44312b');
+          }else{
+            b.face([l,r,a],'#44312b');
+            b.face([r,d,a],warm);
+          }
+        }else b.face([...previousTop,...top.slice().reverse()],'#48342c');
+      }
+      prev=row;
+      previousTop=top;
+    }
+    // Follow each row out from under the band and converge at the nape.
+    const root=[],tip=[];
+    for(const edge of [-1,0,1]){
+      const offset=n+edge*.5,depth=edge===0?1.6:0;
+      root.push(vertex(v(offset*3.7,38.15,-19.2-depth*.52),edge===0?warm:dark));
+      tip.push(vertex(v(offset*2.45,13+offset*offset*.5,-18.6-depth),edge===0?brown:dark));
+    }
+    for(let k=0;k<2;k++)b.indices.push(root[k],root[k+1],tip[k+1],root[k],tip[k+1],tip[k]);
+  }
+  for(const side of [-1,1]){
+    // A tight return over each ear disappears under the knot.
+    const path=[[20.2,34.8,13.1],[21,38.8,6.7],[21,38.3,-6],[19,32,-14.5]];
+    const panel=(points,color)=>b.face((side>0?points.reverse():points).map(([x,y,z])=>v(side*x,y,z)),color);
+    for(let i=1;i<path.length;i++){
+      const [x,y,z]=path[i-1],[u,h,t]=path[i];
+      panel([[x,y,z],[u,h,t],[u,h-4.5,t],[x,y-4.5,z]],dark);
+      if(i<3)panel([[x+.15,y-.8,z],[u+.15,h-.8,t],[u+.15,h-2.9,t],[x+.15,y-2.9,z]],i===1?brown:warm);
+    }
+  }
+}
 export function iconHead(b,id,c,w,hardware){
   const [hair,shade,light]=c.hair;
   if(id==='mr-o'){
-    b.loft([[43,w-.35,18.4,-.5],[50,w-2,17,-1],[54,w-6,13,-1],[56,w-13,7,-1.5]],c.skin[0],.35);
-    for(const s of [-1,1]) b.line([[s*14,19,19],[s*18,16,17.8],[s*19,14.2,16]],1.3,1.2,c.skin[2]);
+    mrOFrames(b);
+    mrOBeard(b);
   }else if(id==='king-carlos'){
     royalHead(b,c,w);
   }else if(id==='lokolou'){
@@ -41,11 +160,13 @@ export function iconHead(b,id,c,w,hardware){
     for(const s of [-1,1])b.rod([s*7,17.5,22],[s*1.6,18.5,22.6],2.6,2.2,hair);
     b.loft([[4,4,2,17],[7,6,2.5,18]],hair);
   }else if(id==='haji'){
-    b.loft([[35,w*.9,11,-9],[44,w+1,18.6,-1],[51,w,18,-2],[56,w-6,15,-3]],hair);
+    hajiCornrows(b);
     b.loft([[38,w+1,19,-1],[42,w+2,19.6,-1],[47,w+1,18.7,-1]],'#be674c');
-    for(let n=-2;n<=2;n++)b.box(n*6.8,43,19,2,3,1,ivory,0,0,.5);
+    for(let n=-2;n<=2;n++){
+      const x=n*6.8;
+      b.face([v(x-.2,41.2,19),v(x+1.6,42.2,19),v(x+.2,44.8,19),v(x-1.6,43.8,19)],ivory);
+    }
     b.box(w-1,37,-13,7,16,4,'#b86047',-.22,0,-.38);
-    b.loft([[12,6,5,-21],[22,10,8,-20],[37,11,9,-16]],shade);
   }else{
     b.loft([[38,w,17.4,-1],[43,w+1,18.5,-.4],[49,w-1,17,-.7],[54,w-6,13,-1],[55,w-11,8,-1]],light,.32);
     for(let i=-3;i<=3;i++)b.rod([i*4.6,51,10],[i*4.6,53.6,2],1.35,1.3,hair);

@@ -6,6 +6,7 @@ import course from '../data/eureka.json' with {type:'json'};
 import {createRace} from '../app/race.js';
 import {createRaceVisuals} from '../app/race-visuals.js';
 import {attachSignature,signatureContactAge} from '../app/signature.js';
+import {strikeDuration} from '../app/race-combat.js';
 
 const trees=new WeakMap(),relative=new T.Matrix4(),bounds=new T.Box3();
 const delta=new T.Vector3(),point=new T.Vector3(),ray=new T.Ray();
@@ -84,13 +85,14 @@ function verify(id){
       const hand=carrier.getObjectByName('Hand '+gripSide);
       const fingers=hand.getObjectByName((gripSide<0?'Right':'Left')+' palm and fingers');
       const grip=()=>prop.parent.isLOD?prop.parent.parent:prop.parent;
-      const phaseLength=2*signatureContactAge(id),pickupFrames=new Set();
+      const contact=signatureContactAge(id),end=strikeDuration(id,'bash'),pickupFrames=new Set();
       let poses=0,grips=0,maxHandoff=0,minTip=Infinity;
       for(const lean of [-1,0,1])for(const t of [0,.42,1.39,4.72]){
         let previousParent,previousPosition;
         for(let i=0;i<=100;i++){
-          const f=i/100;
-          rider.userData.animate(t+phaseLength*f,lean,0,{kind:'bash',side,age:phaseLength*f,tauntTime:t>1?.63:0});
+          // Sample equal increments of the authored motion on each side of the 80 ms extension.
+          const age=i<=50?contact*i/50:end-(end-contact-.08)*(100-i)/50;
+          rider.userData.animate(t+age,lean,0,{kind:'bash',side,age,tauntTime:t>1?.63:0});
           view.player.updateMatrixWorld(true);poses++;
           for(const mesh of meshes){
             if(!mesh.visible||!intersects(prop,mesh))continue;

@@ -1,0 +1,55 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Eureka shoreline survey comparison</title>
+<style>
+  body{margin:0;background:#031217;color:white;font:16px system-ui}
+  #pair{display:flex;width:max-content}
+  #aerial{width:600px;height:450px;background:no-repeat url(../gis/shore-surveys/demo/aerial.jpg)}
+</style>
+<div id="pair"><div id="aerial"></div><canvas width="600" height="450"></canvas></div>
+<p>Lee County GIS, 2025 aerial · Eureka demo geometry · North up</p>
+<script type="module">
+import * as T from '../vendor/three.module.js';
+import {createWorld} from '../app/world.js';
+import course from '../data/eureka.json' with {type:'json'};
+import ride from '../data/rides/eureka-demo.json' with {type:'json'};
+import lots from '../data/authoring/eureka-demo-lots.json' with {type:'json'};
+
+// Real world builder, survey camera only. No replacement scenery or overlays.
+// Frame dimensions in local metres. X is east along the rotated course axis.
+const shots={pier:[0,857.51,154],home:[-100,1470,202],junction:[-58,198,210],record:[0,646,132]};
+const canvas=document.querySelector('canvas'),renderer=new T.WebGLRenderer({canvas,antialias:true});
+const scene=new T.Scene(),map=document.querySelector('#aerial');
+const world=createWorld(scene,{...course,demoLots:lots},{state:'day',billboard:'none',racing:true});
+const {projection:f,origin}=ride;
+const survey=await (await fetch('../gis/shore-surveys/demo/source.json')).json();
+const [w,south,e,north]=new URL(survey.aerial2025).searchParams.get('bbox').split(',').map(Number);
+const image=new Image();
+image.src='../gis/shore-surveys/demo/aerial.jpg';
+await image.decode();
+const mercator=deg=>Math.asinh(Math.tan(deg*Math.PI/180));
+window.showShore=name=>{
+  const [x,s,width]=shots[name],height=width*canvas.height/canvas.width;
+  const lon=origin.lon+(x*f.rightEN[0]+s*f.forwardEN[0])/f.metresPerDegreeLon;
+  const lat=origin.lat+(x*f.rightEN[1]+s*f.forwardEN[1])/f.metresPerDegreeLat;
+  const scale=canvas.width/width,bw=scale*(e-w)*f.metresPerDegreeLon;
+  const bh=scale*(north-south)*f.metresPerDegreeLat;
+  const left=canvas.width/2-bw*(lon-w)/(e-w);
+  const top=canvas.height/2-bh*(mercator(north)-mercator(lat))/(mercator(north)-mercator(south));
+  map.style.backgroundSize=bw+'px '+bh+'px';
+  map.style.backgroundPosition=left+'px '+top+'px';
+  const eye=new T.OrthographicCamera(-width/2,width/2,height/2,-height/2,1,550);
+  eye.up.set(f.rightEN[1],0,-f.forwardEN[1]);
+  // Prime both adjacent streaming cells before the overhead draw.
+  for(const offset of [-height/2,height/2,0]){
+    eye.position.set(x,90,-s-offset);
+    eye.lookAt(x,0,-s-offset);
+    world.update(0,eye,renderer);
+  }
+  renderer.render(scene,eye);
+  const sites=lots.lots.filter(l=>l.front && Math.abs(l.x-x)<width/2 && Math.abs(l.s-s)<height/2);
+  return {name,x,s,lon,lat,width,height,draws:renderer.info.render.calls,
+    lots:sites.map(l=>[l.id,l.state,l.cover,l.wall,l.dock])};
+};
+document.documentElement.dataset.ready='survey';
+</script>

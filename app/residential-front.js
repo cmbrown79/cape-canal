@@ -1,4 +1,4 @@
-import {Color,Raycaster,ShapeUtils,Vector2,Vector3} from '../vendor/three.module.js';
+import {Color,Ray,ShapeUtils,Vector2,Vector3} from '../vendor/three.module.js';
 
 const palettes=[
   [0xe3cfaf,0x897966],[0xe1c9ab,0x96775c],[0xc8d8c9,0x737a78],
@@ -33,7 +33,9 @@ export function surveyHouse(model,building,surveyedRoof,openings) {
   const ring=building.footprint.map(([x,z])=>new Vector2(x,z));
   if(ring[0]?.equals(ring.at(-1)))ring.pop();
   if(ring.length<3)return;
-  const seed=Math.abs(Math.round(building.s)),[stucco,roof]=palettes[seed%palettes.length];
+  const seed=Math.abs(Math.round(building.s)),[stucco,defaultRoof]=palettes[seed%palettes.length];
+  const roof=building.parcel===549575?0xe4e2d9:
+    [0x58544e,0x76695d,0x969387,0xd9d3c6][building.roofTone]??defaultRoof;
   const eave=houseEave(building);
   const segments=ring.map((a,i)=>{
     const b=ring[(i+1)%ring.length], dx=b.x-a.x,dz=b.y-a.y;
@@ -67,7 +69,7 @@ export function surveyHouse(model,building,surveyedRoof,openings) {
     return eave+.01+Math.min(2.38,Math.sqrt(nearest)*(.32+.035*(seed%3)));
   }
   for(const face of ShapeUtils.triangulateShape(ring,[])) {
-    const [a,b,c]=face.map(i=>ring[i]),rows=[],steps=8;
+    const [a,b,c]=face.map(i=>ring[i]),rows=[],steps=building.front===false?2:8;
     for(let j=0;j<=steps;j++){
       const row=[];
       for(let i=0;i<=steps-j;i++){
@@ -79,8 +81,13 @@ export function surveyHouse(model,building,surveyedRoof,openings) {
     }
     for(let j=0;j<steps;j++)for(let i=0;i<steps-j;i++){
       const p=rows[j], q=rows[j+1];
-      model.face([p[i],q[i],p[i+1]],roof);
-      if(i+1<q.length)model.face([p[i+1],q[i],q[i+1]],roof);
+      // These two screened bays sit inside the county polygons. Keep
+      // their cooler roof panels inside the original outlines as well.
+      const screen=(building.parcel===176799 && p[i][0]>-136 && p[i][2]>-1499)
+        || (building.parcel===548617 && p[i][2]<-1445.8);
+      const panel=screen?0x536e6a:roof;
+      model.face([p[i],q[i],p[i+1]],panel);
+      if(i+1<q.length)model.face([p[i+1],q[i],q[i+1]],panel);
     }
   }
 }
@@ -165,6 +172,43 @@ function drawWindowWall(model,wall,top,ground,stucco,roofLoops) {
   face(last,end,low,high,0,tint(low),tint(high));
 }
 
+// Junction banks are static, double-sided strips in course coordinates.
+// Bound short runs of adjoining triangles once so a vertical sill probe
+// only visits the few metres under that window. Keep the topmost hit.
+const strips=new WeakMap();
+function bankHeight(geometry){
+  if(strips.has(geometry))return strips.get(geometry);
+  const positions=geometry.attributes.position,indices=geometry.index.array;
+  const runs=[],ray=new Ray(new Vector3(),new Vector3(0,-1,0));
+  const a=new Vector3(),b=new Vector3(),c=new Vector3(),hit=new Vector3();
+  for(let start=0;start<indices.length;start+=3*48){
+    const end=Math.min(start+3*48,indices.length);
+    let west=Infinity,east=-Infinity,north=Infinity,south=-Infinity;
+    for(let i=start;i<end;i++){
+      const x=positions.getX(indices[i]),z=positions.getZ(indices[i]);
+      west=Math.min(west,x);east=Math.max(east,x);
+      north=Math.min(north,z);south=Math.max(south,z);
+    }
+    runs.push({start,end,west,east,north,south});
+  }
+  function height(x,z){
+    ray.origin.set(x,1000,z);
+    let y=-Infinity;
+    for(const run of runs){
+      if(x<run.west || x>run.east || z<run.north || z>run.south)continue;
+      for(let i=run.start;i<run.end;i+=3){
+        a.fromBufferAttribute(positions,indices[i]);
+        b.fromBufferAttribute(positions,indices[i+1]);
+        c.fromBufferAttribute(positions,indices[i+2]);
+        if(ray.intersectTriangle(a,b,c,false,hit))y=Math.max(y,hit.y);
+      }
+    }
+    return y;
+  }
+  strips.set(geometry,height);
+  return height;
+}
+
 // A county footprint can split a continuous facade across several edges.
 function sideWindows(points, orientation, eave, groundAt, adjoiningBanks) {
   const walls = [], runs = [];
@@ -185,11 +229,7 @@ function sideWindows(points, orientation, eave, groundAt, adjoiningBanks) {
 
   // Side-canal banks can overlap the main yard. These static meshes are
   // sampled only during house construction; the main grade still sets the head.
-  for (const bank of adjoiningBanks) {
-    if (!bank.geometry.boundingBox) bank.geometry.computeBoundingBox();
-  }
-  const ray = new Raycaster(new Vector3(),new Vector3(0,-1,0));
-  const hits = [];
+  const heights=adjoiningBanks.map(bank=>bankHeight(bank.geometry));
   for (const run of runs) {
     let yard = -Infinity, sillYard = -Infinity;
     for (const {dx,dz,length,mx,mz,nx,nz,bays} of run) {
@@ -204,12 +244,7 @@ function sideWindows(points, orientation, eave, groundAt, adjoiningBanks) {
               sillYard=Math.max(sillYard,h);
               if (depth===.17) yard=Math.max(yard,h);
             }
-            if (adjoiningBanks.length) {
-              ray.ray.origin.set(x,1000,z);
-              hits.length=0;
-              ray.intersectObjects(adjoiningBanks,false,hits);
-              if (hits.length) sillYard=Math.max(sillYard,hits[0].point.y);
-            }
+            for(const height of heights)sillYard=Math.max(sillYard,height(x,z));
           }
         }
       }
@@ -233,9 +268,11 @@ function sideWindows(points, orientation, eave, groundAt, adjoiningBanks) {
 
 // County data supplies these wall edges. Screen frames, glass, and light use
 // are original art, fitted to the house rather than projected onto the bank.
-export function residentialFront(put, house, channelX, night, groundAt, adjoiningBanks=[]) {
+export function residentialFront(put, house, channelX, night, groundAt, adjoiningBanks=[], lot) {
   const pts = house.footprint;
-  const waterward = Math.sign(channelX-house.x);
+  // The canal turns through two side arms. The lot normal points inland
+  // in X,S. Reverse it and flip S to render Z for the waterfront glazing.
+  const tx=lot ? -lot.toe[2] : Math.sign(channelX-house.x), tz=lot ? lot.toe[3] : 0;
   if (pts.length < 3) return;
   // The county importer can omit the repeated closing vertex. Include the
   // final wall in both winding and frontage; its sash belongs outdoors too.
@@ -277,14 +314,15 @@ export function residentialFront(put, house, channelX, night, groundAt, adjoinin
         front('lamp',0,3.30,-.133,1.45,1.34,.018,0xeab786);
       }
     }
-    if(nx*waterward<.64)continue;
-    if((mx-house.x)*waterward<0) continue;
-    const score=length*.67+waterward*(mx-house.x);
-    if(score>best){best=score;face={x:mx,z:mz,dx:dx/length,dz:dz/length,length};}
+    if(nx*tx+nz*tz<.64)continue;
+    const outset=(mx-house.x)*tx+(mz+house.s)*tz;
+    if(outset<0)continue;
+    const score=length*.67+outset;
+    if(score>best){best=score;face={x:mx,z:mz,dx:dx/length,dz:dz/length,length,nx,nz};}
   }
   if(!face) return openings;
-  const {x,z,dx,dz,length}=face;
-  const nx=Math.abs(dz)*waterward, nz=-dx*nx/dz, yaw=Math.atan2(nx,nz);
+  const {x,z,dx,dz,length,nx,nz}=face;
+  const yaw=Math.atan2(nx,nz);
   const room=(key,u,y,depth,w,h,d,color)=>put(key,x+u*dx+depth*nx,y,z+u*dz+depth*nz,w,h,d,yaw,color);
   const seed=Math.round(house.s), span=Math.min(length-1.0,9.8);
   const count=Math.max(2,Math.round(span/1.52)), pane=span/count;

@@ -1,3 +1,4 @@
+import {power} from './power-rules.js';
 // Speeds are MPH, positions metres, times seconds. The racing surface uses
 // the same historical hull track as the visible wake, in either lead order.
 import {sampleWakeAt,wakeShoulder} from './race-wake.js';
@@ -17,7 +18,7 @@ function followerState() {
   return {draft:0,side:0,trimmed:false,armed:false,exitTime:0,cutTime:0,slingTime:0,spent:0};
 }
 
-export function createDrag(circuit=null) {
+export function createDrag(circuit=null, demo=false) {
   const player=followerState(), rival=followerState();
   const wake={zone:'clear',leader:'rival',x:0,s:0,heading:0,speed:0,trailX:0,trailS:0,
     shoulderM:0,side:0,intensity:0,normalX:1,normalS:0,offsetM:0};
@@ -76,7 +77,7 @@ export function createDrag(circuit=null) {
     if(dry(race.rival) && (rival.draft || rival.slingTime || rival.armed)) {
       Object.assign(rival,followerState());state.rivalDraft=0;
     }
-    if(!circuit && !committed) {
+    if((!circuit || demo) && !committed) {
       committed=true;
       state.launch=state.stagedLaunch || 'neutral';
       event('drag-launch',race,{result:state.launch,rev:state.rev},
@@ -110,7 +111,7 @@ export function createDrag(circuit=null) {
       const slidingOut=Math.sin((rider.velocityHeading??rider.heading)-wake.heading)*f.side>.03;
       const outward=follows && outsideShoulder(f) && (input.steer*f.side>.13 || (f.cutTime>0 && slidingOut));
       if(powered && zone==='clear' && f.armed && f.exitTime>0 && outward) {
-        f.slingTime=1.75;f.spent=2.55;f.armed=false;f.draft=0;
+        f.slingTime=power.sling;f.spent=2.55;f.armed=false;f.draft=0;
         event('slingshot',rider,{side:f.side,duration:f.slingTime},human?'Slingshot':'');
       }
       f.exitTime=Math.max(0,f.exitTime-dt);
@@ -125,8 +126,8 @@ export function createDrag(circuit=null) {
     // plane, and a timed release restores thrust through the exit manoeuvre.
     // The caller applies its existing motor, item and rental speed ceilings.
     const launch=human && race.time<(state.launch==='bog'?1.005:1.40)?state.launch:'neutral';
-    const treePlume=launch==='clean'?1.45:launch==='bog'?.16:.54;
-    rider.launchPlume=!circuit && powered && race.time<1.15 ? treePlume*(1-race.time/1.15)**.6 : 0;
+    const treePlume=launch==='clean'?1.45:launch==='bog'?(demo?1.9:.16):.54;
+    rider.launchPlume=(!circuit || demo) && powered && race.time<1.15 ? treePlume*(1-race.time/1.15)**.6 : 0;
     const thrust=(launch==='bog'?.28:launch==='clean'?1.61:1)*(1-.42*rough);
     // Steering onto the crest and holding it builds planing speed even at
     // cruise. A ski swept by the wake on untouched bars gets thrust only.
