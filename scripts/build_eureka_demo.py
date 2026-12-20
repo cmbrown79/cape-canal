@@ -1,32 +1,85 @@
-"""Build the demo from the same city-water extraction used by Eureka's scenery."""
+"""Rebuild the single Eureka Run in Eureka's existing metric frame.
+
+The owner's red trace chooses the reaches. Only the racing line is authored.
+The city polygons define both the motor's water and the rendered banks.
+"""
 import json
 import math
 from pathlib import Path
+from shore_survey import project
 
 ROOT = Path(__file__).resolve().parents[1]
 base = json.loads((ROOT / "data/eureka.json").read_text())
-mouths = {m["sourceId"]: m for m in base["landmarks"] if m["kind"] == "canal junction"}
-a, b = (mouths[fid]["s"] for fid in (2534, 2735))
-line = []
+source = json.loads((ROOT / base['source']['file']).read_text())
+features = {f['id']: f for f in source['features']}
+water = []
+
+
+def city_part(fid, part=0):
+    feature = features[fid]
+    geom = feature['geometry']
+    poly = geom['coordinates']
+    if geom['type'] == 'MultiPolygon':
+        poly = poly[part]
+    assert len(poly) == 1 and poly[0][0] == poly[0][-1]
+    ring = []
+    for lon, lat in poly[0][:-1]:
+        x, z = project(base, lon, lat, precision=5)
+        ring.append([x, -z])
+    water.append(dict(id=f'city:{fid}:{part}', name=feature['properties']['NAME'],
+                      type=feature['properties']['WATER_TYPE'], rings=[ring]))
+
+
+# Include the unused arms at the Tacoma, Shangrila and Wright junctions.
+for key in [(2135, 0), (2203, 0), (2235, 0), (2138, 0), (2580, 0), (2580, 1),
+            (2142, 3), (2142, 1), (2113, 1), (2113, 2), (2534, 0),
+            (2113, 0), (2735, 1), (2735, 0), (2664, 0)]:
+    city_part(*key)
+
+line, bends, crossings = [], [], []
 
 
 def point(x, s):
     line.append([round(x, 4), round(s, 4)])
 
 
-def arc(cx, cs, radius, start, end):
-    # Only the riding line curves. Every vertex of each water polygon stays fixed.
+def arc(cx, cs, start, end, name, ids, radius=32):
+    bends.append((len(line)+8, name, ids, 'left' if end > start else 'right'))
     for i in range(17):
         theta = math.radians(start + (end-start)*i/16)
         point(cx + radius*math.cos(theta), cs + radius*math.sin(theta))
 
 
-point(-204, a-3.7)
-arc(-32, a+32, 32, -90, 0)
-point(0, 615.8)
-point(0, 640.4)
-arc(-32, b-32, 32, 0, 90)
-point(-186, b-2.7)
+def jump(key, name, lip, landing, width=20.8, height=3.65):
+    # A wet approach and receiving water on opposite sides of a real road.
+    crossings.append((len(line), key, name, width, height))
+    point(*lip)
+    point(*landing)
+
+
+point(0, -1410)
+arc(-32, -1264, 0, 90, 'Jasper', [2135, 2203])
+point(-372, -1238)
+# Stay below the projecting eastern bank of Laurel Lake before angling
+# across its open basin to the offset mouth of Forest Canal.
+point(-438, -1237)
+point(-507, -1227)
+point(-587, -1208)
+point(-650, -1209)
+arc(-955, -1182, -90, -180, 'Tacoma', [2138, 2580])
+arc(-957, -895, 180, 90, 'Frontier', [2580, 2142])
+point(-725, -865)
+jump('frontier-street', 'Frontier crossing', (-662, -872), (-636, -872), 18)
+point(-554, -863)
+arc(-34, -822, -90, 0, 'Eureka', [2142, 2113])
+jump('south-eureka-street', 'South Eureka crossing', (0, -72), (0, -35), height=4.4)
+point(0, 197.7136)
+jump('eureka-street', 'Eureka street jump', (0, 615.8), (0, 640.4))
+arc(-32, 1439.36478, 0, 90, 'Montezuma', [2113, 2735])
+point(-178, 1469)
+jump('montezuma-street', 'Montezuma crossing', (-236, 1466), (-262, 1466), 18)
+point(-382, 1468)
+point(-927, 1457)
 stations = [0.]
 for p, q in zip(line, line[1:]):
     stations.append(stations[-1] + math.dist(p, q))
@@ -44,21 +97,21 @@ def sample(m):
 
 
 turns = []
-for idx, fid, name in [(9, 2534, 'Eureka'), (28, 2735, 'Montezuma')]:
-    turn = dict(m=round(stations[idx], 3), direction='left', name=name,
-                mouth=mouths[fid]['mouth'], cityIds=[2113, fid],
-                beacon=[19.6, round(a, 4)] if fid == 2534 else [-4.5, round(b+19.8, 4)])
-    if fid == 2534:
-        turn['unusedBranch'] = [[0, round(a-20, 4)], [0, round(a-80, 4)]]
-    turn.update(sample(turn['m']))
-    turns.append(turn)
-launch_m = stations[line.index([0, 615.8])]
-water = []
-for fid, part, ring in [(2113, p, r) for p, r in zip((0, 2), base['polygons'])] + [
-        (j['sourceId'], j['sourcePart'], j['bankPath']) for j in base['scenery']['junctions']]:
-    water.append(dict(id=f'city:{fid}:{part}', type='FRESH', rings=[[[x, -z] for x, z in ring]]))
+for idx, name, ids, direction in bends:
+    m = round(stations[idx], 3)
+    turns.append(dict(m=m, direction=direction, name=name, cityIds=ids, **sample(m)))
 
-
+connectors, ramps = [], []
+for i, key, name, width, height in crossings:
+    lip, landing = line[i:i+2]
+    length = 18
+    q = sample(stations[i]+.1)
+    connectors.append(dict(id=key, branch='main', required=True, name=name, width=width,
+                           height=height, deckLength=length, stationM=round(stations[i], 3),
+                           **{'from': lip, 'to': landing}))
+    ramps.append(dict(id='ramp-'+key, kind='ramp', required=True, atlasConnector=key,
+                      x=lip[0]-length*q['nx'], s=lip[1]-length*q['ns'],
+                      nx=q['nx'], ns=q['ns'], width=width, length=length, height=height))
 def bank_to_bank_gate(m, name):
     """Clip the timing line to the two actual water edges around the route."""
     q = sample(m)
@@ -81,19 +134,13 @@ def bank_to_bank_gate(m, name):
     return q
 
 
-gates = [bank_to_bank_gate(m, name) for m, name in [
-    (turns[0]['m']+36, 'Eureka'), (launch_m+80, 'Street landing'),
-    (turns[1]['m']+35, 'Montezuma'), (distance, 'Montezuma finish')]]
-ramp = next(o.copy() for o in base['raceDressing']['objects'] if o.get('required'))
-ramp['atlasConnector'] = 'eureka-street'
-ramp['lipS'] = round(ramp['s']+ramp['length'], 3)
-connector = dict(id=ramp['atlasConnector'], branch='main', required=True,
-                 name='Eureka street jump', width=ramp['width'], height=ramp['height'],
-                 deckLength=ramp['length'], stationM=round(launch_m, 3),
-                 **{'from': [0, ramp['lipS']], 'to': [0, 640.4]})
+controls = [(t['m']+55, t['name']) for t in turns]
+controls += [(c['stationM']+88, c['name']+' landing') for c in connectors]
+controls += [(distance, 'Montezuma finish')]
+gates = [bank_to_bank_gate(m, name) for m, name in sorted(controls)]
 # A tighter racing line within the existing Montezuma mouth. Only the
 # doubloons mark this bet: the broad illuminated route stays the safe line.
-apex = turns[1]['m']
+apex = turns[-1]['m']
 half_span = 56
 inside = []
 coins = []
@@ -112,16 +159,18 @@ inside_line = dict(name='Montezuma inside line', fromM=apex-half_span,
                    toM=apex+half_span, line=inside)
 start = sample(0)
 course = dict(id='eureka-demo', name='Eureka Run', mode='loop', basin=base['basin'],
-              waterType='FRESH', source=base['source'], origin=base['origin'], projection=base['projection'], length=base['length'],
+              waterType='FRESH', source=dict(file=base['source']['file'], url=source['metadata']['source_url'], fetchedAt=source['metadata']['fetched_at'], objectId=2113, parts=[p['id'] for p in water]), origin=base['origin'], projection=base['projection'], length=base['length'],
               sections=base['sections'], residentialSolids=base['residentialSolids'],
-              circuit=dict(name='Eureka Run', laps=1, limits=[0, base['length']],
+              circuit=dict(name='Eureka Run', laps=1, limits=[-1474, 1490],
                            start=dict(x=start['x'], s=start['s'], heading=math.atan2(start['nx'], start['ns'])),
                            gates=gates),
               atlas=dict(kind='point', laps=1, line=line, distanceM=distance,
                          originWGS84=[base['origin']['lon'], base['origin']['lat']], water=water, turns=turns, insideLine=inside_line,
-                         freshUntilM=distance+1, connectors=[connector], bankRuns=[], structures=[],
+                         freshUntilM=distance+1, connectors=connectors, bankRuns=[], structures=[],
                          splitM=[], drySpans=[]),
-              raceDressing=dict(objects=[ramp, *coins]))
+              raceDressing=dict(objects=[*ramps, *coins]))
 out = ROOT / 'data/rides/eureka-demo.json'
 out.write_text(json.dumps(course, separators=(',', ':'))+'\n')
-print(f"{distance:.1f} m. Turns at {turns[0]['m']:.1f} and {turns[1]['m']:.1f} m; street lip {launch_m:.1f} m.")
+print(f'{distance:.1f} m, {len(gates)} gates')
+for mark in sorted(turns+connectors, key=lambda t: t.get('m', t.get('stationM'))):
+    print(mark['name'], mark.get('m', mark.get('stationM')))

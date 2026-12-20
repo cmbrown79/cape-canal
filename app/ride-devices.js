@@ -1,5 +1,6 @@
 import {floatingStick} from './thumb.js';
-import {createRaceInput,padValues,posture,tiltValues,rumbleFor} from './ride-controls.js';
+import {createRaceInput,padValues,posture,createTiltCalibration,smoothTilt,tiltValues,pitchDelta,rumbleFor} from './ride-controls.js';
+import {createPitchGesture,installTiltTouches} from './tilt-gestures.js';
 import {requestRideTilt,inAppBrowser} from './tilt-entry.js';
 import {controlPanel,navigateMenu} from './ride-control-panel.js';
 
@@ -12,20 +13,36 @@ export function installRideDevices({canvas,bindings,phase,menuRoot,enabled,advan
   const fallback=mobile?'TOUCH':'KEYS';
   const input=createRaceInput(bindings,fallback);
   const buttons=Array.from(document.querySelectorAll('[data-input]'));
+  const gestures=new Map();
+  function resetButtons(){
+    gestures.clear();
+    for(const b of buttons)delete b.dataset.pressing;
+  }
   const panel=controlPanel(bindings,refresh);
   const previousPads=new Map(), blocked=new Set();
   let selectedPad=null, pad=null, calibration=null, calibrationTask=null, lastRumble=null;
   const rumbleQueue=[];
   let rumbling=false, nextRumbleAt=0;
   let permission=webview?'webview':entry||'idle', requested=null, motionOn=validGrant(permission);
-  let position=null, center=null, orientation=null, centerUntil=0, calibrated=false;
+  let position=null, filtered=null, center=null, orientation=null, findCenter=null;
+  let pitch=createPitchGesture();
+  function resetMotion({keepTouches=false}={}){
+    filtered=null;
+    pitch=createPitchGesture();
+    if(!keepTouches)resetTouches();
+  }
   let shown='';
   const now=()=>performance.now();
   const current=()=>input.read(now());
   const active=()=>enabled() && !menuRoot();
   const racing=()=>active() && phase()==='racing';
   const use=s=>{
-    if(input.scheme==='TOUCH' && s!=='TOUCH')resetStick();
+    if(input.scheme==='TILT' && s!=='TILT')resetMotion();
+    if(input.scheme==='TOUCH' && s!=='TOUCH'){
+      resetStick();
+      resetButtons();
+      if(s==='TILT')input.clear();
+    }
     if(s!=='PAD') rumbleQueue.length=0;
     input.switchTo(s);
   };
@@ -51,6 +68,14 @@ export function installRideDevices({canvas,bindings,phase,menuRoot,enabled,advan
     }
   }
   function changed(pulse=false) {latch(pulse);paint();}
+  // The race latches the rising edge even if a paint never sees it held.
+  function tap(action,side=0){
+    if(!racing() || input.scheme!=='TILT')return;
+    input.press('tilt-tap','TOUCH',action,1,now(),side);
+    changed();
+    input.release('tilt-tap',now(),false);
+    changed();
+  }
   function mayDrive(a) {return active() && (phase()==='racing' || (a==='throttle' && ['idle','countdown'].includes(phase())));}
   function press(id,s,a,v=1) {
     if(!mayDrive(a)) return false;
@@ -73,8 +98,8 @@ export function installRideDevices({canvas,bindings,phase,menuRoot,enabled,advan
   let resetAt=-Infinity;
   function reset() {
     resetAt=now();
-    input.clear();resetStick();gestures.clear();
-    for(const b of buttons)delete b.dataset.pressing;
+    resetMotion();
+    input.clear();resetStick();resetButtons();
     rumbleQueue.length=0;
     for(const [index,p] of previousPads) for(const [t,v] of Object.entries(p.values)) if(v) blocked.add(index+':'+t);
     samplePads(resetAt,true);
@@ -82,18 +107,27 @@ export function installRideDevices({canvas,bindings,phase,menuRoot,enabled,advan
   }
   const ask=el('tilt-choice');
   const preference='cape-canal.mobile';
+  const feelKey='cape-canal.tilt-feel';
+  let feel='standard';
+  try{if(storage?.getItem(feelKey)==='calm')feel='calm';}catch{}
+  for(const mode of ['calm','standard']){
+    el('tilt-'+mode).onclick=()=>{
+      feel=mode;
+      try{storage?.setItem(feelKey,mode);}catch{}
+      motionStatus();
+    };
+  }
   const failures={
     denied:'Tilt denied',blocked:'Tilt request blocked',error:'Tilt request failed',
     insecure:'Tilt needs HTTPS',webview:'Open in Safari for tilt',unavailable:'Tilt unavailable'
   };
   const signalWindow=2500;
-  let neutralSamples=0,lastSample=0,signal='',raw=null,quiet=false;
-  function stageCalibration() {
+  let lastSample=0,lastReading=0,signal='',raw=null,quiet=false;
+  function stageCalibration(options) {
     if(!motionOn)return;
-    center=position;
-    neutralSamples=center?1:0;
-    centerUntil=center && phase()==='countdown'?now()+650:0;
-    calibrated=!!center && !centerUntil;
+    resetMotion(options);
+    center=null;
+    findCenter=createTiltCalibration();
     input.setTilt({steer:0,throttle:0});
     motionStatus();
   }
@@ -106,7 +140,7 @@ export function installRideDevices({canvas,bindings,phase,menuRoot,enabled,advan
     else if(motionOn){
       if(!live)state='Tilt paused';
       else if(!position || quiet)state=granted+' · Waiting for motion';
-      else state=calibrated?'Tilt on':granted+' · Hold steady';
+      else state=center?'Tilt on':granted+' · Hold steady';
     }
     const text=state+(live?'':' · '+(input.scheme==='TOUCH'?'Stick':input.scheme));
     const badge=el('tilt-state');
@@ -116,6 +150,9 @@ export function installRideDevices({canvas,bindings,phase,menuRoot,enabled,advan
     el('mobile-controls').hidden=!mobile;
     el('motion-status').hidden=!mobile;
     el('recenter-tilt').hidden=!live || !position;
+    el('tilt-feel').hidden=!live;
+    el('tilt-calm').setAttribute('aria-pressed',String(feel==='calm'));
+    el('tilt-standard').setAttribute('aria-pressed',String(feel==='standard'));
     el('pit-touch').setAttribute('aria-pressed',String(input.scheme==='TOUCH'));
     el('pit-tilt').setAttribute('aria-pressed',String(live));
     el('motion-status').textContent=text;
@@ -128,8 +165,9 @@ export function installRideDevices({canvas,bindings,phase,menuRoot,enabled,advan
     signal=loss;
     quiet=false;
     motionOn=validGrant(s) && !loss;
-    raw=position=center=null;
-    calibrated=false;
+    raw=position=orientation=null;
+    resetMotion();
+    center=findCenter=null;
     lastSample=now();
     if(remember && (motionOn || s==='off'))try{storage?.setItem(preference,motionOn?'yes':'no');}catch{}
     if(!loss || input.scheme==='TILT'){
@@ -148,24 +186,33 @@ export function installRideDevices({canvas,bindings,phase,menuRoot,enabled,advan
     }).finally(()=>{requested=null;});
     return requested;
   }
+  function driveTilt(sample,time){
+    const drive=tiltValues(sample,center);
+    if(!pitch.braking(time))drive.brake=0;
+    input.setTilt(drive);
+  }
   function checkMotion(){
     if(!motionOn)return;
     const time=now();
     const gap=time-lastSample;
+    // Some sensors stop reporting once still. After a missing 30 Hz sample,
+    // evaluate the tail from the last event, without counting polls as data.
+    if(filtered && gap>34 && active() && input.scheme==='TILT'){
+      const tail=filtered===position?position:smoothTilt(filtered,position,gap,feel);
+      if(tail===position) filtered=position;
+      driveTilt(tail,time);
+    }
     // A steady, centred grip may stop producing updates. Confirm silence
     // for a second window only when there is no held drive to go stale.
+    // Re-centering clears the drive and retains the last valid signal.
     if(gap>signalWindow){
-      const drive=calibrated && input.scheme==='TILT' && tiltValues(position,center);
+      const drive=position && input.scheme==='TILT' && tiltValues(position,center);
       if(drive && !drive.steer && !drive.throttle && !drive.brake && gap<=2*signalWindow){
         if(!quiet){quiet=true;motionStatus();}
       }else choose(permission,false,position?'Signal lost':'No signal');
       return;
     }
     if(quiet){quiet=false;motionStatus();}
-    if(position && !calibrated && time>=centerUntil){
-      calibrated=true;
-      motionStatus();
-    }
   }
   function launch(){
     if(!mobile || input.scheme==='PAD'){begin();return;}
@@ -184,27 +231,48 @@ export function installRideDevices({canvas,bindings,phase,menuRoot,enabled,advan
   el('pit-touch').onclick=()=>choose('off',true);
   el('pit-tilt').onclick=()=>requestMotion(true);
   el('retry-tilt').onclick=()=>requestMotion(true);
-  el('recenter-tilt').onclick=stageCalibration;
+  el('recenter-tilt').onclick=()=>stageCalibration();
+  // A native button beside the canvas owns the entire touch. Leave any
+  // other finger on the water alone, especially a charged carve.
+  const recenter=el('ride-recenter');
+  if(recenter)recenter.onclick=()=>{
+    if(input.scheme!=='TILT' || !racing())return;
+    advance(now());
+    stageCalibration({keepTouches:true});
+    canvas.focus({preventScroll:true});
+  };
   motionStatus();
   window.addEventListener('deviceorientation',e=>{
     if(!motionOn || webview || !enabled())return;
-    const angle=screen.orientation?.angle ?? window.orientation ?? 0;
+    const angle=((screen.orientation?.angle ?? window.orientation ?? 0)+360)%360;
     const sample=posture(e.beta,e.gamma,angle);
     if(!sample)return;
     raw={beta:e.beta,gamma:e.gamma,angle};
     position=sample;
+    const previousTime=lastReading;
+    lastReading=keyTime(e);
     lastSample=now();
-    if(orientation!==angle || !center) {orientation=angle;stageCalibration();return;}
-    if(!active() || input.scheme!=='TILT')return;
-    if(lastSample<centerUntil && phase()==='countdown'){
-      const weight=1/++neutralSamples;
-      center={roll:center.roll+(sample.roll-center.roll)*weight,
-        pitch:center.pitch+((sample.pitch-center.pitch+540)%360-180)*weight};
+    if(orientation!==angle){orientation=angle;stageCalibration();}
+    if(input.scheme!=='TILT')return;
+    checkMotion();
+    // Re-center collects a fresh grip even with the Pit open. No driving
+    // until both axes have settled, including if the countdown has ended.
+    if(!center){
+      center=findCenter(sample,lastSample);
+      if(center){findCenter=null;motionStatus();}
       return;
     }
-    checkMotion();
+    if(!active())return;
     advance(lastSample);
-    input.setTilt(tiltValues(position,center));changed();
+    if(!active())return;
+    // A quiet sensor can wake with one noisy reading. The silent gap is
+    // not evidence that the new lean has been held that long.
+    const interval=Math.max(0,Math.min(1000/30,lastReading-previousTime));
+    filtered=smoothTilt(filtered || center,sample,interval,feel);
+    const flick=pitch.sample(pitchDelta(sample.pitch,center.pitch),lastReading,racing());
+    driveTilt(filtered,lastSample);
+    if(flick)tap('flick');
+    else changed();
   });
   const resetStick=floatingStick(el('touch'),(steer,gas,carve)=>{
     if(!active() || input.scheme!=='TOUCH')return;
@@ -213,6 +281,9 @@ export function installRideDevices({canvas,bindings,phase,menuRoot,enabled,advan
     changed();
   });
   const navTarget=e=>e.target?.closest?.('a,button,summary,input,select,textarea,[contenteditable=true],dialog');
+  const resetTouches=installTiltTouches(canvas,{
+    active:()=>racing() && input.scheme==='TILT',timeOf:keyTime,advance,tap,input,changed
+  });
   const driveAction=a=>a==='left' || a==='right' || a==='brake' || a==='throttle';
   function keyTime(e) {
     const t=now(),stamp=e.timeStamp;
@@ -273,6 +344,10 @@ export function installRideDevices({canvas,bindings,phase,menuRoot,enabled,advan
     e.preventDefault();canvas.focus({preventScroll:true});
     advance(now());if(press('mouse:'+e.button,'KEYS',a)) changed();
   }
+  // Guard holds across the canvas and HUD, even when Mouse2 is unbound.
+  el('track').addEventListener('contextmenu',e=>{
+    if(racing() && (e.pointerType==='touch' || (mobile && !e.pointerType))) e.preventDefault();
+  });
   for(const surface of [canvas,el('pit'),el('rider-select'),el('tattoo-dialog')]) {
     surface.addEventListener('mousedown',mouseDown);
     surface.addEventListener('contextmenu',e=>{
@@ -290,11 +365,10 @@ export function installRideDevices({canvas,bindings,phase,menuRoot,enabled,advan
   });
   bindButton.addEventListener('contextmenu',e=>e.preventDefault());
   // A short upward stroke on the same glass fires kick instead of strike.
-  const gestures=new Map();
   for(const b of buttons){
     const a=b.dataset.input;
     b.addEventListener('pointerdown',e=>{
-      if(e.button!==0 || !mayDrive(a))return;
+      if(input.scheme==='TILT' || e.button!==0 || !mayDrive(a))return;
       e.preventDefault();if(e.isTrusted)b.setPointerCapture(e.pointerId);
       advance(now());
       if(a==='bash'){
@@ -315,7 +389,7 @@ export function installRideDevices({canvas,bindings,phase,menuRoot,enabled,advan
     }
     for(const type of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(type,end);
     b.addEventListener('click',e=>{
-      if(e.detail || !mayDrive(a))return;
+      if(input.scheme==='TILT' || e.detail || !mayDrive(a))return;
       advance(now());
       if(press('assist','TOUCH',a)){changed();release('assist');}
     });
@@ -451,6 +525,6 @@ export function installRideDevices({canvas,bindings,phase,menuRoot,enabled,advan
     get permissionRequest(){return requested;},
     telemetry:()=>({scheme:input.scheme,phase:phase(),paused:!!menuRoot(),input:current(),
       pad:pad && {id:pad.id,index:pad.index,mapping:pad.mapping,axes:[...pad.axes],buttons:pad.buttons.map(b=>b.value),
-        calibration,actuator:!!pad.vibrationActuator},tilt:{permission,signal,raw,calibrated,posture:position,center},
+        calibration,actuator:!!pad.vibrationActuator},tilt:{permission,signal,raw,calibrated:!!center,posture:position,center},
       bindings:bindings.map,lastRumble})};
 }

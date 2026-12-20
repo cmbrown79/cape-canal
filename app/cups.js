@@ -49,11 +49,12 @@ function finalRecipient(cup,run,store){
   }catch{}
   return null;
 }
+// Finals retain the royal tide rules and score the same four places.
+function validPlace(cup,leg,place){
+  return leg>=0 && leg<cup.races.length && Number.isInteger(place) && place>=1 && place<=4;
+}
 function hasOpeningPlaces(cup,run,store){
-  return cup.races.slice(0,-1).every((_,leg)=>{
-    const place=get(store,entryKey(cup,run,leg));
-    return place==='1' || place==='2';
-  });
+  return cup.races.slice(0,-1).every((_,leg)=>recordedCupPlace(cup,run,leg,store)!==null);
 }
 // Early Round 33 grids saved finish receipts before they saved a route card.
 const openingSlates={
@@ -152,7 +153,7 @@ export function recordedCupPlace(cup,run,leg,store){
   // The named finale receipt can reach disk before its numeric mirror.
   if(raw===null && leg===cup.races.length-1 && finalRecipient(cup,run,store) && hasOpeningPlaces(cup,run,store))return 1;
   const place=Number(raw);
-  return place===1 || place===2 ? place : null;
+  return validPlace(cup,leg,place) ? place : null;
 }
 export function cupStatus(cup,store){
   const run=get(store,prefix+cup.id+'.active');
@@ -162,7 +163,7 @@ export function cupStatus(cup,store){
     if(place===null)break;
     places.push(place);
   }
-  // Each P1 scores three and each P2 one. Two skis take the grid.
+  // Each heat scores three for a win, one for a loss, against the field.
   const points=places.reduce((n,p)=>n+(p===1?3:1),0);
   const opponent=places.length*4-points;
   return {run:validRun(run)?run:null,places,points,opponent,next:places.length,
@@ -226,9 +227,9 @@ export function cupRaceURL(base,entry,choice,store){
   return url;
 }
 export function classifyCup(entry,place,store,rider){
-  if(!entry || ![1,2].includes(place) || !store)return null;
+  if(!entry || !store)return null;
   const cup=cupById(entry.cup);
-  if(!cup || !Number.isInteger(entry.leg) || entry.leg<0 || !availableCup(cup,store))return null;
+  if(!cup || !Number.isInteger(entry.leg) || entry.leg<0 || !validPlace(cup,entry.leg,place) || !availableCup(cup,store))return null;
   const before=cupStatus(cup,store);
   if(!before.run || before.run!==entry.run || before.next<entry.leg || !cup.races[entry.leg])return null;
   if(before.next===entry.leg){

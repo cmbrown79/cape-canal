@@ -1,5 +1,6 @@
 // Offline physics + actual Three.js instance/pose checks. An optional checkout
 // runs the same probes on the pre-Ride-3 game for the before/after evidence.
+import {isolateRace} from './race-fixture.mjs';
 import assert from 'node:assert/strict';
 import {verifyPickupDrive} from './pickup-drive.mjs';
 import {readFileSync} from 'node:fs';
@@ -164,12 +165,17 @@ function exchange() {
 
 function opening(start) {
   const race=createRace(course,'cafecito',{start}),s=race.state;
-  race.idle(3);
+  // The outside lane now contests both opening cups. Earn the line with
+  // the normal launch and a mounted strike to the right.
+  for(let i=360;i>0;i--){
+    race.prepareLaunch?.(H,{throttle:i*H<=1.8},i*H);
+    race.idle(H);
+  }
   const cup=s.objects.find(o=>o.kind==='cafecito'&&o.s>s.s);
   let used;
   for(let i=0;s.s<=cup.s+cup.length && !used && i<4000;i++) {
     const steer=Math.min(.45,Math.max(-.45,(cup.x-s.x)*.12));
-    race.step(H,{steer,throttle:true,item:s.held==='cafecito'});
+    race.step(H,{steer,throttle:true,bash:s.actionReady.strike,strikeSide:1,item:s.held==='cafecito'});
     used=s.events.find(e=>e.actor==='player' && e.kind==='item' && e.item==='cafecito');
   }
   check(used,'normal cafe replay missed '+cup.id);
@@ -184,7 +190,8 @@ async function sweep() {
     const race=createRace(fixture([object('across','citrus',110)])),state=race.state,events=[];
     park(state,x1,s1);park(state.rival,winner==='rival'?0:15,111);
     state.heading=Math.atan2(x1-x0,s1-s0);
-    stepPickups(state,{x:x0,s:s0},{x:state.rival.x,s:105},(kind,r,data)=>events.push({kind,r,data}));
+    const starts=state.rivals.map(r=>({x:r.x,s:r===state.rival?105:r.s}));
+    stepPickups(state,{x:x0,s:s0},starts,(kind,r,data)=>events.push({kind,r,data}));
     const hits=events.filter(e=>e.kind==='pickup');
     assert.equal(hits.length,1);assert.equal(hits[0].r,winner==='player'?state:state.rival);
     result.push({from:[x0,s0],to:[x1,s1],winner});
@@ -193,7 +200,7 @@ async function sweep() {
 }
 
 function motor(item,purse) {
-  const race=createRace(flume,'chains'),s=race.state;
+  const race=isolateRace(createRace(flume,'chains',{bandStrength:0})),s=race.state;
   park(s,0,100,85);park(s.rival,2,2200,83.8);
   s.held=item;s.doubloons=s.rival.doubloons=purse;
   let peak=0,heatSeconds=0;

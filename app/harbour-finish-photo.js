@@ -3,15 +3,15 @@ import {OrthographicCamera} from '../vendor/three.module.js';
 export function closeHarbourFlags(course, state) {
   if (course.id !== 'harbour') return false;
   const required = course.circuit.gates.length * course.circuit.laps;
-  const other = state.rival;
-  return [state, other].every(ski => ski.finished && Number.isFinite(ski.finishTime) &&
-    ski.loop.passed === required && !ski.airborne && ski.surface === 'water') &&
-    Math.abs(state.finishTime - other.finishTime) <= .1 &&
-    state.place === (other.finishTime < state.finishTime ? 2 : 1);
+  const field = state.rivals ?? [state.rival];
+  const atFlags = ski => ski.finished && Number.isFinite(ski.finishTime) &&
+    ski.loop.passed === required && !ski.airborne && ski.surface === 'water';
+  return atFlags(state) && field.some(r => atFlags(r) && Math.abs(state.finishTime-r.finishTime)<=.1) &&
+    state.place === 1+field.filter(r => r.finished && r.finishTime<state.finishTime).length;
 }
 
 // The result is already classified and modal. Only its visual presentation
-// waits for the photograph. The two skis retain their resolved motor poses.
+// waits for the photograph. All skis retain their resolved motor poses.
 export function showHarbourFinishPhoto(pit, gate, aspect, onEnd) {
   const height = Math.max(24, (gate.width + 6) / aspect);
   const width = height * aspect;

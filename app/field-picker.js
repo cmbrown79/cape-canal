@@ -6,7 +6,7 @@ export function fillFieldPicker(select,value,store){
   const locked=resolveFieldClass(200,store)!==200;
   select.replaceChildren(...fieldClasses.map(cc=>{
     const disabled=cc===200 && locked;
-    const option=new Option('Rival · '+cc+'cc'+(disabled?' · Locked':''),String(cc));
+    const option=new Option('Field · '+cc+'cc'+(disabled?' · Locked':''),String(cc));
     option.disabled=disabled;
     return option;
   }));

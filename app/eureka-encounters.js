@@ -7,14 +7,21 @@ import {angleDifference} from './loop.js';
 
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 const beats=['skiff','dock','gator','lift','manatee','dock','skiff','lift'];
-// Vary the gaps as well as the line. Leave both junction mouths and
-// the street run-up clear. Stations are metres along the surveyed route.
-const stations=[36,104,240,320,374,449,505,648,716,784,864,919,992,
-  1056,1138,1194,1249,1328,1396,1532,1600];
+// Route metres, in travel order. Leave the mouths, jump approaches and
+// landings open. A longer gap across Laurel Lake frames the Forest exit.
+const stations=[
+  36,104,240,320,386,458,524,610,696,768,848,919,992,1062,
+  1224,1298,1365,1414,1554,1619,1688,
+  1920,1984,2054,2130,2207,2274,2347,
+  2534,2604,2676,2740,2824,2901,2969,3040,3116,
+  3370,3436,3548,3616,3670,3740,3801,
+  4048,4124,4192,4261,4330,4402,4477,4553,4620,4690,
+  4864,5120,5191,5260,5330,5402,5472,5540,5614
+];
 const names={skiff:'Race float',dock:'Hop pontoon',gator:'Gator water',lift:'Turn marker',manatee:'Manatee zone'};
 const opposedMoorings=new Map([
-  [784,{side:-1,tip:2.8,foamOffset:1.5}],
-  [1056,{side:1,tip:-3,foamOffset:-4}]
+  [768,{side:-1,tip:2.8,foamOffset:1.5}],
+  [1062,{side:1,tip:-3,foamOffset:-4}]
 ]);
 
 function across(point,offset) {
@@ -84,9 +91,11 @@ export function decorateEurekaDemo(course) {
   // Both supply buoys leave the centre run-up clear.
   for(const deck of nav.connectors){
     const m=deck.entryM-deck.deckLength-31,p=nav.sample(m);
+    // Keep the ramp's centre and chevrons visible through the two cases.
+    const wing=deck.id==='eureka-street'?3:6.8;
     for(const side of [-1,1]){
-      const pos=across(p,side*3);
-      objects.push({id:deck.id+'-cup-'+side,kind:'cafecito',recoveryWing:true,crossingCup:deck.id,lane:side*3,...pos,routeM:m,
+      const pos=across(p,side*wing);
+      objects.push({id:deck.id+'-cup-'+side,kind:'cafecito',recoveryWing:true,crossingCup:deck.id,lane:side*wing,...pos,routeM:m,
         yaw:p.heading,width:2.6,length:2.3});
     }
   }
@@ -131,7 +140,11 @@ export function demoRivalInput(course,nav,rival,input,now) {
   }
   const look=clamp(8+rival.speed*.16,9,20), aim=nav.sample(m+look);
   const zone=course.demoEncounters.find(z=>m>=z.m-44 && m<=z.m+7);
-  const lane=zone?zone.line:rival.id==='mick'?-1.8:1.8;
+  // Both paired moorings pinch to a single path. The floating marker
+  // at the Montezuma entry has a real T dock immediately behind it.
+  const offset=zone?.paired || zone?.m===4864?0:rival.lineOffset??0;
+  const attack=rival.attacks?.find(q=>m>=q.m-42 && m<=q.m+4);
+  const lane=m>4857 && m<4890 ? 0 : attack?attack.lane:zone?zone.line-zone.side*Math.abs(offset):offset || (rival.id==='mick'?-1.8:1.8);
   const p=across(aim,lane);
   if(!nav.fits(p.x,p.s,aim.heading))return;
   const error=angleDifference(Math.atan2(p.x-rival.x,p.s-rival.s),rival.heading);
@@ -151,6 +164,7 @@ const rivalries={
   realtor:{name:'The Realtor',lead:'Under contract!',pass:'Multiple offers!',attack:'Closing time!',chase:'Just a quick showing.'},
   chains:{name:'Big Chains',lead:'Solid gold!',pass:'Watch the finish!',attack:'Mind the chain!',chase:'Leave a little room!'}
 };
+export const opponentName=id=>rivalries[id].name;
 export function demoOpponent(id){
   if(id==='gasparilla')return 'mick';
   if(id==='realtor' || id==='springbreaker')return 'snowbird';
@@ -166,6 +180,10 @@ export function newDemoDuel(rivalId) {
 
 export function updateDemoDuel(course,state,input,event,boost,charge,canThrow) {
   const d=state.demoDuel,r=state.rival,m=state.atlasCursor.routeM;
+  if(d.name!==rivalries[r.id].name){
+    d.name=rivalries[r.id].name;
+    d.leader=0;
+  }
   const dx=r.x-state.x,ds=r.s-state.s,side=dx*Math.cos(state.heading)-ds*Math.sin(state.heading);
   d.side=side<0?'left':'right';
   d.gapM=r.atlasCursor.routeM-m;d.rangeM=Math.hypot(dx,ds);
@@ -197,7 +215,7 @@ export function updateDemoDuel(course,state,input,event,boost,charge,canThrow) {
   }
   if(leading)d.leader=leading;
   const turn=course.atlas.turns.find(t=>Math.abs(t.m-m)<22);
-  if(turn && input.carve && Math.sign(input.steer)===(turn.direction==='left'?-1:1) && state.speed>33)d.turn=turn.m;
+  if(turn && input.carve && Math.sign(input.carveDirection || input.steer)===(turn.direction==='left'?-1:1) && state.speed>33)d.turn=turn.m;
   // Latch the release as the ski straightens. A small counter-steer before
   // crossing the apex should not ask the rider to start a second carve.
   if(d.turn!=null && !input.carve)d.released=d.turn;
@@ -247,7 +265,7 @@ export function stepEurekaTrim(course,s,input,line,dt,event,boost,charge){
   if(band>d.trimBand || s.speed<[0,21,40,60][d.trimBand])d.trimBand=band;
   if(!straight)d.trimUntil=0;
   d.green=s.time<d.trimUntil;
-  if(straight && pressed && Math.abs(input.steer||0)<.15){
+  if(straight && pressed && !input.carveDirection && Math.abs(input.steer||0)<.15){
     const clean=d.green;
     if(clean){
       boost(power.trim,.14);

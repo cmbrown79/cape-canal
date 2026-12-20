@@ -55,41 +55,65 @@
 #float-ring b {inset:29%;border:3px solid #ecfffc;transform:translate(var(--dx,0px),var(--dy,0px));background:linear-gradient(145deg,#edfffd9c,#97ebdf38 48%,#073c5170)}
 #touch[data-down=true] #float-ring {opacity:1}
 #touch[data-down=true] #float-ring b {box-shadow:0 0 11px #56ffe5,inset 0 0 12px #8bffec}
-.ride:is([data-scheme=TOUCH],[data-scheme=TILT]) {
+.ride[data-scheme=TOUCH] {
   --glint:#adfff3;--center-x:calc(var(--right) + clamp(48px,14vw,70px));
   --center-y:calc(var(--bottom) + 54px);--reach:clamp(62px,18vw,78px)
 }
-.ride:is([data-scheme=TOUCH],[data-scheme=TILT]) #actions {display:contents}
-.ride:is([data-scheme=TOUCH],[data-scheme=TILT]) #actions :is(kbd,strong,small) {display:none}
-.ride:is([data-scheme=TOUCH],[data-scheme=TILT]) #actions button::after {content:none}
-.ride:is([data-scheme=TOUCH],[data-scheme=TILT]) #actions .binding {font-size:0;display:contents;color:inherit}
-.ride:is([data-scheme=TOUCH],[data-scheme=TILT]) #actions [data-action=kick]{display:none}
-.ride:is([data-scheme=TOUCH],[data-scheme=TILT]) :is(#actions button,#hop) {
+.ride[data-scheme=TOUCH] #actions {display:contents}
+.ride[data-scheme=TOUCH] #actions :is(kbd,strong,small) {display:none}
+.ride[data-scheme=TOUCH] #actions button::after {content:none}
+.ride[data-scheme=TOUCH] #actions .binding {font-size:0;display:contents;color:inherit}
+.ride[data-scheme=TOUCH] #actions [data-action=kick]{display:none}
+.ride[data-scheme=TOUCH] :is(#actions button,#hop) {
   --size:56px;display:grid;place-items:center;position:fixed;pointer-events:auto;touch-action:none;
   bottom:var(--center-y);right:var(--center-x);transform:translate(50%,50%);width:var(--size);height:var(--size);min-height:0;min-width:0;
   border:0;background:transparent;border-radius:50%;padding:0;outline:none;isolation:isolate;box-shadow:none;
   color:#effffb;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent
 }
-.ride:is([data-scheme=TOUCH],[data-scheme=TILT]) :is(#actions button,#hop)::before {
+.ride[data-scheme=TOUCH] :is(#actions button,#hop)::before {
   content:"";position:absolute;inset:4px;z-index:-1;border-radius:50%;border:1.5px solid var(--glint);
   background:radial-gradient(ellipse at 40% 0%,#f6fffe65,transparent 48%),linear-gradient(155deg,#14526280,#062734b8);
   box-shadow:inset 0 -3px 6px #9bece54d,0 0 0 3px #05374252,0 0 0 4px #e3ffff60,0 2px 8px #0619206b
 }
-.ride:is([data-scheme=TOUCH],[data-scheme=TILT]) #actions [data-action=item] {--size:72px}
-.ride:is([data-scheme=TOUCH],[data-scheme=TILT]) #actions [data-action=strike]{right:calc(var(--center-x) + var(--reach))}
-.ride:is([data-scheme=TOUCH],[data-scheme=TILT]) .drive-hud #hop {right:calc(var(--center-x) + .68 * var(--reach));bottom:calc(var(--center-y) + .96 * var(--reach))}
-.ride:is([data-scheme=TOUCH],[data-scheme=TILT]) #actions [data-action=super]{--size:48px;right:calc(var(--center-x) - .25 * var(--reach));bottom:calc(var(--center-y) + var(--reach));opacity:.5}
-.ride:is([data-scheme=TOUCH],[data-scheme=TILT]) #actions [data-action=super][data-ready=true],
-.ride:is([data-scheme=TOUCH],[data-scheme=TILT]) #actions [data-action=item]:not([data-item=empty]) {--glint:#ffe097;opacity:1}
-.ride:is([data-scheme=TOUCH],[data-scheme=TILT]) :is(#actions button,#hop):is([data-pressing=true],[data-held=true],:active)::before {
+.ride[data-scheme=TOUCH] #actions [data-action=item] {--size:72px}
+.ride[data-scheme=TOUCH] #actions [data-action=strike]{right:calc(var(--center-x) + var(--reach))}
+.ride[data-scheme=TOUCH] .drive-hud #hop {right:calc(var(--center-x) + .68 * var(--reach));bottom:calc(var(--center-y) + .96 * var(--reach))}
+.ride[data-scheme=TOUCH] #actions [data-action=super]{--size:48px;right:calc(var(--center-x) - .25 * var(--reach));bottom:calc(var(--center-y) + var(--reach));opacity:.5}
+.ride[data-scheme=TOUCH] #actions [data-action=super][data-ready=true],
+.ride[data-scheme=TOUCH] #actions [data-action=item]:not([data-item=empty]) {--glint:#ffe097;opacity:1}
+.ride[data-scheme=TOUCH] :is(#actions button,#hop):is([data-pressing=true],[data-held=true],:active)::before {
   transform:scale(.91);background:#137778b8;box-shadow:0 0 15px var(--glint),inset 0 0 12px var(--glint),0 0 0 5px #bafff37f
 }
-.ride:is([data-scheme=TOUCH],[data-scheme=TILT]) #actions .action-icon,#hop svg {position:absolute;inset:24%;width:52%;height:52%;margin:0;color:var(--glint);pointer-events:none}
+.ride[data-scheme=TOUCH] #actions .action-icon,#hop svg {position:absolute;inset:24%;width:52%;height:52%;margin:0;color:var(--glint);pointer-events:none}
 #hop svg {fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
 .ride[data-phase=idle] .drive-hud {visibility:hidden}
-.ride:is([data-scheme=TOUCH],[data-scheme=TILT]) #actions button .binding {font-size:0;letter-spacing:0}
-.ride:is([data-scheme=TOUCH],[data-scheme=TILT]) #actions button[data-item=doble] g[data-item=cafecito]{display:inline}
-.ride:is([data-scheme=TOUCH],[data-scheme=TILT]) #actions button[data-item=doble] .action-icon {filter:drop-shadow(3px -3px #ffb24c)}
+.ride[data-scheme=TOUCH] #actions button .binding {font-size:0;letter-spacing:0}
+.ride[data-scheme=TOUCH] #actions button[data-item=doble] g[data-item=cafecito]{display:inline}
+.ride[data-scheme=TOUCH] #actions button[data-item=doble] .action-icon {filter:drop-shadow(3px -3px #ffb24c)}
+
+/* Tilt gestures start on the water. Only Menu and RE-CENTRE intercept a finger. */
+#ride-recenter,#tilt-item,.ride[data-scheme=TILT] :is(#actions,#shop-berth) {display:none}
+.ride[data-scheme=TILT][data-phase=racing] #ride-recenter {
+  display:block;position:absolute;bottom:var(--bottom);left:50%;transform:translateX(-50%);
+  min-height:46px;padding:0 15px;border:1px solid #adfff3c9;border-radius:23px;
+  background:#06242de6;color:#dffff8;font:800 13px/1 system-ui;letter-spacing:.035em;
+  touch-action:none;-webkit-tap-highlight-color:transparent
+}
+.ride[data-scheme=TILT] #ride-recenter:active {background:#adfff3;color:#06242d}
+.ride[data-scheme=TILT][data-phase=racing] #tilt-item {
+  display:block;position:fixed;right:var(--right);bottom:var(--bottom);
+  max-width:calc(50vw - var(--right) - 65px);padding:6px 9px;
+  background:#102e32ed;color:#ffe49b;border-right:3px solid var(--gold);
+  font:800 clamp(12px,1.6vw,16px)/1.15 system-ui;text-align:right
+}
+#tilt-item::before {content:"Item";display:block;color:#b2e0d5;font-size:11px}
+/* The demo normally puts SUPER on the bolt. Reuse the passive gauge instead. */
+.eureka-demo[data-scheme=TILT][data-phase=racing] #track .race-readouts {display:grid}
+.eureka-demo[data-scheme=TILT] :is(#cup-heat,#instrument > :not(.vitals),#hull) {display:none}
+.eureka-demo[data-scheme=TILT] #instrument {display:block;padding:8px}
+@media(max-width:850px){
+  .ride[data-scheme=TILT]:not(.eureka-demo) .drive-hud {bottom:calc(var(--bottom) + 60px)}
+}
 /* Stretch along travel, keeping the trailing arcs together. */
 #touch[data-down=true] #float-ring i {
   --offset:.32;
@@ -109,13 +133,33 @@
 #demo-player-pin[data-hint]::after {content:attr(data-hint);bottom:115%;padding:.36em .65em;white-space:nowrap;color:#ffdc7e}
 @media(max-width:560px){
   #device-card{top:max(62px,calc(env(safe-area-inset-top) + 52px));max-width:98vw;gap:1.8vw;padding-inline:2vw}
-  .ride[data-phase=countdown] #signal {top:26%}
 }
+
+/* GO extends into racing. Use the signal itself for the whole start. */
+.ride #signal[data-beat]:not([data-beat=""]) {
+  inset:0;transform:none;z-index:6;place-items:center;grid-template-columns:1fr;gap:0;
+  background:radial-gradient(ellipse,#02182585,#02182544)
+}
+.ride #signal :is(.start-tree,#starter-flag) {display:none}
+.ride #signal #countdown {
+  /* Slant around the centre of the capitals, without italic overhang. */
+  font-size:min(22vw,34dvh);font-style:normal;line-height:1;text-box:trim-both cap alphabetic;
+  letter-spacing:.015em;padding-left:.015em;transform:skewX(-12deg);
+  -webkit-text-stroke:.055em #092930;paint-order:stroke fill;
+  text-shadow:0 .055em #092930,0 .08em .14em #041d28b3
+}
+.ride #signal[data-beat=GO] #countdown {font-size:min(48vw,50dvh);color:#8eff9f}
+#track:has(> #signal[data-beat]:not([data-beat=""])) > :is(
+  #device-card,#lesson,#demo-player-pin,.race-messages
+) {visibility:hidden}
+#track:has(> #signal[data-beat]:not([data-beat=""])) > :is(
+  .drive-hud,#ride-recenter,#tilt-state,#demo-guidance,#demo-rank,.canal-navigation
+) {opacity:.32}
 #touch[data-down=true] #float-ring i {border-width:2.2px;border-color:#edffff;border-left-color:#44ffef}
 #touch[data-down=true] #float-ring i:nth-child(2){inset:7.5%}
 #touch[data-down=true] #float-ring i:nth-child(3){inset:11%;border-width:3px}
 /* Match the rival's first gesture prompt to the shared fist. */
-.ride:is([data-scheme=TOUCH],[data-scheme=TILT]):has(#demo-player-pin[data-gesture]) #actions [data-action=strike] {
+.ride[data-scheme=TOUCH]:has(#demo-player-pin[data-gesture]) #actions [data-action=strike] {
   --glint:#ffe097;filter:drop-shadow(0 0 5px #ffc35699)
 }
 

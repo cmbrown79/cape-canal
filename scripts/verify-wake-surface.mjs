@@ -1,4 +1,5 @@
 // Inspect the same wake textures used by the GIS water and leaf vertices.
+import {isolateRace} from './race-fixture.mjs';
 import assert from 'node:assert/strict';
 import c from '../data/eureka.json' with {type:'json'};
 import {createRace,FIXED_STEP as dt} from '../app/race.js';
@@ -39,7 +40,8 @@ const tank={name:'Wake measurement',mode:'drag',length:500,waterType:'FRESH',
   sections:[{s:0,left:-30,right:30},{s:500,left:-30,right:30}]};
 const pass=createRace(tank,'cafecito'),calm=createRace(tank,'cafecito');
 for(const run of [pass,calm]) Object.assign(run.state,{x:5.2,s:60});
-calm.state.rival.finished=true;
+isolateRace(pass);
+isolateRace(calm,0);
 let closest=Infinity,maxLift=0,maxPitch=0,leaderDistance=0;
 for(let i=0;i<1200;i++) {
   pass.step(dt);calm.step(dt);

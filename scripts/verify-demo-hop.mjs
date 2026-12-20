@@ -50,7 +50,7 @@ function ramp(when,sloppy=false){
   const race=createRace(course),s=race.state;
   const lip=course.atlas.connectors[0].stationM;
   let fired=false,whipped=false;
-  for(let tick=0;tick<120*45;tick++){
+  for(let tick=0;tick<120*105;tick++){
     const m=s.atlasCursor.routeM;
     const aim=nav.sample(m+15);
     const steer=angleDifference(Math.atan2(aim.x-s.x,aim.s-s.s),s.heading)*2.6;

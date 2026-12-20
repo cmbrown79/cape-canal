@@ -243,7 +243,7 @@ export function createPickupVisuals(root,parts,owned,paint,course,newModel,geome
   shards.renderOrder=2;
   const rim=[[-1,-1],[-.31,-1],[1,-1],[1,.43],[1,1],[.24,1],[-.56,1],[-1,1],[-1,.15],[-1,-.41]];
   const pane=new T.Matrix4();
-  function fracture(b,level,age,low){
+  function fracture(b,level,age,low,scale){
     const u=age/.39;
     if(u>=1 || shards.count===shards.instanceMatrix.count)return;
     const sn=Math.sin(b.heading),cs=Math.cos(b.heading);
@@ -257,7 +257,7 @@ export function createPickupVisuals(root,parts,owned,paint,course,newModel,geome
       if(rise<level)continue;
       dummy.position.set(b.x+sn*forward+cs*across,rise,-b.s-cs*forward+sn*across);
       dummy.rotation.set(u*up*6,-b.heading+u*side*8,u*Math.sin(j*13)*3,'YXZ');
-      dummy.scale.setScalar(1.24*(rear?.84:1)*(1-u*u));
+      dummy.scale.setScalar(scale*1.24*(rear?.84:1)*(1-u*u));
       dummy.updateMatrix();
       pane.set(x,X,0,0, y,Y,0,0, 0,0,1,0, 0,0,0,1);
       shards.setMatrixAt(shards.count,dummy.matrix.multiply(pane));
@@ -318,7 +318,9 @@ export function createPickupVisuals(root,parts,owned,paint,course,newModel,geome
       dummy.scale.set(radius,1-age,radius);
       instance(waves,b.receiver?0xc6fafa:colors[b.item]);
       if(b.receiver){
-        fracture(b,level,age,low);
+        // Keep a distant opponent visible through the broken glass.
+        const distant=b.receiver!==state && (b.x-state.x)**2+(b.s-state.s)**2>14*14;
+        fracture(b,level,age,low || distant,distant?.5:1);
         continue;
       }
       for(let j=0;j<(low?10:24);j++) {

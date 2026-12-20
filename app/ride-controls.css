@@ -10,6 +10,10 @@
 #control-settings { border-block:1px solid var(--stroke); padding-bottom:12px }
 #pit #control-settings > summary { padding-left:0 }
 #mobile-controls { clear:both }
+#tilt-feel:not([hidden]) {
+  display:flex; align-items:center; flex-wrap:wrap; gap:6px;
+  margin-top:8px; font:650 14px/1.3 system-ui,sans-serif
+}
 #pad-status { margin:6px 0 0; font-size:14px; color:var(--muted) }
 .controls-layout { display:grid; align-items:start; gap:6px; clear:both }
 #binding-editor {

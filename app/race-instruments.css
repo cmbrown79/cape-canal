@@ -159,6 +159,15 @@ button[data-item=doble] g[data-item=cafecito] {display:inline}
 #demo-player-pin[data-rider=rival] {
   font-size:clamp(12px,1.15vw,16px);background:#33233a;
 }
+#demo-player-pin:is([data-pin=grid],[data-pin=left],[data-pin=right])::before {
+  content:"";position:absolute;top:100%;left:calc(50% - 6px);width:12px;height:11.5vh;
+  background:radial-gradient(circle at 50% calc(100% - 6px),#ffeb7f 3px,#391844 4px 5px,transparent 6px),
+    linear-gradient(90deg,#40284d 1px,#fff3ff 1px 3px,#40284d 3px) top center / 4px calc(100% - 6px) no-repeat;
+  transform-origin:top center;
+}
+#demo-player-pin[data-pin=left]::before {left:auto;right:0;height:calc(6vh + 8px);transform:rotate(-33deg)}
+#demo-player-pin[data-pin=right]::before {left:0;height:calc(6vh + 8px);transform:rotate(33deg)}
+#demo-player-pin[data-pin]:not([data-pin=""]):not([data-hint])::after {display:none}
 #demo-wind i {
   width:23%;height:3px;animation-duration:.255s;will-change:transform,opacity;
   box-shadow:3vw 5vh 1px #ccfaff6b,-5vw 12vh 0 #e4fffe85;

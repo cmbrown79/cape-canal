@@ -124,7 +124,8 @@ const approaches=[
 ];
 
 // Keep the deck collision box and the visible planking in the same frame.
-export function drawLots(put,lots,contains,groundAt){
+export function drawLots(put,lots,contains,groundAt,home=true){
+  if(home){
   streetEdges(put,contains);
   for(const [x,s,h] of stands)if(contains(s)){
     const y=x<-60?1.85:groundAt(x,-s)??1.4;
@@ -133,6 +134,7 @@ export function drawLots(put,lots,contains,groundAt){
   }
   for(const [a,s,b,t] of approaches){
     if(contains((s+t)/2))put('block',(a+b)/2,2.32,-(s+t)/2,Math.abs(b-a)||4.3,.46,Math.abs(t-s)||4.3,0,0xd7ccaf);
+  }
   }
   for(const lot of lots){
     if(!lot.front)continue;
@@ -147,7 +149,13 @@ export function drawLots(put,lots,contains,groundAt){
         put('block',x+side*(width/2-.13),.23,-s+end*(length/2-.13),.2,1.18,.2,0,0x665043);
     }
     const along=Math.abs(nx)>.7,ts=ps+ns*lot.edge;
-    if(lot.wall && contains(ts)){
+    if(lot.wallEdges && contains(ts)){
+      for(const [a,b,c,d] of lot.wallEdges){
+        const yaw=Math.atan2(d-b,c-a),span=Math.hypot(c-a,d-b);
+        put('block',(a+c)/2,.35,-(b+d)/2,span,1.6,.53,yaw,0x726e60);
+        put('block',(a+c)/2,1.18,-(b+d)/2,span,.17,.81,yaw,0xb6b39b);
+      }
+    }else if(lot.wall && contains(ts)){
       const span=(along?b-n:e-w)-.65;
       const wall=(y,h,d,color)=>put('block',px+nx*lot.edge,y,-ts,along?d:span,h,along?span:d,0,color);
       wall(.35,1.6,.53,0x726e60);
@@ -163,10 +171,16 @@ export function drawLots(put,lots,contains,groundAt){
       for(const dx of [-7,7]){
         put('block',cx+dx,y+1.2,cz,.4,2.4,16,0,0xe1d7bc);
         put('block',cx+dx-1,y+.16,cz-.8,1.6,.035,16,0,0x766959);
+        // The open shell presents a long side to the course. Pick up
+        // the horizontal masonry joints and the dark toe on the slab.
+        put('block',cx+dx,y+.26,cz,.43,.25,16.02,0,0xa29177);
+        for(let k=1;k<6;k++)put('block',cx+dx,y+.4*k,cz,.425,.035,16,0,0xb4a387);
       }
       for(const dz of [-8,8]){
         put('block',cx-2,y+1.2,cz+dz,10,2.4,.4,0,0xd7c9ac);
         put('block',cx+6,y+1.2,cz+dz,2,2.4,.4,0,0xc5b595);
+        put('block',cx-2,y+.26,cz+dz,10,.25,.43,0,0x96846d);
+        for(let k=1;k<6;k++)put('block',cx-2,y+.4*k,cz+dz,10,.035,.425,0,0xa99881);
       }
       put('block',cx-1,y+1,cz-2,.38,2,12,0,0xc4b9a2);
       put('block',cx-3,y+.84,cz+1,7,1.67,.37,0,0xe1d6c1);
@@ -223,6 +237,18 @@ export function drawLots(put,lots,contains,groundAt){
         }
       }
       continue;
+    }
+    // Low bunched grasses on photographed grass patches, with gaps in
+    // the lighter sand. Leave the open parcels clear of tree canopies.
+    if(!home && lot.cover==='open')for(let i=0;i<36;i++){
+      if(lot.surface[i]!=='g' || (lot.id+i)%4)continue;
+      const angle=lot.id*.67+i*2.23;
+      const x=w+(i%6+.5+.32*Math.sin(angle))*(e-w)/6;
+      const z=n+(Math.floor(i/6)+.5+.32*Math.cos(angle))*(b-n)/6;
+      const depth=(x-px)*nx-(z+ps)*ns-lot.edge;
+      if(depth<5 || depth>32)continue;
+      const scale=.46+.19*Math.cos(angle*5);
+      put('reed1',x,Math.min(2.32,1.44+depth*.052),z,scale*2.2,scale*.62,scale*1.8,angle);
     }
     // Sample clusters, avoiding evenly spaced shrubs in cleared yards.
     for(let i=0;i<36;i++){

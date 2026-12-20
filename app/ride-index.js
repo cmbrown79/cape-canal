@@ -3,7 +3,7 @@ export default [
   {"id":"bikini","label":"Bikini Basin Bridge Circuit","data":"rides/bikini","atlas":true,"format":"2 × 5.37 km"},
   {"id":"bimini-block","label":"Bimini–Malibu Street Circuit","data":"rides/bimini-block","atlas":true,"format":"2 × 3.77 km"},
   {"id":"east-cape-reaches","label":"East Cape · Two River Mouths","data":"rides/east-cape-reaches","atlas":true,"format":"5.95 km"},
-  {"id":"eureka-demo","label":"Eureka Run","data":"rides/eureka-demo","atlas":true,"format":"1.64 km","short":true},
+  {"id":"eureka-demo","label":"Eureka Run","data":"rides/eureka-demo","atlas":true,"format":"5.69 km"},
   {"id":"four-mile-edge","label":"Four Mile Cove Approach","data":"rides/four-mile-edge","atlas":true,"format":"1.49 km","short":true},
   {"id":"gator-endurance","label":"Gator Slough to Matlacha Pass","data":"rides/gator-endurance","atlas":true,"format":"22.76 km"},
   {"id":"gator-gulf","label":"Gator Slough to the Gulf","data":"rides/gator-gulf","atlas":true,"format":"55.50 km"},

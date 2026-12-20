@@ -1,4 +1,5 @@
 // Repeatable input checks on the shipped course and physics. This never drives the browser game.
+import {isolateRace} from './race-fixture.mjs';
 import {verifyPickupDrive} from './pickup-drive.mjs';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
@@ -15,7 +16,7 @@ function idleLaunch(start) {
  const race=createRace(course,'mick',{start}), s=race.state, grid=structuredClone(s);
  const coast=createRace(course,'mick',{start});
  // A stationary comparison needs still traffic now that a moving hull displaces water.
- coast.state.rival.finished=true;
+ isolateRace(coast,0);
  if(start==='crossing'){
   const [edge,end]=course.approaches.find(a=>a.side==='north').wetRangeS;
   assert.ok(s.s>edge && s.rival.s<end && Math.cos(s.heading)>.99);
@@ -41,7 +42,8 @@ function idleLaunch(start) {
  assert.ok(span(heights)>.30 && span(pitches)>.01 && crests.length>=3 && maxSurfaceError<.1);
  assert.equal(s.waveTime,20);
  // Only wave time and each hull's heave/pitch may differ from the fresh grid.
- assert.deepEqual(s,{...grid,waveTime:20,y:s.y,pitch:s.pitch,rival:{...grid.rival,y:s.rival.y,pitch:s.rival.pitch}});
+ const rivals=grid.rivals.map((r,i)=>({...r,y:s.rivals[i].y,pitch:s.rivals[i].pitch}));
+ assert.deepEqual(s,{...grid,waveTime:20,y:s.y,pitch:s.pitch,rivals,rival:rivals[0]});
  for(const hz of [30,60,144]){
   const other=createRace(course,'mick',{start});
   for(let i=0;i<20*hz;i++)other.idle(1/hz);
@@ -74,6 +76,7 @@ const idle={full:idleLaunch(),crossing:idleLaunch('crossing')};
 function straight(rate,stagger=0){
  const race=createRace(course,'mick'),s=race.state;
  if(stagger){
+  isolateRace(race);
   s.rival.s+=stagger;
   s.rival.x=raceChannelAt(course,s.rival.s).center+2.2;
  }
@@ -126,7 +129,7 @@ assert.equal(new Set(racers.map(r=>r.id)).size,racers.length);
 for(const icon of ['mr-o','lokolou','haji','coach-beard','king-carlos'])assert.ok(racers.some(r=>r.id===icon));
 assert.ok(!racers.some(r=>r.id==='moretti'));
 function solo(id, layout = flume) {
-  const race = createRace(layout,id);
+  const race = isolateRace(createRace(layout,id));
   race.state.rival.s = 1200;
   return race;
 }
@@ -233,7 +236,7 @@ for (const waterType of ['FRESH','SALT']) {
 }
 
 function strikeAt(id,action,dx,ds=0,dy=0) {
-  const race=createRace(flume,id), s=race.state;
+  const race=isolateRace(createRace(flume,id)), s=race.state;
   // Hold the chosen separation through the wind-up. The range verdict is
   // measured on the collision tick, after both hulls advance.
   for(let i=0;i<60;i++){
@@ -264,7 +267,7 @@ assert.equal(strikeAt('influencer','bash',3.12).hit,true);
 assert.equal(strikeAt('cafecito','bash',3.12).hit,false);
 assert.equal(strikeAt('cafecito','kick',3.12).hit,true);
 function nextStrikeSeconds(id) {
-  const race=createRace(flume,id), s=race.state;
+  const race=isolateRace(createRace(flume,id)), s=race.state;
   race.step(H,{bash:true});
   while(!s.events.some(e=>e.kind==='bash'))race.step(H,{});
   assert.ok(s.events.at(-1).hit);
@@ -284,7 +287,7 @@ function nextStrikeSeconds(id) {
 const caneRecovery=nextStrikeSeconds('snowbird'), gaffRecovery=nextStrikeSeconds('mick');
 near(caneRecovery,1.5,H+1e-9);near(gaffRecovery,1.5,H+1e-9);
 
-const range=createRace(flume,'cafecito'), f=range.state;
+const range=isolateRace(createRace(flume,'cafecito')), f=range.state;
 f.rival.x=3.1; f.rival.s=0; f.held='cafecito'; f.charge=1;
 range.step(H,{});
 assert.ok(f.inReach);
@@ -296,7 +299,7 @@ range.step(H,{kick:true,item:true,super:true});
 assert.ok(!f.events.some(e=>e.kind==='strike-windup'&&e.action==='kick') && !f.actionReady.item && !f.actionReady.super);
 
 function filmDuel(id) {
-  const race=createRace(course,id), s=race.state;
+  const race=isolateRace(createRace(course,id)), s=race.state;
   while (!s.finished && s.time<100) {
     const rivalWiped=s.events.some(e=>e.kind==='beached'&&e.actor==='rival');
     const playerWiped=s.events.some(e=>e.kind==='beached'&&e.actor==='player');
@@ -327,7 +330,7 @@ const filmed=filmDuel('influencer'); filmDuel('chains');
 const circuit=JSON.parse(readFileSync(new URL('../data/authoring/eureka-loop.json',import.meta.url)));
 const loopCourse=circuitCourse(course,circuit);
 function checkSlowPass(layout,direction,side,touching) {
-  const race=createRace(layout,'influencer'), p=race.state, r=p.rival;
+  const race=isolateRace(createRace(layout,'influencer')), p=race.state, r=p.rival;
   const station=circuit.start.s, bank=raceChannelAt(layout,station);
   p.s=station;
   p.x=side<0?bank.left+1.25:side>0?bank.right-1.25:bank.center;

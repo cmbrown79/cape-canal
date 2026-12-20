@@ -1,4 +1,5 @@
 // Pass the extracted baseline checkout to measure the identical fixed-step run.
+import {isolateRace} from './race-fixture.mjs';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -13,16 +14,16 @@ for(const rt of [0,.25,.5,1]) {
   const raw={axes:[.5],buttons:Array.from({length:8},(_,i)=>({value:i===7?rt:0}))};
   const pad=padValues(raw);
   const race=createRace(course,'mick');
-  race.state.rival.finished=true;
+  isolateRace(race,0);
   for(let i=0;i<120;i++) race.step(FIXED_STEP,{throttle:pad.B7||0});
   const speed=race.state.speed;
   race.step(.125,{throttle:pad.B7||0,steer:pad['A0+']});
   readings.push({rt,throttle:pad.B7||0,steer:pad['A0+'],speedMPHAt1s:speed,headingRadAt1125ms:race.state.heading});
 }
 const coast=createRace(course,'mick');
-coast.state.rival.finished=true;
+isolateRace(coast,0);
 const brakeReadings=[.25,.5,1].map(brake=>{
-  const race=createRace(course,'mick');race.state.rival.finished=true;
+  const race=createRace(course,'mick');isolateRace(race,0);
   race.state.speed=35;race.step(.25,{brake});
   return {brake,mphAfter250ms:race.state.speed};
 });

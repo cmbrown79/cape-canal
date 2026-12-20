@@ -9,10 +9,10 @@ import {sweepHull} from '../app/solid-contact.js';
 
 const course=decorateEurekaDemo(raw),nav=createAtlasNavigation(course);
 const approaches=[
-  {site:'Montezuma T dock',x:-100,s:1462,heading:-1.8,m:1550,away:1},
-  {site:'Receiving bank corner',x:10,s:646,heading:2.32,m:640,away:-1},
-  {site:'Receiving wall edge',x:10,s:646,heading:2.8,m:640,away:-1},
-  {site:'Receiving wall edge, square',x:10,s:646,heading:2.88,m:640,away:-1},
+  {site:'Montezuma T dock',x:-100,s:1462,heading:-1.8,m:course.atlas.turns.at(-1).m+90,away:1},
+  {site:'Receiving bank corner',x:10,s:646,heading:2.32,m:nav.connectors.find(d=>d.id==='eureka-street').entryM+30,away:-1},
+  {site:'Receiving wall edge',x:10,s:646,heading:2.8,m:nav.connectors.find(d=>d.id==='eureka-street').entryM+30,away:-1},
+  {site:'Receiving wall edge, square',x:10,s:646,heading:2.88,m:nav.connectors.find(d=>d.id==='eureka-street').entryM+30,away:-1},
 ];
 const round=v=>Math.round(v*1000)/1000;
 function replay({site,x,s,heading,m,away},countersteer){

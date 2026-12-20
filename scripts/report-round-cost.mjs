@@ -7,7 +7,7 @@ const load=(base,device)=>JSON.parse(readFileSync('cook/captures/'+base+'-'+devi
 const samples=(base,device)=>{
   const r=load(base,device);
   assert(!r.profile && r.adaptive && !r.lowEffects && r.entry.path==='/ride.html');
-  assert(r.frames===r.renderCount && r.finished && !r.missed && r.gates.at(-1)[1]===4);
+  assert(r.frames===r.renderCount && r.finished && !r.missed && r.gates.at(-1)[1]===(r.entry?.gateCount??4));
   const worst=[...r.intervals].sort((a,b)=>b-a).slice(0,Math.ceil(.01*r.intervals.length));
   assert(Math.abs(1000*worst.length/worst.reduce((a,b)=>a+b)-r.low1)<1e-8);
   return r;

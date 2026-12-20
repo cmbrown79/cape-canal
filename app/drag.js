@@ -19,7 +19,12 @@ function followerState() {
 }
 
 export function createDrag(circuit=null, demo=false) {
-  const player=followerState(), rival=followerState();
+  const player=followerState(), followers=new WeakMap();
+  let rival=followerState();
+  function followerFor(r) {
+    if(!followers.has(r))followers.set(r,followerState());
+    return followers.get(r);
+  }
   const wake={zone:'clear',leader:'rival',x:0,s:0,heading:0,speed:0,trailX:0,trailS:0,
     shoulderM:0,side:0,intensity:0,normalX:1,normalS:0,offsetM:0};
   const state={rev:0,window:[.62,.82],launch:'neutral',gapM:0,wake,draft:0,slingReady:false,
@@ -43,6 +48,7 @@ export function createDrag(circuit=null, demo=false) {
     state.rev+=clamp(target-state.rev,-change,change);
   }
   function currentWake(race) {
+    rival=followerFor(race.rival);
     state.gapM=raceMeters(race.rival,circuit)-raceMeters(race,circuit);
     const lead=state.gapM>=0?race.rival:race, follower=lead===race?race.rival:race;
     Object.assign(wake,{leader:lead===race?'player':'rival',x:lead.x,s:lead.s,heading:lead.heading,
@@ -88,9 +94,9 @@ export function createDrag(circuit=null, demo=false) {
     return wake.shoulderM>0 && wake.side===follower.side && Math.abs(wake.offsetM)>wake.shoulderM;
   }
   function response(race,rider,input,dt,event) {
-    const human=rider===race, f=human?player:rival;
+    const human=rider===race, f=human?player:followerFor(rider);
     f.slingTime=Math.max(0,f.slingTime-dt); f.spent=Math.max(0,f.spent-dt);
-    const follows=(wake.leader==='rival')===human;
+    const follows=human?wake.leader==='rival':rider===race.rival && wake.leader==='player';
     const zone=follows?wake.zone:'clear',wet=!dry(rider);
     const powered=input.throttle && !input.brake && wet;
     f.cutTime=Math.max(0,f.cutTime-dt);
@@ -119,7 +125,7 @@ export function createDrag(circuit=null, demo=false) {
       f.draft=Math.max(0,f.draft-dt*(zone==='rough'?2.4:1.5));
     }
     if(human) {state.draft=f.draft;state.slingReady=f.armed;state.slingTime=f.slingTime;}
-    else state.rivalDraft=f.draft;
+    else if(rider===race.rival)state.rivalDraft=f.draft;
     const rough=zone==='rough'?wake.intensity:0;
     const shoulder=zone==='shoulder'?wake.intensity:0;
     // Pump aeration along the churn costs thrust. The shoulder lets the ski
@@ -136,15 +142,15 @@ export function createDrag(circuit=null, demo=false) {
     const slingPower = Math.max(carry,.22 * clamp(f.slingTime / .5, 0, 1));
     return {thrust, efficiency:1-.175*rough, slingPower, extra:shoulder*8+(f.slingTime>0?28:0)};
   }
-  function rivalPlan(race,banks,deck) {
-    const r=race.rival,progress=r.s-race.startS;
+  function rivalPlan(race,banks,deck,r=race.rival) {
+    const rival=followerFor(r),progress=r.s-race.startS;
     // Mistakes are attached to stretches of water. Both riders encounter
     // precisely the same open line regardless of when the player starts.
     const cell=Math.floor((progress+87)/213),phase=(progress+87)%213;
     const show=cell%2===0,action=!deck && phase>=152 && phase<(show?197:185)?
       (show?'showboat':'wide'):'race';
     const width=banks.width, drift=Math.sin(progress*.019)*.53;
-    let lane=banks.center+.58+drift,efficiency=1;
+    let lane=banks.center+.58+drift+(r.lineOffset??0),efficiency=1;
     if(action!=='race') {
       const t=(phase-152)/(show?45:33);
       lane+=Math.sin(Math.PI*t)*Math.min(width*.19,show?4.4:6.1)*(show?1:-1);

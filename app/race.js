@@ -1,4 +1,7 @@
-import {fieldPace,standardClass} from './race-field.js';
+import {nearbyObjects} from './race-nearby.js';
+import {courseLines} from './course-lines.js';
+import {crossStream,attackLines} from './boost-lines.js';
+import {fieldClock,fieldIds,closestRacer,fieldPace,standardClass} from './race-field.js';
 import {cruiseScale,ratedMPH} from './race-pace.js';
 import {power as powerRules,cupSeconds,barGain} from './power-rules.js';
 import {boardingDeckY} from './canal-levels.js';
@@ -141,7 +144,7 @@ function strikeMotion(id, kind='bash') {
 // Each race owns its clock, objects and input latches. reset() keeps the state
 // reference and starts a fresh event history. Consumers can track events by index.
 // Hull Y includes wave motion. Pitch is positive nose-up, angles are radians.
-export function createRace(course, riderId = 'mick', {start, variant: requestedVariant, rivalOnCamera, festivalRival, fieldClass=standardClass} = {}) {
+export function createRace(course, riderId = 'mick', {start, variant: requestedVariant, rivalOnCamera, festivalRival, fieldClass=standardClass,bandStrength} = {}) {
   if (!course?.sections?.length || !(course.length > 0)) throw new TypeError('Race needs surveyed course sections and a positive length');
   if(course.id==='eureka-demo')course=decorateEurekaDemo(course);
   const { person, variant, modelId, strike:playerStrike } = raceChoice(riderId, requestedVariant);
@@ -152,13 +155,12 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
   const rules=oldWaterRules(course);
   const kingsId='king-carlos';
   const king=id===kingsId, coach=id==='coach-beard';
-  const guest=course.mode==='drag' && course.source?.objectId===2113 && !rules && festivalGuest(festivalRival);
+  const guest=id!=='euro' && course.mode==='drag' && course.source?.objectId===2113 && !rules && festivalGuest(festivalRival);
   // The ordinary Eureka sprint has one optional glide strip on the port landing line.
   const eurekaGlide=course.mode==='drag' && course.source?.objectId===2113 && !guest && !rules && !start;
-  const rivalId = rules?kingsId:guest?'euro':demo?demoOpponent(id):id === 'gasparilla' ? 'mick' : 'gasparilla';
-  const field=fieldPace(fieldClass,rivalId);
+  const rivalId = rules&&!king?kingsId:guest?'euro':demo?demoOpponent(id):id === 'gasparilla' ? 'mick' : 'gasparilla';
+  const ids=fieldIds(id,rivalId);
   const rivalPerson = raceChoice(rivalId).person;
-  const rivalName = guest?.name ?? (demo?rivalPerson.name:rules?'King Carlos Calusa':rivalId === 'mick' ? 'Mick' : 'Pirate');
   const nav = course.atlas && createAtlasNavigation(course);
   const gateContact=nav && !rules && indexGatePins(course);
   const finishMark = markedSprintFinish(course);
@@ -210,13 +212,29 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
   const state = {};
   let drag,slipstream;
   let westernPickups,demoWildlife;
-  let ticks, waveTicks, started, remainder, heldActions, edges, helm;
+  let ticks, waveTicks, started, remainder, heldActions, edges, helm, pendingCarveDirection;
   const strikeSides={bash:0,kick:0};
-  let player, rivalHull, solids, ramps, requiredRamp, panels, rampLines, gators, impacts, strikeReady, aiStrikeReady, bankSide, boosts;
-  let previousCarve, messageUntil, cloudSerial, cafeEndTick, nextFlavor, flavorCount, passing;
-  let nextAiStrike,aiAlongsideSince,shoulderLatched;
+  let player, rivalHull, solids, ramps, requiredRamp, panels, rampLines, gators, impacts, strikeReady, bankSide, boosts;
+  let previousCarve, messageUntil, cloudSerial, cafeEndTick, nextFlavor, flavorCount;
+  const boostMarks=courseLines(course,nav);
+  let racers, opponents, starts, updateBand, localSolids, localMarks, zones, hazards, indexedObjects;
+  const hulls=new Map();
+  function focusOpponent(){
+    // Royal visual effects use the King as their caster throughout.
+    state.rival=rules && !king?state.rivals[0]:closestRacer(state.rivals,state) ??
+      state.rivals.reduce((a,b)=>a.finishTime<=b.finishTime?a:b);
+    rivalHull=hulls.get(state.rival);
+  }
+  function wildlife(){
+    let front=state.atlasCursor.routeM,back=front;
+    for(const r of state.rivals){
+      front=Math.max(front,r.atlasCursor.routeM);
+      back=Math.min(back,r.atlasCursor.routeM);
+    }
+    advanceDemoWildlife(demoWildlife,front,back);
+  }
   function newHull() {
-    return { hp: 3, vy: 0, pitchRate: 0, bowWater: null, sternWater: null,
+    return { streams:new Map(), hp: 3, vy: 0, pitchRate: 0, bowWater: null, sternWater: null,
       rampControls: newRampControls(), lastSolid: null, deck: null, launch: null, crossingPath: [], tow: null, airtime: 0, launchPitch: 0,
       invincible: 0, recover: 0, panelMomentum:false, push: 0, pushS:0, pendingStrike: null, combatYaw: 0 };
   }
@@ -233,29 +251,41 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
       cafeHeat: 0, cafeTime: 0, filmedWipeouts: 0, shortcutHint: null, tauntTime: 0,
       inReach: false, actionReady: { strike: false, kick: false, item: false, super: false },
       finished: false, finishTime: null, finishPose: undefined, place: null, progress: 0, width: grid.width, surface: 'water',
-      objects: createRaceObjects(course), events: [], message: '', extraction: null,
+      boostMarks, objects: createRaceObjects(course), events: [], message: '', extraction: null,
       rival: { id: rivalId, ...(guest && {variant:guest.id,modelId:guest.modelId}), wakeScale:rules ? .10 : 1,rootRescue:null, turnRateMultiplier: rivalPerson.turnRateMultiplier,
         s: rivalS, x: banks(rivalS).center + Math.min(2.2, grid.width / 4),
         y: 0, speed: 0, heading: tangent(startS), lean: 0, pitch: 0, airborne: false, rings: 3, finished: false, finishTime: null } });
+    state.rivals=ids.map((key,slot)=>{
+      const r=slot?{...state.rival,id:key,turnRateMultiplier:raceChoice(key).person.turnRateMultiplier}:state.rival;
+      if(slot && guest){delete r.variant;delete r.modelId;}
+      r.paceFactor=fieldPace(fieldClass,key);
+      r.lineOffset=[0,-2.35,4.7][slot];
+      if(demo)r.attacks=attackLines(boostMarks,slot);
+      if(slot)r.x=banks(rivalS).center+(slot===1?-2.2:4.4);
+      return r;
+    });
+    racers=[state,...state.rivals];
     if (circuit) {
       state.x = circuit.start.x;
-      state.rival.x = state.x + 2.15;
-      state.heading = state.rival.heading = circuit.start.heading;
-      for (const rider of [state, state.rival]) {
+      state.rivals.forEach((r,i)=>r.x=state.x+[2.15,-2.15,4.3][i]);
+      for (const rider of racers) {
+        rider.heading = circuit.start.heading;
         rider.loop = newLap(circuit);
         rider.loop.distance = Math.hypot(rider.x-rider.loop.next.x,rider.s-rider.loop.next.s);
       }
     }
     if(nav) {
       nav.setDressing(state.objects);
-      nav.init(state,false); nav.init(state.rival,true);
-      state.topSpeed=atlasTopSpeed(state);
-      state.rival.topSpeed=atlasTopSpeed(state.rival);
+      for(const [i,r] of racers.entries()){
+        nav.init(r,i!==0,racers.slice(0,i));
+        r.topSpeed=atlasTopSpeed(r);
+      }
       state.startS=state.s;
       state.width=nav.spanAt(state.x,state.s,state.heading);
     }
     state.y = hullWave(state.x, state.s, 0, freshAt(state));
-    state.rival.y = hullWave(state.rival.x, state.rival.s, 0, freshAt(state.rival));
+    for(const r of state.rivals)r.y=hullWave(r.x,r.s,0,freshAt(r));
+    updateBand=fieldClock(racers,circuit,bandStrength);
     started = false;
     ticks = waveTicks = remainder = 0;
     helm = newSteering(state.heading, H);
@@ -263,21 +293,24 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
       carveCharge:0, carveHopHeight:0, hopPitch:0, carveBoostTime:0});
     strikeReady = messageUntil = cloudSerial = bankSide = cafeEndTick = flavorCount = 0;
     nextFlavor = 3;
-    aiStrikeReady = 5;
-    aiAlongsideSince=null;
-    nextAiStrike='bash';
-    shoulderLatched=false;
-    resetCombat(state);
-    resetCombat(state.rival);
-    passing = null;
+    for(const r of racers)resetCombat(r);
     boosts = new Map();
     previousCarve = false;
     heldActions = new Set();
     edges = new Set();
+    pendingCarveDirection=0;
     player = newHull();
-    rivalHull = newHull();
+    hulls.clear();
+    hulls.set(state,player);
+    opponents=state.rivals.map(r=>{
+      const hull={...newHull(),aiStrikeReady:5,nextAiStrike:'bash',alongsideSince:null};
+      hulls.set(r,hull);
+      return {r,hull,from:{}};
+    });
+    starts=opponents.map(o=>o.from);
+    rivalHull=opponents[0].hull;
     solids = [...state.objects.filter(o=>['post','obstacle','gator'].includes(o.kind)), ...(course.residentialSolids||[]), ...(nav?[]:permanentWaterSolids(course)), ...(circuit ? course.circuitSolids??[] : [])];
-    for(const rider of [state,state.rival])Object.assign(rider,{trick:null,wobbleTime:0,glideTime:0,glassGlide:false});
+    for(const rider of racers)Object.assign(rider,{trick:null,wobbleTime:0,glideTime:0,glassGlide:false,streamTime:0,streamCount:0,streamChain:0,streamPower:0});
     panels = state.objects.filter(o => o.kind === 'glide');
     westernPickups = rivalId==='gasparilla' && ['north-spreader','shamrock-chain'].includes(course.id)
       ? state.objects.filter(o=>['cafecito','citrus','stink'].includes(o.kind)) : null;
@@ -286,20 +319,25 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
     for(const ramp of ramps) solids.push({id:ramp.id,kind:'ramp',ramp,x:ramp.x,s:ramp.s+ramp.length/2,
       width:ramp.width,length:ramp.length,topY:ramp.height});
     rampLines = (id === 'charter' || coach) ? ramps.map(navigableLine).filter(Boolean) : [];
+    // Include a whole hull, wildlife travel and a full fixed step at
+    // overspeed. Fall back to all solids for a long recovery sweep.
+    localSolids=demo?nearbyObjects(solids,8):()=>solids;
+    localMarks=nearbyObjects(boostMarks,5);
+    indexedObjects=0;zones=[];hazards=[];
+    indexObjects();
     clearRibbonLane = finishRibbon && circuitFinishLane(finishRibbon, finishWater, solids, gateContact);
     gators = state.objects.filter(o => o.kind === 'gator');
     impacts = new Set();
     state.drag=drag?.state??null;
     state.slipstream=slipstream?.state??null;
-    state.launchPlume=state.rival.launchPlume=0;
-    state.rival.assist=0;
+    state.launchPlume=0;
     resetPickups(state,course,s=>raceChannelAt(course,s),nav?.wetAt);
-    Object.assign(state.rival,{cafeHeat:0,cafeTime:0,charge:0,superTime:0});
+    for(const r of state.rivals)Object.assign(r,{launchPlume:0,assist:0,cafeHeat:0,cafeTime:0,charge:0,superTime:0});
     burnDuration=cafeDuration;burnStrength=1;
     if(demo){
       state.demoDuel=newDemoDuel(rivalId);
       demoWildlife=state.objects.filter(o=>o.wildlife);
-      advanceDemoWildlife(demoWildlife,state.atlasCursor.routeM,state.rival.atlasCursor.routeM);
+      wildlife();
     }
     updateActions();
     resetRaceWakes(state);
@@ -308,10 +346,10 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
   }
   function event(kind, rider, data = {}, message = '') {
     state.events.push({ kind, time: state.time, s: rider.s, x: rider.x, y: rider.y,
-      actor: rider === state ? 'player' : 'rival', ...data });
+      actor: rider === state ? 'player' : 'rival', actorId:rider.id, ...data });
     const strike=kind==='ball-hit'?data.action:kind;
     if (data.hit && ['bash','kick','stink-hit'].includes(strike)) {
-      spillDoubloons(state,data.target==='player'?state:state.rival,event,strike==='bash'?2:3);
+      spillDoubloons(state,data.target==='player'?state:state.rivals.find(r=>r.id===data.targetId)??state.rival,event,strike==='bash'?2:3);
     }
     if (message) {
       state.message = message;
@@ -335,10 +373,11 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
     hull.invincible = hitGrace;
     if (!rider.rings) {
       hull.recover = demo ? .24 : 1.1;
+      const rivalName=guest && rider.id==='euro'?guest.name:raceChoice(rider.id).person.name;
       const lastRing = hitLabel && hitLabel + ' · ' + (rider === state ? 'Your last ring' : rivalName + '’s last ring');
       event('beached', rider, hitLabel ? {cause:hitLabel} : {},
         lastRing || (rider === state ? 'Tow back to the race' : rivalName + ' beached'));
-      if (id === 'influencer' && rider === state.rival) {
+      if (id === 'influencer' && rider !== state) {
         state.filmedWipeouts++;
         event('filmed-wipeout', state, { target: 'rival', targetId: rider.id, count: state.filmedWipeouts },
           lastRing ? 'Filmed · ' + lastRing : 'Livestream saved · ' + rivalName + ' wiped out');
@@ -348,6 +387,8 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
     return false;
   }
   function tickHull(rider, hull) {
+    rider.streamTime=Math.max(0,rider.streamTime-H);
+    if(!rider.streamTime)rider.streamPower=0;
     rider.heading-=hull.combatYaw;
     hull.combatYaw=rider.finished || hull.tow ? 0 : combatYaw(rider,state.time)*(rider===state?pushResponse:1);
     hull.invincible = Math.max(0, hull.invincible - H);
@@ -391,8 +432,9 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
       breakCarve();
     } else if (!state.airborne && !player.deck) {
       // A held carve preserves the entry side through neutral and counter-steer.
-      if (!state.carveSide && !previousCarve && (demo || state.time - helm.hopAt >= hopDuration) && state.speed >= 15 && Math.abs(steer) >= .12) {
-        state.carveSide = Math.sign(steer);
+      const entry=input.carveDirection || steer;
+      if (!state.carveSide && !previousCarve && (demo || state.time - helm.hopAt >= hopDuration) && state.speed >= 15 && Math.abs(entry) >= .12) {
+        state.carveSide = Math.sign(entry);
         if(demo){
           if(state.time-helm.hopAt>=hopTime)loadHop(helm,state,input);
         }else helm.hopAt = state.time;
@@ -429,8 +471,8 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
   }
   function windUp(actor,hull,target,kind) {
     const model=actor.modelId??actor.id;
-    const rosterEntry=actor===state?person:rivalPerson;
-    const signature=actor===state?playerStrike:guest?.strike??rosterEntry.strike;
+    const rosterEntry=actor===state?person:raceChoice(actor.id).person;
+    const signature=actor===state?playerStrike:guest && actor.id==='euro'?guest.strike:rosterEntry.strike;
     const side=(actor===state && strikeSides[kind]) || strikeRange(actor,target).side;
     hull.pendingStrike={action:kind,side,aimSide:actor===state?strikeSides[kind]:0,startedAt:state.time,contactAt:state.time+signatureContactAge(model,kind),
       actorId:actor.id,modelId:model,targetId:target.id,target:target===state?'player':'rival',
@@ -453,6 +495,7 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
     if(coach && actor===state) {
       if(!actor.airborne && !hull.tow && !hull.recover && actor.wobbleUntil<=state.time) {
         const ball=launchBall(actor,target,kind,state.time,ticks,swing.aimSide);
+        ball.targetId=target.id;
         state.balls.push(ball);
         event('ball-release',actor,{objectId:ball.id,action:kind,label:swing.label});
       }
@@ -460,14 +503,14 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
     }
     const range=strikeRange(actor,target),motion=strikeMotion(actor.id,kind);
     const immune=target.strikeImmuneUntil>state.time+1e-9 || targetHull.invincible>0 || targetHull.recover>0;
-    const hit=!actor.airborne && !target.airborne && range.close && range.across<=motion.reach && range.side===swing.side && !immune &&
+    const hit=!actor.finished && !target.finished && !actor.airborne && !target.airborne && range.close && range.across<=motion.reach && range.side===swing.side && !immune &&
       !hull.tow && !targetHull.tow && !hull.recover && actor.wobbleUntil<=state.time;
     if(!hit){event(kind,actor,{...data,hit:false,reason:immune?'immune':'miss'});return;}
     if(coach && target===state && kind==='bash' && state.time>=(targetHull.whistleUntil??0)) {
       targetHull.whistleUntil=state.time+16;
       target.whistleAt=state.time;
       event('whistle',target,{attacker:actor.id},'Coach calls a foul');
-      nextAiStrike='kick';
+      hull.nextAiStrike='kick';
       return;
     }
     const speeds=takeCombatHit(actor,target,swing.side,state.time,false,demo);
@@ -477,40 +520,42 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
     const power=actor.id==='gasparilla'?1.25:1;
     sideImpulse(targetHull,swing.side*motion.push*power*(target===state?pushResponse:1),actor.heading);
     damage(target,targetHull,power,0,swing.label);
-    if(actor===state.rival)nextAiStrike=kind==='bash'?'kick':'bash';
+    if(actor!==state)hull.nextAiStrike=kind==='bash'?'kick':'bash';
     if(actor===state){
       state.score+=kind==='kick'?250:225;
       charge(.09);
     }
   }
   function stepSpecials() {
-    const target=state.rival;
     for(let i=state.balls.length-1;i>=0;i--) {
-      const ball=state.balls[i],touch=stepBall(ball,target,H);
+      const ball=state.balls[i],target=state.rivals.find(r=>r.id===ball.targetId)??state.rival;
+      const targetHull=hulls.get(target),touch=stepBall(ball,target,H);
       const b=nav?null:raceChannelAt(course,ball.s);
       const dry=nav?!nav.wetAt(ball.x,ball.s):!b || ball.x<b.left || ball.x>b.right;
       if(!touch && !dry && ball.y>-.15 && state.time-ball.started<1.4)continue;
       state.balls.splice(i,1);
-      const hit=touch && !dry && target.strikeImmuneUntil<=state.time && !rivalHull.tow && !rivalHull.recover;
+      const hit=touch && !dry && target.strikeImmuneUntil<=state.time && !targetHull.tow && !targetHull.recover;
       if(hit){
         const side=strikeRange(state,target).side;
         const speeds=takeCombatHit(state,target,side,state.time,false);
-        const wiped=damage(target,rivalHull,1,0,'Soccer ball');
+        const wiped=damage(target,targetHull,1,0,'Soccer ball');
         charge(.09);state.score+=225;
-        event('ball-hit',state,{hit:true,objectId:ball.id,action:ball.kind,target:'rival',targetPose:contactPose(target),side,...speeds},wiped?'':'Ball on target');
+        event('ball-hit',state,{hit:true,objectId:ball.id,action:ball.kind,target:'rival',targetId:target.id,targetPose:contactPose(target),side,...speeds},wiped?'':'Ball on target');
       }else event('ball-down',state,{objectId:ball.id,action:ball.kind});
     }
     const p=state.waterPulse;
     if(!p)return;
     const previous=p.radius;
     p.radius=Math.min(powerRules.pulse,powerRules.pulseRate*(state.time-p.started));
-    const distance=Math.hypot(target.x-p.x,target.s-p.s);
-    if(!p.hit && !target.finished && !target.airborne && !rivalHull.tow &&
-       distance>=previous-2 && distance<=p.radius+1.6) {
+    for(const target of state.rivals){
+      const distance=Math.hypot(target.x-p.x,target.s-p.s),hull=hulls.get(target);
+      if(hull.lastPulse===p || target.finished || target.airborne || hull.tow ||
+         distance<previous-2 || distance>p.radius+1.6)continue;
+      hull.lastPulse=p;
       p.hit=true;target.speed*=.76;
       const side=strikeRange(state,target).side;
-      sideImpulse(rivalHull,side*3,target.heading);
-      event('pulse-hit',state,{target:'rival',radiusM:p.radius},'The swell reaches the other ski');
+      sideImpulse(hull,side*3,target.heading);
+      event('pulse-hit',state,{target:'rival',targetId:target.id,radiusM:p.radius},'The swell reaches the other ski');
     }
     if(p.radius>=powerRules.pulse)state.waterPulse=null;
   }
@@ -557,7 +602,7 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
   function spendItem(rider) {
     const item=rider.held, human=rider===state;
     let targetedThrow=false;
-    const other=human?state.rival:state;
+    const other=human?state.rival:closestRacer(racers,rider)??state;
     rider.held=null;
     if(item==='cafecito' || item==='doble') {
       const duration=(human?cafeDuration:powerRules.cup)*(item==='doble'?powerRules.doble:1);
@@ -579,7 +624,7 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
       const sn=Math.sin(rider.heading),cs=Math.cos(rider.heading);
       const range=Math.hypot(other.x-rider.x,other.s-rider.s);
       targetedThrow=canThrowAt(rider,other);
-      const cloud={id:'cloud-'+cloudSerial++,kind:'stink',deployed:true,owner:human?'player':'rival',
+      const cloud={id:'cloud-'+cloudSerial++,kind:'stink',deployed:true,ownerId:rider.id,owner:human?'player':'rival',
         x:rider.x-5.5*sn,s:nav?rider.s-5.5*cs:Math.max(0,rider.s-5.5*cs),
         width:6,length:7,active:true,expires:state.time+powerRules.stink};
       if(targetedThrow) {
@@ -595,7 +640,7 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
     }
     const itemMode=item==='stink'?(targetedThrow?'aimed-throw':'rear-trap'):'self';
     event('item',rider,{item,...(demo && {itemMode}),...(targetedThrow && {targetId:other.id})},targetedThrow?
-      (human?'Stink for '+state.demoDuel.name:state.demoDuel.name+' threw stink!'):human?{cafecito:'Cafecito boost',doble:'Cafecito doble',citrus:'Citrus charge',stink:'Stink bomb away'}[item]:'');
+      (human?'Stink for '+state.demoDuel.name:raceChoice(rider.id).person.name+' threw stink!'):human?{cafecito:'Cafecito boost',doble:'Cafecito doble',citrus:'Citrus charge',stink:'Stink bomb away'}[item]:'');
   }
   function useActions() {
     if(rules && !king)return;
@@ -616,11 +661,18 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
     if (!strike || king || (demo && state.speed<18) || state.time<strikeReady || player.pendingStrike || player.recover || player.tow ||
         state.airborne || player.rampControls.lipGesture || state.wobbleUntil>state.time) return;
     strikeReady=state.time+(coach?(strike==='kick'?1.25:1.05):strikeMotion(id,strike).recovery);
-    windUp(state,player,state.rival,strike);
+    windUp(state,player,closestRacer(state.rivals,state,strikeSides[strike])??state.rival,strike);
   }
 
   function checkGlides(rider,hull,oldX,oldS) {
     if(rider.airborne || rider.finished || hull.tow || hull.recover || hull.deck)return;
+    if(crossStream(localMarks(rider),rider,hull,oldX,oldS,state.time,event) && rider===state){
+      boost(rider.streamTime,rider.streamPower);
+      if(!demo){
+        state.message=rider.streamChain>1?'Slipstream ×'+rider.streamChain:'Slipstream';
+        messageUntil=state.time+.85;
+      }
+    }
     for(const panel of panels) {
       if(!crossedPanel(panel,oldX,oldS,rider))continue;
       const duration=passGlide(rider,hull.rampControls,panel,state.time,event);
@@ -1006,7 +1058,7 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
 
   function floatHull(rider, hull, input) {
     const t = state.waveTime;
-    const other=rider===state?state.rival:state;
+    const other=rider===state?state.rival:closestRacer(racers,rider)??state;
     const ridesWake=drag || circuit;
     if (!freshAt(rider)) {
       hull.bowWater=hull.sternWater=null;
@@ -1036,7 +1088,7 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
 
     const crouch = !!input.carve;
     const plane = clamp(rider.speed / (nav?78:baseCap), 0, 1);
-    const thrust = (input.throttle || rider === state.rival) ? plane : 0;
+    const thrust = (input.throttle || rider !== state) ? plane : 0;
     const stiffness = crouch ? 46 : 108 + 26 * thrust;
     const damping = crouch ? 20 : 13;
     const draft = crouch ? -0.082 : -0.029;
@@ -1264,7 +1316,8 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
     if(hull.tow) return;
     const from={x:oldX,s:oldS};
     let touched=null;
-    for(const o of solids) {
+    const nearby=Math.abs(oldX-rider.x)+Math.abs(oldS-rider.s)<3?localSolids(rider):solids;
+    for(const o of nearby) {
       if(o.active===false || (rider.airborne && rider.y-.25>(o.topY??(o.kind==='lift'?3.45:o.kind==='dock'?1.23:.70)))) continue;
       if(o.ramp) {
         const deck=o.ramp;
@@ -1379,7 +1432,7 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
     if(pullFromRoots(state,player) || towCrossing(state,player)) return previous;
     rememberCrossing(state,player);
     const steer = clamp(Number(input.steer) || 0, -1, 1);
-    const zone = !state.airborne && state.objects.find(o => o.active && (o.kind === 'weeds' || o.kind === 'slick') && contains(o, state.s, state.x));
+    const zone = !state.airborne && zones.find(o => o.active && contains(o, state.s, state.x));
     const brake = pedal(input.brake);
     const snap = carve(input, steer);
     const reverse=pedal(input.reverse);
@@ -1416,7 +1469,7 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
       const launch = id === 'couple' ? 0.62 + 0.38 * clamp(state.speed / 50, 0, 1) : 1;
       const thrust = Math.max(6, 24.3 - 0.225 * state.speed) * launch * (zone?.kind === 'weeds' ? 0.80 : 1);
       const panelThrust=eurekaGlide && state.glideTime>0 ? EUREKA_GLIDE_THRUST : 0;
-      const extraThrust = Math.max(panelThrust,65 * ordinaryBoost, heat * (id === 'cafecito' ? 108 : 68));
+      const extraThrust = Math.max(state.streamPower*155,panelThrust,65 * ordinaryBoost, heat * (id === 'cafecito' ? 108 : 68));
       const pull = (thrust * (waterLine?.thrust ?? 1) + extraThrust + (waterLine?.extra ?? 0))*landingThrust(player);
       const decel = panelCoast ? waterDrag(state.speed)+friction : heat ? 24 : 12;
       const accel = state.speed > limit ? decel : Math.max(0, throttle * pull - friction);
@@ -1467,24 +1520,25 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
     return { oldS, oldX };
   }
 
-  function separateSkis(oldX,oldS,oldHeading,rivalX,rivalS,rivalHeading) {
-    const r=state.rival;
-    if(state.rootRescue || r.rootRescue)return;
+  function separateSkis(first,player,oldX,oldS,oldHeading,{r,hull:rivalHull,from}) {
+    const {x:rivalX,s:rivalS,heading:rivalHeading}=from;
+    const human=first===state;
+    if(first.rootRescue || r.rootRescue)return;
     if(r.finished){
       const coast=rivalHull.finishCoast;
-      if(!rivalHull.solidFinish || Math.abs(r.y-state.y)>.76 || player.tow)return;
+      if(!rivalHull.solidFinish || Math.abs(r.y-first.y)>.76 || player.tow)return;
       const shape={x:r.x,s:r.s,yaw:r.heading,width:HALF_HULL*2,length:SKI_LENGTH};
-      const hit=sweepHull(shape,{x:oldX+r.x-rivalX,s:oldS+r.s-rivalS},state);
+      const hit=sweepHull(shape,{x:oldX+r.x-rivalX,s:oldS+r.s-rivalS},first);
       if(!hit)return;
       const winnerStep=Math.hypot(r.x-rivalX,r.s-rivalS);
-      const incomingStep=Math.hypot(state.x-oldX,state.s-oldS)+1.76*Math.abs(angleDifference(state.heading,oldHeading));
+      const incomingStep=Math.hypot(first.x-oldX,first.s-oldS)+1.76*Math.abs(angleDifference(first.heading,oldHeading));
       if(coast && yieldWinner(r,coast,hit,winnerStep,incomingStep))return;
-      const from={x:oldX,s:oldS}, to={x:hit.x,s:hit.s,heading:state.heading,y:state.y,airborne:state.airborne};
+      const from={x:oldX,s:oldS}, to={x:hit.x,s:hit.s,heading:first.heading,y:first.y,airborne:first.airborne};
       if(clearFinishMove(from,to)){
-        state.x=to.x;state.s=to.s;
+        first.x=to.x;first.s=to.s;
       }else{
         // Both proposed moves were obstructed. Retry from the wet poses.
-        Object.assign(state,{x:oldX,s:oldS,heading:oldHeading});
+        Object.assign(first,{x:oldX,s:oldS,heading:oldHeading});
         Object.assign(r,{x:rivalX,s:rivalS,heading:rivalHeading});
         if(coast)coast.travel=Math.max(0,coast.travel-winnerStep);
       }
@@ -1492,90 +1546,93 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
     }
     // The contact solver separates each tick by 2 mm. Rearm only after daylight
     // between the hulls, so rubbing the same shoulder cannot renew the boost.
-    if(shoulderLatched && !sweepHull({x:r.x,s:r.s,yaw:r.heading,width:1.72,length:3.5},state,state))shoulderLatched=false;
-    if(Math.abs(r.s-state.s)>5 || Math.abs(r.x-state.x)>4 || Math.abs(r.y-state.y)>.76 ||
+    if(human && rivalHull.shoulderLatched && !sweepHull({x:r.x,s:r.s,yaw:r.heading,width:1.72,length:3.5},first,first))rivalHull.shoulderLatched=false;
+    if(Math.abs(r.s-first.s)>5 || Math.abs(r.x-first.x)>4 || Math.abs(r.y-first.y)>.76 ||
        player.tow || rivalHull.tow) return;
     const shape={x:r.x,s:r.s,yaw:r.heading,width:HALF_HULL*2,length:SKI_LENGTH};
     const relativeStart={x:oldX+r.x-rivalX,s:oldS+r.s-rivalS};
-    const contact=sweepHull(shape,relativeStart,state);
+    const contact=sweepHull(shape,relativeStart,first);
     if(!contact) return;
-    if(!rules && !shoulderLatched && !player.pendingStrike && !rivalHull.pendingStrike &&
-        !player.recover && !rivalHull.recover && shoulderContact(state,r,contact,state.time)) {
-      state.shoulderBoostUntil=r.shoulderBoostUntil=state.time+powerRules.shoulder;
+    if(human && !rules && !rivalHull.shoulderLatched && !player.pendingStrike && !rivalHull.pendingStrike &&
+        !player.recover && !rivalHull.recover && shoulderContact(first,r,contact,state.time)) {
+      first.shoulderBoostUntil=r.shoulderBoostUntil=state.time+powerRules.shoulder;
       boost(powerRules.shoulder,.09);
-      event('shoulder-boost',state,{target:'rival',duration:powerRules.shoulder});
+      event('shoulder-boost',first,{target:'rival',duration:powerRules.shoulder});
     }
-    shoulderLatched=true;
-    const weight=id==='couple'?.23:.50;
-    const dx=contact.x-state.x,ds=contact.s-state.s;
-    state.s=clamp(state.s+ds*weight,0,course.length);
-    r.s=clamp(r.s-ds*(1-weight),0,course.length);
-    state.x+=dx*weight;r.x-=dx*(1-weight);
+    if(human)rivalHull.shoulderLatched=true;
+    const weight=first.id==='couple'?.23:.50;
+    const dx=contact.x-first.x,ds=contact.s-first.s;
+    // The Fontana grid is south of Eureka's local origin. Clamping a
+    // shoulder tap to zero would sweep both skis through 1.4 km of banks.
+    const [south,north]=nav?circuit.limits:[0,course.length];
+    first.s=clamp(first.s+ds*weight,south,north);
+    r.s=clamp(r.s-ds*(1-weight),south,north);
+    first.x+=dx*weight;r.x-=dx*(1-weight);
     // The bank can take up one hull's share. Transfer the rest to the hull
     // with open water so that a parallel collision cannot push either ashore.
-    const px=state.x,rx=r.x;
-    state.x=contactLimit(state); r.x=contactLimit(r);
-    const pClip=px-state.x,rClip=rx-r.x;
+    const px=first.x,rx=r.x;
+    first.x=contactLimit(first); r.x=contactLimit(r);
+    const pClip=px-first.x,rClip=rx-r.x;
     if(pClip){r.x-=pClip;r.x=contactLimit(r);}
-    if(rClip){state.x-=rClip;state.x=contactLimit(state);}
-    if(ds<-.003 && state.speed>r.speed+1) state.speed=approach(state.speed,r.speed,H*38);
-    if(ds>.003 && r.speed>state.speed+1) r.speed=approach(r.speed,state.speed,H*38);
-    solidContact(state,player,oldX,oldS);
+    if(rClip){first.x-=rClip;first.x=contactLimit(first);}
+    if(ds<-.003 && first.speed>r.speed+1) first.speed=approach(first.speed,r.speed,H*38);
+    if(ds>.003 && r.speed>first.speed+1) r.speed=approach(r.speed,first.speed,H*38);
+    solidContact(first,player,oldX,oldS);
     solidContact(r,rivalHull,rivalX,rivalS);
-    crossingContact(state,player,oldS);
+    crossingContact(first,player,oldS);
     crossingContact(r,rivalHull,rivalS);
     if(player.tow || rivalHull.tow) return;
     // A dock or a pylon can absorb the front boat's share of the impulse.
     // Transfer any remaining separation to the boat with room behind it.
     // Recheck each move against the bank and solid faces before accepting it.
-    const playerBehind=(state.s-r.s)*Math.cos(state.heading)+(state.x-r.x)*Math.sin(state.heading)<0;
+    const playerBehind=(first.s-r.s)*Math.cos(first.heading)+(first.x-r.x)*Math.sin(first.heading)<0;
     for(let attempt=0;attempt<4;attempt++) {
       shape.x=r.x;shape.s=r.s;
-      const overlap=sweepHull(shape,state,state);
+      const overlap=sweepHull(shape,first,first);
       if(!overlap) return;
       const movePlayer=(attempt%2===0)===playerBehind;
-      const boat=movePlayer?state:r,hull=movePlayer?player:rivalHull;
+      const boat=movePlayer?first:r,hull=movePlayer?player:rivalHull;
       const fromX=boat.x,fromS=boat.s;
       const sign=movePlayer?1:-1;
-      boat.x+=sign*(overlap.x-state.x);
-      boat.s=clamp(boat.s+sign*(overlap.s-state.s),0,course.length);
+      boat.x+=sign*(overlap.x-first.x);
+      boat.s=clamp(boat.s+sign*(overlap.s-first.s),south,north);
       boat.x=contactLimit(boat);
       solidContact(boat,hull,fromX,fromS);
       crossingContact(boat,hull,fromS);
       if(hull.tow) return;
     }
     shape.x=r.x;shape.s=r.s;
-    if(sweepHull(shape,state,state)) {
+    if(sweepHull(shape,first,first)) {
       // Neither can advance or rotate into the gap this tick. Retain the
       // last traversable poses so pushing in a corner cannot phase the hulls.
-      Object.assign(state,{x:oldX,s:oldS,heading:oldHeading});
+      Object.assign(first,{x:oldX,s:oldS,heading:oldHeading});
       Object.assign(r,{x:rivalX,s:rivalS,heading:rivalHeading});
     }
   }
 
   // Hold a water-side lane until the stern clears. Keep the approach bearing
   // through the maneuver, including on the southbound leg of the circuit.
-  function passBlockingHull(r, axis) {
+  function passBlockingHull(r, axis, hull) {
     const oncoming=circuit && Math.cos(state.heading-r.heading)<-.65;
-    if (r.airborne || state.airborne || player.tow || (!passing && state.speed > 14 && !oncoming)) {
-      passing = null;
+    if (state.finished || r.airborne || state.airborne || player.tow || (!hull.passing && state.speed > 14 && !oncoming)) {
+      hull.passing = null;
       return null;
     }
-    const bearing = passing?.bearing ?? (circuit ? r.heading : axis);
+    const bearing = hull.passing?.bearing ?? (circuit ? r.heading : axis);
     const fx = Math.sin(bearing), fs = Math.cos(bearing);
     const dx = state.x-r.x, ds = state.s-r.s;
     const ahead = dx*fx + ds*fs, across = dx*fs - ds*fx;
     const closingSpeed=r.speed+(oncoming?state.speed:0);
     const reach = SKI_LENGTH + .95*closingSpeed*MPH;
-    if (ahead < (passing ? -SKI_LENGTH-1 : .5) || ahead > reach + (passing ? 6 : 0) ||
-        Math.abs(across) > (passing ? 8 : 2.7)) {
-      passing = null;
+    if (ahead < (hull.passing ? -SKI_LENGTH-1 : .5) || ahead > reach + (hull.passing ? 6 : 0) ||
+        Math.abs(across) > (hull.passing ? 8 : 2.7)) {
+      hull.passing = null;
       return null;
     }
     const skew = state.heading-bearing;
     const laneWidth = HALF_HULL*(1+Math.abs(Math.cos(skew))) +
       SKI_LENGTH/2*Math.abs(Math.sin(skew)) + 1.05;
-    if (!passing) {
+    if (!hull.passing) {
       const preferred = Math.sign(-across) || Math.sign(nav?-state.atlasCursor.lateralM:(banks(state.s).center-state.x)*fs) || 1;
       for (const side of [preferred,-preferred]) {
         const x = state.x + side*laneWidth*fs, s = state.s - side*laneWidth*fx;
@@ -1588,12 +1645,12 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
           return bank && p.x-beam >= bank.left && p.x+beam <= bank.right;
         })) continue;
         if (solids.some(o => o.active!==false && sweepHull(o,entry,exit))) continue;
-        passing = {bearing,side};
+        hull.passing = {bearing,side};
         break;
       }
-      if (!passing) return null;
+      if (!hull.passing) return null;
     }
-    const lateral = across + passing.side*laneWidth;
+    const lateral = across + hull.passing.side*laneWidth;
     const look = clamp(ahead-SKI_LENGTH,2,9);
     return clamp(angleDifference(bearing+Math.atan2(lateral,look),r.heading)*1.9,-1,1);
   }
@@ -1601,7 +1658,7 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
   // These lake and waterway races put supply wings off the glide-panel line.
   // When empty-handed the pirate can trade the centre panel for a visible cup.
   function seekWesternPickup(r,input) {
-    if(r.held || r.loop.passed<3 || r.loop.missed || r.airborne || rivalHull.recover ||
+    if(r.held || r.loop.passed<3 || r.loop.missed || r.airborne || hulls.get(r).recover ||
        slipstream.state.rivalDraft>.25)return false;
     const bearing=nav.sample(r.atlasCursor.routeM+12).heading;
     const fx=Math.sin(bearing),fs=Math.cos(bearing);
@@ -1633,7 +1690,7 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
   // longer than the powered shoulder, so the pirate can line up before it.
   function followAtlasWake(r,input) {
     if(slipstream.state.wake.leader!=='player' || state.airborne || r.airborne ||
-       r.loop.missed || rivalHull.recover || state.speed<20)return false;
+       r.loop.missed || hulls.get(r).recover || state.speed<20)return false;
     const gap=state.atlasCursor.raceM-r.atlasCursor.raceM;
     const distance=Math.hypot(state.x-r.x,state.s-r.s);
     if(gap<6 || gap>110 || distance>110)return false;
@@ -1686,7 +1743,7 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
   }
 
   function steerHarbourFairway(r,input,clearSide=0) {
-    if(r.loop.missed || r.airborne || rivalHull.recover)return false;
+    if(r.loop.missed || r.airborne || hulls.get(r).recover)return false;
     const m=r.atlasCursor.routeM,look=8+.18*r.speed;
     if(m+look+20>=course.atlas.distanceM)return false;
     const target=nav.sample(m+look),exit=nav.sample(m+look+20);
@@ -1773,7 +1830,7 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
     const look=clamp(5+r.speed*.13,6,17);
     const rampRejoin=atlas.shortcut?.kind==='wet'?0:(atlas.shortcut?.rejoinM??0);
     if(c.branch!=='main' || c.routeM<rampRejoin+look ||
-       c.routeM+look+20>=atlas.distanceM || r.loop.missed || r.airborne || rivalHull.recover)return;
+       c.routeM+look+20>=atlas.distanceM || r.loop.missed || r.airborne || hulls.get(r).recover)return;
     const cap=freshAt(r)?78:85;
     if(input.pace>=cap)return;
     let pace=cap;
@@ -1817,8 +1874,8 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
     }
   }
 
-  function driveRival() {
-    const r = state.rival;
+  function driveRival(r,rivalHull) {
+    const field=r.paceFactor*(1+r.band);
     if (r.finished) {
       if(rivalHull.finishCoast){
         coastWinner(r,rivalHull.finishCoast,H);
@@ -1840,12 +1897,13 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
     }
     const glideExit=eurekaGlide && r.glideTime>0 ? EUREKA_GLIDE_POWER : 0;
     const sling=demo && r.slingUntil>state.time ? .23 : 0;
-    const rivalPower=Math.max(r.cafeHeat*(r.burnStrength||1)*.32,r.superTime>0?.1:0,glideExit,sling);
+    const rivalPower=Math.max(r.streamPower,r.cafeHeat*(r.burnStrength||1)*.32,r.superTime>0?.1:0,glideExit,sling);
     let oldS = r.s, oldX=r.x;
     const b = nav?null:banks(r.s), axis=nav?nav.sample(r.atlasCursor.routeM,r.atlasCursor.branch).heading:tangent(r.s);
-    const passSteer = passBlockingHull(r,axis);
-    const near = !rules && !r.finished && passSteer===null && (nav?Math.hypot(state.s-r.s,state.x-r.x):Math.abs(state.s-r.s)) < 4.5 && !state.airborne && !r.airborne;
-    const liningUp = near && state.time >= aiStrikeReady - 1 && state.speed > 16 && !rivalHull.recover;
+    const passSteer = passBlockingHull(r,axis,rivalHull);
+    const target=closestRacer(racers,r);
+    const near=!rules && target && passSteer===null && Math.hypot(target.s-r.s,target.x-r.x)<4.5 && !target.airborne && !r.airborne;
+    const liningUp=near && state.time>=rivalHull.aiStrikeReady-1 && target.speed>16 && !rivalHull.recover;
     const shoulder=r.shoulderBoostUntil>state.time?.09:0;
     if (circuit) {
       const input=nav?nav.pilot(r):circuitPilot(r);
@@ -1873,7 +1931,7 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
       const pace=input.pace*(demo?1:cruiseScale)*(r.glideTime>0?1+glidePower:1)*cap*(1+shoulder)*field
         *waterLine.efficiency*(rivalHull.recover ? .66 : 1);
       const itemThrust=demo?Math.max(65*rivalPower,68*r.cafeHeat*(r.burnStrength||1)):65*rivalPower;
-      const thrust=(field*Math.max(6,24.1-r.speed*.225)+65*shoulder+itemThrust)*waterLine.thrust+waterLine.extra;
+      const thrust=(field*Math.max(6,24.1-r.speed*.225)+65*shoulder+Math.max(itemThrust,155*r.streamPower))*waterLine.thrust+waterLine.extra;
       r.speed=approach(r.speed,pace,H*(r.speed>pace?36:thrust*landingThrust(rivalHull)));
       if(rivalHull.launch)capFlight(r);
       if(r.loop.returning) returnBow(r,input,H);
@@ -1886,18 +1944,18 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
     } else {
       const deck = ramps.find(o => r.s >= o.s - 35 && r.s <= o.lipS + 3);
       const lane = b.center + Math.min(2.1, b.width / 4);
-      const plan=drag?.rivalPlan(state,b,deck);
-      const targetX = deck ? deck.x : liningUp ? state.x : plan?.lane??lane;
+      const plan=drag?.rivalPlan(state,b,deck,r);
+      const targetX = deck ? deck.x : liningUp ? target.x : plan?.lane??lane;
       if(plan && plan.action!==state.drag.rivalAction) {
         state.drag.rivalAction=plan.action;
         if(plan.action!=='race') event('rival-opening',r,{action:plan.action});
       }
       const waterLine=drag?.response(state,r,{throttle:!rivalHull.recover,steer:passSteer??Math.sign(targetX-r.x)},H,event);
       const dragCap = purseFactor(r) * (1 + Math.max(rivalPower, waterLine?.slingPower ?? 0));
-      const pace = rivalHull.recover ? 22 : (r.glideTime>0 && !glideExit?1+glidePower:1) * dragCap*(baseCap + (rivalId === 'mick' ? 2.5 : 0) - 1.2)
+      const pace = rivalHull.recover ? 22 : (r.glideTime>0 && !glideExit?1+glidePower:1) * dragCap*(baseCap + (r.id === 'mick' ? 2.5 : 0) - 1.2)
         * (1+shoulder)*(plan?.efficiency??1)*(waterLine?.efficiency??1)*field;
       const panelCoast=coastingFromPanel(r,rivalHull,pace,rivalPower>0 || shoulder>0);
-      const motor=field*Math.max(6,24.1-r.speed*.225)+Math.max(glideExit?EUREKA_GLIDE_THRUST:0,65*(shoulder+rivalPower));
+      const motor=field*Math.max(6,24.1-r.speed*.225)+Math.max(155*r.streamPower,glideExit?EUREKA_GLIDE_THRUST:0,65*(shoulder+rivalPower));
       const decel=panelCoast?waterDrag(r.speed):19;
       r.speed=approach(r.speed,pace,H*(plan && r.speed>pace?decel:motor*(waterLine?.thrust??1)+(waterLine?.extra??0)));
       if(rivalHull.launch)capFlight(r);
@@ -1929,15 +1987,16 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
     if(rivalHull.relocatedAt===state.time){oldX=r.x;oldS=r.s;}
     solidContact(r,rivalHull,oldX,oldS);
     crossingContact(r,rivalHull,oldS);
-    const alongside=liningUp && !rivalHull.pendingStrike && !rivalHull.tow && !player.tow &&
-       r.wobbleUntil<=state.time && strikeRange(r,state).close;
-    if(!alongside)aiAlongsideSince=null;
-    else aiAlongsideSince??=state.time;
-    // Read the other hull before committing the swing. The ordinary wind-up
-    // and contact checks still decide whether a fast pass can clear the blow.
-    if(alongside && state.time>=aiStrikeReady && (!slipstream || state.time-aiAlongsideSince>=.30)) {
-      windUp(r,rivalHull,state,nextAiStrike);
-      aiStrikeReady=state.time+.95;
+    const alongside=liningUp && !rivalHull.pendingStrike && !rivalHull.tow && !hulls.get(target).tow &&
+      r.wobbleUntil<=state.time && strikeRange(r,target).close;
+    if(!alongside || rivalHull.mark!==target)rivalHull.alongsideSince=null;
+    rivalHull.mark=target;
+    if(alongside){
+      rivalHull.alongsideSince??=state.time;
+      if(state.time>=rivalHull.aiStrikeReady && (!slipstream || state.time-rivalHull.alongsideSince>=.30)){
+        windUp(r,rivalHull,target,rivalHull.nextAiStrike);
+        rivalHull.aiStrikeReady=state.time+.95;
+      }
     }
   }
 
@@ -2010,7 +2069,7 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
       nav.score(rider,oldX,oldS,state.time,H,event);
       rider.topSpeed=atlasTopSpeed(rider);
       if(rider===state && rider.loop.passed>passed){charge(.12);state.score+=50;}
-      else if(harbourBanks && rider===state.rival && !rider.superTime && rider.loop.passed>passed){
+      else if(harbourBanks && rider.id===rivalId && !rider.superTime && rider.loop.passed>passed){
         rider.charge=Math.min(1,rider.charge+.12);
       }
       return;
@@ -2030,8 +2089,16 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
     if(rider===state && rider.loop.passed>passed) {charge(.12);state.score+=50;}
   }
 
+  function indexObjects(){
+    while(indexedObjects<state.objects.length){
+      const o=state.objects[indexedObjects++];
+      if(o.deployed || o.kind==='buoy')hazards.push(o);
+      else if(o.kind==='weeds' || o.kind==='slick')zones.push(o);
+    }
+  }
   function objects(oldS, oldX) {
-    for (const o of state.objects) {
+    indexObjects();
+    for (const o of hazards) {
       if (!o.active) continue;
       if (o.deployed) {
         if (state.time >= o.expires) o.active = false;
@@ -2046,8 +2113,10 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
             if(t<1)continue;
             delete o.throw;o.heightAboveWater=0;
           }
-          const actor=o.owner==='rival'?state.rival:state, victim=actor===state?state.rival:state;
-          const hull=victim===state?player:rivalHull;
+          const actor=racers.find(r=>r.id===o.ownerId)??(o.owner==='rival'?state.rival:state);
+          const victim=racers.find(r=>r!==actor && !r.finished && !r.airborne && !hulls.get(r).tow && contains(o,r.s,r.x));
+          if(!victim)continue;
+          const hull=hulls.get(victim);
           if(!victim.finished && !victim.airborne && !hull.tow && contains(o,victim.s,victim.x)){
             o.active=false;
             if(victim.strikeImmuneUntil<=state.time+1e-9 && !hull.invincible && !hull.recover) {
@@ -2136,13 +2205,47 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
       nextFlavor = state.time + 14;
     }
   }
+  function scoreOpponent({r,hull:rivalHull,from,grounded:rivalGrounded}){
+    const {x:rivalX,s:rivalS}=from;
+    checkGlides(r,rivalHull,rivalX,rivalS);
+    if(!r.finished) {
+      if(circuit) scoreCircuit(r,rivalHull,rivalX,rivalS,rivalGrounded);
+      else if(finishMark ? crossesFinishMark(r,rivalHull,rivalX,rivalS) : r.s>=finishS) {r.finished=true;r.finishTime??=state.time;}
+      else r.finishTime=null;
+      if(r.finished){
+        rivalHull.finishCoast=planFinishCoast(course,finishWater,solids,r,finishMark,clearRibbonLane);
+        // A grounded sprint winner remains solid when there is no stopping
+        // strip. A commercial winner is already at the physical end cap.
+        const groundedSprint=!circuit && (finishMark || course.commercial) && !r.airborne && !rivalHull.deck && !rivalHull.tow;
+        if(rivalHull.finishCoast || finishRibbon || groundedSprint){
+          rivalHull.solidFinish=true;
+          if(!rivalHull.finishCoast)r.speed=0;
+          r.finishPose??=Object.freeze({x:r.x,s:r.s});
+          rivalHull.combatYaw=0;
+          rivalHull.pendingStrike=null;
+          if(player.pendingStrike?.targetId===r.id)player.pendingStrike=null;
+          for(const o of state.objects)if(o.deployed && o.ownerId===r.id)o.active=false;
+        }
+      }
+    }
+  }
   function tick(input) {
+    // A tilt hold can cross its threshold and lift between motor ticks.
+    // Honor that entry once, then let the normal release path take over.
+    if(pendingCarveDirection){
+      if(!input.carve)input={...input,carve:true,carveDirection:pendingCarveDirection};
+      pendingCarveDirection=0;
+    }
     state.time = ++ticks * H;
+    indexObjects();
+    updateBand(ticks);
     slipstream?.begin(state,event);
     advanceRampTimers(state,player.rampControls,state.time);
-    advanceRampTimers(state.rival,rivalHull.rampControls,state.time);
     tickHull(state, player);
-    tickHull(state.rival, rivalHull);
+    for(const {r,hull} of opponents){
+      advanceRampTimers(r,hull.rampControls,state.time);
+      tickHull(r,hull);
+    }
     if (state.time >= messageUntil) state.message = '';
     state.superTime = Math.max(0, state.superTime - H);
     state.tauntTime = Math.max(0, state.tauntTime - H);
@@ -2159,56 +2262,57 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
     if (rivalHull.solidFinish) { edges.delete('bash'); edges.delete('kick'); }
     if (edges.size) useActions();
     edges.clear();
-    if(demo)advanceDemoWildlife(demoWildlife,state.atlasCursor.routeM,state.rival.atlasCursor.routeM);
+    if(demo)wildlife();
     for (const animal of gators) advanceGator(animal,state.s,state.rival.s,state.waveTime);
-    const r=state.rival,rivalHeading=r.heading,oldHeading=state.heading;
-    const playerGrounded = finishRibbon && onFinishWater(state,player);
-    const rivalGrounded = finishRibbon && onFinishWater(r,rivalHull);
-    let rivalX=r.x,rivalS=r.s;
-    const { oldS, oldX } = drivePlayer(input);
-    driveRival();
-    if(rivalHull.relocatedAt===state.time){rivalX=r.x;rivalS=r.s;}
-    separateSkis(oldX,oldS,oldHeading,rivalX,rivalS,rivalHeading);
-    if(nav) {
-      atlasBank(state,player,oldX,oldS,oldHeading);
-      if(demo)releaseShore(oldX,oldS);
-      if(!r.finished) atlasBank(r,rivalHull,rivalX,rivalS,rivalHeading);
+    const oldHeading=state.heading,playerGrounded=finishRibbon && onFinishWater(state,player);
+    const {oldS,oldX}=state.finished?{oldX:state.x,oldS:state.s}:drivePlayer(input);
+    for(const o of opponents){
+      const {r,hull,from}=o;
+      from.x=r.x;from.s=r.s;from.heading=r.heading;
+      o.grounded=finishRibbon && onFinishWater(r,hull);
+      driveRival(r,hull);
+      if(hull.relocatedAt===state.time){from.x=r.x;from.s=r.s;}
+    }
+    for(let i=0;i<opponents.length;i++){
+      const o=opponents[i],{r,hull,from}=o;
+      if(!state.finished)separateSkis(state,player,oldX,oldS,oldHeading,o);
+      for(let j=i+1;j<opponents.length;j++){
+        const other=opponents[j];
+        if(!r.finished)separateSkis(r,hull,from.x,from.s,from.heading,other);
+        else if(!other.r.finished)separateSkis(other.r,other.hull,other.from.x,other.from.s,other.from.heading,o);
+      }
+    }
+    if(nav){
+      if(!state.finished){
+        atlasBank(state,player,oldX,oldS,oldHeading);
+        if(demo)releaseShore(oldX,oldS);
+      }
+      for(const {r,hull,from} of opponents)if(!r.finished)atlasBank(r,hull,from.x,from.s,from.heading);
     }else if(finishMark){
       containRunout(state,oldX,oldS,oldHeading);
-      containRunout(r,rivalX,rivalS,rivalHeading);
+      for(const {r,from} of opponents)containRunout(r,from.x,from.s,from.heading);
     }
     if (state.reverseSpeed) {
       const asternM=(oldX-state.x)*Math.sin(state.heading)+(oldS-state.s)*Math.cos(state.heading);
       if (asternM < .00001) state.reverseSpeed=0;
     }
-    if(tide){checkRoots(state,player);checkRoots(r,rivalHull);}
-    resolveStrike(state,player,r,rivalHull);
-    resolveStrike(r,rivalHull,state,player);
+    if(tide)for(const rider of racers)checkRoots(rider,hulls.get(rider));
+    for(const actor of racers){
+      const hull=hulls.get(actor);
+      if(!hull.pendingStrike)continue;
+      const target=racers.find(r=>r!==actor && r.id===hull.pendingStrike.targetId);
+      if(target)resolveStrike(actor,hull,target,hulls.get(target));
+    }
     if(state.balls.length || state.waterPulse)stepSpecials();
     checkGlides(state,player,oldX,oldS);
-    checkGlides(r,rivalHull,rivalX,rivalS);
-    if(!r.finished) {
-      if(circuit) scoreCircuit(r,rivalHull,rivalX,rivalS,rivalGrounded);
-      else if(finishMark ? crossesFinishMark(r,rivalHull,rivalX,rivalS) : r.s>=finishS) {r.finished=true;r.finishTime??=state.time;}
-      else r.finishTime=null;
-      if(r.finished){
-        rivalHull.finishCoast=planFinishCoast(course,finishWater,solids,r,finishMark,clearRibbonLane);
-        // A grounded sprint winner remains solid when there is no stopping
-        // strip. A commercial winner is already at the physical end cap.
-        const groundedSprint=!circuit && (finishMark || course.commercial) && !r.airborne && !rivalHull.deck && !rivalHull.tow;
-        if(rivalHull.finishCoast || finishRibbon || groundedSprint){
-          rivalHull.solidFinish=true;
-          if(!rivalHull.finishCoast)r.speed=0;
-          r.finishPose??=Object.freeze({x:r.x,s:r.s});
-          rivalHull.combatYaw=0;
-          player.pendingStrike=rivalHull.pendingStrike=null;
-          state.balls.length=0;
-          for(const o of state.objects)if(o.deployed && o.owner==='rival')o.active=false;
-        }
-      }
+    for(const o of opponents)scoreOpponent(o);
+    objects(oldS,oldX);
+    if(!rules)stepPickups(state,{x:oldX,s:oldS},starts,event);
+    if(state.finished){
+      recordRaceWakes(state);
+      slipstream?.currentWake(state);
+      return;
     }
-    objects(oldS, oldX);
-    if(!rules)stepPickups(state,{x:oldX,s:oldS},{x:rivalX,s:rivalS},event);
     if (circuit) scoreCircuit(state,player,oldX,oldS,playerGrounded);
     const crossedMark=finishMark && crossesFinishMark(state,player,oldX,oldS);
     state.progress = circuit ? state.loop.progress : raceProgress(course, state.s, startS, finishS);
@@ -2221,13 +2325,14 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
     if (circuit ? state.finished : finishMark ? crossedMark : state.s >= finishS) {
       state.finished = true;
       state.finishTime??=state.time;
-      state.place = state.rival.finished && state.rival.finishTime < state.finishTime ? 2 : 1;
-      event('finish', state, { place: state.place }, state.place === 1 ? 'First across' : 'Second across');
+      state.place=1+state.rivals.filter(r=>r.finished && r.finishTime<state.finishTime).length;
+      event('finish', state, { place: state.place }, ['','First','Second','Third','Fourth'][state.place]+' across');
     } else if(!circuit) state.finishTime=null;
+    focusOpponent();
     updateActions();
     if(rivalHull.solidFinish){state.inReach=false;state.actionReady.strike=state.actionReady.kick=false;}
     riderFlavor();
-    if(demo)updateDemoDuel(course,state,input,event,boost,charge,state.held==='stink' && canThrowAt(state,r));
+    if(demo)updateDemoDuel(course,state,input,event,boost,charge,state.held==='stink' && canThrowAt(state,state.rival));
     recordRaceWakes(state);
     slipstream?.currentWake(state);
   }
@@ -2244,6 +2349,7 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
           // even if the phone returns to neutral before the next step.
           if((action==='bash'||action==='kick') && !edges.has(action))
             strikeSides[action]=Math.sign(input.strikeSide)||0;
+          if(action==='carve' && input.carveDirection)pendingCarveDirection=input.carveDirection;
           edges.add(action);
         }
         heldActions.add(action);
@@ -2266,7 +2372,7 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
       if (started) tick(input);
       else {
         floatHull(state, player, {});
-        floatHull(state.rival, rivalHull, {});
+        for(const {r,hull} of opponents)floatHull(r,hull,{});
       }
     }
     return state;
@@ -2275,5 +2381,15 @@ export function createRace(course, riderId = 'mick', {start, variant: requestedV
   function prepareLaunch(dt,input={},remaining=0) {
     if(!started && (drag || demo)) slipstream.prepare(dt,input,remaining);
   }
-  return { state, step, idle, reset, prepareLaunch, wakeFootprint:nav?.wakeFootprint };
+  // A timing replay can keep the other clocks running after a player
+  // win. Retire the scored hull, leave the field racing with no band, and
+  // never extrapolate finish times from speed or the remaining metres.
+  function runOutField(seconds){
+    if(!demo || !state.finished || !Number.isFinite(seconds))return;
+    for(let i=0;i<seconds/H && opponents.some(o=>!o.r.finished);i++){
+      state.waveTime=++waveTicks*H;
+      tick({});
+    }
+  }
+  return { state, step, idle, reset, prepareLaunch, runOutField, wakeFootprint:nav?.wakeFootprint };
 }

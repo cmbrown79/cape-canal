@@ -37,7 +37,9 @@ window.sessionProof=async function(kind,view,probe='',fault=''){
   }
   if(mobile)doc.querySelector('#tilt-no').click();
   if(kind==='still')return entry;
-  await wait(()=>window.receipt?.intervals,115000);
+  await wait(()=>window.receipt?.intervals,320000);
+  const route=await (await fetch('/data/rides/eureka-demo.json',{cache:'no-store'})).json();
+  entry.gateCount=route.circuit.gates.length;
   receipt.entry=entry;
   if(probe){receipt.profile=win.raceProfile.summary();receipt.stamps=win.bootStamps;}
   return receipt;

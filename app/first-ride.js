@@ -20,8 +20,9 @@ export function firstRide(course,storage,label) {
     if(phase==='countdown' && (remaining>1 || live) && !paused){
       const drive=touch?'Stick ↑':tilt?'Pitch ↓':label('throttle');
       const steer=touch?'↔':tilt?'Lean':label('left')+' '+label('right');
-      const rows=[[drive+' · '+steer,'Gas · Steer'],[mobile?'Tap fist':label('bash'),'Strike'],
-        [mobile?'Swipe ↑':label('kick'),'Kick'],[mobile?'Cube':label('item'),'Item'],[mobile?'⌃⌃':label('jump'),'Hop']];
+      const rows=[[drive+' · '+steer,'Gas · Steer'],[label('bash'),'Strike'],
+        tilt?[label('carve'),'Carve']:[touch?'Swipe ↑':label('kick'),'Kick'],
+        [touch?'Cube':label('item'),'Item'],[touch?'⌃⌃':label('jump'),'Hop']];
       const next=JSON.stringify([rows,live]);
       if(next!==signature){
         signature=next;
@@ -53,17 +54,18 @@ export function firstRide(course,storage,label) {
     if(st.held)teach('item',st.time);
     const float=course.demoEncounters.find(b=>b.kind==='dock');
     if(float && float.m>m+5 && float.m-m<43)teach('dock',st.time);
-    const lip=course.atlas.connectors[0]?.stationM-m;
+    const lip=course.atlas.connectors.find(c=>c.stationM>m)?.stationM-m;
     if(lip>0 && lip<62)teach('jump',st.time);
     if(course.atlas.turns.some(t=>t.m>m && t.m-m<58))teach('carve',st.time);
     if(st.actionReady.super)teach('super',st.time);
-    if(st.inReach && st.actionReady.kick && st.time>4)teach('kick',st.time);
+    if(tilt && lesson==='kick')lesson='';
+    if(!tilt && st.inReach && st.actionReady.kick && st.time>4)teach('kick',st.time);
     const rival=lesson==='bash'||lesson==='kick';
     if(rival){
       if(pin.dataset.gesture!==lesson)pin.dataset.gesture=lesson;
     }else if(pin.dataset.gesture)delete pin.dataset.gesture;
     const action=lesson==='dock'?'jump':lesson;
-    const glyph=mobile && ({jump:'⌃⌃',item:'Tap cube',super:'Tap bolt',carve:tilt?'Full lean':'Full turn'})[action];
+    const glyph=touch && ({jump:'⌃⌃',item:'Tap cube',super:'Tap bolt',carve:'Full turn'})[action];
     const input=glyph || (action?label(action,action==='carve' && !mobile && scheme!=='KEYS'):'');
     const text=lesson?input+' · '+names[lesson]+(lesson==='jump'?' at the lip':''):'';
     if(rival && !pin.hidden){

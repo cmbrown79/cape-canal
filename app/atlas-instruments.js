@@ -96,8 +96,16 @@ export function atlasGuide(course) {
     const turn=i && Math.abs(angle)>.5?(angle>0?'Right into ':'Left into '):'Enter ';
     return {...run,cue:turn+run.name};
   });
-  function relativeSplit(split,rival){
-    const other=rival?.atlasCursor?.splitTimes?.find(v=>v.lap===split.lap && v.stationM===split.stationM);
+  function firstThrough(lap,stationM,field){
+    let other;
+    for(const rival of Array.isArray(field)?field:[field]){
+      const time=rival?.atlasCursor?.splitTimes?.find(v=>v.lap===lap && v.stationM===stationM);
+      if(time && (!other || time.time<other.time))other=time;
+    }
+    return other;
+  }
+  function relativeSplit(split,field){
+    const other=firstThrough(split.lap,split.stationM,field);
     if(!other)return 'First through';
     const gap=split.time-other.time;
     if(Math.abs(gap)<.005)return 'Level';
@@ -159,11 +167,11 @@ export function atlasGuide(course) {
       count=(water==='FRESH'?'Fresh':'Salt')+' · Gate '+(lap.index+1);
       const destination=next===undefined?'finish':splitName(next)+' split';
       detail=range(Math.max(0,(next??distanceM)-scored))+' to '+destination;
-      const last=times.at(-1),other=st.rival?.atlasCursor?.splitTimes?.at(-1);
+      const last=times.at(-1),field=st.rivals??st.rival;
       if(last?.lap===lap.lap && (st.time-last.time<6 ||
-          (other?.lap===lap.lap && other.stationM===last.stationM && st.time-other.time<6))){
-        detail=splitName(last.stationM)+' · '+stamp(last.time)+' · '+relativeSplit(last,st.rival);
-      }else if(other?.lap===lap.lap && other.stationM===next && st.time-other.time<6){
+          st.time-firstThrough(lap.lap,last.stationM,field)?.time<6)){
+        detail=splitName(last.stationM)+' · '+stamp(last.time)+' · '+relativeSplit(last,field);
+      }else if(next!==undefined && st.time-firstThrough(lap.lap,next,field)?.time<6){
         detail='Rival through '+splitName(next)+' · '+range(Math.max(0,next-scored))+' to split';
       }
     }
@@ -278,7 +286,7 @@ export function atlasMap(canvas,course){
   canvas.width=width*2;canvas.height=height*2;
   document.body.classList.add('atlas-ride');
   canvas.parentElement.classList.add('atlas-navigation');
-  canvas.setAttribute('aria-label','North-up local chart on the left and whole course on the right. Ivory shows your heading, coral your rival, gold the next target and a ring the finish.'+
+  canvas.setAttribute('aria-label','North-up local chart on the left and whole course on the right. Ivory shows your heading, coral the opposition, gold the next target and a ring the finish.'+
     (a.shortcut?.kind==='wet'?' Dashes mark '+a.shortcut.name+'.':a.shortcut?' Dashes mark the shortcut.':'')+
     (a.connectors?.length?' Orange marks a ramp.':'')+(marks.length?' A square marks a timed split.':'')+
     (course.id===customShop.courseId?' H marks the berth at Haji Tattoos.':''));
@@ -304,12 +312,13 @@ export function atlasMap(canvas,course){
       ctx.moveTo(gx-g.ns*span,gy-g.nx*span);ctx.lineTo(gx+g.ns*span,gy+g.nx*span);
     }
     ctx.stroke();
-    dot(ctx,v.x(st.rival.x),v.y(st.rival.s),3,colors.rival);
+    const field=st.rivals??[st.rival];
+    for(const r of field)dot(ctx,v.x(r.x),v.y(r.s),3,colors.rival);
     ctx.translate(v.x(st.x),v.y(st.s));ctx.rotate(st.heading);
     ctx.beginPath();ctx.moveTo(0,-4.8);ctx.lineTo(3.3,3.4);ctx.lineTo(0,2);ctx.lineTo(-3.3,3.4);ctx.closePath();
     ctx.fillStyle=colors.rider;ctx.fill();ctx.strokeStyle=colors.ink;ctx.lineWidth=1;ctx.stroke();
     ctx.restore();
-    dot(ctx,overview.x(st.rival.x),overview.y(st.rival.s),2,colors.rival);
+    for(const r of field)dot(ctx,overview.x(r.x),overview.y(r.s),2,colors.rival);
     dot(ctx,overview.x(st.x),overview.y(st.s),2.4,colors.rider);
     ctx.fillStyle='#d6e9dc';ctx.font='bold 9px system-ui';ctx.fillText('N',4,11);
     return false;

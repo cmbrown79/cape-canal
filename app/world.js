@@ -1,4 +1,5 @@
-import {drawLots,frontageIndex,keepPlant,bankShelter} from './lot-fronts.js';
+import {extraReaches,inlandGround,streetDeck} from './eureka-reaches.js';
+import {drawLots,frontageIndex,patchAt,keepPlant,bankShelter} from './lot-fronts.js';
 import { installSponsorBoards, disposeSponsorBoards } from './sponsor-boards.js';
 import {stillWaterY,seawallCapY,boardingDeckY} from './canal-levels.js';
 import {eurekaLandings} from './wet-structures.js';
@@ -1162,6 +1163,7 @@ function bankGrid(rows,side,s0,s1,mouths,styleAt,profileAt) {
 const yardTones={b:0x4b4e35,g:0x918665,t:0xa8977b,s:0xf0dfbf,lawn:0x89834b};
 const bankTones=Object.fromEntries(Object.entries(yardTones).map(([name,tint])=>
   [name,new THREE.Color(tint).multiplyScalar(name==='s'?2.25:1.62)]));
+const grassTone=new THREE.Color(0x809947).multiplyScalar(1.55);
 const dryBlend=new THREE.Color(),wetBlend=new THREE.Color();
 function yardColor(yards,x,z){
   const lot=yards.at(x,z);
@@ -1305,13 +1307,13 @@ function distantWildBank(rows,s0,s1,mouths,styleAt,profileAt) {
 
 // Side canals are scenery outside the race. The open path is the neighbouring
 // wet polygon with its shared mouth edge removed, in clockwise XZ order.
-function junctionBank(path,seed,yards) {
+function junctionBank(path,seed,yards,extension=false) {
   const surveyed=!!yards;
   const model=new Model(), plants=[], r=random(seed), originX=path[0][0];
   const points=[];
   for(let i=1;i<path.length;i++) {
     const [a,b]=[path[i-1],path[i]], dx=b[0]-a[0], dz=b[1]-a[1];
-    const step=Math.abs(originX-a[0])>(surveyed?240:100)?16:(surveyed?1.8:4);
+    const step=extension?2.2:Math.abs(originX-a[0])>(surveyed?240:100)?16:(surveyed?1.8:4);
     const steps=Math.ceil(Math.hypot(dx,dz)/step);
     for(let j=0;j<steps;j++) points.push([a[0]+dx*j/steps,a[1]+dz*j/steps]);
   }
@@ -1330,19 +1332,33 @@ function junctionBank(path,seed,yards) {
   for(let i=0;i<points.length;i++) {
     const [x,z]=points[i], a=points[Math.max(0,i-1)], b=points[Math.min(i+1,points.length-1)];
     const dx=b[0]-a[0], dz=b[1]-a[1], len=Math.hypot(dx,dz)||1, nx=-dz/len,nz=dx/len;
-    const far=THREE.MathUtils.smoothstep(Math.abs(x-originX),surveyed?230:58,surveyed?280:97);
+    const far=extension?0:THREE.MathUtils.smoothstep(Math.abs(x-originX),surveyed?230:58,surveyed?280:97);
     const patch=.52+.30*Math.sin(x*.29+z*.15)+.16*Math.cos(x*.73-z*.39);
     const section=[[0,-.36],[1.2,.48],[3.4,1.21],[6.4,1.68+patch*.50],
       [11.2,2.17+far*(1.4+4.3*patch)],[20,2.41+far*patch]];
     if(yards)section.push([30,2.43+.77*far*patch],[41,2.44+.52*far*patch]);
     section.push([64,2.48]);
-    const row=section.map(([d,y])=>[x+nx*d,y,z+nz*d]);
+    // A road cap faces the receiving reach, so a full bank row there
+    // would lay ground right across the landing.
+    const cap=yards?.roadAt?.(x,-z);
+    const row=section.map(([d,y])=>{
+      const depth=cap?Math.min(d,6):d;
+      return [x+nx*depth,cap?Math.min(y,.67):y,z+nz*depth];
+    });
     // Share the entire survey row, including normals and colour. This
     // replaces four independent vertices for every small patch of soil.
     if(yards)for(let k=0;k<row.length;k++){
       const [u,h,v]=row[k],j=model.p.length/3;
       const tint=k>=3 && yardColor(yards,u,v);
       const base=tint || (k>=5?bankTones.t:new THREE.Color(soil[k]).multiplyScalar(1.5));
+      // On vacant land, break up the broad tan soil between the recorded
+      // surface samples. The grass tint is baked into the existing vertices.
+      const lot=extension && k>=3 && yards.at(u,v);
+      if(lot && lot.state==='vacant' && tint){
+        const grass=.5+.23*Math.cos(.63*u+.37*v)+.22*Math.sin(.44*v-.22*u);
+        if(patchAt(lot,u,v)==='g')base.lerp(grassTone,.40+.52*grass);
+        else if(patchAt(lot,u,v)==='t')base.lerp(grassTone,grass*.29);
+      }
       const shade=(k<4 ? .65+.48*patch : .93+.10*Math.sin(.51*u+.4*v))*yards.shelter(u,v);
       model.p.push(u,h,v);
       model.c.push(base.r*shade,base.g*shade,base.b*shade);
@@ -1357,7 +1373,7 @@ function junctionBank(path,seed,yards) {
       walked+=Math.hypot(x-points[i-1][0],z-points[i-1][1]);
       if(!yards)for(let k=1;k<row.length;k++)
         model.face([previous[k-1],row[k-1],row[k],previous[k]],soil[k-1],soil[Math.min(k,soil.length-1)]);
-      if(far<1 && walked>=nextPlant) {
+      if(!cap && far<1 && walked>=nextPlant) {
         const d=1.3+r()*1.65, w=.93+r()*.70;
         plants.push(['reed1',x+nx*d,.43,z+nz*d,w*1.3,w*.89,w,r()*TAU]);
         if(surveyed){
@@ -1964,6 +1980,44 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
   }
   const contextPlants=[],yards=course.demoLots && frontageIndex(course.demoLots.lots);
   if(yards)yards.shelter=shelter.shade;
+  const extension=course.demoAtlas;
+  const tiles=new Map();
+  function tileAt(x,s){
+    const size=96,west=Math.floor(x/size)*size,s0=Math.floor(s/size)*size;
+    const key=west+','+s0;
+    if(!tiles.has(key))tiles.set(key,{west,east:west+size,s0,s1:s0+size,wet:initialRows,
+      houses:[],lots:[],plants:[],foliage:[],group:null});
+    return tiles.get(key);
+  }
+  if(extension){
+    const ground=new THREE.Mesh(inlandGround(extension),shore.bank);
+    ground.name='Eureka inland ground';
+    // Draw last among opaque surfaces so the depth test discards the
+    // fragments behind the measured profiles. The entire mesh is below
+    // the reflection plane.
+    ground.renderOrder=2;
+    root.add(ground);
+    const roads=extension.connectors.filter(d=>d.id!=='eureka-street').map(d=>{
+      const [x,s]=d.from,[u,v]=d.to;
+      return {x:(x+u)/2,s:(s+v)/2,across:x!==u,span:Math.hypot(u-x,v-s)};
+    });
+    yards.roadAt=(x,s)=>roads.some(r=>Math.abs(x-r.x)<(r.across?r.span/2+1:20) &&
+      Math.abs(s-r.s)<(r.across?13:r.span/2+1));
+    for(const crossing of roads){
+      const road=new THREE.Mesh(streetDeck(new Model(),crossing),shore.bank);
+      road.name='Dry street crossing';root.add(road);
+    }
+    const paths=extraReaches(extension,shelter,(name,g)=>{
+      const mesh=new THREE.Mesh(g,waterMat);
+      mesh.name=name+' water';mesh.renderOrder=1;trimWaterDraw(mesh);root.add(mesh);
+    });
+    for(const [index,path] of paths.entries()){
+      const shape=junctionBank(path,5110+index,yards,true);
+      const mesh=new THREE.Mesh(shape.geometry,shore.bank);
+      mesh.name='Eureka reach '+index+' banks';trimWaterDraw(mesh);root.add(mesh);
+      for(const plant of shape.plants)tileAt(plant[1],-plant[3]).plants.push(plant);
+    }
+  }
   if(eureka && course.scenery) {
     const {junctions=[],northEndBank}=course.scenery;
     for(const {sourceId,name,bankPath} of junctions) {
@@ -1983,6 +2037,16 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
     }
   }
   const buildings=course.demoLots?.buildings ?? (eureka?mappedBuildings(course,wetRows):[]);
+  // Only the original strip uses the northing-only streamer. Across
+  // Frontier and Montezuma, two blocks can share s and be a kilometre apart.
+  const extra=b=>extension && (b.s<0 || b.x< -238);
+  const homeBuildings=buildings.filter(b=>!extra(b));
+  const homeLots=yards?.first.filter(b=>!extra(b));
+  if(extension){
+    for(const b of buildings)if(extra(b))tileAt(b.x,b.s).houses.push(b);
+    for(const lot of yards.first)if(extra(lot))tileAt(lot.x,lot.s).lots.push(lot);
+    chunks.push(...tiles.values());
+  }
   const buildingBounds=buildings.map(b=>{
     const xs=b.footprint.map(p=>p[0]), zs=b.footprint.map(p=>p[1]);
     return {west:Math.min(...xs),east:Math.max(...xs),north:Math.min(...zs),south:Math.max(...zs)};
@@ -2028,7 +2092,7 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
     if(canopy && o.name.startsWith('crossing-')) o.material=canopy.material;
     if(o.geometry) geometries.add(o.geometry);
     if(o.material) materials.add(o.material);
-    if(fresh && o.material!==waterMat) mirror.include(o);
+    if(fresh && o.material!==waterMat && o.name!=='Eureka inland ground') mirror.include(o);
   }
   function* buildChunk(chunk) {
     const {wet,s0,s1,foliage}=chunk, tileIndex=Math.round(s0);
@@ -2054,6 +2118,11 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
     }:place;
     const nearbyBuildings=buildingBounds.filter(b=>b.north<18-s0 && b.south>-s1-18);
     const plantClear=(x,z,padding)=>clearOfBuildings(x,z,padding,nearbyBuildings);
+    if(chunk.houses){
+      drawLots(place,chunk.lots,()=>true,groundAt,false);
+      for(const args of chunk.plants)if(plantClear(args[1],args[3],.75))put(...args);
+      yield;
+    }else{
     const northLip=course.crossing?.gapS?.[1];
     if(coverAt && s0===northLip) layVergeStraw(put,scene,northLip,models.straw);
     const grids=fresh?[]:null;
@@ -2063,7 +2132,7 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
     }
     chunk.grids=grids;
     const contains=s=>(s0===start || s>=s0) && (s1===end || s<s1);
-    if(yards)drawLots(place,yards.first,contains,groundAt);
+    if(yards)drawLots(place,homeLots,contains,groundAt);
     yield;
     for(const side of [-1,1]) {
       if(fresh) wildShore(put,wet,side,s0,s1,r,course.demoLots?Infinity:porchS,plants.footprint,mouths,styleAt,accents,plantClear,coverAt,raft,grids[side<0?0:1].ground,canopy,slideAt);
@@ -2073,6 +2142,7 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
     const geo=fresh?(yield* wildBank(grids,sets,sunDir,styleAt,mouths,slideAt,yards)):builtBank(wet,s0,s1);
     group.add(new THREE.Mesh(geo,fresh?shore.bank:landMat));
     yield;
+    }
     if(!fresh) {
       if(signS>=s0 && signS<s1 && billboard!=='none') {
         const sign=signFace(billboard?.legacyFace ?? billboard,night);
@@ -2126,7 +2196,8 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
         }
       }
     } else {
-      const localHouses=buildings.filter(b=>contains(b.s));
+      const localHouses=chunk.houses??homeBuildings.filter(b=>
+        (s0===start || b.s>=s0) && (s1===end || b.s<s1));
       if(localHouses.length) {
         const model=new Model();
         for(const house of localHouses) {
@@ -2148,7 +2219,7 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
         mesh.name='County residential footprints';mesh.userData.buildingCount=localHouses.length;group.add(mesh);
         if(course.demoLots)yield 'house mesh';
       }
-      for(const context of contextPlants) {
+      if(!chunk.houses)for(const context of contextPlants) {
         if(context.s>=s0 && (context.s<s1 || s1===end))
           for(const args of context.items) if(clearOfBuildings(args[1],args[3],.75)) put(...args);
       }
@@ -2232,7 +2303,7 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
     for(const [key,items] of sets) {
       // A single sphere spanning a transverse reach kept every oak and reed
       // at full detail in both passes, even behind the chase camera.
-      const transverse=course.demoLots && items.some(([m])=>m.elements[12]<-58) &&
+      const transverse=course.demoLots && !chunk.houses && items.some(([m])=>m.elements[12]<-58) &&
         (reduced[key] || key==='block' || key.startsWith('reed'));
       if(!fresh || !(transverse || key==='straw' || key==='pads' || key.startsWith('crossing-'))) {
         batches.push([key,items]);
@@ -2258,7 +2329,7 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
         if(cutout) {
           const x=matrix.elements[12],z=matrix.elements[14],light=.77+.14*Math.sin(x*.22-z*.13);
           let exposure=1;
-          if(coverAt && !night) {
+          if(coverAt && !night && !chunk.houses) {
             const mid=(shoreAt(wet,-z,-1)+shoreAt(wet,-z,1))*.5, side=x<mid?-1:1;
             const depth=(x-shoreAt(wet,-z,side))*side;
             if(depth>=0 && depth<=26) exposure=foliageExposure(coverAt(-z,side),depth<6?'toe':'inland');
@@ -2364,7 +2435,9 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
     common.weather.value=front;
     sun.intensity=light.key*(1-.17*front); hemi.intensity=light.fill*(1+.04*front);
     const s=camera?-camera.position.z:start;
-    const range=chunk=>Math.max(0,chunk.s0-s,s-chunk.s1);
+    const x=camera?.position.x??0;
+    const range=chunk=>Math.max(0,chunk.s0-s,s-chunk.s1,
+      chunk.houses?Math.max(chunk.west-x,x-chunk.east):extension?Math.abs(x)-260:0);
     // Finish the foreground immediately, including camera jumps. Start distant
     // banks a chunk ahead, yielding between build stages while the skyline draws.
     if(camera) camera.getWorldDirection(viewDirection);
@@ -2380,14 +2453,17 @@ export function createWorld(scene,course,{state='day',billboard='empty',racing=f
       }
       else if(d<detailRange+(fresh?64:0)) {
         // The reflected camera looks along the same horizontal bearing.
-        const behind=fresh && Math.abs(viewDirection.z)>.5 && (chunk.s0+chunk.s1-2*s)*viewDirection.z>0;
+        const behind=chunk.houses ?
+          (chunk.west+chunk.east-2*x)*viewDirection.x-(chunk.s0+chunk.s1-2*s)*viewDirection.z<0 :
+          fresh && Math.abs(viewDirection.z)>.5 && (chunk.s0+chunk.s1-2*s)*viewDirection.z>0;
         const score=d+(behind?detailRange:0)+(d>=detailRange?2*detailRange:0);
         if(score<priority) {next=chunk;priority=score;}
       }
     }
     if(next && (!fresh || !foregroundBuilt)) advanceChunk(next,fresh?performance.now()+(course.demoLots ? .7 : 3):Infinity);
-    for(const {group,foliage,s0,s1,skyline} of chunks) {
-      const distance=Math.max(0,s0-s,s-s1);
+    for(const chunk of chunks) {
+      const {group,foliage,skyline}=chunk;
+      const distance=range(chunk);
       if(skyline) skyline.visible=!group || distance>=detailRange;
       if(!group) continue;
       group.visible=distance<detailRange;

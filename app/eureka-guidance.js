@@ -1,3 +1,4 @@
+import {opponentName} from './eureka-encounters.js';
 import * as T from '../vendor/three.module.js';
 import {atlasGuide} from './atlas-instruments.js';
 import {municipalGates, gatePins, markBoxes} from './atlas-marks.js';
@@ -145,10 +146,12 @@ export function demoInstruction(course,state) {
       return {icon:'↶',title:'Turn back to '+turn.name,detail:Math.round(Math.hypot(state.x-target[0],state.s-target[1]))+' m'};
     }
   }
-  const deck=course.atlas.connectors[0], distance=turn?.m-station;
-  const toDeck=deck.stationM-station;
+  const deck=course.atlas.connectors.find(d=>d.stationM>=station-13);
+  const distance=turn?.m-station, direction=turn?.direction;
+  const label=direction==='right'?'Right':'Left';
+  const toDeck=deck?.stationM-station;
   if(toDeck>=-13 && toDeck<=150 && !state.atlasCursor.clearedConnectors.includes(deck.id))
-    return {icon:'↗',title:'Street jump',detail:toDeck<=30?'Hold gas':Math.round(toDeck)+' m'};
+    return {icon:'↑',title:'Street jump',detail:toDeck<=30?'Hold gas':Math.round(toDeck)+' m'};
   if(turn && distance<=Math.max(145,state.speed*.44704*5.5)){
     // The illuminated lane moves across the approach before it enters the
     // mouth. Keep the clearance call until the stern has passed the real deck.
@@ -164,17 +167,17 @@ export function demoInstruction(course,state) {
     const {mainAt}=atlasGuide(course);
     const a=mainAt(turn.m+39),b=mainAt(turn.m+43);
     const exit=Math.atan2(b[0]-a[0],b[1]-a[1]);
-    const aligned=angleDifference(state.heading,exit)<.40;
+    const aligned=angleDifference(state.heading,exit)*(direction==='right'?-1:1)<.40;
     if(distance< -2 || (distance<22 && (aligned || state.demoDuel.released===turn.m))){
       if(state.demoDuel.turn===turn.m && state.demoDuel.released!==turn.m)return {icon:'↑',title:'Release carve',detail:'Slingshot out'};
       return {icon:'↑',title:'Straighten up',detail:turn.name+' exit'};
     }
     const now=distance<Math.max(12,state.speed*.44704*.46);
-    if(turn===course.atlas.turns[1] && !now && distance<112)
+    if(turn.name==='Montezuma' && !now && distance<112)
       return {icon:'↰',title:'Left into '+turn.name,detail:Math.round(distance)+' m · Gold cuts inside'};
-    return {icon:'↰',title:now?'Carve left':'Left into '+turn.name,detail:now?turn.name+' · '+Math.max(0,Math.round(distance))+' m':Math.round(distance)+' m'};
+    return {icon:direction==='right'?'↱':'↰',title:now?'Carve '+direction:label+' into '+turn.name,detail:now?turn.name+' · '+Math.max(0,Math.round(distance))+' m':Math.round(distance)+' m'};
   }
-  if(turn)return {icon:'↑',title:'Straight ahead',detail:'Left in '+Math.round(distance)+' m'};
+  if(turn)return {icon:'↑',title:'Straight ahead',detail:label+' in '+Math.round(distance)+' m'};
   return {icon:'⚑',title:'Finish straight',detail:Math.max(0,Math.round(course.atlas.distanceM-station))+' m'};
 }
 
@@ -211,14 +214,14 @@ export function lanePointer(course,node){
 export function eurekaDuelCamera(marker,course) {
   const pier=course.demoEncounters.find(z=>z.kind==='dock').m;
   const aim=new T.Vector3(),playerPin=new T.Vector3(),rivalPin=new T.Vector3();
-  let shift=0, room=0, yawBias=0, side=1, previousTime=-1;
+  let shift=0, room=0, yawBias=0, side=1, previousTime=-1, nameSide='left';
   return (camera,st,dt,active,reduced)=>{
     const dx=st.rival.x-st.x,ds=st.rival.s-st.s;
     const sn=Math.sin(st.heading),cs=Math.cos(st.heading);
     const along=dx*sn+ds*cs,across=dx*cs-ds*sn;
     const between=active && !st.rival.finished && along<-.8 && along> -9 && Math.abs(across)<4.6;
     const ahead=active && !st.rival.finished && along>5 && along<24;
-    if(!active || st.time<previousTime){shift=0;room=0;yawBias=0;}
+    if(!active || st.time<previousTime){shift=0;room=0;yawBias=0;nameSide='left';}
     previousTime=st.time;
     if(between && Math.abs(across)>.65)side=across>0?-1:1;
     const portrait=camera.aspect<1;
@@ -266,19 +269,55 @@ export function eurekaDuelCamera(marker,course) {
       }
       camera.lookAt(aim);
     }
-    if(!active || st.rival.finished || along< -9 || along>30){if(!marker.hidden)marker.hidden=true;return;}
+    if(!active || st.rival.finished){if(!marker.hidden)marker.hidden=true;return;}
     camera.updateMatrixWorld();
     // Names belong to physical positions. Keep the marker on the opponent
     // even when the two silhouettes trade places at the pier.
     rivalPin.set(st.rival.x,st.rival.y+2.8,-st.rival.s).project(camera);
     playerPin.set(st.x,st.y+2.7,-st.s).project(camera);
-    const clipped=rivalPin.z>1 || Math.abs(rivalPin.x)>.9 || rivalPin.y<-.55;
-    const x=clipped?(across>0?.74:-.74):T.MathUtils.clamp(rivalPin.x,-.74,.74);
-    const y=clipped?-.1:T.MathUtils.clamp(Math.max(rivalPin.y-.055+lift*.08,portrait && !ahead?-.46:playerPin.y+.012),-.4,.40);
-    const label=clipped?(across>0?st.demoDuel.name+' →':'← '+st.demoDuel.name):st.demoDuel.name;
+    let clipped=rivalPin.z>1 || Math.abs(rivalPin.x)>.9 || rivalPin.y<-.55;
+    let label=clipped?(across>0?st.demoDuel.name+' →':'← '+st.demoDuel.name):st.demoDuel.name;
+    // Reuse the one position tag. When a close rival drops out of frame,
+    // show the next visible boat to catch instead of pointing offscreen.
+    const outside=along< -9 || along>30;
+    let chase=false,tagged=st.rival;
+    if((outside || clipped) && !marker.dataset.gesture && !st.inReach){
+      let closest=86;
+      for(const r of st.rivals){
+        const gap=r.atlasCursor.raceM-st.atlasCursor.raceM;
+        if(r.finished || gap<4 || gap>=closest)continue;
+        aim.set(r.x,r.y+2.8,-r.s).project(camera);
+        if(aim.z>1 || aim.z< -1 || Math.abs(aim.x)>.75 || Math.abs(aim.y)>.4)continue;
+        closest=gap;
+        rivalPin.copy(aim);
+        clipped=false;chase=true;tagged=r;
+        label=opponentName(r.id);
+      }
+    }
+    if(outside && !chase){if(!marker.hidden)marker.hidden=true;return;}
+    let x=clipped?(across>0?.74:-.74):T.MathUtils.clamp(rivalPin.x,-.74,.74);
+    const clear=portrait?0:1-T.MathUtils.smoothstep(st.atlasCursor.routeM,16,44);
+    // Above the first pickups, join the strike hint to its actual target.
+    // Downrange, put the name to one side of the hull and point back to it.
+    // Keep the same cue when the boat we are catching becomes the nearest
+    // opponent. A dead zone prevents left/right flicker on a straight.
+    const pursuit=chase || (!clipped && along>6 && !st.inReach && !marker.dataset.gesture);
+    const offset=pursuit && !portrait && Math.abs(x)<.58;
+    if(offset){
+      // Project the rider's head separately from the clearance for the
+      // lesson. A fixed screen gap would point into pickups on the horizon.
+      rivalPin.set(tagged.x,tagged.y+2.18,-tagged.s).project(camera);
+      x=rivalPin.x;
+    }
+    if(offset && Math.abs(x-playerPin.x)>.05)nameSide=x<playerPin.x?'left':'right';
+    const pin=offset?nameSide:!clipped && clear>.8?'grid':'';
+    const anchor=offset?rivalPin.y+.108:Math.max(rivalPin.y-.055+lift*.08,portrait && !ahead?-.46:playerPin.y+.012)+.14*clear+(pursuit?.08:0);
+    const y=clipped?-.1:T.MathUtils.clamp(anchor,-.4,.43);
     if(marker.hidden)marker.hidden=false;
     if(marker.dataset.rider!=='rival')marker.dataset.rider='rival';
     if(marker.textContent!==label)marker.textContent=label;
-    marker.style.transform='translate3d('+((1+x)*50).toFixed(1)+'vw,'+((1-y)*50).toFixed(1)+'vh,0) translate(-50%,-125%)';
+    if(marker.dataset.pin!==pin)marker.dataset.pin=pin;
+    const align=offset?(pin==='left'?'calc(-100% - 3vh + 4px)':'calc(3vh - 4px)'):'-50%';
+    marker.style.transform='translate3d('+((1+x)*50).toFixed(1)+'vw,'+((1-y)*50).toFixed(1)+'vh,0) translate('+align+',-125%)';
   };
 }

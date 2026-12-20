@@ -42,7 +42,7 @@ export function ride(style,rider='cafecito',rivalVisible=true) {
   const inside=course.atlas.insideLine;
   let cornerStart=null,cornerEnd=null,cornerMinLane=0;
   const trace=[];
-  for(let tick=0;tick<120*100 && !p.finished;tick++){
+  for(let tick=0;tick<120*300 && !p.finished;tick++){
     const m=p.atlasCursor.routeM;
     if(!(tick%12)){
       input={throttle:true};
@@ -65,7 +65,7 @@ export function ride(style,rider='cafecito',rivalVisible=true) {
           const bend=Math.abs(angleDifference(nav.sample(m+look+12).heading,p.heading));
           input.brake=bend>.57 && p.speed>45;
           input.throttle=!input.brake;
-          input.carve=tactic && turn.m-m<10 && turn.m-m> -4 && input.steer<-.15;
+          input.carve=tactic && turn.m-m<10 && turn.m-m> -4 && input.steer*(turn.direction==='left'?-1:1)>.15;
         }
         input.item=tactic && !!p.held && (p.held!=='stink' || p.demoDuel.rangeM<24);
         if(style==='sight' && p.held==='stink'){
@@ -127,7 +127,7 @@ if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   for(const run of runs){
     if(run.style==='pinned')continue;
     assert.ok(run.finishSec>0,run.style+'/'+run.rider+' failed to finish');
-    assert.deepEqual(run.connectorClears,['eureka-street']);
+    assert.deepEqual(run.connectorClears,nav.connectors.map(c=>c.id));
     assert.ok(run.maxSecondsBetweenCourseBeats<10,'Ten seconds without a course beat');
   }
   console.log(JSON.stringify({lengthM:round(course.atlas.distanceM),longestBeatM:round(longestBeatM),encounters:course.demoEncounters.length,runs},null,2));

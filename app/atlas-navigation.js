@@ -300,14 +300,15 @@ export function createAtlasNavigation(course) {
   const fixtures=[...(atlas.structures??[]).filter(o=>o.kind==='berth'),...docks,...docks.flatMap(liftMembers)];
   const berths=fixtures.filter(o=>o.outline?.length>=3).map(o=>({type:null,rings:[o.outline]}));
   const {at:wetAt,spanAt,nearbyEdges,fits}=waterIndex([...atlas.water,...corridorMasks,...obstructions,...berths]);
-  function init(r, rival) {
+  function init(r, rival, occupied=[]) {
     const start=course.circuit.start;
     const m=routeM('main',project(main,start.x,start.s,0,Math.min(main.length,100)).m);
     const h=start.heading??sample(m).heading, sn=Math.sin(h),cs=Math.cos(h);
-    // Place the second hull on the grid in the grid's own frame.
-    for(const [ahead,right] of rival?[[1.1,2.15],[1.1,-2.15],[-3.6,0],[3.6,0]]:[[0,0]]) {
+    // Bow and beam are measured in the grid frame, even on an east-west reach.
+    const slots=[[1.1,2.15],[1.1,-2.15],[1.1,4.3],[1.1,-4.3],[-3.6,0],[4.8,0],[-3.6,2.15],[-3.6,-2.15]];
+    for(const [ahead,right] of rival?slots:[[0,0]]) {
       const x=start.x+ahead*sn+right*cs,s=start.s+ahead*cs-right*sn;
-      if(!fits(x,s,h))continue;
+      if(occupied.some(o=>Math.hypot(o.x-x,o.s-s)<2) || !fits(x,s,h))continue;
       Object.assign(r,{x,s,heading:h});
       const p=project(main,x,s,0,Math.min(main.length,100));
       const station=routeM('main',p.m);

@@ -1,5 +1,6 @@
 // Directed course metres and the shared wake response on a controlled wet track.
 // The ordinary, moving two-ski heat is captured separately by loop_reride.py.
+import {isolateRace} from './race-fixture.mjs';
 import assert from 'node:assert/strict';
 import {Group} from '../vendor/three.module.js';
 import eureka from '../data/eureka.json' with {type:'json'};
@@ -21,7 +22,7 @@ const lapMeters=gates.reduce((sum,g,i)=>{
 },0);
 const rows=[];
 for(const direction of [1,-1])for(const leading of ['player','rival']) {
-  const race=createRace(course,'cafecito',{rivalOnCamera:()=>false}),s=race.state;
+  const race=isolateRace(createRace(course,'cafecito',{rivalOnCamera:()=>false})),s=race.state;
   const lead=leading==='player'?s:s.rival,follow=leading==='player'?s.rival:s;
   const stream=createDrag(circuit),d=stream.state;
   assert.equal(s.drag,null);
@@ -124,7 +125,7 @@ for(const heading of [0,Math.PI]){
 }
 // Both engines read 21 MPH when the wrong-way rider met the returning ski
 // nose-to-nose on the north exit. They held the same spot for 50 seconds.
-const meeting=createRace(course,'cafecito'),player=meeting.state,rival=player.rival;
+const meeting=isolateRace(createRace(course,'cafecito')),player=meeting.state,rival=player.rival;
 station(rival,2);
 Object.assign(player,{x:-5.82,s:1198.14,heading:.0825,speed:21});
 Object.assign(rival,{x:-6.82,s:1201.44,heading:-3.0592,speed:21});

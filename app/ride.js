@@ -148,7 +148,10 @@ async function start() {
   await showStage('water and banks','Building the canal…');
   const worldBuilder = course.atlas && !demo ? (await import('./atlas-world.js')).createAtlasWorld : createWorld;
   if(boot.failed)return;
-  if(demo)demoScenery.demoLots=loaded.demoLots;
+  if(demo){
+    demoScenery.demoLots=loaded.demoLots;
+    demoScenery.demoAtlas=loaded.atlas;
+  }
   const world = worldBuilder(scene, demoScenery ?? course, { racing: true, state: light, billboard: oldWater ? null : query.get('board') || config.billboard });
   const updateDemoMarks=demo && demoGuidance.placeEurekaGuidance(scene,course);
   const pointLane=demo && demoGuidance.lanePointer(course,byId('demo-line'));
@@ -168,6 +171,7 @@ async function start() {
   }
   const marks=demo && {
     '↰':cueMark('M2 10 13 1v7h12a4 4 0 0 1 4 4v18h-5V13H13v6Z'),
+    '↱':cueMark('M30 10 19 1v7H7a4 4 0 0 0-4 4v18h5V13h11v6Z'),
     '⚑':cueMark('M5 30V3h4v1c7-6 12 5 20 0v15c-8 5-13-6-20 0v11Z'),
     '↗':cueMark('M6 29 3 26 20 9H8V4h20v20h-5V12Z'),
     '↶':cueMark('M1 12 12 2v6h6a12 12 0 0 1 0 24v-5a7 7 0 0 0 0-14h-6v7Z')
@@ -208,13 +212,13 @@ async function start() {
   const recording=reviewTake && !oldWater && !demo && await import('./atlas-recorded-motor.mjs');
   const rideMotor=recording ? recording.createRace : createRace;
   const openGrid=selected.id==='eureka' && !query.has('cup') && !query.has('shot') && !query.has('action') && !query.has('atlas-review') && !crossing;
-  const guest=openGrid && festivalGuest(query.get('festival'));
+  const guest=openGrid && choice.person.id!=='euro' && festivalGuest(query.get('festival'));
   if(guest)byId('track-name').textContent=course.name+' · Race '+guest.name;
   const makeRace = () => rideMotor(course, choice.person.id, { start: crossing ? 'crossing' : null, variant: choice.variant, fieldClass, rivalOnCamera, festivalRival:guest?.id });
   const lightRider=demo && light==='night' && demoGuidance.moonlitRiders();
   function makeVisuals(race){
     const actors=createRaceVisuals(scene,course,race,choice.modelId,store);
-    if(lightRider){lightRider(actors.player);lightRider(actors.rival);}
+    if(lightRider){lightRider(actors.player);for(const group of actors.rivals??[actors.rival])lightRider(group);}
     return actors;
   }
   await showStage('riders','Getting the skis ready…');
@@ -281,7 +285,7 @@ async function start() {
   async function visitMoretti(office){
     const st=race.state,button=office?officeButton:pressButton;
     if(!pit.open || button.hidden || presser.open || oldWater)return;
-    if(!office && (!st.finished || ![1,2].includes(st.place)))return;
+    if(!office && (!st.finished || ![1,2,3,4].includes(st.place)))return;
     const citations=office?motelReceipts(st):[];
     if(office && !citations.length)return;
     visitedOffice=office;
@@ -413,7 +417,7 @@ async function start() {
     paused = true;
     const st = race.state;
     officeButton.hidden=!!oldWater || !!reviewTake || !!preview || pinned || !motelReceipts(st).length;
-    pressButton.hidden=!finish || !st.finished || !!oldWater || !!reviewTake || !!preview || pinned || ![1,2].includes(st.place);
+    pressButton.hidden=!finish || !st.finished || !!oldWater || !!reviewTake || !!preview || pinned || ![1,2,3,4].includes(st.place);
     byId('shop-visit').hidden=finish || !atShop(st);
     const officialTime=st.finishTime??st.time;
     byId('pit-title').textContent = finish ? course.name + ' complete' : 'Menu';
@@ -428,7 +432,7 @@ async function start() {
       try {
         const crossingStart=!course.atlas && !layout && !!st.startS;
         const opponent=guest?'.vs-'+guest.modelId:'';
-        const key=bestTimeKey(selected.id,choice.person.id,crossingStart,dragFinish?.s)+opponent;
+        const key=bestTimeKey(selected.id,choice.person.id,crossingStart,demo?course.atlas.distanceM:dragFinish?.s)+opponent;
         if(dragFinish){
           const previous=Number(localStorage.getItem(bestTimeKey(selected.id,choice.person.id,crossingStart)+opponent));
           if(Number.isFinite(previous) && previous>0)earlierBest=previous;
@@ -438,7 +442,7 @@ async function start() {
       } catch {}
       const hits = st.events.filter(e => e.actor === 'player' && e.hit && (e.kind === 'bash' || e.kind === 'kick' || e.kind==='ball-hit')).length;
       const clean = st.events.filter(e => e.actor === 'player' && e.kind === 'landing' && e.clean).length;
-      const stats = [['Place', st.place + ' / 2']];
+      const stats = [['Place', st.place+' / '+(1+(st.rivals?.length??1))]];
       // Only a real full-course P1 can bank a new class. Replays, partial
       // starts and already classified championship practice never grant it.
       if(st.finished && st.place===1 && !reviewTake && !pinned && !preview && !crossing &&
@@ -452,6 +456,7 @@ async function start() {
       }
       const margin=flagGap(st,course.circuit);
       if(margin)stats.push(['Finish gap',margin]);
+      if(st.boostMarks?.length)stats.push(['Slipstreams',st.streamCount]);
       stats.push(['Best on this ski', stamp(best)]);
       if(dragFinish){
         const from=st.startS??0;
@@ -464,7 +469,7 @@ async function start() {
         stats.push(['Race distance',(course.atlas.distanceM*course.atlas.laps/1000).toFixed(2)+' km']);
         const chart=atlasGuide(course);
         for(const split of st.atlasCursor.splitTimes)
-          stats.push([chart.splitName(split.stationM),stamp(split.time)+' · '+chart.relativeSplit(split,st.rival)]);
+          stats.push([chart.splitName(split.stationM),stamp(split.time)+' · '+chart.relativeSplit(split,st.rivals??st.rival)]);
       }
       stats.push(...bookResults(st));
       if (st.loop && (!course.atlas || course.atlas.kind==='circuit')) stats.push(['Laps', st.loop.laps], ['Best lap', stamp(st.loop.bestLap)]);
@@ -1055,11 +1060,11 @@ async function start() {
           if(cue.offset){
             if(symbol.dataset.offset!==cue.offset)symbol.dataset.offset=cue.offset;
           }else if(symbol.dataset.offset)delete symbol.dataset.offset;
-          const carve=activeScheme==='TOUCH'?'Full turn':activeScheme==='TILT'?'Lean':label('carve',activeScheme==='PAD');
+          const carve=label('carve',activeScheme==='PAD');
           const detail=cue.detail==='Hold gas'?label('throttle'):cue.title==='Release carve'?
-            (['TOUCH','TILT'].includes(activeScheme)?'Centre steering':carve):cue.title==='Carve left'?
+            (activeScheme==='TILT'?'Lift finger':activeScheme==='TOUCH'?'Centre steering':carve):cue.title.startsWith('Carve ')?
             carve+' · '+cue.detail.split(' · ').at(-1):cue.title.startsWith('Hop or pass')?
-            (['TOUCH','TILT'].includes(activeScheme)?'⌃⌃':label('jump'))+' · '+cue.detail:cue.detail;
+            (activeScheme==='TOUCH'?'⌃⌃':label('jump'))+' · '+cue.detail:cue.detail;
           const words=[cue.icon,cue.title,detail,''];
           for(let i=0;i<words.length;i++){
             const node=demoCue.children[i];
@@ -1100,6 +1105,8 @@ async function start() {
   window.rideTelemetry = detail => {
     const s = race.state;
     if(demo && detail==='saddle')return {light,eyeDistance:Math.hypot(camera.position.x-s.x,camera.position.z+s.s),view:camera.matrixWorldInverse.toArray(),projection:camera.projectionMatrix.toArray()};
+    if(detail==='field')return [s,...s.rivals??[s.rival]].map(r=>({id:r.id,x:r.x,s:r.s,m:r.atlasCursor?.routeM,
+      mph:r.speed,gates:r.loop?.passed,finish:r.finishTime,streams:r.streamCount??0,chain:r.streamChain,streamTime:r.streamTime,band:r.band,gapSeconds:r.gapSeconds}));
     if(demo && detail==='demo')return {cue:demoGuidance.demoInstruction(course,s),fov:camera.fov,chaseDistance,cameraDistance,duel:s.demoDuel,routeM:s.atlasCursor.routeM};
     if(detail==='stream' && world.streamStatus)return world.streamStatus();
     if(detail==='atlas' && course.atlas) return {kind:course.atlas.kind,distanceM:course.atlas.distanceM,player:s.atlasCursor,rival:s.rival.atlasCursor,gate:s.loop?.next?.name,time:s.time};

@@ -214,6 +214,11 @@ export function makeRampModels(parent,course) {
     });
     const curtain=grid(Array.from({length:33},(_,i)=>i/32),4,(u,v)=>
       [o.x+(u-.5)*w,.048,-o.s+.82-v*1.48+.13*Math.sin(u*51.)]);
+    // The model is built pointing north from its toe. Align it with the
+    // connector frame used by the motor, including both cross-canal jumps.
+    if(o.atlasConnector && o.nx)for(const g of [face,curtain]){
+      g.translate(-o.x,0,o.s).rotateY(-Math.atan2(o.nx,o.ns)).translate(o.x,0,-o.s);
+    }
     return [mesh(face,o.required?'crossing':'wedge',o.id+' wake wedge'),mesh(curtain,'curtain',o.id+' toe foam')];
   }
   function update(state,time) {

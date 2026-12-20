@@ -1,4 +1,5 @@
 // Run here, or pass an extracted 161041e tree to measure the original game.
+import {isolateRace} from './race-fixture.mjs';
 import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -10,7 +11,7 @@ const {impactPlayback}=await import(new URL('app/impact-playback.js',base));
 const {signatureContactAge}=await import(new URL('app/signature.js',base));
 const {existsSync,readFileSync}=await import('node:fs');
 const course={length:3000,waterType:'SALT',sections:[{s:0,left:-100,right:100},{s:3000,left:-100,right:100}]};
-const newRace=id=>createRace(course,id);
+const newRace=id=>isolateRace(createRace(course,id));
 const landed=e=>['bash','kick','ram','stink-hit'].includes(e.kind)&&(e.hit||e.kind==='stink-hit');
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} expected ${b}`);
 const round=n=>+n.toFixed(5);

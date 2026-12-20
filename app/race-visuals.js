@@ -13,6 +13,7 @@ import { makeRider, makeSki } from './cast.js';
 import {hullWake,wakeLifetime,wakeShoulder} from './race-wake.js';
 import {createAtlasNavigation} from './atlas-navigation.js';
 import {draftWind} from './draft-wind.js';
+import {slipstreamVisuals} from './slipstream-visuals.js';
 import {mountGator,gatorFlex} from './gator-motion.js';
 import {gatorWaterline} from './gator-waterline.js';
 import {wedgeHeight} from './ramp-ride.js';
@@ -681,7 +682,7 @@ function wakeTrail(parent,seed,course) {
     geo.setDrawRange(0,used);mesh.visible=used>0 || mesh.userData.warmScreen;
     position.needsUpdate=true;coords.needsUpdate=true;index.needsUpdate=true;
     mat.uniforms.clock.value=t+seed;
-    const boost=s.boostTime>0 || s.superTime>0;
+    const boost=s.boostTime>0 || s.superTime>0 || s.streamTime>0;
     mat.uniforms.power.value=boost?.85:clamp((s.carveTier||0)*.24,0,.78);
     const accent=s.id==='king-carlos'?0xd1cfb7:s.superTime>0?0xff5074:(s.carveTier||0)>1?0xffb24a:0x67ddf9;
     mat.uniforms.accent.value.setHex(accent);
@@ -891,7 +892,7 @@ function chineSheets(parent) {
     begin(light){sheets=0;takeoffSkin.value.fill(0);material.color.setScalar(light);},
     // The pump discharges above the surface on a heeled ski. Carry the jet
     // from the physical nozzle to its impact patch, then let it spread flat.
-    jet(nozzle,cs,sn,power,heat,dig,t,surfaceAt,rooster,green,gold){
+    jet(nozzle,cs,sn,power,heat,dig,t,surfaceAt,rooster,green,gold,chain){
       const start=sheets++*rows*cols;
       for(let i=0;i<rows;i++){
         const u=i/(rows-1), impact=THREE.MathUtils.smoothstep(u,0,.43);
@@ -911,6 +912,7 @@ function chineSheets(parent) {
           const n=start+i*cols+j;pos.setXYZ(n,x,y,z);
           if(green)tint.setXYZW(n,.05,1.7,.12,alpha);
           else if(gold)tint.setXYZW(n,1.8,.83,.04,alpha);
+          else if(chain)tint.setXYZW(n,.04,1.55,chain>1?.47:1.6,alpha);
           else tint.setXYZW(n,.93,.98,1,alpha);
         }
       }
@@ -1043,16 +1045,17 @@ function effects(parent,parts,mat,swell,sunColor) {
     dummy.position.set(x,y,z); dummy.rotation.set(angle*.6,angle,angle*.38); dummy.scale.set(w,h,d);
     dummy.updateMatrix(); cubes.setMatrixAt(used,dummy.matrix); cubes.setColorAt(used,color.setHex(c)); used++;
   }
-  function spray(s,t,speed,lean,seed,waveTime,hull,arcade) {
+  function spray(s,t,speed,lean,seed,waveTime,hull,arcade,compact) {
     // Pressurize the pump on the grid. This gives the launch throttle
     // visible feedback and draws the real spray batch before GO.
     if(s.stagingJet)speed=10+27*s.slipstream.rev;
-    const heat=clamp(s.cafeHeat??0,0,1);
+    const chain=s.streamTime>0?s.streamChain:0;
+    const heat=clamp(Math.max(s.cafeHeat??0,chain?Math.min(s.streamTime*3,.74):0),0,1);
     const power=clamp((speed-2)/72,0,1.24);
     if(power<=0 || s.finished || s.airborne || s.surface==='recovery' || s.surface==='tow') return;
     forward.set(0,0,1).applyQuaternion(hull.group.quaternion);
     const horizontal=Math.hypot(forward.x,forward.z),cs=-forward.z/horizontal,sn=forward.x/horizontal;
-    const following=wakeContact && (seed===13)===(wakeContact.leader==='rival');
+    const following=!compact && wakeContact && (seed===13)===(wakeContact.leader==='rival');
     const rough=following && wakeContact.zone==='rough'?wakeContact.intensity:0;
     const shoulder=following && wakeContact.zone==='shoulder'?wakeContact.side*wakeContact.intensity:0;
     const track=hullWake(s);
@@ -1070,7 +1073,24 @@ function effects(parent,parts,mat,swell,sunColor) {
     nozzle.copy(hull.nozzle).applyQuaternion(hull.group.quaternion).add(hull.group.position);
     const rooster=arcade?THREE.MathUtils.smoothstep(speed,32,82):0;
     sheets.jet(nozzle,cs,sn,power,heat,dig,t,surfaceAt,rooster,
-      s.demoDuel?.green || (s.stagingJet && s.slipstream.stagedLaunch==='clean'),s.demoDuel && s.charge>=1);
+      s.demoDuel?.green || (s.stagingJet && s.slipstream.stagedLaunch==='clean'),s.demoDuel && s.charge>=1,chain);
+    // Keep the player and closest challenger on the full bow/rail solver.
+    // Each other ski spends just one of the existing 14 sheets on its jet,
+    // with its two wet rails drawn in the same mist batch as the player.
+    if(compact){
+      for(const side of [-1,1]){
+        mount.copy(hull.chines[side<0?0:1]).applyQuaternion(hull.group.quaternion).add(hull.group.position);
+        if(mount.y-surfaceAt(mount.x,mount.z)>.32)continue;
+        for(let j=0;j<24;j++){
+          const r=noise(seed+j+side*73),u=(t*(1.1+r)+noise(seed-j))%1;
+          const out=side*u*(.55+1.3*r)*power,aft=u*(1.6+3*power);
+          const x=mount.x+cs*out-flowX*aft,z=mount.z+sn*out-flowZ*aft;
+          const y=surfaceAt(x,z)+.04+4*u*(1-u)*power*(.15+.45*r);
+          mist.add(x,y,z,(.08+.18*r)*power,(.5+.25*power)*Math.sin(Math.PI*u),j%3===0?1:0,.38);
+        }
+      }
+      return;
+    }
     const startPlume=(s.launchPlume??0)+(s.demoDuel?.chop??0)*.65;
     const jet=clamp(power+.70*dig+heat*.35+startPlume,0,2.2);
     for(let j=0;j<Math.floor(25*jet);j++){
@@ -1484,7 +1504,7 @@ function createProps(parent,course,parts,material,owned,fx,hasGator) {
     batch={key,kind:obj.kind,geo,mesh:null,items:[]};
     batches.set(key,batch);return batch;
   }
-  function update(state,t,leadHull,rivalHull,pickupsOnly=false) {
+  function update(state,t,leadHull,opponents,pickupsOnly=false) {
     display.material.uniforms.clock.value=t;
     if(!pickupsOnly)rampModels.update(state,t);
     for(const b of batches.values()) b.items.length=0;
@@ -1498,13 +1518,14 @@ function createProps(parent,course,parts,material,owned,fx,hasGator) {
       if(age>=0&&e.kind==='launch'){
         const deck=state.objects.find(o=>o.id===e.objectId);
         if(deck){
-          const rival=e.actor==='rival',hull=rival?rivalHull:leadHull;
-          fx.lip(deck,rival?state.rival:state,t,hull,e,age);
+          const actor=e.actor==='rival' && (opponents.find(a=>a.state?.id===e.actorId)??opponents[0]);
+          if(!actor || actor.group.visible)fx.lip(deck,actor?actor.state:state,t,actor?actor.hull:leadHull,e,age);
         }
       }
     }
     if(!pickupsOnly)for(const a of animals.values())a.hide();
     for(const o of state.objects??[]) {
+      if(course.id==='eureka-demo' && Math.abs(o.x-state.x)>280)continue;
       if(pickupsOnly && (o.deployed || !(isPickup(o.kind) || o.kind==='doubloon')))continue;
       const along=(o.s-state.s)*(state.loop?Math.sign(Math.cos(state.heading)):1);
       const nearRival=o.kind==='gator' && state.rival && Math.abs(o.s-state.rival.s)<75;
@@ -1873,6 +1894,7 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
   let shellRings;
   const sun=scene.getObjectByProperty('isDirectionalLight',true)?.color??new THREE.Color(0xffefce);
   const swell=course.waterType==='FRESH' && (course.source?.objectId===2113 || course.name==='Eureka Canal');
+  const boostLines=slipstreamVisuals(root,initial?.boostMarks,swell);
   const fx=effects(root,parts,waterDrops,swell,sun), props=createProps(root,course,parts,paint,owned,fx,initial?.objects?.some(o=>o.kind==='gator'));
   const inventory=createPickupVisuals(root,parts,owned,paint,course,()=>new Model(parts),props.pickupGeometry);
   const specials=raceSpecialVisuals(root,initial,course);
@@ -1885,10 +1907,10 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
   function actor(name,id,seed) {
     const group=new THREE.Group();
     group.name=name;group.rotation.order='YXZ';group.scale.setScalar(actorScale);root.add(group);
-    // Demo water owns both wakes for the life of the scene. Avoid compiling
-    // the unused fallback foam program and uploading two empty ribbons.
+    // The demo water shader owns the two interacting wakes. Avoid compiling
+    // the unused fallback foam program and uploading empty ribbons.
     const wake=course.demoLots && scene.userData.raceWakeSurface?.uniforms ? null : wakeTrail(root,seed,course);
-    const a={group,id:null,wake,rings:[],count:3,hitAt:-100,strikeAt:-100};
+    const a={group,id:null,seed,wake,rings:[],count:3,hitAt:-100,strikeAt:-100};
     const arc=a.arc=new THREE.Mesh(stroke,new THREE.MeshBasicMaterial({
       vertexColors:true,side:THREE.DoubleSide,transparent:true,depthWrite:false,forceSinglePass:true
     }));
@@ -1900,6 +1922,7 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
       const shade=new THREE.Mesh(new THREE.CircleGeometry(1,12),
         new THREE.MeshBasicMaterial({color:0x041821,transparent:true,opacity:.52,depthWrite:false}));
       shade.scale.set(.79,1.65,1);shade.visible=false;root.add(shade);a.waterShade=shade;
+      owned.add(shade.geometry);owned.add(shade.material);
     }
     mount(a,id);
     return a;
@@ -1974,7 +1997,7 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
     }
     metrics.group=a.registration.emitter;
     metrics.nozzle=new THREE.Vector3(0,(low+high)*.5,Number.isFinite(back)?back:-metrics.stern);
-    scene.userData.raceWakeSurface?.setStern?.(a.group.name==='Rival'?1:0,-metrics.nozzle.z);
+    if(a.group.name==='Player')scene.userData.raceWakeSurface?.setStern?.(0,-metrics.nozzle.z);
     metrics.chines=[chine,chine.clone().setX(-chine.x)];
     metrics.bow=craft?bowProfiles(craft,fit):[[],[]];
     const stack=new THREE.Group();stack.name='Stern life rings';
@@ -2000,7 +2023,16 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
     Object.assign(a,{id,rider,craft,stack,signature,restAt:undefined,restAmount:undefined,lastLanding:-Infinity,trickPose:mountedTrickPose(rider),count:3,hitAt:-100,strikeAt:-100,impactAt:Infinity,reactionAt:-Infinity,reactionSide:0,reactionStrength:0,filmAt:-100,filmSide:0,
       poseState:{kind:null,side:1,age:Infinity,filming:0,tauntTime:0}});
   }
-  const lead=actor('Player',castId,3), other=actor('Rival',selectedModel(initial?.rival,rivalDefault),81);
+  // Slot identity stays fixed when a different ski moves into strike range.
+  // Only the focus (wake and camera) changes. Never remount on an overtake.
+  const lead=actor('Player',castId,3);
+  const opponents=(initial?.rivals??[initial?.rival]).map((r,i)=>
+    actor(i?'Rival '+(i+1):'Rival',selectedModel(r,rivalDefault),81+67*i));
+  const actors=[lead,...opponents];
+  let other=opponents[0];
+  function opponent(id){
+    return opponents.find(a=>a.state?.id===id)??other;
+  }
   // Archived motors predate the shared navigation footprint.
   const footprint = course?.atlas && (race?.wakeFootprint ?? createAtlasNavigation(course).wakeFootprint);
   const playerWind=draftWind(root,course,footprint), rivalWind=draftWind(root,course,footprint);
@@ -2129,7 +2161,7 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
       }
     }
     action.filming=a.filmSide*(1-THREE.MathUtils.smoothstep(t-a.filmAt,.18,1.25));
-    const victim=a===lead?other:lead;
+    const victim=a.victim??(a===lead?other:lead);
     function animateAt(time){
       action.age=time-a.strikeAt;
       const shoulders = s.hullLean === undefined ? -lean : lean - .78 * s.hullLean;
@@ -2182,7 +2214,7 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
         fx.hit(action.kind,p.x+dx*victim.hull.chine,p.y+.2,-p.s+dz*victim.hull.chine,
           a.impactAt,Math.floor(a.strikeAt*128)+23,null,{dx,dz});
       }
-      contactBeat={actorId:a.landed.actorId,signature:a.landed.signature,label:a.landed.label,targetId:a.landed.targetId,actor:a===lead?'player':'rival',target:a===lead?'rival':'player',modelId:a.id,
+      if(a===lead || victim===lead)contactBeat={actorId:a.landed.actorId,signature:a.landed.signature,label:a.landed.label,targetId:a.landed.targetId,actor:a===lead?'player':'rival',target:victim===lead?'player':'rival',modelId:a.id,
         kind:action.kind,side:a.side,time:a.impactAt,age:action.age,point:contactPoint.toArray(),presented:sampled,reached,
         ...(fitted?{surface:fitted.surface,region:fitted.region,gapM:fitted.gap}:{})};
       a.impactAt=Infinity;
@@ -2190,7 +2222,7 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
     if(!sampled)animateAt(t);
     const count=elapsed<0?a.count:clamp(s.rings??3,0,3);
     if(count<a.count) {
-      const side=Math.sign((a===lead?other.group.position.x:lead.group.position.x)-s.x)||1;
+      const side=Math.sign((a.attacker??(a===lead?other:lead)).group.position.x-s.x)||1;
       for(let i=count;i<a.count;i++) shedRing(a,i,t,-side);
       a.hitAt=t;
     }
@@ -2212,7 +2244,7 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
       }
     }
     a.wake?.update(s,t,speed,heading,lean,air||flying,light,scene.userData.raceWaveTime,a.hull);
-    if(!flying && !air && s.surface!=='ramp') fx.spray(s,t,effectSpeed(speed)*(course.id==='eureka-demo' && !lowEffects?1.36+.25*Math.abs(lean):1)*(s.wakeScale??1)*(s.surface==='slick'?.64:1),lean,a===lead?13:243,scene.userData.raceWaveTime,a.hull,course.id==='eureka-demo' && !lowEffects);
+    if(!flying && !air && s.surface!=='ramp' && !a.distant) fx.spray(s,t,effectSpeed(speed)*(course.id==='eureka-demo' && !lowEffects?1.36+.25*Math.abs(lean):1)*(s.wakeScale??1)*(s.surface==='slick'?.64:1),lean,a===lead?13:162+a.seed,scene.userData.raceWaveTime,a.hull,course.id==='eureka-demo' && !lowEffects,a!==lead && a!==other);
   }
 
   let lastTime=-Infinity,lastStation=NaN,eventTime=-Infinity,lastEventCount=0,lastEvents,disposed=false;
@@ -2225,11 +2257,11 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
       const e=events[i];
       if(e.time>simTime) continue;
       if(e.time>eventTime){eventTime=e.time;handled.clear();}
-      const key=[e.kind,e.actor,e.objectId,e.target,e.side].join('/');
+      const key=[e.kind,e.actorId??e.actor,e.objectId,e.targetId??e.target,e.side].join('/');
       if(handled.has(key)) continue;
       handled.add(key);
-      const who=e.actor==='rival'?other:lead, at=e.actor==='rival'?state.rival:state;
-      if(!at) continue;
+      const who=e.actor==='rival'?opponent(e.actorId):lead, at=who.state;
+      if(!at || !who.group.visible) continue;
       const when=t-(simTime-e.time);
       let x=e.x??at.x,y=e.y??at.y??0,z=-(e.s??at.s);
       if(e.kind==='landing')who.lastLanding=when;
@@ -2245,7 +2277,7 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
       }
       if(e.kind==='filmed-wipeout'){
         who.filmAt=when;
-        who.filmSide=-Math.sign((state.rival?.x??x)-state.x);
+        who.filmSide=-Math.sign((opponent(e.targetId).state?.x??x)-state.x);
         continue;
       }
       if(e.kind==='ball-release'){
@@ -2253,6 +2285,7 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
         continue;
       }
       if(e.kind==='strike-windup') {
+        who.victim=e.target==='rival'||who===lead?opponent(e.targetId):lead;
         if(who===lead && who.id==='coach-beard'){
           who.ballReleased=false;
           who.ballFoot=e.action==='kick'?who.rider.getObjectByName('Foot '+(-e.side)):null;
@@ -2264,7 +2297,8 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
       const ballHit=e.kind==='ball-hit';
       if(e.kind==='bash' || e.kind==='kick' || e.kind==='stink-hit' || ballHit) {
         if(e.hit!==true)continue;
-        const victim=who===lead?other:lead;
+        const victim=e.target==='rival'||who===lead?opponent(e.targetId):lead;
+        victim.attacker=who;
         if(e.kind==='stink-hit' || ballHit){
           const v=e.targetPose;
           victim.reactionAt=when;
@@ -2274,7 +2308,7 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
           const dx=side*cs,dz=side*sn;
           fx.hit(e.kind,v.x+dx*victim.hull.chine,v.y+.2,-v.s+dz*victim.hull.chine,when,i,null,{dx,dz});
         }else{
-          who.landed=e;who.poseState.connected=true;who.poseState.kind=e.kind;
+          who.victim=victim;who.landed=e;who.poseState.connected=true;who.poseState.kind=e.kind;
           who.side=e.side;who.poseState.side=-e.side;
           who.strikeAt=when-(e.time-e.startedAt);
           who.impactAt=who.strikeAt+signatureContactAge(who.id,e.kind);
@@ -2296,16 +2330,22 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
     const events=state.events??[];
     for(;cargoEventIndex<events.length;cargoEventIndex++) {
       const e=events[cargoEventIndex],age=state.time-e.time;
-      if((e.kind==='pickup'||e.kind==='doubloon') && age<.95)inventory.collect(e,state,t-Math.min(age,.07));
+      if((e.kind==='pickup'||e.kind==='doubloon') && age<.95){
+        const a=e.actor==='rival'?opponent(e.actorId):lead;
+        if(!a.group.visible || a.distant)continue;
+        // Collection effects need the actual receiver, even after a focus change.
+        const source=a===lead || a===other?state:{objects:state.objects,rival:a.state};
+        inventory.collect(e,source,t-Math.min(age,.07));
+      }
     }
     lead.cargo(state,options?.lowEffects);
-    if(state.rival)other.cargo(state.rival);
+    for(const a of opponents)if(a.group.visible)a.cargo(a.state);
     inventory.update(state,t,options?.lowEffects);
   }
   function syncPickupProps(state,t=state.waveTime,options) {
     if(disposed)return;
     syncCargo(state,t,options);
-    props.update(state,t,lead.hull,other.hull,true);
+    props.update(state,t,lead.hull,opponents,true);
   }
   function update(state,t=state.time??0,options) {
     contactBeat=null;
@@ -2313,45 +2353,72 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
     // Pinned and pre-start views may animate spray on a presentation clock.
     // The water material and both wake ribbons use the hull's simulation time.
     scene.userData.raceWaveTime=state.time??t;
+    boostLines?.update(state,options?.lowEffects);
     const rival=state.rival;
-    const playerModel=selectedModel(state,playerId??castId), rivalModel=selectedModel(rival,rivalDefault);
+    const playerModel=selectedModel(state,playerId??castId);
+    lead.state=state;
+    for(let i=0;i<opponents.length;i++){
+      const a=opponents[i],r=a.state=state.rivals?.[i]??(i===0?rival:null);
+      if(!r){a.group.visible=false;continue;}
+      const model=selectedModel(r,rivalDefault);
+      if(a.id!==model)mount(a,model);
+      if(r===rival)other=a;
+      const range2=opponents.length>1?(r.x-state.x)**2+(r.s-state.s)**2:0;
+      a.distant=range2>62*62;
+      const wasVisible=a.group.visible;
+      a.group.visible=range2<160*160;
+      if(!a.group.visible){
+        a.arc.visible=false;
+        if(a.waterShade)a.waterShade.visible=false;
+        a.impactAt=Infinity;
+        a.count=r.rings??3;
+        if(wasVisible)a.wake?.reset();
+      }
+    }
+    scene.userData.raceWakeSurface?.setStern?.(1,-other.hull.nozzle.z);
     const rewound=t<lastTime || Math.abs(state.s-lastStation)>40 || (state.events?.length??0)<lastEventCount;
     if(rewound || playerModel!==lead.id) {
-      cargoEventIndex=0;inventory.clear();fx.clear();lead.wake?.reset();other.wake?.reset();
+      cargoEventIndex=0;inventory.clear();fx.clear();
       if(rewound || state.events!==lastEvents){handled.clear();eventTime=-Infinity;}
       for(const drop of lost) drop.mesh.visible=false;
-      for(const a of [lead,other]) {a.restAt=a.restAmount=undefined;a.lastLanding=-Infinity;a.strikeAt=a.hitAt=a.filmAt=-100;a.impactAt=Infinity;a.reactionAt=-Infinity;a.poseState.kind=null;a.poseState.connected=false;}
-      lead.count=state.rings??3;other.count=state.rival?.rings??3;
+      for(const a of actors) {
+        a.wake?.reset();
+        a.count=a.state?.rings??3;
+        a.victim=a.attacker=null;
+        a.restAt=a.restAmount=undefined;a.lastLanding=-Infinity;a.strikeAt=a.hitAt=a.filmAt=-100;
+        a.impactAt=Infinity;a.reactionAt=-Infinity;a.poseState.kind=null;a.poseState.connected=false;
+      }
     }
-    other.group.visible=!!rival;
     if(lead.id!==playerModel)mount(lead,playerModel);
-    if(rival && other.id!==rivalModel)mount(other,rivalModel);
     specials?.restore();
     processEvents(state,t);
     // The rendered actor, victim, tip burst and feedback use one contact sample,
     // even when a display frame falls between two fixed simulation ticks.
-    const due=Math.min(lead.impactAt,other.impactAt);
+    let hitter=lead;
+    for(const a of opponents)if(a.impactAt<hitter.impactAt && a.victim===lead)hitter=a;
+    const due=hitter.impactAt;
     const displayT=options?.sampleContact&&due<=t+1e-9&&due>=lastTime-1e-9?due:t;
     const fog=scene.fog?.color;
     const light=fog?clamp(.26+1.9*(fog.r*.21+fog.g*.72+fog.b*.07),.26,1):1;
     const stream=state.slipstream;
     fx.begin(light,stream?.wake);
     playerWind.update(state,stream?.rivalDraft??0,light,!!stream,lead.hull,stream?.wake.leader==='player'?stream.wake.side:0,1);
-    if(rival)rivalWind.update(rival,stream?.draft??0,light,!!stream,other.hull,stream?.wake.leader==='rival'?stream.wake.side:0,0);
+    if(rival)rivalWind.update(rival,stream?.draft??0,light,!!stream && other.group.visible,other.hull,stream?.wake.leader==='rival'?stream.wake.side:0,0);
     // A slow display may sample contact after the two skis have already split.
     // Reconstruct the collision tick for this single pose from the landed event.
-    const hitter=due===lead.impactAt?lead:other;
     const pinned=options?.sampleContact && Number.isFinite(due) && displayT===due ? hitter.landed : null;
     const playerPose=pinned?{...state,...(hitter===lead?pinned.actorPose:pinned.targetPose)}:state;
-    const rivalPose=pinned?{...rival,...(hitter===other?pinned.actorPose:pinned.targetPose)}:rival;
     const heading=playerPose.heading??0;
     const poseLead=()=>pose(lead,playerPose,displayT,playerPose.speed??0,heading,playerPose.lean??0,!!state.airborne || state.surface==='ramp',light,options?.lowEffects);
     const fitLead=rival&&lead.signature?.contactFits?.[lead.poseState.kind]&&(lead.poseState.connected||aimTableware(lead,displayT))&&displayT-lead.strikeAt<signatureContactAge(lead.id,lead.poseState.kind)+.12;
     if(!fitLead)poseLead();
-    if(rival) {
+    for(const a of opponents) {
+      if(!a.group.visible)continue;
+      const r=a.state;
+      const rivalPose=pinned && (a===hitter || a===hitter.victim)?{...r,...(a===hitter?pinned.actorPose:pinned.targetPose)}:r;
       const h=rivalPose.heading??heading, lean=rivalPose.lean??clamp(Math.sin(h)*.65,-1,1);
-      pose(other,rivalPose,displayT,rival.speed??state.speed??0,h,lean,!!rival.airborne || rival.surface==='ramp',light,options?.lowEffects);
-    } else other.wake?.reset();
+      pose(a,rivalPose,displayT,r.speed??state.speed??0,h,lean,!!r.airborne || r.surface==='ramp',light,options?.lowEffects);
+    }
     if(fitLead)poseLead();
     if(lead.id==='coach-beard'){
       // The rack, kicking foot and projectile depict the same match ball.
@@ -2365,7 +2432,7 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
     }
     specials?.update(state,lead,other,options?.lowEffects,options?.royalChase);
     syncCargo(state,t,options);
-    props.update(state,t,lead.hull,other.hull);fx.drawHits(displayT,options?.lowEffects);fx.end();
+    props.update(state,t,lead.hull,opponents);fx.drawHits(displayT,options?.lowEffects);fx.end();
     for(const drop of lost){
       if(!drop.mesh.visible) continue;
       const age=t-drop.t;
@@ -2380,10 +2447,11 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
   function dispose() {
     if(disposed) return;
     specials?.dispose();
+    boostLines?.dispose();
     disposed=true;lead.removeFinish?.();root.removeFromParent();
     delete scene.userData.raceWaveTime;
-    lead.signature?.dispose();other.signature?.dispose();lead.flashMaterial?.dispose();other.flashMaterial?.dispose();
-    lead.wake?.dispose();other.wake?.dispose();playerWind.dispose();rivalWind.dispose();fx.dispose();props.dispose();
+    for(const a of actors){a.signature?.dispose();a.flashMaterial?.dispose();a.wake?.dispose();}
+    playerWind.dispose();rivalWind.dispose();fx.dispose();props.dispose();
     for(const g of owned) g.dispose();
     inventory.dispose();paint.dispose();waterDrops.dispose();ringPaint.dispose();stale.dispose();
   }
@@ -2401,6 +2469,7 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
   let preparedRenderer;
   function prepareAhead(state,camera,renderer) {
     if(renderer!==preparedRenderer){
+      if(boostLines)renderer.compile(boostLines.mesh,camera,scene);
       inventory.preparePrograms(renderer,camera,lead.group);
       props.prepareMarkPrograms(renderer,camera,state.objects,parts.box);
       props.prepareGatorProgram(renderer,camera);
@@ -2415,7 +2484,7 @@ export function createRaceVisuals(scene,course,race,playerId,finishStore) {
     }
     props.prepareAhead(state,camera,renderer);
   }
-  return {player:lead.group,rival:other.group,get royalSpirit(){return specials?.royalSpirit;},applyPlayerFinish:finish=>lead.applyFinish(finish),update,syncPickupProps,dispose,potWindup,prepareAhead,preparePickupReflection:props.prepareReflection,
+  return {player:lead.group,get rival(){return other.group;},rivals:opponents.map(a=>a.group),get royalSpirit(){return specials?.royalSpirit;},applyPlayerFinish:finish=>lead.applyFinish(finish),update,syncPickupProps,dispose,potWindup,prepareAhead,preparePickupReflection:props.prepareReflection,
     windCones:()=>({player:playerWind.active,rival:rivalWind.active}),
     wildChaseCamera:(state,action)=>wildChaseCamera(lead,state,root.getObjectByName('gator'),action),
     nightCamera:state=>nightCamera(lead,other,state),

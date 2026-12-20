@@ -1,9 +1,10 @@
+import {isolateRace} from './race-fixture.mjs';
 import assert from 'node:assert/strict';
 import raw from '../data/rides/eureka-demo.json' with {type:'json'};
 import {createRace,FIXED_STEP as dt} from '../app/race.js';
 
 function run(press,trim='none'){
-  const race=createRace(raw,'mick'),s=race.state;
+  const race=isolateRace(createRace(raw,'mick'),0),s=race.state;
   for(let i=360;i>0;i--){
     race.prepareLaunch(dt,{throttle:i/120<=press},i/120);
     race.idle(dt);

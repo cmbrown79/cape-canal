@@ -1,3 +1,4 @@
+import {nearbyObjects} from './race-nearby.js';
 import {sweepHull} from './solid-contact.js';
 
 const kinds = ['cafecito', 'citrus', 'stink'];
@@ -39,18 +40,22 @@ export function expandPickupLines(objects, waterAt) {
 }
 
 function reveal(state,o) {
-  const a=state,b=state.rival;
-  const da=Math.hypot(a.s-o.s,a.x-o.x), db=Math.hypot(b.s-o.s,b.x-o.x);
-  if (Math.min(da,db)>revealM) return;
+  if(!contexts.get(state).racers.some(r=>(r.s-o.s)**2+(r.x-o.x)**2<=revealM**2))return;
   o.revealed=true;
   // The same physical case always carries its authored item.
   if(o.group)o.kind=o.baseKind;
 }
 
 export function resetPickups(state,course,waterAt,wetAt) {
-  const ctx={course,waterAt,wetAt,serial:0,objects:state.objects.filter(o=>isPickup(o.kind)||o.kind==='doubloon')};
+  const ctx={course,waterAt,wetAt,racers:[state,...(state.rivals??[state.rival])],serial:0,objects:state.objects.filter(o=>isPickup(o.kind)||o.kind==='doubloon')};
   contexts.set(state,ctx);
-  for(const r of [state,state.rival]) Object.assign(r,{held:null,doubloons:0,pickupTarget:null,hasPickedUp:false,heldAt:0});
+  if(course.id==='eureka-demo'){
+    ctx.nearby=nearbyObjects(ctx.objects,revealM);
+    ctx.local=new Set();
+    ctx.pending=new Set();
+    ctx.spilled=[];
+  }
+  for(const r of ctx.racers) Object.assign(r,{held:null,doubloons:0,pickupTarget:null,hasPickedUp:false,heldAt:0});
   for(const o of ctx.objects) if(isPickup(o.kind)) {
     o.revealed=false;
     reveal(state,o);
@@ -106,7 +111,7 @@ export function spillDoubloons(state,rider,event,count=3) {
     }
     const o={kind:'doubloon',id:'spilled-gold-'+ctx.serial++,x,s,width:.72,length:.72,active:true,
       spillTime:state.time,fromX:rider.x,fromS:rider.s,fromY:rider.y,readyAt:state.time+.38};
-    state.objects.push(o);ctx.objects.push(o);ids.push(o.id);
+    state.objects.push(o);ctx.objects.push(o);ctx.spilled?.push(o);ids.push(o.id);
   }
   rider.doubloons-=ids.length;
   if(ids.length) event('doubloon-spill',rider,{item:'doubloon',count:ids.length,purse:rider.doubloons,objectIds:ids});
@@ -115,11 +120,21 @@ export function spillDoubloons(state,rider,event,count=3) {
 
 export function stepPickups(state,playerFrom,rivalFrom,event) {
   const ctx=contexts.get(state);
-  const racers=[state,state.rival], from=[playerFrom,rivalFrom];
-  const nearest=[null,null], ranges=[5.01,5.01], contacts=[];
-  for(const o of ctx.objects) {
+  const {racers}=ctx,from=[playerFrom,...(Array.isArray(rivalFrom)?rivalFrom:[rivalFrom])];
+  const nearest=[],ranges=[],contacts=[];
+  for(let i=0;i<racers.length;i++)ranges[i]=5.01;
+  // A pickup on the far bank can respawn while all four skis are away.
+  // Keep that timer independent of the collision and reveal candidates.
+  if(ctx.local){
+    ctx.local.clear();
+    for(const o of ctx.pending)ctx.local.add(o);
+    for(const r of racers)for(const o of ctx.nearby(r))ctx.local.add(o);
+    for(const o of ctx.spilled)if(o.active)ctx.local.add(o);
+  }
+  for(const o of ctx.local??ctx.objects) {
     const gold=o.kind==='doubloon';
     if(!o.active && o.respawnAt<=state.time+1e-9) {
+      ctx.pending?.delete(o);
       o.active=true;o.cycle=(o.cycle||0)+1;o.respawnTime=state.time;delete o.respawnAt;
       if(!gold) {
         o.revealed=false;reveal(state,o);
@@ -128,12 +143,13 @@ export function stepPickups(state,playerFrom,rivalFrom,event) {
     }
     if(!o.active || o.readyAt>state.time) continue;
     if(!gold && !o.revealed) reveal(state,o);
-    for(let i=0;i<2;i++) {
+    // Keep reveal and respawn clocks global. Only sweep the local cases.
+    for(let i=0;i<racers.length;i++) {
       const r=racers[i];
+      if(Math.abs(o.s-r.s)>6+Math.abs(r.s-from[i].s) || Math.abs(o.x-r.x)>6+Math.abs(r.x-from[i].x))continue;
       if(r.id==='king-carlos' || r.airborne || r.finished || r.surface==='tow' || (gold && r.doubloons>=10)) continue;
       if(o.hopHeight && !(r.carveHopHeight>=o.hopHeight*.5))continue;
       const ds=o.s-r.s, dx=o.x-r.x;
-      if(Math.abs(ds)>6+Math.abs(r.s-from[i].s) || Math.abs(dx)>6+Math.abs(r.x-from[i].x)) continue;
       const d=Math.hypot(dx,ds);
       if(!gold && d<=5 && d<ranges[i] && dx*Math.sin(r.heading)+ds*Math.cos(r.heading)>=0) {
         nearest[i]=o;ranges[i]=d;
@@ -142,7 +158,7 @@ export function stepPickups(state,playerFrom,rivalFrom,event) {
       if(hit) contacts.push({fraction:hit.fraction,o,i});
     }
   }
-  for(let i=0;i<2;i++) {
+  for(let i=0;i<racers.length;i++) {
     const o=nearest[i],r=racers[i];
     if(o && o.id!==r.pickupTarget) event('pickup-approach',r,{item:o.kind,objectId:o.id,distance:ranges[i]});
     r.pickupTarget=o?.id??null;
@@ -167,5 +183,6 @@ export function stepPickups(state,playerFrom,rivalFrom,event) {
       o.respawnAt=state.time+3;
     }
     o.active=false;o.lastCollector=i;
+    if(o.respawnAt)ctx.pending?.add(o);
   }
 }

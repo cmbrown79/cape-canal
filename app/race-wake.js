@@ -47,12 +47,12 @@ function record(rider, state, slingTime) {
 
 export function recordRaceWakes(state) {
   record(state, state, state.slipstream?.slingTime);
-  record(state.rival, state, state.slipstream?.rivalSlingTime);
+  for(const r of state.rivals??[state.rival])record(r,state,r===state.rival?state.slipstream?.rivalSlingTime:0);
 }
 
 export function resetRaceWakes(state) {
   tracks.delete(state);
-  tracks.delete(state.rival);
+  for(const r of state.rivals??[state.rival])tracks.delete(r);
   recordRaceWakes(state);
 }
 

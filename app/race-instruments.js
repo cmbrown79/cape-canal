@@ -6,18 +6,49 @@ import {atlasMap} from './atlas-instruments.js';
 const mountedCourses=new WeakMap();
 export function courseForMap(canvas){return mountedCourses.get(canvas);}
 
+// Combat follows the nearest ski. Race margins compare with the best rival,
+// including after several hulls have crossed the same timing plane.
+function aheadOf(a,b,circuit){
+  if(a.finished && b.finished)return a.finishTime<b.finishTime;
+  if(a.finished || b.finished)return !!a.finished;
+  return raceMeters(a,circuit)>raceMeters(b,circuit);
+}
+export function frontRival(state,circuit){
+  if(!state.rivals)return state.rival;
+  return state.rivals.reduce((best,r)=>aheadOf(r,best,circuit)?r:best);
+}
 export function raceLead(state,circuit){
-  return raceMeters(state,circuit)-raceMeters(state.rival,circuit);
+  return raceMeters(state,circuit)-raceMeters(frontRival(state,circuit),circuit);
+}
+export function raceRank(state,circuit){
+  if(state.place!=null)return state.place;
+  let rank=1;
+  for(const r of state.rivals??[state.rival])if(aheadOf(r,state,circuit))rank++;
+  return rank;
+}
+const ordinals=['','1st','2nd','3rd','4th'];
+export function showPosition(node,state,circuit){
+  const rank=raceRank(state,circuit);
+  if(node.textContent!==ordinals[rank]){
+    node.textContent=ordinals[rank];
+    node.setAttribute('aria-label','Position '+rank+' of '+(1+(state.rivals?.length??1)));
+  }
+  return rank;
 }
 
 export function writeRaceGap(node,state,lead){
   let text,place,bearing='';
-  if(state.rival.finished && Number.isFinite(state.rival.finishTime)){
-    const seconds=Math.max(0,state.time-state.rival.finishTime);
-    text=(state.demoDuel?.name??'Rival')+' finished · +'+seconds.toFixed(1)+' s';
+  const winner=state.rivals?.reduce((first,r)=>r.finished && Number.isFinite(r.finishTime) &&
+    (!first || r.finishTime<first.finishTime)?r:first,null)??state.rival;
+  if(winner.finished && Number.isFinite(winner.finishTime)){
+    const seconds=Math.max(0,state.time-winner.finishTime);
+    const name=winner===state.rival?state.demoDuel?.name:null;
+    text=(name??'Rival')+' finished · +'+seconds.toFixed(1)+' s';
     place='behind';
   }else if(state.demoDuel){
     const d=state.demoDuel;
+    // The bearing and name describe the same nearby rider.
+    lead=-d.gapM;
     const dx=state.rival.x-state.x,ds=state.rival.s-state.s;
     const angle=Math.atan2(dx,ds)-state.heading;
     bearing=['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(angle/(Math.PI/4))%8+8)%8];
@@ -41,7 +72,7 @@ export function writeRaceGap(node,state,lead){
 // Once both hulls have passed the same finish gate, their route metres
 // coincide. The two measured crossing times continue to distinguish the finish.
 export function flagGap(state,circuit){
-  const other=state.rival;
+  const other=frontRival(state,circuit);
   if(!state.finished || !other)return null;
   if(other.finished && Number.isFinite(other.finishTime) && Number.isFinite(state.finishTime)){
     const delta=state.finishTime-other.finishTime;
@@ -114,7 +145,7 @@ function circuitMap(canvas,course){
       ctx.fillStyle='#fb7d65';ctx.fill(gator);ctx.restore();
       wildlife=true;
     }
-    dot(x(st.rival.x),y(st.rival.s),3.3,'#f79070');
+    for(const r of st.rivals??[st.rival])dot(x(r.x),y(r.s),3.3,'#f79070');
     dot(x(st.x),y(st.s),3.5,'#f7f4c9');
     return wildlife;
   };
@@ -139,10 +170,8 @@ export function raceInstruments(course){
     if(!live){wildlife.hidden=true;cursor=history.length;return;}
     const lead=raceLead(st,course.circuit);
     if(gap)writeRaceGap(gap,st,lead);
-    const rank=st.place??(st.rival.finished?2:lead>=0?1:2);
+    const rank=showPosition(place,st,course.circuit);
     if(lastPlace!==rank){
-      place.textContent=rank===1?'1st':'2nd';
-      place.setAttribute('aria-label','Position '+rank+' of 2');
       if(lastPlace!==null)pulse(place,reduced);
       lastPlace=rank;
     }

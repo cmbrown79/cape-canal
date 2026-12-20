@@ -4,6 +4,7 @@ import {morettiJobs} from './moretti-wardrobe.js';
 import {makeRider} from './cast.js';
 import {Batch} from './cast-mesh.js';
 import {raceChannelAt} from './race.js';
+import {frontRival} from './race-instruments.js';
 import {crossingStructure} from './crossing-collision.js';
 import {wedgeHeight} from './ramp-ride.js';
 import {roster,festivalGuest} from './roster.js';
@@ -21,11 +22,13 @@ function entrant(rider,festival) {
     {id,name:roster.find(row=>row.id===id)?.name??id,odds:book.unlistedOdds};
 }
 export function oddsSlip(state) {
-  const festival=state.rival.id==='euro';
-  const entries=[entrant(state,festival),entrant(state.rival,festival)];
+  const field=state.rivals??[state.rival];
+  const festival=field[0].id==='euro';
+  const entries=[state,...field].map(r=>entrant(r,festival));
   if(festival && entries[0].id===entries[1].id)entries[0].name+=' (you)';
-  const pick=entries[0].odds<=entries[1].odds?entries[0]:entries[1];
-  return {entries,pick,board:book.board.map(row=>row.name.toUpperCase()+' '+row.odds+'-1').join(' · ')};
+  const pick=entries.reduce((best,row)=>row.odds<best.odds?row:best);
+  const lines=field.length>1?entries:book.board.concat(entries.filter(e=>!book.board.some(row=>row.id===e.id)));
+  return {entries,pick,board:lines.map(row=>row.name.toUpperCase()+' '+row.odds+'-1').join(' · ')};
 }
 function receipt(e) {
   if(e.exempt)return 'Courtesy tow · No fee';
@@ -34,7 +37,7 @@ function receipt(e) {
 }
 export function classifiedBook(state) {
   const {entries,pick}=oddsSlip(state);
-  const winner=entries[state.place===1?0:1];
+  const winner=state.place===1?entries[0]:entries[1+(state.rivals?.indexOf(frontRival(state))??0)];
   return {pick,winner,quote:winner===pick?'“As posted.”':'“That was the morning line.”'};
 }
 export function motelReceipts(state) {
@@ -44,7 +47,7 @@ export function motelReceipts(state) {
   }));
 }
 export function bookResults(state) {
-  if(state.cleanDuel)return [['Old water',state.place===1?'You won the duel':'King Carlos Calusa wins']];
+  if(state.cleanDuel)return [['Old water',state.place===1?'You won the final':classifiedBook(state).winner.name+' wins']];
   const {pick,winner,quote}=classifiedBook(state);
   const rows=[["Moretti’s pick",pick.name+' · '+pick.odds+'-1'],
     ['Official result',winner.name+' wins. '+quote]];
@@ -303,8 +306,7 @@ export function createRaceOfficial(scene,course) {
       history=st.events;gridX=st.loop?course.circuit.start.x:raceChannelAt(course,st.startS)?.center??st.x;
       gridHeading=course.circuit?.start.heading??st.heading;
       seenLap=1;finalUntil=-1;wrongSince=null;slip=oddsSlip(st);
-      const extra=slip.entries.filter(entry=>!book.board.some(row=>row.id===entry.id));
-      odds.textContent=[slip.board,...extra.map(row=>row.name.toUpperCase()+' '+row.odds+'-1')].join(' · ');
+      odds.textContent=slip.board;
       pickLine.textContent='Moretti picks '+slip.pick.name+' '+slip.pick.odds+'-1 · '+(st.id==='king-carlos'?'Courtesy tow':price);
     }
     const pre=phase==='idle'||phase==='countdown', live=phase==='racing';
@@ -324,7 +326,7 @@ export function createRaceOfficial(scene,course) {
       else wrongSince??=st.time;
       wrong=lap.returning || (wrongSince!==null && st.time-wrongSince>.85);
     }
-    const target=st.extraction?st:st.rival.extraction?st.rival:null;
+    const target=st.extraction?st:st.rival.extraction?st.rival:st.rivals?.find(r=>r.extraction);
     const fee=target?.extraction, release=live && !target && st.time<1.45;
     const fromGrid=st.atlasCursor?.routeM??Math.abs(st.s-st.startS);
     const moored=live && st.time>=1.45 && seenLap===1 && fromGrid<25;

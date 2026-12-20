@@ -1,5 +1,6 @@
 // Deterministic integration of the shipped device listeners, bindings, menu,
 // HUD and race latch. EventTarget doubles provide synthetic physical samples.
+import {isolateRace} from './race-fixture.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createBindings,createRaceInput,SPACE_HOLD_MS,posture,tiltValues} from '../app/ride-controls.js';
@@ -82,6 +83,9 @@ const read=()=>device.current();
 const poll=(dt=16)=>{time+=dt;device.samplePads(time);};
 const button=(i,v)=>{pad.buttons[i].value=v;poll();};
 const orient=(beta,gamma)=>event(win,'deviceorientation',{beta,gamma});
+function hold(beta,gamma,count=45){
+  for(let i=0;i<count;i++){poll(1000/60);orient(beta,gamma);}
+}
 assert(!key('keydown','KeyZ').defaultPrevented && !read().bash);
 assert(!event(canvas,'contextmenu').defaultPrevented);
 assert(!key('keydown','KeyW').defaultPrevented);assert.equal(p,'countdown');assert.equal(read().throttle,1);key('keyup','KeyW');
@@ -202,16 +206,32 @@ assert.equal(createBindings(storage).label('PAD','item'),'X');assert(root);
 resumed();key('keydown','KeyQ');assert(read().item);key('keyup','KeyQ');
 checks.push('menu key and pad capture, persistent bindings, immediate action and prompt updates');
 win.DeviceOrientationEvent={requestPermission:()=>Promise.resolve('granted')};
-await device.requestMotion();orient(45,0);time+=1400;orient(30,21);
+await device.requestMotion();hold(45,0);hold(30,21,12);
 assert.equal(device.input.scheme,'TILT');
 assert(read().steer>.4 && read().throttle>.5 && read().strikeSide===1);
 const touch=a=>byInput.find(n=>n.dataset.input===a);
+const centre=el('ride-recenter');
+const finger={button:0,pointerId:8,pointerType:'touch',clientX:195,clientY:810};
+event(centre,'pointerdown',finger);
+poll(600);
+assert(!read().item && !read().bash && !read().super && !read().carve);
+event(centre,'pointerup',finger);
+centre.click();
+assert.equal(device.input.scheme,'TILT');
+assert.equal(device.telemetry().tilt.center,null);
+assert.equal(read().steer+read().throttle,0);
+hold(53,-4,30);
+assert.equal(device.telemetry().tilt.calibrated,false);
+hold(53,-4,15);
+assert.deepEqual(device.telemetry().tilt.center,{pitch:53,roll:-4});
 event(touch('jump'),'pointerdown',{pointerId:4,button:0});
-assert(read().jump && device.input.scheme==='TILT');
+assert(!read().jump && device.input.scheme==='TILT');
 event(touch('jump'),'pointercancel',{pointerId:4});assert(!read().jump);
-el('recenter-tilt').onclick();assert.equal(device.input.scheme,'TILT');assert(!read().steer && !read().throttle);
 el('pit-touch').click();orient(25,15);
 assert.equal(device.input.scheme,'TOUCH');assert(!read().throttle);
+event(touch('jump'),'pointerdown',{pointerId:4,button:0});
+assert(read().jump);
+event(touch('jump'),'pointercancel',{pointerId:4});assert(!read().jump);
 event(el('touch'),'pointerdown',{pointerId:3,clientX:90,clientY:700,button:0});
 event(el('touch'),'pointermove',{pointerId:3,clientX:90,clientY:620});
 assert.equal(read().throttle,1);
@@ -220,13 +240,20 @@ for(const angle of [-90,90]) {
   const neutral=posture(0,0,angle),v=tiltValues(posture(20,0,angle),neutral);
   assert(Math.abs(v.steer)>.6 && Math.sign(v.steer)===Math.sign(angle));
 }
-checks.push('posture calibration, landscape axes, pitch gas, touch strikes with tilt, multi-touch cancellation and re-center');
+checks.push('tilt re-centre tap, stillness gate, landscape axes, pitch gas and stick-only jump button');
 assert(index.includes('app/dock-ride-entry.js'));assert(!/<kbd>[^<]+</.test(page));
 let req=0;
 win.DeviceOrientationEvent={requestPermission(){req++;return Promise.resolve('granted');}};
+event(touch('bash'),'pointerdown',finger);
+event(touch('item'),'pointerdown',{...finger,pointerId:9});
+assert(read().item && touch('bash').dataset.pressing);
 const request=device.requestMotion();
 assert.equal(req,1);
 await request;
+assert(!read().item && !touch('bash').dataset.pressing);
+event(touch('bash'),'pointerup',finger);
+event(touch('item'),'pointerup',{...finger,pointerId:9});
+assert(!read().bash && !read().kick && device.input.scheme==='TILT');
 win.DeviceOrientationEvent.requestPermission=()=>Promise.resolve('denied');
 assert.equal(await requestRideTilt(win),'denied');
 win.DeviceOrientationEvent.requestPermission=()=>Promise.reject(new DOMException('Gesture missing','NotAllowedError'));
@@ -256,6 +283,15 @@ assert(el('grid-tip').hidden && !el('grid-tip').textContent);
 st.drag.stagedLaunch='bog';hud.update(st,'countdown',true);assert.match(el('rev-tip').textContent,/Early on 3/);
 assert(bound.filter(n=>n.dataset.bind==='item').every(n=>n.textContent==='I'));
 checks.push('first pickup interrupts combat, doble lesson, live remap of lesson/grid/action cards and bound rev instruction');
+for(const [phase,seconds,time,beat,word] of [
+  ['countdown',3,0,'3','READY'],['countdown',1.9,0,'2','READY'],['countdown',.8,0,'1','SET'],
+  ['racing',0,.89,'GO','GO'],['racing',0,.9,'','']
+]){
+  assert.equal(hud.grid(phase,seconds,time,false,st.drag,null),beat);
+  assert.equal(el('countdown').textContent,word);
+  assert.equal(el('signal').hidden,!word);
+}
+checks.push('READY SET GO keeps numeric launch beats and clears at 0.9 race seconds');
 for(const mouseButton of [0,2]) {
   bindings.assign('KEYS','throttle',0,'Mouse'+mouseButton);
   p='idle';
@@ -288,9 +324,12 @@ for(const phase of ['countdown','racing']){
 bindings.reset();
 checks.push('remapped mouse Pit opens and resumes the countdown and the race');
 const circuit=JSON.parse(readFileSync(new URL('../data/authoring/eureka-loop.json',import.meta.url)));
-const loop=createRace(circuitCourse(course,circuit),'cafecito');
+const loop=isolateRace(createRace(circuitCourse(course,circuit),'cafecito'));
 hud.reset(resolveRider('cafecito'));
 hud.grid('countdown',2,0,false,null,loop.state.loop);
+assert.equal(el('countdown').textContent,'READY');
+assert.equal(hud.grid('countdown',1,0,false,null,loop.state.loop),'1');
+assert.equal(el('countdown').textContent,'SET');
 hud.update(loop.state,'countdown',true);assert(el('race-gap').hidden);
 for(let tick=0;tick<120;tick++){
   loop.step(1/120,{throttle:true,bash:tick===1});
@@ -371,6 +410,7 @@ tilted.slipstream.wake.shoulderM=0;
 tiltHUD.update({...tilted,held:null},'racing',true);
 assert.equal(el('wake-cue').textContent,'Beyond the wake · Look for a cafecito');
 tiltHUD.update({...tilted,held:'doble'},'racing',true);
+assert.equal(el('tilt-item').textContent,'Cafecito doble');
 assert(el('wake-cue').textContent.includes(bindings.label('TILT','item')));
 document.body.dataset.scheme=previousScheme;
 checkWake('clear',0,.4);
@@ -428,6 +468,19 @@ award.held=null;trickHUD.update(award,'racing');
 assert.equal(cargo.dataset.item,'empty');
 assert(!cargo.hasAttribute('data-spinning') && !cargo.hasAttribute('data-won'));
 checks.push('immediate use, replacement and lock during the item reel');
+const demoHUD=createRideHUD(a=>bindings.label('TILT',a),{id:'eureka-demo'});
+demoHUD.reset(resolveRider('mick'));
+document.body.dataset.scheme='TILT';
+const demo={...award,place:3,charge:.67,held:'citrus',demoDuel:{}};
+demoHUD.update(demo,'racing',true);
+assert.equal(el('demo-rank').textContent,'3rd');
+assert.equal(el('tilt-item').textContent,'Citrus Cell');
+assert.equal(el('heat').value,.67);
+assert.equal(el('percent').textContent,'67%');
+demoHUD.update({...demo,held:null,charge:1},'racing',true);
+assert(el('tilt-item').hidden);
+assert.equal(el('percent').textContent,'100%');
+checks.push('demo tilt retains passive rank, held item and live SUPER charge');
 // Exercise the same buttons as the rider. A prior denial must never suppress
 // a new request, or pretend the stick was the rider's preference.
 win.navigator.userAgent='iPhone Safari';
@@ -459,14 +512,14 @@ assert(!read().throttle && !read().steer);
 el('retry-tilt').click();await device.permissionRequest;
 poll(1800);orient(85,4);
 assert.match(status(),/hold steady/i);
-poll(800);orient(85,19);
+hold(85,4);hold(85,19,12);
 assert.equal(read().steer,1);assert.equal(read().throttle,0);
 assert.match(status(),/tilt on/i);
-p='racing';orient(70,-11);
+p='racing';hold(70,-11,12);
 assert.equal(read().steer,-1);assert.equal(read().throttle,1);
-paused();orient(50,-6);el('recenter-tilt').click();resumed();orient(50,-6);
+paused();orient(50,-6);el('recenter-tilt').click();hold(50,-6);resumed();orient(50,-6);
 assert(!read().throttle && !read().steer && !read().brake);
-orient(35,9);assert.equal(read().throttle,1);
+hold(35,9,12);assert.equal(read().throttle,1);
 poll(2600);assert(!read().steer && !read().throttle);
 assert.match(status(),/signal lost.*stick/i);
 el('pit-touch').click();orient(20,5);

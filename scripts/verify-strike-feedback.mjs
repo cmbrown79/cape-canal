@@ -1,4 +1,5 @@
 // Run with Node against the vendored Three.js meshes and the actual Eureka race.
+import {isolateRace} from './race-fixture.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Scene,Vector3} from '../vendor/three.module.js';
@@ -157,7 +158,7 @@ function lateContactChecks(){
   const checks=[];
   try{
     for(const lowEffects of [false,true])for(const kind of ['bash','kick']){
-      race.reset();race.idle(3);race.step(.65,{throttle:true});view.update(state,state.waveTime);
+      race.reset();isolateRace(race);race.idle(3);race.step(.65,{throttle:true});view.update(state,state.waveTime);
       race.step(FIXED_STEP,{throttle:true,[kind]:true});
       view.update(state,state.waveTime,{sampleContact:true,lowEffects});
       const beat=state.waveTime+signatureContactAge('cafecito',kind);

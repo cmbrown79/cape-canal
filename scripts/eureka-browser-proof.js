@@ -16,7 +16,7 @@ window.onRide=(win,device)=>{
     target.dispatchEvent(new win.PointerEvent('pointer'+type,{bubbles:true,cancelable:true,pointerType:'touch',pointerId:id,clientX:x,clientY:y}));
   };
   const orient=(beta,gamma)=>win.dispatchEvent(new win.DeviceOrientationEvent('deviceorientation',{beta,gamma}));
-  let anchored=false;
+  let anchored=false,carveX;
   function drive(next){
     for(const [action,[code,index]] of Object.entries(tokens)){
       const down=!!next[action];
@@ -28,9 +28,13 @@ window.onRide=(win,device)=>{
       }
       else if(device==='keys')win.dispatchEvent(new win.KeyboardEvent(down?'keydown':'keyup',{code,key:code,bubbles:true,cancelable:true}));
       else if(device==='pad')Object.assign(pad.buttons[index],{pressed:down,value:+down});
-      else if(['jump','item','bash'].includes(action)){
+      else if(device==='touch' && ['jump','item','bash'].includes(action)){
         const sel='[data-input="'+action+'"]',b=$(sel).getBoundingClientRect();
         pointer(sel,down?'down':'up',b.left+b.width/2,b.top+b.height/2,index+4);
+      }else if(device==='tilt' && ['bash','item','carve'].includes(action)){
+        if(action==='carve' && down)carveX=win.innerWidth*(next.left ? .1 : .9);
+        const x=action==='carve' ? carveX : win.innerWidth*(action==='bash' ? .65 : .5);
+        pointer('#water',down?'down':'up',x,win.innerHeight/2,index+4);
       }
     }
     const steer=next.left?-1:next.right?1:0;
@@ -46,7 +50,12 @@ window.onRide=(win,device)=>{
     }
     if(device==='tilt'){
       const pitch=next.brake?45:next.throttle?15:30,roll=steer*(next.carve?17:13);
-      if(win.screen.orientation.angle===90)orient(roll,-pitch);else orient(pitch,roll);
+      const aim=p=>win.screen.orientation.angle===90?orient(roll,-p):orient(p,roll);
+      aim(pitch);
+      if(next.jump){
+        win.setTimeout(()=>aim(pitch+14),20);
+        win.setTimeout(()=>aim(pitch),45);
+      }
     }
   }
   function frame(){
@@ -62,9 +71,14 @@ window.onRide=(win,device)=>{
     if(doc.body.dataset.scheme!==device.toUpperCase())throw Error('Input scheme changed during '+device+' replay');
     if(!s.finished && !receipt.targets && (device==='touch'||device==='tilt')){
       receipt.targets={};
-      for(const a of ['bash','item','super','jump']){
-        const b=$('[data-input="'+a+'"]'),r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+      const tilt=device==='tilt';
+      if(tilt && [...doc.querySelectorAll('[data-input]')].some(b=>b.getClientRects().length))
+        throw Error('Gameplay button visible in tilt');
+      for(const a of tilt?['recenter']:['bash','item','super','jump']){
+        const b=tilt?$('#ride-recenter'):$('[data-input="'+a+'"]'),r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
         if(r.width<44||r.height<44||!b.contains(doc.elementFromPoint(x,y)))throw Error('Unreachable '+a);
+        if(tilt && (Math.abs(x-win.innerWidth/2)>1 || doc.elementFromPoint(x,r.top-1)!==$('#water')))
+          throw Error('RE-CENTRE must sit at bottom center with water just above it');
         receipt.targets[a]=[x,y,r.width,r.height];
       }
       const stick=$('#touch').clientWidth;
@@ -85,7 +99,7 @@ window.onRide=(win,device)=>{
     }
     const lesson=$('#demo-player-pin').dataset.hint||($('#lesson').hidden?'':$('#lesson').textContent);
     if(lesson&&lesson!==receipt.lessons.at(-1)?.[1])receipt.lessons.push([t,lesson]);
-    if(!s.finished && now-start<95000){
+    if(!s.finished && now-start<300000){
       if(now-last>=100){
         const arrow=$('#demo-line'),title=$('#demo-guidance strong').textContent,detail=$('#demo-guidance span').textContent;
         const angle=arrow.hidden?0:Number(arrow.style.transform.match(/rotate\((-?[\d.]+)deg\)/)?.[1]||0);
@@ -97,12 +111,13 @@ window.onRide=(win,device)=>{
         if(window.probe){
           if(m>49 && m<100){
             const target=win.rideTelemetry('atlas').player.lateralM;
-            const correction=-.34-target-14*Math.sin(s.heading-1.5493);
+            const correction=-.34-target-14*Math.sin(s.heading);
             next.left=correction<-.7;next.right=correction>.7;
           }
           if(m>104-s.speed*.44704*.48 && m<104 && !receipt.dockTap){next.jump=true;receipt.dockTap=t;}
-          if(m>605 && m<611 && !receipt.lipTap){next.jump=true;receipt.lipTap=t;}
-          if(window.probe==='sloppy'&&m>636&&!receipt.events.some(e=>e[1]==='landing')){next.brake=true;next.throttle=false;}
+          const firstLip=1805.195; // Frontier, before any other landing event
+          if(m>firstLip-8 && m<firstLip && !receipt.lipTap){next.jump=true;receipt.lipTap=t;}
+          if(window.probe==='sloppy'&&m>firstLip+20&&!receipt.events.some(e=>e[1]==='landing')){next.brake=true;next.throttle=false;}
         }
         drive(next);
         const mask=[...held].sort().join(',');

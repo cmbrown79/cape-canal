@@ -15,5 +15,5 @@ for(const path of process.argv.slice(2)){
     if(elapsed<46500 && elapsed+ms>=44000)late=Math.max(late,ms);
     elapsed+=ms;
   }
-  console.log('| '+['['+file+']('+file+')',r.entry.build,r.fps,r.low1,slow[0],late,r.game,r.wall,r.driftPct,r.gates.at(-1)[1]+'/4'+(r.missed||!r.finished?' check route':'')].join(' | ')+' |');
+  console.log('| '+['['+file+']('+file+')',r.entry.build,r.fps,r.low1,slow[0],late,r.game,r.wall,r.driftPct,r.gates.at(-1)[1]+'/'+(r.entry.gateCount??4)+(r.missed||!r.finished?' check route':'')].join(' | ')+' |');
 }

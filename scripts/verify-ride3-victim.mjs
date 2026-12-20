@@ -1,4 +1,5 @@
 // Mounted geometry, contact sprays and hull flashes sampled without a renderer.
+import {isolateRace} from './race-fixture.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Scene,Matrix4,Vector3} from '../vendor/three.module.js';
@@ -8,7 +9,7 @@ import {impactPlayback} from '../app/impact-playback.js';
 const course=JSON.parse(readFileSync(new URL('../data/eureka.json',import.meta.url)));
 const round=x=>+x.toFixed(5);
 function victimCheck(owner,attack,side,miss=false){
-  const race=createRace(course,'cafecito'),s=race.state;
+  const race=isolateRace(createRace(course,'cafecito')),s=race.state;
   const rival=owner==='rival', victim=rival?s:s.rival, actor=rival?s.rival:s;
   if(rival){s.rival.s=1200;race.step(4.99,{throttle:true});}
   Object.assign(s,{s:32,x:0,speed:45,heading:0});

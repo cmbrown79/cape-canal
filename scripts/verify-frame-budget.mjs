@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 assert(process.argv.length>2,'Supply one or more full race receipts');
 for(const file of process.argv.slice(2)){
   const r=JSON.parse(readFileSync(file)),p=r.profile;
-  assert(r.adaptive && !r.lowEffects && r.finished && !r.missed && r.gates.at(-1)[1]===4,file);
+  assert(r.adaptive && !r.lowEffects && r.finished && !r.missed && r.gates.at(-1)[1]===(r.entry?.gateCount??4),file);
   assert.equal(r.renderCount,r.frames);
   assert.equal(r.frames,r.intervals.length+1);
   assert(Math.abs(r.driftPct)<1,file+' clock');

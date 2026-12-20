@@ -7,13 +7,13 @@ PARCEL_LAYER = 'https://gismapserver.leegov.com/gisserver910/rest/services/Layer
 BUILDING_LAYER = 'https://gismapserver.leegov.com/gisserver910/rest/services/DataExplorer/LandRecords/MapServer/8'
 
 
-def project(course, lon, lat):
+def project(course, lon, lat, precision=2):
     frame, origin = course['projection'], course['origin']
     east = (lon-origin['lon'])*frame['metresPerDegreeLon']
     north = (lat-origin['lat'])*frame['metresPerDegreeLat']
     fx, fy = frame['forwardEN']
     rx, ry = frame['rightEN']
-    return [round(east*rx+north*ry, 2), round(-east*fx-north*fy, 2)]
+    return [round(east*rx+north*ry, precision), round(-east*fx-north*fy, precision)]
 
 
 def features(course, filename):

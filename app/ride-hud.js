@@ -7,7 +7,7 @@ import {oldWaterRules,tideReadout} from './old-water-race.js';
 import { atlasGuide } from './atlas-instruments.js';
 import {signatureContactAge} from './race-combat.js';
 import {visibleRecoveryCup} from './race-pickups.js';
-import { courseForMap, raceLead, writeRaceGap } from './race-instruments.js';
+import { courseForMap, raceLead, showPosition, writeRaceGap } from './race-instruments.js';
 
 export const byId = id => document.getElementById(id);
 export function stamp(time) {
@@ -35,7 +35,7 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
   const nodes = Object.fromEntries([
     'grid-rider', 'grid-ski', 'grid-title', 'guide', 'start-race', 'signal', 'countdown',
     'mph', 'speed-unit', 'elapsed', 'progress', 'hull', 'heat', 'percent', 'carve-status', 'trait-status',
-    'reach-prompt', 'notice', 'strike-name', 'kick-name', 'item', 'super-label',
+    'reach-prompt', 'notice', 'strike-name', 'kick-name', 'item', 'tilt-item', 'super-label',
     'grid-tip', 'rev-panel', 'rev-target', 'launch-revs', 'rev-tip', 'drag-readout',
     'race-gap', 'wake-cue', 'draft-charge', 'starter-flag', 'lap-readout', 'lap-count', 'gate-name', 'gate-bearing'
   ].map(id => [id, byId(id)]));
@@ -85,6 +85,13 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
       itemControl.setAttribute('aria-label',st.held?'Use '+itemNames[st.held]:'Use item');
     }
     write(nodes.item,cycling?'Rolling…':cue || itemNames[st.held] || empty);
+    if(nodes['tilt-item'])badge(nodes['tilt-item'],!duel && st.held && nodes.item.textContent);
+  }
+  function showHeat(st) {
+    const heat = st.superTime > 0 ? st.superTime / power.super : st.charge;
+    nodes.heat.value = heat;
+    nodes.heat.style.setProperty('--heat', st.superTime > 0 || heat >= .99 ? '#ff678b' : heat > .55 ? '#ffa54f' : heat > .2 ? '#25dbc1' : '#66b7ff');
+    write(nodes.percent, st.superTime > 0 ? st.superTime.toFixed(1) + ' s' : Math.round(heat * 100) + '%');
   }
   const tree = nodes.signal.querySelector('.start-tree');
   const driveButtons = Array.from(document.querySelectorAll('#touch [data-input]'));
@@ -259,11 +266,12 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
         if (instrument.parentElement !== gapPanel) gapPanel.append(instrument);
       }
       gap.hidden = phase !== 'racing';
-      write(nodes['grid-title'], duel ? 'Duel with King Carlos Calusa' : atlas ? atlas.startTitle : lap ? 'Circuit start' : drag ? (idle && crossing ? 'Crossing drag' : 'Drag start') :
+      write(nodes['grid-title'], duel ? 'King final · Old water' : atlas ? atlas.startTitle : lap ? 'Circuit start' : drag ? (idle && crossing ? 'Crossing drag' : 'Drag start') :
         idle && crossing ? 'Crossing start' : 'Starting grid');
       const gas=binding('throttle');
       nodes['grid-tip'].hidden=!!drag && staging;
-      write(nodes['grid-tip'], course?.id==='eureka-demo'?'Gas on green Ready. Tap Carve on green spray. Hold through turns, release to launch.':destination?'The H on the chart marks Haji’s berth. Start down the fairway and approach on the left.':duel ? (course.atlas?.shortcut?.kind==='wet'?'Forked posts mark '+course.atlas.shortcut.name+'. Follow the dashes to rejoin the fairway.':'Read the tide and cross the marked gates. Exposed roots cost time.') : atlas ? atlas.startTip+' Pass between the red and green marks. Gold on the map shows the next gate.'+
+      const demoTip=document.body.dataset.scheme==='TILT'?'Pitch forward on green. Hold a side edge to carve. Lift your finger to boost.':'Gas on green Ready. Tap Carve on green spray. Hold through turns, release to launch.';
+      write(nodes['grid-tip'], course?.id==='eureka-demo'?demoTip:destination?'The H on the chart marks Haji’s berth. Start down the fairway and approach on the left.':duel ? (course.atlas?.shortcut?.kind==='wet'?'Forked posts mark '+course.atlas.shortcut.name+'. Follow the dashes to rejoin the fairway.':'Read the tide and cross the marked gates. Exposed roots cost time.') : atlas ? atlas.startTip+' Pass between the red and green marks. Gold on the map shows the next gate.'+
         (course.atlas.shortcut?' The dashed line marks the ramp shortcut.':'') : lap ? (idle ? lap.laps+' laps · Keep the north mark to port (left), the south mark to starboard (right). Select RIDE to start.' : 'Brake with '+binding('brake')+' into the turns. Cross the yellow flags in order.') : drag
         ? (idle ? 'Select RIDE to start the tree. '+launchCue()+'.' : '')
         : 'Hold '+gas+' for GO. Release '+binding('carve')+' after a turn for boost.');
@@ -281,8 +289,10 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
     if(nodes.signal.hidden !== hideSignal)nodes.signal.hidden = hideSignal;
     if (nodes.signal.dataset.beat !== beat || staged) {
       nodes.signal.dataset.beat = beat;
-      const flag = beat === '2' ? 'Ready' : beat === '1' ? 'Set' : beat;
-      write(nodes.countdown, staged ? (duel?'Old water':lap ? 'Grid open' : 'Staged') : lap ? flag : beat);
+      // Three-second starts hold READY for the extra beat. Audio and
+      // launch timing still consume the original numeric beats.
+      const word = beat === '3' || beat === '2' ? 'READY' : beat === '1' ? 'SET' : beat;
+      write(nodes.countdown, staged ? (duel?'Old water':lap ? 'Grid open' : 'Staged') : word);
     }
     if(course?.id==='eureka-demo' && staging){
       const open=remaining<=2 && remaining>=1.47;
@@ -409,12 +419,12 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
     // Eureka carries the actual cargo on the stern. Keep its binding and
     // name legible even when the rider, spray or a passing ski occludes it.
     if(course?.id==='eureka-demo' && phase==='racing'){
-      const rank=st.rival.finished || raceLead(st,course.circuit)<0?'2nd':'1st';
-      write(byId('demo-rank'),rank);
+      showPosition(byId('demo-rank'),st,course.circuit);
       const damage=byId('demo-damage');
       const severity=quiet?'':st.rings<=1?'critical':st.rings===2?'worn':'';
       if(damage.dataset.state!==severity)damage.dataset.state=severity;
       showCargo(st,!quiet,'Empty',st.demoDuel.itemCue);
+      if(document.body.dataset.scheme==='TILT')showHeat(st);
       for(const {button,action} of buttons){
         const ready=String(!!st.actionReady[action]);
         if(button.dataset.ready!==ready)button.dataset.ready=ready;
@@ -468,16 +478,13 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
         direction+' · '+Math.round(lap.distance)+' m');
     }
     const racing = phase === 'racing';
-    const heat = st.superTime > 0 ? st.superTime / power.super : st.charge;
+    showHeat(st);
     write(nodes.mph, Math.round(st.reverseSpeed || st.speed));
     const reversing=st.reverseSpeed>.05;
     nodes['speed-unit'].toggleAttribute('data-astern',reversing);
     write(nodes['speed-unit'], reversing ? 'REV MPH' : 'MPH');
     write(nodes.elapsed, stamp(st.time));
     nodes.progress.style.setProperty('--p', (100 * st.progress).toFixed(2) + '%');
-    nodes.heat.value = heat;
-    nodes.heat.style.setProperty('--heat', st.superTime > 0 || heat >= .99 ? '#ff678b' : heat > .55 ? '#ffa54f' : heat > .2 ? '#25dbc1' : '#66b7ff');
-    write(nodes.percent, st.superTime > 0 ? st.superTime.toFixed(1) + ' s' : Math.round(heat * 100) + '%');
     showCargo(st,racing && !quiet,'Empty hold');
     write(nodes['super-label'], person.id==='king-carlos'?'Water pulse':st.superTime > 0 ? 'Firing' : st.charge >= 1 ? 'Full charge' : 'Charge');
     const colors = ['#fc644f', '#ffca4f', '#7bc459'];
@@ -487,7 +494,8 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
     nodes.hull.setAttribute('aria-label', st.rings + ' hull rings');
     const tier = st.carveTier;
     nodes['carve-status'].dataset.tier = tier;
-    badge(nodes['carve-status'], tier && 'Carve ' + ['','I','II','III'][tier] + ' · Release '+binding('carve'));
+    const tilt=document.body.dataset.scheme==='TILT';
+    badge(nodes['carve-status'], tier && 'Carve ' + ['','I','II','III'][tier] + ' · '+(tilt?'Lift finger':'Release '+binding('carve')));
     const trait = nodes['trait-status'];
     let traitText = '';
     if (st.cafeHeat > 0) {
@@ -524,8 +532,8 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
       lesson=['lip','combat','super','item'].find(key=>available[key] && !taught.has(lessonId(key))) || '';
       if(lesson) {taught.add(lessonId(lesson));promptUntil=st.time+3.5;}
     }
-    const tap=['TILT','TOUCH'].includes(document.body.dataset.scheme);
-    const verb=tap?'Tap ':'Press ';
+    const tap=document.body.dataset.scheme==='TOUCH';
+    const verb=tilt?'':tap?'Tap ':'Press ';
     const lessonControls = [];
     if (lesson === 'combat') {
       for (const [action, control, name] of [['strike','bash',strikeName], ['kick','kick',person.kick]]) {
@@ -537,7 +545,7 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
       combat:lessonControls.length ? 'Rival alongside · '+(tap?'Tap ':'')+lessonControls.join(tap?' or ':' / ') : '',
       item:st.held && itemNames[st.held]+' · '+verb+binding('item')+' to '+itemUses[st.held],
       super:st.demoDuel && tap?'Tap SUPER':'Full gauge · '+verb+binding('super')+' for SUPER',
-      lip:'Ride up to jump · '+binding('carve')+' at the lip · '+binding('bash')+' + '+binding('kick')+' in big air'
+      lip:tilt?'Flick up to jump at the lip':'Ride up to jump · '+binding('carve')+' at the lip · '+binding('bash')+' + '+binding('kick')+' in big air'
     };
     const cue = combatCue(st, canFight && lesson !== 'lip' && lesson !== 'item', tap);
     const prompt = nodes['reach-prompt'];
@@ -563,7 +571,7 @@ export function createRideHUD(binding, course=courseForMap(byId('canal-map')),de
         if (airborneAction) label=canCompleteChord ? 'Superman' : aerial.armed ? (action==='strike'?'One-hander':'Can-can') : 'Hop at lip';
         else if (canFight && windup && st.time < windup.contactAt &&
           action === (windup.action === 'bash' ? 'strike' : 'kick')) label = 'Winding up';
-        else if (cue?.[0] === 'lead' && cue[2] === action) label = tap ? 'Tap once' : 'Press once';
+        else if (cue?.[0] === 'lead' && cue[2] === action) label = tap || tilt ? 'Tap once' : 'Press once';
         else if (ready) label = 'Ready';
         else if (action === 'item') label = st.held ? 'Wait' : 'Find pickup';
         else if (action === 'super') label = st.superTime > 0 ? st.superTime.toFixed(1) + ' s' : Math.round(st.charge * 100) + '%';

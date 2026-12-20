@@ -324,7 +324,7 @@ export function residentialFront(put, house, channelX, night, groundAt, adjoinin
   const {x,z,dx,dz,length,nx,nz}=face;
   const yaw=Math.atan2(nx,nz);
   const room=(key,u,y,depth,w,h,d,color)=>put(key,x+u*dx+depth*nx,y,z+u*dz+depth*nz,w,h,d,yaw,color);
-  const seed=Math.round(house.s), span=Math.min(length-1.0,9.8);
+  const seed=Math.abs(Math.round(house.s)), span=Math.min(length-1.0,9.8);
   const count=Math.max(2,Math.round(span/1.52)), pane=span/count;
   const warm=[0xffcd80,0xeeb692,0xe9bf85,0xb5d9d6][seed%4];
   const frame=seed%3===0?0x505c5b:0xd1c9ad;

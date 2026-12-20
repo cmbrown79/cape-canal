@@ -1,5 +1,6 @@
 // Focused Ride 3 combinations on the shipped Eureka layouts.
 // Run with node, or import the same probes on the local ride origin in Chrome.
+import {isolateRace} from './race-fixture.mjs';
 import course from '../data/eureka.json' with {type:'json'};
 import circuit from '../data/authoring/eureka-loop.json' with {type:'json'};
 import {createRace, FIXED_STEP as H, raceChannelAt} from '../app/race.js';
@@ -25,7 +26,7 @@ const gas={throttle:true};
 function requireCase(ok,message) { if(!ok)throw Error(message); }
 
 function stage(layout,s,x,rivalS=s-45,rivalX=0) {
-  const race=createRace(layout,'cafecito'),p=race.state;
+  const race=isolateRace(createRace(layout,'cafecito')),p=race.state;
   Object.assign(p,{s,x,speed:78,doubloons:10,held:'doble'});
   Object.assign(p.rival,{s:rivalS,x:rivalX,speed:76,doubloons:10,held:'doble',heldAt:-2});
   return race;
@@ -159,7 +160,7 @@ export function matrix() {
         brake:mode==='lip pivot' && p.s>gate.s-2 && p.s<gate.s+2})));
     }
   }
-  const loop=createRace(circuitLayout,'cafecito'),p=loop.state;
+  const loop=isolateRace(createRace(circuitLayout,'cafecito')),p=loop.state;
   Object.assign(p,{x:9.7,s:1100,heading:0,speed:72,doubloons:10,held:'doble'});
   Object.assign(p.rival,{x:8,s:1118,heading:0,speed:77,doubloons:10});
   let cut=false,released=false;

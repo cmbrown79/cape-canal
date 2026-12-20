@@ -13,13 +13,13 @@ function run(interval){
   race.idle(3);
   let input,held=0,longest=0;
   const calls=[],separation=[];
-  for(let i=0;i<120*75&&!s.finished;i++){
+  for(let i=0;i<120*300&&!s.finished;i++){
     if(i%interval===0){
       point(camera,s,true);
       const cue=demoInstruction(course,s);
       const degrees=arrow.hidden?0:Number(arrow.style.transform.match(/rotate\((-?[\d.]+)deg\)/)[1]);
-      const carve=cue.title==='Carve left' && +cue.detail.match(/\d+/)[0]<=20;
-      input={throttle:true,steer:carve?-1:Math.sign(degrees),carve};
+      const carve=cue.title.startsWith('Carve ') && +cue.detail.match(/\d+/)[0]<=20;
+      input={throttle:true,steer:carve?(cue.title.endsWith('left')?-1:1):Math.sign(degrees),carve};
       held=carve?held+interval:0;
       longest=Math.max(longest,held);
       if(calls.at(-1)?.[1]!==cue.title)calls.push([s.time,cue.title,s.atlasCursor.routeM,s.heading]);
@@ -33,8 +33,8 @@ function run(interval){
 const results=[12,14,16,18,21,24].map(run);
 console.log(JSON.stringify(results,null,1));
 for(const r of results){
-  assert.ok(r.finish && r.gates===4 && !r.missed);
+  assert.ok(r.finish && r.gates===course.circuit.gates.length && !r.missed);
   assert.ok(r.longestCarve<1.5);
-  assert.equal(r.slings,2);
-  assert.equal(r.calls.filter(c=>c[1]==='Carve left').length,2);
+  assert.equal(r.slings,course.atlas.turns.length);
+  assert.deepEqual(r.calls.map(c=>c[1]).filter(t=>t.startsWith('Carve ')),course.atlas.turns.map(t=>'Carve '+t.direction));
 }

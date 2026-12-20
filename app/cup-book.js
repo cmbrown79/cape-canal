@@ -107,7 +107,7 @@ function draw(){
     line.append(node('span','stage',String(i+1)),desc,node('strong','',state.places[i]?'P'+state.places[i]:''));
     return line;
   }));
-  el('tally').textContent=state.places.length?'Your points '+state.points+' · Rival '+state.opponent:'Five races · Two riders';
+  el('tally').textContent=state.places.length?'Your points '+state.points+' · Field '+state.opponent:'Four heats · King final';
   el('go').textContent=!open?'Cup locked':state.complete?'Race cup again ↗':state.run?'Continue race '+(state.next+1)+' ↗':'Enter cup ↗';
   const built=courseById.has((state.complete?cup.races:races)[state.complete?0:state.next].course);
   el('go').disabled=!open || !store || !built;

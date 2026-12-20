@@ -1,0 +1,7 @@
+{
+  "retrieved": "2026-12-19",
+  "credit": "Lee County GIS and Lee County Property Appraiser",
+  "parcels": "https://services2.arcgis.com/LvWGAAhHwbCJ2GMP/ArcGIS/rest/services/Lee_County_Parcels/FeatureServer/0/query?where=1%3D1&geometry=-81.9633,26.6820,-81.9596,26.6842&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&inSR=4326&outSR=4326&returnGeometry=true&outFields=OBJECTID,LANDUSEDES,MAXSTORIES,BOATDOCK,SEAWALL,NEWBUILT&f=geojson",
+  "footprints": "https://services2.arcgis.com/LvWGAAhHwbCJ2GMP/ArcGIS/rest/services/City_of_Cape_Coral_Building_Footprints/FeatureServer/0/query?where=1%3D1&geometry=-81.9633,26.6820,-81.9596,26.6842&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&inSR=4326&outSR=4326&returnGeometry=true&outFields=OBJECTID&f=geojson",
+  "aerial2025": "https://gisimageserver.leegov.com/imageserver/rest/services/Aerials/Aerials2025/ImageServer/exportImage?bbox=-81.9633,26.6820,-81.9596,26.6842&bboxSR=4326&imageSR=3857&size=848,563&format=jpg&adjustAspectRatio=false&f=image"
+}

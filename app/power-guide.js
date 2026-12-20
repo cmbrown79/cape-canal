@@ -1,13 +1,15 @@
+import {streamSeconds} from './boost-lines.js';
 import {power as p,cupSeconds,barGain} from './power-rules.js';
 
 const n=value=>String(+value.toFixed(3));
 const sec=value=>n(value)+' s';
 
-export function powerGuide(id,demo,duel,mobile=false) {
+export function powerGuide(id,demo,duel,mobile=false,hop=mobile?'Tap the chevrons':'Press Jump') {
   const rows=[];
   const add=(id,name,value,use)=>rows.push({id,name,value,use});
+  add('stream','Slipstream',sec(streamSeconds),'Ride across the bright arrows on the water. Hold the line through the next set for a stronger push. Every ski can use them.');
   if(id==='king-carlos'){
-    add('pulse','Water pulse',n(p.pulse)+' m','Use a full SUPER bar to send out a wave. It slows and pushes the other ski.');
+    add('pulse','Water pulse',n(p.pulse)+' m','Use a full SUPER bar to send out a wave. It slows and pushes nearby skis.');
     return rows;
   }
   if(!duel){
@@ -32,7 +34,7 @@ export function powerGuide(id,demo,duel,mobile=false) {
     add('trim','Straight trim',sec(p.trim),mobile?
       'On a straight, keep accelerating. When spray turns green, steer slightly and tap the chevrons to hop.':
       'Accelerate straight. When spray turns green, press Carve. Use a dedicated key or bumper for a quick tap.');
-    add('showboat','Showboat',sec(p.showboat),(mobile?'Tap the chevrons':'Press Jump')+' at the ramp lip. Finish the trick and land straight in the water. Each crossing pays once.');
+    add('showboat','Showboat',sec(p.showboat),hop+' at the ramp lip. Finish the trick and land straight in the water. Each crossing pays once.');
   }else{
     add('landing','Clean landing',sec(p.landing),'Land cleanly for a push. Each completed trick adds '+sec(p.trick)+'.');
   }
@@ -43,13 +45,14 @@ export function powerGuide(id,demo,duel,mobile=false) {
 // when the active bindings or rider change with the disclosure open.
 export function renderPowerGuide(panel,id,course,duel,binding) {
   const demo=course?.id==='eureka-demo',royal=id==='king-carlos';
-  const mobile=['TILT','TOUCH'].includes(document.body.dataset.scheme);
+  const scheme=document.body.dataset.scheme;
+  const mobile=['TILT','TOUCH'].includes(scheme);
   const make=(tag,text)=>{
     const el=document.createElement(tag);
     if(text)el.textContent=text;
     return el;
   };
-  const key=action=>mobile?{item:'Tap the item icon',super:'Tap the bolt',carve:'Full turn'}[action]:binding(action,true).replace('L Shift / R Shift','Shift');
+  const key=action=>scheme==='TOUCH'?{item:'Tap the item icon',super:'Tap the bolt',carve:'Full turn'}[action]:binding(action,true).replace('L Shift / R Shift','Shift');
   const deck=make('div'),cargo=make('div'),extra=make('details'),list=make('div');
   cargo.className=list.className='power-list';
   deck.className='power-deck';
@@ -68,7 +71,7 @@ export function renderPowerGuide(panel,id,course,duel,binding) {
   }
   deck.append(controls,cargo);
   extra.append(make('summary','Earn speed bursts'),list);
-  for(const row of powerGuide(id,demo,duel,mobile)){
+  for(const row of powerGuide(id,demo,duel,mobile,scheme==='TILT'?binding('jump'):undefined)){
     const card=make('div'),title=make('h3',row.name);
     card.dataset.power=row.id;
     title.append(make('span',row.value));

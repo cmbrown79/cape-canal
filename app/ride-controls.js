@@ -29,6 +29,8 @@ export function tokenLabel(code) {
   return keyNames[code] || code.replace(/^(Key|Digit)/,'').replace(/^Mouse/,'Mouse ');
 }
 const touchNames={throttle:'Stick up',brake:'Stick down',left:'Stick ←',right:'Stick →',jump:'Double chevron',carve:'Full turn',bash:'Tap fist',kick:'Swipe fist up',item:'Item',super:'SUPER',pause:'Pit'};
+const tiltNames={throttle:'Pitch forward',brake:'Hold pitch back',left:'Lean left',right:'Lean right',
+  jump:'Flick up',carve:'Hold edge',bash:'Tap left / right',item:'Hold center',super:'Two-finger tap',pause:'Pit'};
 export const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
 function validToken(s, t) {
   return typeof t==='string' && (s==='PAD' ? /^(B\d{1,2}|A\d{1,2}[+-])$/ : /^[A-Za-z][A-Za-z0-9]{0,30}$/).test(t);
@@ -55,10 +57,7 @@ export function createBindings(storage) {
     save();
   }
   function label(s,a,all=false) {
-    if(s==='TILT') {
-      const motion={throttle:'Pitch forward',brake:'Pitch back',left:'Lean left',right:'Lean right'};
-      return motion[a] || touchNames[a];
-    }
+    if(s==='TILT')return tiltNames[a] || 'Unbound';
     if(s==='TOUCH') return touchNames[a];
     const labels=(map[s][a]||[]).map(tokenLabel);
     if(a==='super' || a==='carve') {
@@ -93,16 +92,80 @@ export function posture(beta,gamma,angle) {
   // In portrait the sensor already reports the two axes we need. Projecting
   // gravity shortens a lean by cos(beta), losing steering in upright grips.
   if(angle===0) return {roll:gamma,pitch:beta};
+  if(Math.abs(angle)===180) return {roll:-gamma,pitch:-beta};
   const r=Math.PI/180, b=beta*r, g=gamma*r, a=angle*r;
-  // Project gravity onto the rider's screen, including landscape rotation.
+  // Rotate gravity into screen axes, then recover the same two angles
+  // portrait uses. asin(screenX) alone loses lean as pitch increases.
   const x=Math.cos(b)*Math.sin(g), y=Math.sin(b), z=Math.cos(b)*Math.cos(g);
-  return {roll:Math.atan2(x*Math.cos(a)+y*Math.sin(a),Math.hypot(z,y*Math.cos(a)-x*Math.sin(a)))/r,
-    pitch:Math.atan2(y*Math.cos(a)-x*Math.sin(a),z)/r};
+  const across=x*Math.cos(a)+y*Math.sin(a),up=y*Math.cos(a)-x*Math.sin(a);
+  const face=z<0?-1:1;
+  return {roll:Math.atan2(face*across,Math.abs(z))/r,
+    pitch:Math.atan2(up,face*Math.hypot(across,z))/r};
+}
+export const pitchDelta=(to,from)=>(to-from+540)%360-180;
+export function createTiltCalibration() {
+  const samples=[];
+  // A moving grip must fail on raw samples, even if the filtered ski is quiet.
+  return (sample,time)=>{
+    const last=samples.at(-1);
+    if(last && time-last.time>150) samples.length=0;
+    if(last && time===last.time) samples.pop();
+    samples.push({...sample,time});
+    const start=time-650;
+    while(samples.length>1 && samples[1].time<=start) samples.shift();
+    const n=samples.length;
+    if(n<8 || samples[0].time>start) return null;
+
+    let roll=0,pitch=0;
+    for(const p of samples){
+      roll+=p.roll;
+      pitch+=pitchDelta(p.pitch,sample.pitch);
+    }
+    roll/=n;
+    pitch=sample.pitch+pitch/n;
+    let rollError=0,pitchError=0;
+    for(const p of samples){
+      const x=p.roll-roll,y=pitchDelta(p.pitch,pitch);
+      if(Math.abs(x)>2 || Math.abs(y)>2) return null;
+      rollError+=x*x;
+      pitchError+=y*y;
+    }
+    // Sample variance below 0.25 deg² on each axis (SD below 0.5°).
+    return Math.max(rollError,pitchError)/(n-1)<.25 ? {roll,pitch} : null;
+  };
+}
+export function smoothTilt(previous,sample,elapsedMs,feel) {
+  // One large displacement gets a quicker first response. Only follow it
+  // closely if two samples agree, measured from the same pre-lean angle.
+  const calm=feel==='calm',delta=sample.roll-previous.roll;
+  const start=previous.rollStart??previous.roll;
+  const last=(previous.rawRoll??start)-start;
+  const together=Math.min(Math.abs(last),Math.sign(last)*(sample.roll-start));
+  // Also finish the last degree of a fine correction promptly while
+  // both readings still pull in the same direction.
+  const quick=together>0 && Math.abs(delta)<1?1:clamp((Math.abs(delta)-5)/3,0,1);
+  const sustained=clamp((together-4.5)/2,0,1);
+  const tau=calm?36-19*quick:25-12*quick;
+  // A smooth hand turn can stay inside the noise band on every sample.
+  // Require at least three moves in sequence. A stop or reversal resets it.
+  const move=sample.roll-(previous.rawRoll??previous.roll);
+  const run=(previous.run*move>0?previous.run:0)+clamp(move,-1,1);
+  const rate=(1-sustained)/tau+sustained/(calm?3:2);
+  const rollRate=Math.abs(run)>2?Math.max(rate,1/(calm?11:8)):rate;
+  // Pitch has its own time constant. Snap the last hundredth of a degree
+  // so a held 15° reaches exactly full lock.
+  const residual=x=>Math.abs(x)<.01?0:x;
+  const roll=residual(delta*Math.exp(-elapsedMs*rollRate));
+  const pitch=residual(pitchDelta(sample.pitch,previous.pitch)*Math.exp(-elapsedMs/(calm?32:22)));
+  return roll || pitch ? {roll:sample.roll-roll,pitch:sample.pitch-pitch,
+    rollStart:previous.roll,rawRoll:sample.roll,run} : sample;
 }
 export function tiltValues(p,center) {
   if(!p || !center) return {steer:0,throttle:0};
-  const pitch=(center.pitch-p.pitch+540)%360-180;
+  const pitch=pitchDelta(center.pitch,p.pitch);
   const drive=deadzone(clamp(pitch/15,-1,1),0,2/15);
+  // Keep travel linear here for carve thresholds. read() applies the same
+  // signed 1.7 steering curve once for tilt and the floating stick.
   return {steer:deadzone(clamp((p.roll-center.roll)/15,-1,1),0,2/15),
     throttle:Math.max(0,drive),brake:Math.max(0,-drive)};
 }
@@ -129,12 +192,13 @@ export function createRaceInput(bindings, initial='KEYS') {
     tilt={steer:0,throttle:0};
     scheme=s;
   }
-  function press(id,device,action,value,now) {
+  function press(id,device,action,value,now,side=0,delay=0) {
     if(!action || !value) return;
     if(!(device==='TOUCH' && scheme==='TILT' && !['left','right','throttle'].includes(action))) switchTo(device);
     const previous=held.get(id);
     if(previous) previous.value=value;
-    else held.set(id,{device,action,value,since:now});
+    else held.set(id,{device,action,value,since:now,side,
+      holdAt:action==='dual'?now+SPACE_HOLD_MS:delay?now+delay:null});
   }
   function release(id,now,full) {
     const p=held.get(id);
@@ -144,26 +208,31 @@ export function createRaceInput(bindings, initial='KEYS') {
   function read(now) {
     const v={};
     for(const p of held.values()) {
-      let a=p.action;
-      if(a==='dual') {
-        if(now-p.since<SPACE_HOLD_MS) continue;
-        a='carve';
-      }
+      if(p.holdAt!==null && now<p.holdAt)continue;
+      const a=p.action==='dual'?'carve':p.action;
       v[a]=Math.max(v[a]||0,p.value);
+      if(a==='bash' && p.side)v.strikeSide=p.side;
+      if(a==='carve' && p.side)v.carveDirection=p.side;
     }
     const motion=isMotion(scheme);
     const brake=v.brake || (motion && tilt.brake) || 0;
+    const steer=clamp((v.right||0)-(v.left||0)+(motion?response(tilt.steer):0),-1,1);
+    // Tilt earns full steering travel without a carve hop. Preserve the
+    // chevron shortcut for straight trim below the motor's carve threshold.
+    const stickCarve=scheme==='TOUCH' && (tilt.carve || Math.abs(tilt.steer)>.91 || v.jump && Math.abs(tilt.steer)>.18);
+    const trim=scheme==='TILT' && v.jump && Math.abs(tilt.steer)>.18 && Math.abs(steer)<.12;
     // A held touch brake overrides pitch gas until the rider lifts their finger.
     return {throttle:Math.max(v.throttle||0,motion && !brake?tilt.throttle:0),brake,reverse:brake,
-      steer:clamp((v.right||0)-(v.left||0)+(motion?response(tilt.steer):0),-1,1),
+      steer,
       keySteer:scheme==='KEYS',
-      strikeSide:scheme==='TILT'?Math.sign(tilt.steer):0,
-      jump:!!v.jump,carve:!!v.carve || !!(motion && (tilt.carve || Math.abs(tilt.steer)>.91 || v.jump && Math.abs(tilt.steer)>.18)),bash:!!v.bash,kick:!!v.kick,item:!!v.item,super:!!v.super};
+      ...(v.carveDirection && {carveDirection:v.carveDirection}),
+      strikeSide:scheme==='TILT'?v.strikeSide || Math.sign(tilt.steer):0,
+      jump:!!(v.jump || v.flick),carve:!!(v.carve || stickCarve || trim),bash:!!v.bash,kick:!!v.kick,item:!!v.item,super:!!v.super};
   }
   function stepRace(race,from,to,budget=to-from) {
     if(budget<=0) return;
     let firstHold=Infinity;
-    for(const p of held.values()) if(p.action==='dual') firstHold=Math.min(firstHold,p.since+SPACE_HOLD_MS);
+    for(const p of held.values()) if(p.holdAt!==null)firstHold=Math.min(firstHold,p.holdAt);
     function step(start,end,drive) {
       if(end<=start) return;
       function apply(at,until) {
